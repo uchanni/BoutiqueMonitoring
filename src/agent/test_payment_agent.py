@@ -14,6 +14,11 @@ class EndpointTests(unittest.TestCase):
         slices = [{"endpoints": [pod]}, {"endpoints": [pod, unavailable]}]
         self.assertEqual(agent.ready_count({"kind": "EndpointSliceList", "items": slices}), 1)
 
+    def test_controller_serialized_empty_slice(self):
+        self.assertEqual(agent.ready_count({"kind": "EndpointSliceList", "items": [{"endpoints": None}]}), 0)
+        with self.assertRaises(KeyError):
+            agent.ready_count({"kind": "EndpointSliceList", "items": [{}]})
+
     def test_empty_list_and_failed_api_read(self):
         self.assertEqual(agent.ready_count({"kind": "EndpointSliceList", "items": []}), 0)
         with patch("payment_agent.Path.read_text", side_effect=PermissionError), self.assertLogs():

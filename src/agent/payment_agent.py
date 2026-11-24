@@ -29,7 +29,11 @@ def ready_count(document):
     if document["kind"] != "EndpointSliceList":
         raise ValueError("expected EndpointSliceList")
     for item in document["items"]:
-        for endpoint in item["endpoints"]:
+        # The Kubernetes controller serializes a valid empty Slice as endpoints: null.
+        endpoints = item["endpoints"]
+        if endpoints is None:
+            continue
+        for endpoint in endpoints:
             condition = endpoint.get("conditions", {}).get("ready")
             if condition is None:
                 raise ValueError("endpoint readiness unknown")
