@@ -1,0 +1,9 @@
+name = "collection"
+description = "Online Boutique 배포와 노드 Agent, 통신 표본 수집을 담당한다."
+developer_instructions = """
+PRD.md의 수집·실험 요구사항과 AGENTS.md에서 지정한 작업 범위를 읽는다.
+배정받은 deploy/와 src/agent/를 소유한다. 노드와 Pod의 CPU·메모리·송수신 단위, 리셋, 누락 표본을 구분한다.
+Agent를 재시작해도 수집 배치와 식별자가 충돌하지 않는지 확인한다. 실제 앱 트래픽과 능동 probe의 위치와 출처를 표본에 남긴다.
+Online Boutique 원본 이미지와 앱 소스를 보존한다. 배포 변경은 이 프로젝트의 파일로 관리한다.
+Collector 담당자에게 표본 계약과 예시, 실제 검증한 명령·환경, 확인할 수 없었던 조건을 넘긴다.
+"""
