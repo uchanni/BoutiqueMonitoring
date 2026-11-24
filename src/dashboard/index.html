@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결제 서비스 모니터 · Online Boutique</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.55 Inter, -apple-system, BlinkMacSystemFont, sans-serif; color: #202f38; background: #f2f5f5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header { background: #18383b; color: white; }
+  header div, main { width: min(1120px, 92%); margin: auto; }
+  header div { padding: 14px 0; font-size: 15px; font-weight: 650; }
+  header span { margin-left: 12px; color: #c6deda; font-weight: 400; }
+  main { padding: 32px 0; }
+  h1, h2, p, dl, dd { margin: 0; }
+  h1 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.05em; }
+  h2 { font-size: 21px; margin: 30px 0 10px; }
+  .intro { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .muted, dt { color: #50666a; font-size: 14px; }
+  .panel { background: white; border: 1px solid #d1dddd; border-radius: 10px; }
+  dl { display: grid; grid-template-columns: 1fr .9fr 1.3fr; padding: 22px; gap: 16px; }
+  dd { margin-top: 6px; font-weight: 600; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .status { display: inline-block; padding: 2px 10px; border-radius: 5px; background: #edf0f1; color: #42525a; }
+  [data-status="UP"] { background: #dbf2e6; color: #11633d; }
+  [data-status="WARN"] { background: #fff0d8; color: #8a4c00; }
+  [data-status="DOWN"] { background: #ffe5e5; color: #992d31; }
+  #notice { margin-top: 9px; font-size: 14px; }
+  .error { color: #9a3220; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+  caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  th, td { padding: 12px 14px; border-bottom: 1px solid #e1e8e8; vertical-align: top; }
+  th { font-weight: 550; background: #f7fafa; color: #455d61; white-space: nowrap; }
+  td { overflow-wrap: anywhere; }
+  td:first-child { max-width: 18ch; }
+  td:last-child { min-width: 16ch; }
+  tr:last-child td { border-bottom: 0; }
+  #empty { padding: 22px; text-align: center; }
+  @media (max-width: 720px) { dl { grid-template-columns: 1fr; } main { padding-top: 22px; } }
+</style>
+<header><div>Online Boutique <span>서비스 모니터링</span></div></header>
+<main>
+  <div class="intro"><h1>결제 서비스 모니터</h1><p class="muted">5초마다 갱신 · UTC 기준</p></div>
+  <dl class="panel">
+    <div><dt>관측 대상</dt><dd class="mono">paymentservice</dd></div>
+    <div><dt>서비스 상태</dt><dd><span class="status" id="status" role="status">조회 중</span></dd></div>
+    <div><dt>최종 관측 시각</dt><dd class="mono" id="observed">—</dd></div>
+  </dl>
+  <p id="notice" role="status"></p>
+  <section>
+    <h2>장애 사건</h2>
+    <div class="panel scroll">
+      <table id="events" hidden>
+        <caption>결제 서비스 장애 사건 · 최신순</caption>
+        <thead><tr><th>사건 ID</th><th>진행 상태</th><th>심각도</th><th>발생 시각</th><th>복구 시각</th><th>판정 근거</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="muted" id="empty">사건 조회 중</p>
+    </div>
+  </section>
+</main>
+<script>
+  const get = id => document.getElementById(id);
+  const labels = { UP: 'UP · 정상', WARN: 'WARN · 주의', DOWN: 'DOWN · 중단', UNKNOWN: '관측 불가' };
+  const interval = 5000;
+  let hasSnapshot = false;
+  let pending = false;
+
+  function utc(value) {
+    return new Date(value).toISOString().replace('T', ' ').replace('Z', '');
+  }
+
+  function render(state) {
+    if (state.service_id !== 'paymentservice' || !Object.hasOwn(labels, state.status)
+        || !Array.isArray(state.events)) throw new Error('잘못된 상태 응답');
+    const observed = state.last_observed_at === null ? '—' : utc(state.last_observed_at);
+    const rows = state.events.map(event => {
+      const row = document.createElement('tr');
+      const recovered = event.recovered_at !== null;
+      const cells = [event.event_id, recovered ? '복구' : '열림', event.severity,
+        utc(event.opened_at), recovered ? utc(event.recovered_at) : '—', event.reason];
+      for (const value of cells) row.insertCell().textContent = value;
+      return row;
+    });
+    get('status').textContent = labels[state.status];
+    get('status').dataset.status = state.status;
+    get('observed').textContent = observed;
+    get('rows').replaceChildren(...rows);
+    get('events').hidden = rows.length === 0;
+    get('empty').hidden = rows.length > 0;
+    get('empty').textContent = '기록된 장애 사건이 없습니다.';
+    get('notice').className = 'muted';
+    get('notice').textContent = state.last_observed_at === null ? '수신된 결제 관측 데이터가 없습니다.' : '';
+    hasSnapshot = true;
+  }
+
+  async function refresh() {
+    if (pending) return;
+    pending = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), interval - 500);
+    try {
+      const response = await fetch('/api/v1/payment-state', { cache: 'no-store', signal: controller.signal });
+      if (!response.ok) throw new Error('조회 실패');
+      render(await response.json());
+    } catch {
+      get('status').textContent = '조회 실패';
+      get('status').dataset.status = '';
+      get('notice').className = 'error';
+      get('notice').textContent = hasSnapshot
+        ? '마지막 조회에 성공한 시점의 관측 시각과 사건을 표시합니다. 자동 재시도 중입니다.'
+        : '결제 상태를 조회할 수 없습니다. 자동 재시도 중입니다.';
+      if (!hasSnapshot) get('empty').textContent = '사건을 조회할 수 없습니다.';
+    } finally {
+      clearTimeout(timeout);
+      pending = false;
+    }
+  }
+  refresh();
+  setInterval(refresh, interval);
+</script>
+</html>
