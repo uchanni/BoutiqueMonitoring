@@ -1,0 +1,123 @@
+{
+  "ops": {
+    "baseline-start": "2026-11-24T17:50:25.638395Z",
+    "T1": "2026-11-24T17:50:56.582134Z",
+    "T3": "2026-11-24T17:51:47.075791Z",
+    "resume-read-only": "2026-11-24T17:53:00.351584Z",
+    "observation-end": "2026-11-24T17:53:00.441749Z"
+  },
+  "normal_observed_seconds": 27.849321,
+  "normal_wall_seconds": 30.943739,
+  "load_seconds": 50.493657,
+  "target_and_control": {
+    "frontend": {
+      "normal": {
+        "distinct": 2,
+        "low": 0.1058625,
+        "peak": 0.796084
+      },
+      "load": {
+        "distinct": 5,
+        "low": 0.1058625,
+        "peak": 99.5372285
+      },
+      "after": {
+        "distinct": 5,
+        "low": 0.0761565,
+        "peak": 99.091888
+      },
+      "api_rows_matching_kubelet": 19
+    },
+    "paymentservice": {
+      "normal": {
+        "distinct": 3,
+        "low": 0.352897,
+        "peak": 0.53561
+      },
+      "load": {
+        "distinct": 4,
+        "low": 0.2419105,
+        "peak": 0.4096665
+      },
+      "after": {
+        "distinct": 6,
+        "low": 0.2419105,
+        "peak": 0.482122
+      },
+      "api_rows_matching_kubelet": 22
+    }
+  },
+  "events": [
+    {
+      "event": {
+        "event_id": "3d876315-5183-4ba0-b1e9-63fcc9bd3a93",
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "namespace": "boutique",
+        "pod_uid": "2f813e5d-5f2c-4b4d-a0a1-be935913ee56",
+        "container_name": "server",
+        "container_started_at": "2026-11-24T13:43:52.000000Z",
+        "service_id": "frontend",
+        "opened_at": "2026-11-24T17:51:43.839271Z",
+        "last_observed_at": "2026-11-24T17:52:18.000000Z",
+        "recovered_at": "2026-11-24T17:52:18.833851Z",
+        "severity": "WARNING",
+        "rule_version": "cpu-overload-v1",
+        "opening_sample_ids": [
+          286,
+          316,
+          346
+        ],
+        "recovery_sample_ids": [
+          386,
+          416
+        ],
+        "last_sample_id": 416,
+        "open_threshold_pct": 80,
+        "open_required": 3,
+        "recovery_threshold_pct": 70,
+        "recovery_required": 2
+      },
+      "proof": {
+        "opening_sample_ids": [
+          {
+            "sample_id": 286,
+            "cpu_observed_at": "2026-11-24T17:51:13.000000Z",
+            "cpu_cores": 0.199074457,
+            "utilization_pct": 99.5372285
+          },
+          {
+            "sample_id": 316,
+            "cpu_observed_at": "2026-11-24T17:51:26.000000Z",
+            "cpu_cores": 0.198973376,
+            "utilization_pct": 99.486688
+          },
+          {
+            "sample_id": 346,
+            "cpu_observed_at": "2026-11-24T17:51:43.000000Z",
+            "cpu_cores": 0.198183776,
+            "utilization_pct": 99.091888
+          }
+        ],
+        "recovery_sample_ids": [
+          {
+            "sample_id": 386,
+            "cpu_observed_at": "2026-11-24T17:52:00.000000Z",
+            "cpu_cores": 0.041530107,
+            "utilization_pct": 20.7650535
+          },
+          {
+            "sample_id": 416,
+            "cpu_observed_at": "2026-11-24T17:52:18.000000Z",
+            "cpu_cores": 0.000200964,
+            "utilization_pct": 0.100482
+          }
+        ]
+      }
+    }
+  ],
+  "captures": {
+    "normal": "2026-11-24T17:50:26.595Z",
+    "warn": "2026-11-24T17:51:46.557Z",
+    "recovered": "2026-11-24T17:52:39.651Z"
+  }
+}

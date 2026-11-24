@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-24T17:53:00.510958Z",
+  "payment": {
+    "service_id": "paymentservice",
+    "status": "UP",
+    "last_observed_at": "2026-11-24T17:53:00.009000Z",
+    "events": [
+      {
+        "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+        "severity": "CRITICAL",
+        "opened_at": "2026-11-24T13:56:50.026349Z",
+        "recovered_at": "2026-11-24T13:57:15.021117Z",
+        "reason": "payment-probe\uc5d0\uc11c 5\ucd08 \uc8fc\uae30 3\ud68c \uc5f0\uc18d Ready 0\uac1c \ubc0f TCP \uc810\uac80 \uc2e4\ud328"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "boutique-e2-rdvsny-control-plane",
+      "last_heartbeat_at": "2026-11-24T17:52:58.810008Z",
+      "status": "HEALTHY"
+    }
+  ]
+}

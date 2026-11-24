@@ -1,5 +1,41 @@
 # 장애 실험 결과
 
+## E1 · frontend 컨테이너 CPU 과부하
+
+**e1-live-01 합격.** 2026-11-25 02:50~02:53 KST, 단일 노드 kind에서 정상 주문을 마친 뒤 frontend의 기존 CSS 한 파일에만 요청을 보냈다. `frontend/server`가 기존 CPU limit 200m 대비 최고 **99.54%**를 기록했고, 같은 시간 대조군 `paymentservice/server`의 최고치는 **0.41%**였다. 앱 이미지와 리소스 제한은 실험 내내 유지했다. 아래 시각은 2026-11-24 UTC다. [사전 기준](../evidence/experiments/e1-live-01/criteria.md) · [배포·limit](../evidence/experiments/e1-live-01/deployment.json) · [정상 주문](../evidence/experiments/e1-live-01/normal-order.json)
+
+| 실행 ID | 정상 대조 | T1 요청 시작 | T2 최초 WARN | T3 요청 종료 | T4 사건 복구 | 탐지 / 복구 지연 | 기대 사건·실제 사건 ID | 예상 밖 사건·오탐 | 미탐 / 유효 주입 |
+|---|---|---|---|---|---|---|---|---|---|
+| e1-live-01 | 정상 주문 1건, 대상·대조 정상 | 17:50:56.582134 | 17:51:43.839271 | 17:51:47.075791 | 17:52:18.833851 | 47.257137초 / 31.758060초 | frontend/server · cpu-overload-v1 · 3d876315-5183-4ba0-b1e9-63fcc9bd3a93 | 없음 · 0건 | 0/1 |
+
+팀 설정은 **limit 대비 80% 이상인 서로 다른 CPU 관측 3회에 개방, 70% 미만 2회에 같은 사건 복구**다. 사건에 연결된 행을 동일 Pod UID·컨테이너 기동 시각의 이력에서 찾아 연속성을 확인하고, `100 × cpu_cores / 0.200`으로 다시 계산했다. 5초마다 같은 kubelet 시각을 재수신한 행은 새 표가 되지 않았다. [전체 10개 서비스 CPU 이력](../evidence/experiments/e1-live-01/cpu-history.json) · [독립 kubelet 관측](../evidence/experiments/e1-live-01/kubelet.jsonl) · [검산 결과](../evidence/experiments/e1-live-01/independent-check.json)
+
+| 근거 | 표본 ID | kubelet CPU 시각 | CPU (core) | limit 대비 |
+|---|---:|---|---:|---:|
+| 개방 1/3 | 286 | 17:51:13 | 0.199074457 | 99.5372% |
+| 개방 2/3 | 316 | 17:51:26 | 0.198973376 | 99.4867% |
+| 개방 3/3 | 346 | 17:51:43 | 0.198183776 | 99.0919% |
+| 복구 1/2 | 386 | 17:52:00 | 0.041530107 | 20.7651% |
+| 복구 2/2 | 416 | 17:52:18 | 0.000200964 | 0.1005% |
+
+**트래픽과 대조.** 사전 점검 때 장바구니 연결 거부가 한 번 있었고, 장바구니 재기동 후 사전 주문과 본 실행의 정상 주문이 각각 완료됐다. 본 실행의 주문 ID는 `87485847-e82f-11f1-a7be-4a24295767a1`이다. 정적 CSS 조회에는 주문이 포함되지 않는다. 벤치마크는 50.465초에 GET **68,487건 완료, 실패 0건**을 기록했다. 동시 요청 8개는 벤치마크 기준이며 실험기가 HTTP 상태를 점검하는 GET을 한 번씩 별도로 보냈다. 전체 frontend 연결 상한은 9개다. WARN 캡처 직후 실험기가 벤치마크에 SIGINT를 보내 종료했다. T1~T3의 호스트 경과는 50.493657초다. [HTTP 실행 기록](../evidence/experiments/e1-live-01/http-benchmark.log) · [타임라인](../evidence/experiments/e1-live-01/timeline.jsonl)
+
+**오탐·미탐.** 정상 대조 경과 30.943739초 동안 frontend의 신규 오탐은 0건이었다. 직전 조회 상태를 다음 조회까지 적용하면 NORMAL로 관측된 시간은 27.849321초(0.00773592시간)다. 최초 조회 전과 UNKNOWN 1회 구간을 제외한 분모이므로 관측 오탐률은 **0건 / 0.00773592시간**이다. 주입 중 기대 사건 1건, 중복 0건, 미탐 0/1이었다. 전체 DB 조회에서 다른 CPU·결제·Heartbeat 신규 사건은 0건이었다. 실험 구간에 최신 발생 시각이 속하는 boutique·monitoring의 Kubernetes Warning도 0건이었다. 단일 실행이라 장기간 탐지 성능을 추정하기에는 관측 시간이 짧다. [상태 추이](../evidence/experiments/e1-live-01/states.jsonl) · [예상 밖 사건 조사](../evidence/experiments/e1-live-01/unexpected-events.json)
+
+**화면과 관측 공백.** 정상 화면에는 frontend CPU NORMAL이, WARN·복구 화면에는 같은 사건 ID와 각각의 근거 표본 ID가 표시됐다. T3 이후 17:51:57경 로컬 Collector 포트포워드 연결이 끊겨 실시간 화면·독립 kubelet 폴링에 공백이 생겼다. Collector Pod의 재시작 횟수는 0이었고, 저장 이력에서 복구 두 표와 실제 T4를 확인했다. 같은 서비스에 읽기 전용으로 다시 연결해 17:52:39.651에 복구 화면을 캡처했다. 사후 1회 시계 비교에서 Collector−호스트 오프셋 범위는 −7.7~+91.8ms였다. [정상 화면](../evidence/dashboard/e1-live-01/normal.png) · [WARN 화면](../evidence/dashboard/e1-live-01/warn.png) · [복구 화면](../evidence/dashboard/e1-live-01/recovered.png) · [연결 종료 로그](../evidence/experiments/e1-live-01/port-forward-error.log) · [Collector 상태](../evidence/experiments/e1-live-01/collector-after.json)
+
+### E1 재현과 검산
+
+저장소 루트에서 실행한다. 전용 로컬 kind에 E1 Agent·Collector·UI를 배포하고, 정상 주문이 가능한지 확인한다. 실행 환경에는 kubectl, Python 3.11+, ApacheBench(`ab`), Node 20+, Playwright와 Chrome이 필요하다. `KUBECONFIG`에는 전용 kubeconfig 경로를, `E1_CONTEXT`에는 그 파일의 kind context 이름을 설정한다. 아래 첫 명령은 클러스터 연결·CPU·정적 경로를 점검한다. 두 번째 명령은 새 실행 ID로 주문, 정상 대조, 요청, 캡처, 원복 관측까지 수행한다. 두 포트는 스크립트가 loopback에 열고 종료 때 정리한다. 동일 ID의 실행 기록은 보호한다. [실행 스크립트](../experiments/run_e1.py) · [독립 검산 스크립트](../experiments/verify_e1.py)
+
+```sh
+python3 -B experiments/run_e1.py e1-live-02 --kubeconfig "$KUBECONFIG" --context "$E1_CONTEXT" --frontend-port 12791 --collector-port 12792 --check-only
+python3 -B experiments/run_e1.py e1-live-02 --kubeconfig "$KUBECONFIG" --context "$E1_CONTEXT" --frontend-port 12791 --collector-port 12792
+python3 -B experiments/verify_e1.py evidence/experiments/e1-live-02
+```
+
+기존 실행 검산은 `python3 -B experiments/verify_e1.py evidence/experiments/e1-live-01`로 수행한다. 이 명령은 저장된 자료만 읽는다. 포트는 `E1_FRONTEND_PORT`, `E1_COLLECTOR_PORT`로도 정할 수 있다. 제출용 스크립트는 읽기 API를 Kubernetes 서비스 프록시로 조회하고 화면 포트포워드가 종료되면 다시 연결한다. 이번 실험의 준비 신호는 실행 01에만 적용했다.
+
 ## E2 · 결제 서비스 중단
 
 2026-11-24 UTC, 단일 노드 kind 클러스터 `kind-boutique-e2-rdvsny`, Online Boutique v0.10.7. 두 실행 모두 loadgenerator 0에서 같은 상품을 조회하고 수동으로 주문했다. 결제 복제 수를 1 → 0 → 1로 변경했다. 기대 사건은 `paymentservice`에 적용된 `payment-down-v1`의 CRITICAL 중단 1건이다. T1·T3은 배포 변경 성공 응답, T2·T4는 Collector에 저장된 사건 개방·복구 시각이다. 아래 시각은 당일 UTC이며 지연 단위는 초다. 미탐의 사건 시각·지연은 공란이다.

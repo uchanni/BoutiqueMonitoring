@@ -1,0 +1,32 @@
+{
+  "collector_clock": "2026-11-24T17:53:38.438441+00:00",
+  "events": {
+    "events": [],
+    "heartbeat_events": [],
+    "cpu_events": [
+      {
+        "event_id": "3d876315-5183-4ba0-b1e9-63fcc9bd3a93",
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "namespace": "boutique",
+        "pod_uid": "2f813e5d-5f2c-4b4d-a0a1-be935913ee56",
+        "container_name": "server",
+        "container_started_at": "2026-11-24T13:43:52.000000Z",
+        "service_id": "frontend",
+        "opened_at": "2026-11-24T17:51:43.839271Z",
+        "last_observed_at": "2026-11-24T17:52:18.000000Z",
+        "recovered_at": "2026-11-24T17:52:18.833851Z",
+        "severity": "WARNING",
+        "rule_version": "cpu-overload-v1",
+        "opening_sample_ids": "[286, 316, 346]",
+        "recovery_sample_ids": "[386, 416]",
+        "last_sample_id": 416
+      }
+    ]
+  },
+  "start": "2026-11-24T17:50:25.638395Z",
+  "end": "2026-11-24T17:53:00.441749Z",
+  "host_call_started": "2026-11-24T17:53:38.346665+00:00",
+  "host_call_finished": "2026-11-24T17:53:38.446188+00:00",
+  "boutique_warnings": [],
+  "monitoring_warnings": []
+}

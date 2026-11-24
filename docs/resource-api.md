@@ -18,3 +18,12 @@
 `GET /api/v1/resources/history`는 node_id, service_id, pod_uid, start, end로 필터링한다. 시간은 UTC, 구간은 시작 포함·끝 미포함이다. 응답의 resources 배열은 시간순이며 단위는 최신 조회와 같다. 보존 기간은 PRD에 지정한 7일이다.
 
 브라우저 진입점은 `/resources`이며 기존 결제 화면은 `/`에 유지한다. 여러 Pod가 있으면 실제 Pod의 UID와 관측 시각을 추적할 수 있어야 한다. 리소스가 관측됐다는 이유만으로 서비스의 UP을 선언하지 않는다.
+
+## 앱 컨테이너의 CPU
+
+E1을 지원하는 Agent는 스냅샷 최상위에 `container_cpu` 배열을 함께 보낸다. 각 행의 식별 필드는 `namespace`, `service_id`, `pod_uid`, `pod_name`, `container_name`이다. `container_started_at`은 kubelet이 보고한 컨테이너 기동 시각이고 `cpu_observed_at`은 해당 컨테이너의 CPU 측정 시각이다. 두 시각을 Agent 전송 시각과 구별해야 같은 측정을 두 번 세거나 재시작 전후의 값을 이어 붙이지 않는다.
+
+`cpu_cores`와 `cpu_limit_cores` 단위는 모두 코어다. 예를 들어 limit이 200m인 컨테이너가 0.16코어를 사용하면 사용률은 80%다. limit이 없거나 쓸 수 있는 CPU 관측이 없으면 사용률은 null이다. 기존 Agent는 이 배열을 생략할 수 있다.
+
+- `GET /api/v1/cpu-state`에서 현재 컨테이너별 사용률과 CPU 판정, CPU 사건 이력을 확인한다. NORMAL은 CPU 규칙의 상태다. 결제의 가용성은 결제 API에 표시한다.
+- `GET /api/v1/cpu-history`에서 `service_id`, `start`, `end`로 실험 구간의 표본을 조회한다. 컨테이너의 원시 측정값, CPU 한도, Agent 표본 식별자와 관측·수신 시각을 사용해 화면에 표시된 수치를 다시 계산할 수 있다.

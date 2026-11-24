@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-24T17:50:23.445883Z",
+  "context": "kind-boutique-e2-rdvsny",
+  "containers": [
+    {
+      "uid": "2f813e5d-5f2c-4b4d-a0a1-be935913ee56",
+      "name": "frontend-56cd46574b-qlkvv",
+      "app": "frontend",
+      "node": "boutique-e2-rdvsny-control-plane",
+      "limits": {
+        "cpu": "200m",
+        "memory": "128Mi"
+      },
+      "container": "server",
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+      "ready": true,
+      "started": {
+        "running": {
+          "startedAt": "2026-11-24T13:43:52Z"
+        }
+      }
+    },
+    {
+      "uid": "f5abc3a1-ea44-4421-a242-6863ac5de12d",
+      "name": "paymentservice-7f4c7d8747-hd4f7",
+      "app": "paymentservice",
+      "node": "boutique-e2-rdvsny-control-plane",
+      "limits": {
+        "cpu": "200m",
+        "memory": "128Mi"
+      },
+      "container": "server",
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7",
+      "ready": true,
+      "started": {
+        "running": {
+          "startedAt": "2026-11-24T13:56:56Z"
+        }
+      }
+    }
+  ]
+}

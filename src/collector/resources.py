@@ -13,6 +13,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from src.collector import cpu
 from src.collector.common import Count, Identifier, UtcTimestamp, utc_text
 from src.detection.heartbeat import TIMEOUT, expire_nodes, observe_heartbeat
 
@@ -55,12 +56,16 @@ class Resource(BaseModel):
 
 class Snapshot(Heartbeat):
     resources: list[Resource]
+    container_cpu: list[cpu.ContainerCPU] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def unique_targets(self):
         keys = {(r.namespace, r.pod_uid) for r in self.resources}
         if len(keys) != len(self.resources):
             raise ValueError("duplicate target in snapshot")
+        targets = {(r.namespace, r.pod_uid, r.container_name) for r in self.container_cpu}
+        if len(targets) != len(self.container_cpu):
+            raise ValueError("duplicate container in snapshot")
         return self
 
 
@@ -113,13 +118,15 @@ def maintain(connect, clock):
         expire_nodes(db, now)
         cutoff = utc_text(now - RETENTION)
         db.execute("DELETE FROM resource_messages WHERE observed_at < ?", (cutoff,))
+        db.execute("DELETE FROM cpu_events WHERE recovered_at < ?", (cutoff,))
+        db.execute("DELETE FROM cpu_tracks WHERE poll_at < ?", (cutoff,))
         db.execute("DELETE FROM heartbeat_events WHERE recovered_at < ?", (cutoff,))
 
 
 @asynccontextmanager
 async def resource_lifespan(connect, clock):
     with closing(connect()) as db:
-        db.executescript(SCHEMA)
+        db.executescript(SCHEMA + cpu.SCHEMA)
     maintain(connect, clock)
     stop = asyncio.Event()
 
@@ -177,10 +184,13 @@ def advance_node(db, message, kind, message_id, now):
 
 def resource_router(connect, clock):
     router = APIRouter()
+    router.include_router(cpu.cpu_router(connect, clock, RETENTION))
 
     def ingest(message, kind):
         key = (message.agent_id, message.boot_id, message.seq)
-        digest = hashlib.sha256(message.model_dump_json().encode()).digest()
+        # Empty extension (implicit or explicit) has the exact pre-E1 snapshot digest.
+        exclude = {"container_cpu"} if kind == "snapshot" and not message.container_cpu else None
+        digest = hashlib.sha256(message.model_dump_json(exclude=exclude).encode()).digest()
         with closing(connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             now = clock()
@@ -202,7 +212,13 @@ def resource_router(connect, clock):
             if kind == "snapshot":
                 db.executemany(INSERT_ROW, ((stored.lastrowid, *r.model_dump().values()) for r in message.resources))
             expire_nodes(db, now)
+            previous = None
+            if kind == "snapshot" and message.container_cpu:
+                previous = db.execute("SELECT latest_snapshot FROM resource_nodes WHERE node_id=?",
+                                      (message.node_id,)).fetchone()
             advanced = advance_node(db, message, kind, stored.lastrowid, now)
+            if kind == "snapshot" and message.container_cpu:
+                cpu.save_cpu(db, message, stored.lastrowid, previous[0] if previous else None, advanced, now)
         return {"result": "evaluated" if advanced else "stored"}
 
     @router.post("/api/v1/heartbeats")

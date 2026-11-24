@@ -2,13 +2,16 @@
 
 import asyncio
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 import http.client
 from itertools import count
 import json
 import logging
+import math
 import os
 from pathlib import Path
+import re
 import socket
 import ssl
 import time
@@ -69,20 +72,80 @@ def delta_rate(total, previous, seconds):
     return (total - previous) / seconds
 
 
-def records(node, summary, pods, previous):
+# Quantity values in Pod spec are normally canonical strings such as "200m" or "1".
+CPU_SCALES = {"": 1, "n": 1e-9, "u": 1e-6, "m": 1e-3, "k": 1e3, "M": 1e6,
+              "G": 1e9, "T": 1e12, "P": 1e15, "E": 1e18,
+              **{unit + "i": 1024 ** power for power, unit in enumerate("KMGTPE", 1)}}
+QUANTITY = re.compile(r"(\+?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))([eE][+-]?[0-9]+|[a-zA-Z]*)")
+
+
+def cpu_limit_cores(quantity):
+    match = QUANTITY.fullmatch(str(quantity))
+    if not match:
+        return None
+    number, suffix = match.groups()
+    if suffix in CPU_SCALES:
+        cores = float(Decimal(number) * Decimal(str(CPU_SCALES[suffix])))
+    elif suffix[:1] in ("e", "E") and suffix[1:].lstrip("+-").isdigit():
+        cores = float(number + suffix)
+    else:
+        return None
+    return cores if math.isfinite(cores) and cores > 0 else None
+
+
+def kubelet_time(value):
+    """Preserve the native UTC timestamp and its precision, including cached readings."""
+    if not isinstance(value, str) or "T" not in value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    if parsed.year == 1 or parsed.utcoffset() != timedelta(0):
+        return None
+    return value
+
+
+def server_cpu(pod, stats):
+    spec = next((c for c in pod["spec"].get("containers", []) if c["name"] == "server"), None)
+    if spec is None:
+        return None, None
+    container = next((c for c in (stats.get("containers") or []) if c["name"] == "server"), {})
+    cpu = container.get("cpu") or {}
+    nanos = natural(cpu.get("usageNanoCores"))
+    limit = (spec.get("resources") or {}).get("limits") or {}
+    meta = pod["metadata"]
+    row = {"namespace": meta["namespace"], "service_id": meta["labels"]["app"],
+           "pod_uid": meta["uid"], "pod_name": meta["name"], "container_name": "server",
+           "container_started_at": kubelet_time(container.get("startTime")),
+           "cpu_observed_at": kubelet_time(cpu.get("time")),
+           "cpu_cores": nanos / 1_000_000_000 if nanos is not None else None,
+           "cpu_limit_cores": cpu_limit_cores(limit.get("cpu"))}
+    raw = {"name": "server", "startTime": container.get("startTime"), "cpu.time": cpu.get("time"),
+           "usageNanoCores": nanos, "spec.resources.limits.cpu": limit.get("cpu")}
+    return row, raw
+
+
+def snapshot_records(node, summary, pods, previous):
     """Build the wire records and the next rate baselines from source timestamps."""
     if summary["node"]["nodeName"] != node or not isinstance(summary["pods"], list):
         raise ValueError("invalid Summary Node or Pod list")
     by_uid = {entry["podRef"]["uid"]: entry for entry in summary["pods"]
               if entry["podRef"]["namespace"] == "boutique"}
     targets = [(None, None, None, summary["node"])]
+    container_rows, container_sources = [], {}
     for pod in pods:
         meta = pod["metadata"]
         app = meta.get("labels", {}).get("app")
         if (meta["namespace"] == "boutique" and pod["spec"]["nodeName"] == node and app in APPS
                 and pod.get("status", {}).get("phase") not in ("Succeeded", "Failed")):
             uid = meta["uid"]
-            targets.append((uid, meta["name"], app, by_uid.get(uid, {})))
+            stats = by_uid.get(uid, {})
+            targets.append((uid, meta["name"], app, stats))
+            row, source = server_cpu(pod, stats)
+            if row is not None:
+                container_rows.append(row)
+                container_sources[uid] = source
 
     values, raw_values, next_previous = [], [], {}
     for uid, name, app, stats in targets:
@@ -113,7 +176,15 @@ def records(node, summary, pods, previous):
         raw_values.append({"pod_uid": uid, "usageNanoCores": cpu, "workingSetBytes": memory,
                            "interface": network.get("name"), "network_time": source_time,
                            "rxBytes": rx, "txBytes": tx})
-    return values, raw_values, next_previous
+        if uid in container_sources:
+            raw_values[-1]["server"] = container_sources[uid]
+    return {"resources": values, "container_cpu": container_rows}, raw_values, next_previous
+
+
+def records(node, summary, pods, previous):
+    """Resource-only view used by the original rate/UID contract checks."""
+    snapshot, raw, next_previous = snapshot_records(node, summary, pods, previous)
+    return snapshot["resources"], raw, next_previous
 
 
 def send(path, payload):
@@ -170,9 +241,9 @@ async def run(node, ip, evidence_cycles):
         nonlocal previous, evidence_cycles
         summary, pods = await asyncio.gather(asyncio.to_thread(read_summary, node, ip),
                                              asyncio.to_thread(read_pods, node))
-        values, raw, previous = records(node, summary, pods, previous)
+        body, raw, previous = snapshot_records(node, summary, pods, previous)
         sample = message()
-        sample["resources"] = values
+        sample.update(body)
         await publish("resource-snapshots", sample, raw if evidence_cycles > 0 else None)
         evidence_cycles = max(0, evidence_cycles - 1)
 

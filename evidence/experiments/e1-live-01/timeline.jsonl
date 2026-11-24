@@ -1,0 +1,5 @@
+{"at": "2026-11-24T17:50:25.638395Z", "action": "baseline-start", "order_id": "87485847-e82f-11f1-a7be-4a24295767a1"}
+{"at": "2026-11-24T17:50:56.582134Z", "action": "T1", "path": "/static/styles/bot.css", "concurrency": 8, "duration_cap_s": 115, "count_cap": 75000}
+{"at": "2026-11-24T17:51:47.075791Z", "action": "T3", "reason": "WARN captured", "exit_code": 1}
+{"at": "2026-11-24T17:53:00.351584Z", "action": "resume-read-only", "reason": "original collector port-forward disconnected after T3"}
+{"at": "2026-11-24T17:53:00.441749Z", "action": "observation-end"}

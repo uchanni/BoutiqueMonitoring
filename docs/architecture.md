@@ -6,6 +6,7 @@
 |---|---|
 | 노드 가시성 | 노드별 DaemonSet → 독립 Heartbeat → 마지막 유효 수신 시각과 노드 관측 상태 → 리소스 화면 |
 | 리소스 | kubelet Summary API와 앱 Pod 식별 정보 → 노드·Pod별 CPU, 메모리, 네트워크 누적량·속도 → SQLite → 최신 목록 및 기간 조회 |
+| 컨테이너 CPU 과부하 | kubelet의 컨테이너별 CPU와 Pod 명세의 같은 컨테이너 limit → 연속 표본 판정 → WARNING 사건과 근거 표본 ID → 리소스 화면 |
 | 결제 가용성 | 지정한 probe가 같은 주기에 Ready 엔드포인트 수와 TCP 점검 결과를 전송 → 결제 규칙 평가 → 사건 발생·복구 시각 → 결제 화면 |
 
 ## 자원과 Heartbeat
@@ -13,6 +14,12 @@
 한 Agent는 자기 노드와 그 노드에서 실행되는 대상 앱 Pod를 관찰한다. Pod 이름이 같아도 UID가 바뀌면 새 시계열이다. CPU 단위는 코어이며 0.5는 한 코어의 절반에 해당한다. 메모리는 working set 바이트다. 네트워크의 수신과 송신 속도는 각각 **누적 바이트 차이 ÷ 원시 측정 시각 차이(초)**다. 카운터가 줄거나 비교할 이전 관측이 없으면 해당 속도는 결측이다.
 
 Agent 식별자, 기동 식별자, 일련번호가 재전송의 키다. 관측 시각은 Agent가, 수신 시각은 Collector가 기록한다. 노드별 최신 스냅샷을 읽으면 없어진 Pod가 현재 목록에서 자연스럽게 빠지고, 과거 UID로는 해당 기간을 다시 조회할 수 있다. Heartbeat는 통계 수집과 독립적으로 처리해 메트릭 수집 실패와 노드 관측 단절을 구분한다. [쓰기·조회 계약](resource-api.md)
+
+## 컨테이너 CPU 과부하
+
+Agent는 Pod UID로 Kubernetes 명세와 kubelet 통계를 연결하고, 앱의 `server` 컨테이너를 이름으로 찾는다. Collector는 사용 코어를 그 컨테이너의 limit 코어로 나눠 백분율을 구한다. 예를 들어 frontend의 200m 한도에서 0.160코어를 사용하면 80%다. 한도가 없는 컨테이너는 사용 코어만 표시한다.
+
+`cpu-overload-v1`은 같은 Pod UID·컨테이너 이름·기동 시각에 대해 서로 다른 CPU 관측 3개가 연속 80% 이상일 때 사건을 연다. 이후 70% 미만인 관측 2개가 연속되면 같은 사건을 닫는다. Agent가 5초마다 보낸 표본의 kubelet CPU 측정 시각이 직전과 같으면 추가로 세지 않는다. 수집이 끊기거나 필요한 값이 빠지면 연속 횟수도 끊긴다. 사건의 개방·복구 판단 시각은 Collector가 기록하고, 근거 표본 ID는 개별 컨테이너의 원시 CPU와 limit을 가리킨다. [탐지 규칙](../src/detection/cpu.py) · [조회 계약](resource-api.md)
 
 ## 결제 장애와 복구
 
@@ -25,3 +32,7 @@ Collector는 지정된 출발지에서 각 5초 주기의 표본 하나를 판�
 ## 두 노드에서 확인한 수집 경로
 
 쇼핑몰 10개 서비스의 수집 검증은 단일 노드에서 수행했다. 노드별 Agent 배치와 중앙 저장은 별도 kind 클러스터에서 확인했다. 이 클러스터는 Docker 호스트 한 대 안에 컨트롤 플레인 하나와 워커 하나를 사용했다. 두 노드에 서로 다른 UID의 Agent Pod가 하나씩 배치됐다. 같은 Collector의 최신 조회를 약 10초 간격으로 두 번 읽었을 때 두 노드 모두 Heartbeat 수신 시각과 자원 관측 시각이 전진했다. 이 실행에서는 노드 중지나 격리를 수행하지 않았다. [두 차례의 API 응답과 Pod 배치](../evidence/experiments/resources-multinode-01/observations.json)
+
+## E1 검증에 사용한 배포본
+
+`e1-live-01`의 실시간 부하와 세 장의 대시보드 캡처에는 Collector `e1-v1`을 사용했다. 제출 배포본 `e1-v1.1`은 kubelet 시각에 마이크로초보다 작은 자릿수가 있으면 나노초까지 보존한다. 같은 PVC로 교체한 뒤 기존 E1 사건의 발생·복구 시각과 근거 ID, 이전 E2 사건이 그대로 조회됐으며 앱 컨테이너 10개의 수집도 이어졌다. [실험 이미지](../evidence/experiments/e1-live-01/monitor-images.txt) · [최종 배포 확인](../evidence/experiments/e1-live-01/after-collector-upgrade.json)

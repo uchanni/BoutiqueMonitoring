@@ -1,0 +1,15 @@
+[
+  {
+    "name": "collector-7c49d54b74-jtmpr",
+    "uid": "4bf2ef8d-b174-4d29-87ec-78fc1adfc3a1",
+    "created": "2026-11-24T17:49:59Z",
+    "containers": [
+      {
+        "imageID": "sha256:e7c5f27560a941088b8c9baf8bf652fadd0213d95ff5c80774fabd43237c78d6",
+        "restartCount": 0,
+        "lastState": {},
+        "ready": true
+      }
+    ]
+  }
+]

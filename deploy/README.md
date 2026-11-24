@@ -27,8 +27,8 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 ```sh
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:local src/agent
-docker build -t boutique-payment-collector:resources-v1 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:local boutique-payment-collector:resources-v1 --name "$cluster"
+docker build -t boutique-payment-collector:e1-v1.1 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:local boutique-payment-collector:e1-v1.1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" -n monitoring rollout status deploy/collector
@@ -74,8 +74,8 @@ kill "$frontend_pf" "$collector_pf"
 ```sh
 python3 -B -m unittest discover -s src/agent -v
 python3 -B deploy/node-agent/kind-serving-ca.py --cluster "$cluster" --kubeconfig "$KUBECONFIG"
-docker build -t boutique-node-agent:resources-v1 -f src/agent/Dockerfile.node src/agent
-kind load docker-image boutique-node-agent:resources-v1 --name "$cluster"
+docker build -t boutique-node-agent:e1-v1 -f src/agent/Dockerfile.node src/agent
+kind load docker-image boutique-node-agent:e1-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/node-agent/agent.yaml
 kubectl --context "$ctx" -n monitoring rollout status ds/node-agent
 kubectl --context "$ctx" -n monitoring get pods -l app=node-agent -o wide
@@ -90,7 +90,13 @@ Pod 목록은 현재 노드와 공식 앱 10개의 `app` 라벨로 좁힌다. Su
 
 로그에는 요청 경로, 메시지 키, 관측 UTC 및 HTTP 상태가 남는다. 증거용으로 기동 후 처음 여섯 스냅샷에는 같은 조회에서 읽은 kubelet 필드와 실제 전송 본문도 남긴다. Collector 포트포워드가 열린 동안 `/api/v1/resources/latest`로 노드와 Pod를 확인하고, `/api/v1/resources/history?pod_uid=<UID>`로 같은 UID의 연속 표본을 조회한다. [전송·조회 계약](../docs/resource-api.md) · [실제 적용된 DaemonSet](node-agent/live/deployed-daemonset.yaml)
 
-### 단일 노드 실측
+### E1 앱 컨테이너 표본
+
+`boutique-node-agent:e1-v1`은 기존 자원 스냅샷에 `container_cpu` 배열을 추가한다. Pod UID와 컨테이너 이름 `server`로 kubelet Summary를 연결하고, 같은 컨테이너의 Pod spec에서 `resources.limits.cpu`를 읽는다. 증거 로그에 남기는 `kubelet_fields[].server`에는 원본 기동 시각, CPU 측정 시각, 사용량(nanocores), Pod spec 한도가 들어간다. CPU 측정 시각이 반복되면 동일한 시각으로 전송한다. CPU 사용량, 측정 시각, 한도를 확보하지 못한 필드는 null이다.
+
+공식 배포본에서 E1 대상 `frontend/server`와 대조 `paymentservice/server`의 CPU 한도는 각각 200m(0.2코어)다. 수집과 판정의 합성 입력 예로 사용량 160,000,000 nanocores는 0.16코어이며 이 한도의 80%다. E1 Collector와 Agent를 함께 배포한 후 `GET /api/v1/cpu-state`와 `GET /api/v1/cpu-history?service_id=frontend`로 판정과 원시 측정 시각을 확인한다. [CPU 계약](../docs/resource-api.md#앱-컨테이너의-cpu)
+
+### 단일 노드 실측 · resources-v1
 
 전용 `kind-boutique-e2-rdvsny`의 `boutique-e2-rdvsny-control-plane`에서 확인했다. 중앙 업그레이드 전에는 Agent가 실제 통계를 읽었고 두 수신 경로가 HTTP 404를 반환했다. [업그레이드 전 통계와 전송 본문](node-agent/live/before-collector.jsonl) · [실패 응답](node-agent/live/before-collector-status.txt)
 

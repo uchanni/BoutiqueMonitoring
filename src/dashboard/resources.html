@@ -49,6 +49,23 @@
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
   th, td { border-bottom: 1px solid #dce4e1; padding: 5px 8px; text-align: right; white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
+  #containerCpu { border: 1px solid #b8cfc5; background: #f5faf7; border-radius: 7px; padding: 8px 12px; margin-top: 6px; }
+  .cpu-reading, .cpu-event { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 3px 0; }
+  .cpu-reading [data-state] { border-radius: 4px; background: #e3eae7; padding: 0 5px; }
+  .cpu-reading [data-state="WARN"] { background: #ffead0; color: #804200; }
+  .cpu-event { border-top: 1px solid #cadbd2; font-size: 13px; overflow-wrap: anywhere; }
+  #cpuEvents { max-height: 78px; overflow: auto; }
+  @media (min-width: 851px) {
+    main { padding-top: 14px; }
+    .panel { padding: 12px 16px; margin-top: 10px; }
+    #nodes { margin: 4px 0 0; }
+    #nodes button { padding: 4px 9px; }
+    #nodes span, #nodes small { display: inline; margin-left: 12px; }
+    .picker { margin: 6px 0 3px; }
+    .stats { gap: 4px 8px; margin: 6px 0 8px; }
+    .metric { padding: 2px 8px; }
+    canvas { height: 70px; }
+  }
   @media (max-width: 850px) { .layout { grid-template-columns: 1fr; gap: 0; } #services { grid-template-columns: repeat(auto-fit,minmax(min(185px,100%),1fr)); } }
   @media (max-width: 570px) { .charts { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
 </style>
@@ -67,6 +84,13 @@
     </section>
     <section class="panel" aria-labelledby="target">
       <h2 id="target">paymentservice</h2>
+      <section id="containerCpu" aria-labelledby="cpuTitle">
+        <div class="line"><h3 id="cpuTitle">컨테이너 CPU · limit 대비</h3><small>경고 ≥ 80% 3회 연속 · 복구 &lt; 70% 2회 연속</small></div>
+        <p id="cpuError" role="status" class="error"></p>
+        <div id="cpuReadings"></div>
+        <div id="cpuControl" class="muted"></div>
+        <div id="cpuEvents" role="region" aria-label="선택한 Pod의 CPU 사건"></div>
+      </section>
       <div class="picker"><label for="instance">관측 대상</label><select id="instance"></select></div>
       <p id="identity" class="muted"></p>
       <p id="observed" class="muted"></p>
@@ -74,7 +98,7 @@
       <div class="line"><h3>최근 15분 추이</h3><small id="window"></small></div>
       <p id="historyError" class="error" role="status"></p>
       <div class="charts">
-        <figure><figcaption>CPU 사용량 · cores</figcaption><canvas id="cpu" role="img" aria-label="CPU 사용량 추이. 아래 표에서 시간별 값을 확인할 수 있습니다."></canvas></figure>
+        <figure><figcaption id="resourceCpuCaption">CPU 사용량 · cores</figcaption><canvas id="cpu" role="img" aria-label="CPU 사용량 추이. 아래 표에서 시간별 값을 확인할 수 있습니다."></canvas></figure>
         <figure><figcaption>메모리 working set · MiB</figcaption><canvas id="memory" role="img" aria-label="메모리 사용량 추이. 아래 표에서 시간별 값을 확인할 수 있습니다."></canvas></figure>
       </div>
       <details><summary id="historyLabel">시간별 관측값</summary>
@@ -105,7 +129,9 @@ const format = new Intl.NumberFormat('ko-KR',{maximumSignificantDigits:6});
 const bytes = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
 let snapshot = {nodes:[], resources:[]};
 let latestReceived = false;
-let target = {scope:'pod', value:'paymentservice'};
+const initialService = new URLSearchParams(location.search).get('service');
+let target = {scope:'pod', value:services.includes(initialService) ? initialService : 'paymentservice'};
+let cpuState = null;
 let history = [], windowEnd = null, historyRequest = null;
 let instance = '', latestBusy = false;
 
@@ -185,12 +211,14 @@ function renderDetails() {
   const row = all.get(instance);
   const latest = current.find(r=>key(r)===instance);
   el('target').textContent = target.value;
+  el('resourceCpuCaption').textContent = (target.scope === 'pod' ? 'Pod' : '노드') + ' CPU 사용량 · cores';
   el('identity').textContent = row?.scope === 'pod' ? [row.namespace, row.node_id, 'UID '+row.pod_uid].join(' · ') : '';
   el('observed').textContent = latest ? '최종 관측 '+utc(latest.observed_at) + (isOld(latest) ? ' · 리소스 관측 지연 (20초 초과)' : '') : (latestReceived ? '최신 스냅샷에 관측값 없음' : '최신 스냅샷 대기 중');
   el('stats').replaceChildren(...metrics.map(m=>{
     const div=line('div',''); div.className='metric';
     div.append(line('small',m[1]+' · '+m[2]),line('strong',metricValue(latest,m))); return div;
   }));
+  renderCpu();
   const selected = history.filter(r=>key(r)===instance);
   el('historyLabel').textContent='시간별 관측값 · '+selected.length+'개 표본';
   el('historyRows').replaceChildren(...selected.slice().reverse().map(r=>{
@@ -253,6 +281,67 @@ async function refreshHistory() {
     if (historyRequest===request) el('historyError').textContent='이력 조회 실패 · 자동 재시도 중'+(windowEnd?' · 마지막 조회 구간 표시':'');
   } finally { clearTimeout(timer); }
 }
+function renderCpu() {
+  const panel = el('containerCpu');
+  panel.hidden = target.scope !== 'pod';
+  if (panel.hidden) return;
+  const belongsToPod = row => row.service_id === target.value && (!instance || row.pod_uid === instance);
+  const rows = cpuState?.containers.filter(belongsToPod) ?? [];
+  const readings = rows.map(row => {
+    const item = line('div','');
+    item.className = 'cpu-reading';
+    Object.assign(item.dataset, {cpuContainer:row.container_name, uid:row.pod_uid, status:row.status,
+      observed:row.cpu_observed_at, cores:row.cpu_cores, limit:row.cpu_limit_cores, pct:row.utilization_pct});
+    const state = line('strong',row.status);
+    state.dataset.state = row.status;
+    const name = instance ? row.container_name : row.pod_name+' / '+row.container_name;
+    const pct = Number.isFinite(row.utilization_pct) ? number(row.utilization_pct)+'%' : '—';
+    item.append(line('b',name),state,line('strong',pct),
+      line('span',number(row.cpu_cores)+' / '+number(row.cpu_limit_cores)+' cores'),
+      line('small','CPU 관측 '+utc(row.cpu_observed_at)));
+    if (row.cpu_limit_cores === null) item.append(line('small','CPU limit 미설정'));
+    return item;
+  });
+  if (!rows.length) readings.push(line('small',cpuState ? '선택 대상의 컨테이너 CPU 표본 없음' : '컨테이너 CPU 데이터 대기 중'));
+  el('cpuReadings').replaceChildren(...readings);
+  const controls = target.value === 'frontend' ? (cpuState?.containers ?? []).filter(c =>
+    c.namespace === (rows[0]?.namespace ?? 'boutique') && c.service_id === 'paymentservice' && c.container_name === 'server') : [];
+  el('cpuControl').replaceChildren(...controls.map(c => line('p','대조 · '+c.service_id+'/'+c.container_name+
+    (controls.length > 1 ? ' · '+c.pod_name : '')+' · '+c.status+' · '+number(c.utilization_pct)+
+    (c.utilization_pct === null ? '' : '%')+' · '+number(c.cpu_cores)+' / '+number(c.cpu_limit_cores)+
+    ' cores · '+utc(c.cpu_observed_at))));
+  if (cpuState && target.value === 'frontend' && !controls.length) el('cpuControl').textContent='대조 · paymentservice/server 미관측';
+  const events = (cpuState?.events.filter(belongsToPod) ?? []).sort((a,b)=>
+    Number(Boolean(a.recovered_at)) - Number(Boolean(b.recovered_at)) || Date.parse(b.opened_at)-Date.parse(a.opened_at));
+  el('cpuEvents').replaceChildren(...events.map(e => {
+    const item = line('div',''); item.className='cpu-event';
+    Object.assign(item.dataset,{eventId:e.event_id,recovered:Boolean(e.recovered_at)});
+    item.append(line('strong',e.recovered_at ? '복구' : '열림'),line('span',e.severity),
+      line('span',e.container_name),line('span',e.event_id),line('small','발생 '+utc(e.opened_at)),
+      line('small',e.recovered_at ? '복구 '+utc(e.recovered_at) : '최종 근거 '+utc(e.last_observed_at)));
+    if (e.container_started_at && !rows.some(c=>c.container_name===e.container_name && c.container_started_at===e.container_started_at))
+      item.append(line('small','컨테이너 기동 '+utc(e.container_started_at)));
+    if (e.opening_sample_ids?.length) {
+      const recovered = e.recovery_sample_ids?.length ? ' · 복구 표본 '+e.recovery_sample_ids.join(', ') : '';
+      item.append(line('small','발생 표본 '+e.opening_sample_ids.join(', ')+recovered));
+    }
+    return item;
+  }));
+  if (cpuState && !events.length) el('cpuEvents').append(line('small','기록된 CPU 사건 없음'));
+}
+async function refreshCpu() {
+  try {
+    const response = await fetch('/api/v1/cpu-state',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+    if (!response.ok) throw new Error('조회 실패');
+    const state = await response.json();
+    if (!Array.isArray(state.containers) || !Array.isArray(state.events)) throw new Error('응답 형식 오류');
+    cpuState=state;
+    el('cpuError').textContent='';
+  } catch {
+    el('cpuError').textContent=cpuState ? 'CPU 조회 실패 · 마지막 수신값 표시 · 자동 재시도 중' : 'CPU 조회 실패 · 자동 재시도 중';
+  }
+  renderCpu();
+}
 async function refreshLatest() {
   if (latestBusy) return;
   latestBusy=true;
@@ -277,7 +366,7 @@ function selectTarget(scope,value) {
 el('instance').addEventListener('change',e=>{instance=e.target.value; renderDetails();});
 window.addEventListener('resize',renderDetails);
 renderLists(); renderDetails();
-function refresh() { refreshLatest(); refreshHistory(); }
+function refresh() { refreshLatest(); refreshHistory(); refreshCpu(); }
 refresh(); setInterval(refresh,period);
 </script>
 </html>
