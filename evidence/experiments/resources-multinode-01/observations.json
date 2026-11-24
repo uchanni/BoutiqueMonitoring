@@ -1,0 +1,118 @@
+{
+  "agents": [
+    {
+      "image": "sha256:7de75f3d86c6b2f34d37d134ecec81d813543ce43e548a89478a0bfb1106694f",
+      "node": "boutique-metrics-twoxvepx-control-plane",
+      "pod": "node-agent-dknjq",
+      "uid": "5f645fcd-c5b5-4e7d-bd47-bc3e9d5deb34"
+    },
+    {
+      "image": "sha256:7de75f3d86c6b2f34d37d134ecec81d813543ce43e548a89478a0bfb1106694f",
+      "node": "boutique-metrics-twoxvepx-worker",
+      "pod": "node-agent-kxlpx",
+      "uid": "68aecb54-223e-45fd-9f08-a590c5f141be"
+    }
+  ],
+  "context": "kind-boutique-metrics-twoxvepx",
+  "environment": "two kind containers on one Docker host; monitoring only",
+  "reads": [
+    {
+      "read_at": "2026-11-24T14:10:12.294633+00:00",
+      "response": {
+        "nodes": [
+          {
+            "last_heartbeat_at": "2026-11-24T14:10:10.575099Z",
+            "node_id": "boutique-metrics-twoxvepx-control-plane",
+            "status": "HEALTHY"
+          },
+          {
+            "last_heartbeat_at": "2026-11-24T14:10:10.596344Z",
+            "node_id": "boutique-metrics-twoxvepx-worker",
+            "status": "HEALTHY"
+          }
+        ],
+        "resources": [
+          {
+            "cpu_cores": 0.086627503,
+            "memory_bytes": 927617024,
+            "namespace": null,
+            "node_id": "boutique-metrics-twoxvepx-control-plane",
+            "observed_at": "2026-11-24T14:10:10.604000Z",
+            "pod_name": null,
+            "pod_uid": null,
+            "rx_bytes": 242238,
+            "rx_bytes_per_second": null,
+            "scope": "node",
+            "service_id": null,
+            "tx_bytes": 3347523,
+            "tx_bytes_per_second": null
+          },
+          {
+            "cpu_cores": 0.019945085,
+            "memory_bytes": 228536320,
+            "namespace": null,
+            "node_id": "boutique-metrics-twoxvepx-worker",
+            "observed_at": "2026-11-24T14:10:10.608000Z",
+            "pod_name": null,
+            "pod_uid": null,
+            "rx_bytes": 772508,
+            "rx_bytes_per_second": null,
+            "scope": "node",
+            "service_id": null,
+            "tx_bytes": 171124,
+            "tx_bytes_per_second": null
+          }
+        ]
+      }
+    },
+    {
+      "read_at": "2026-11-24T14:10:22.350104+00:00",
+      "response": {
+        "nodes": [
+          {
+            "last_heartbeat_at": "2026-11-24T14:10:20.574266Z",
+            "node_id": "boutique-metrics-twoxvepx-control-plane",
+            "status": "HEALTHY"
+          },
+          {
+            "last_heartbeat_at": "2026-11-24T14:10:20.591399Z",
+            "node_id": "boutique-metrics-twoxvepx-worker",
+            "status": "HEALTHY"
+          }
+        ],
+        "resources": [
+          {
+            "cpu_cores": 0.100564708,
+            "memory_bytes": 929226752,
+            "namespace": null,
+            "node_id": "boutique-metrics-twoxvepx-control-plane",
+            "observed_at": "2026-11-24T14:10:20.594000Z",
+            "pod_name": null,
+            "pod_uid": null,
+            "rx_bytes": 270123,
+            "rx_bytes_per_second": null,
+            "scope": "node",
+            "service_id": null,
+            "tx_bytes": 3410283,
+            "tx_bytes_per_second": null
+          },
+          {
+            "cpu_cores": 0.026174589,
+            "memory_bytes": 230592512,
+            "namespace": null,
+            "node_id": "boutique-metrics-twoxvepx-worker",
+            "observed_at": "2026-11-24T14:10:20.602000Z",
+            "pod_name": null,
+            "pod_uid": null,
+            "rx_bytes": 796862,
+            "rx_bytes_per_second": null,
+            "scope": "node",
+            "service_id": null,
+            "tx_bytes": 186959,
+            "tx_bytes_per_second": null
+          }
+        ]
+      }
+    }
+  ]
+}

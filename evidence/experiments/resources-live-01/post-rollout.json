@@ -1,0 +1,254 @@
+{
+  "at": "2026-11-24T14:12:19.144108+00:00",
+  "pods": [
+    {
+      "name": "collector-5699f486c9-zxkcl",
+      "uid": "d7422419-9aeb-4d12-8531-f473a3e2682f",
+      "start": "2026-11-24T14:09:02Z",
+      "containers": [
+        {
+          "name": "collector",
+          "image": "docker.io/library/boutique-payment-collector:resources-v1",
+          "imageID": "sha256:5f0992260453d43e94d1b6d500d3f032eaec061e11931f274e9af049504316e7",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "name": "node-agent-gfz42",
+      "uid": "4a5e0dbb-b5c5-43bc-865b-8619672a585c",
+      "start": "2026-11-24T14:11:25Z",
+      "containers": [
+        {
+          "name": "agent",
+          "image": "docker.io/library/boutique-node-agent:resources-v1",
+          "imageID": "sha256:7f80d8a2180577526fc9750cef3ad94fbfb79c099a6e0dcaef62ee405de537d1",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "name": "payment-probe-689ddddff-bw8vt",
+      "uid": "9d88ae15-ed7b-4263-b39e-6bc71efa3562",
+      "start": "2026-11-24T13:56:15Z",
+      "containers": [
+        {
+          "name": "agent",
+          "image": "docker.io/library/boutique-payment-agent:e2-empty-slice",
+          "imageID": "sha256:336b58f0aa636e11ae37539054410cf47e867d18d5031b085084787b8dd5484f",
+          "ready": true
+        }
+      ]
+    }
+  ],
+  "node_agent_heartbeat": {
+    "agent_id": "boutique-e2-rdvsny-control-plane",
+    "boot_id": "8d596c34-13c2-425b-a2a4-4f58bd43dbe6",
+    "seq": 1,
+    "node_id": "boutique-e2-rdvsny-control-plane",
+    "observed_at": "2026-11-24T14:11:27.372+00:00",
+    "path": "heartbeats",
+    "http_status": 200
+  },
+  "latest": {
+    "nodes": [
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "last_heartbeat_at": "2026-11-24T14:12:17.377936Z",
+        "status": "HEALTHY"
+      }
+    ],
+    "resources": [
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "node",
+        "namespace": null,
+        "service_id": null,
+        "pod_uid": null,
+        "pod_name": null,
+        "cpu_cores": 0.134331046,
+        "memory_bytes": 2023436288,
+        "rx_bytes": 360719026,
+        "tx_bytes": 7560455,
+        "rx_bytes_per_second": 2624.1,
+        "tx_bytes_per_second": 9594.8
+      },
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "emailservice",
+        "pod_uid": "066c74ec-042f-4bdb-ad74-3d2f9199e266",
+        "pod_name": "emailservice-9ccd97667-74ljv",
+        "cpu_cores": 0.002708879,
+        "memory_bytes": 59740160,
+        "rx_bytes": 721377,
+        "tx_bytes": 563804,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "shippingservice",
+        "pod_uid": "2aebe7e3-b87c-43fa-91e8-d4e207e6ef12",
+        "pod_name": "shippingservice-78df7c94c-zwqlb",
+        "cpu_cores": 0.000389823,
+        "memory_bytes": 45031424,
+        "rx_bytes": 540434,
+        "tx_bytes": 369216,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "frontend",
+        "pod_uid": "2f813e5d-5f2c-4b4d-a0a1-be935913ee56",
+        "pod_name": "frontend-56cd46574b-qlkvv",
+        "cpu_cores": 0.000246802,
+        "memory_bytes": 54407168,
+        "rx_bytes": 375363,
+        "tx_bytes": 323361,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "currencyservice",
+        "pod_uid": "3e40e4e9-96a5-46b1-a076-6123b1d3c90f",
+        "pod_name": "currencyservice-5d9895f889-b4cns",
+        "cpu_cores": 0.000853086,
+        "memory_bytes": 79495168,
+        "rx_bytes": 380145,
+        "tx_bytes": 300842,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "adservice",
+        "pod_uid": "5ef11d56-e48b-4dbf-a476-5556464da6c8",
+        "pod_name": "adservice-7547b47487-9s5zp",
+        "cpu_cores": 0.002425254,
+        "memory_bytes": 195981312,
+        "rx_bytes": 252267,
+        "tx_bytes": 190960,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "checkoutservice",
+        "pod_uid": "60659a9c-9dfe-438c-9fcf-9d35e4a3a2c6",
+        "pod_name": "checkoutservice-b79f777f5-wgnlz",
+        "cpu_cores": 0.000280217,
+        "memory_bytes": 50950144,
+        "rx_bytes": 432831,
+        "tx_bytes": 310003,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "cartservice",
+        "pod_uid": "9052e920-055c-45cb-8fd3-48f554ffd303",
+        "pod_name": "cartservice-698479576d-ct87j",
+        "cpu_cores": 0.001173407,
+        "memory_bytes": 120000512,
+        "rx_bytes": 374480,
+        "tx_bytes": 280258,
+        "rx_bytes_per_second": 227.77777777777777,
+        "tx_bytes_per_second": 163.61111111111111
+      },
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "recommendationservice",
+        "pod_uid": "95a10946-0804-4e49-8317-9dd8e50247f5",
+        "pod_name": "recommendationservice-57d7654c9-kr744",
+        "cpu_cores": 0.003115366,
+        "memory_bytes": 56721408,
+        "rx_bytes": 763357,
+        "tx_bytes": 582302,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "paymentservice",
+        "pod_uid": "f5abc3a1-ea44-4421-a242-6863ac5de12d",
+        "pod_name": "paymentservice-7f4c7d8747-hd4f7",
+        "cpu_cores": 0.00096846,
+        "memory_bytes": 69935104,
+        "rx_bytes": 227459,
+        "tx_bytes": 172920,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:12:17.393000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "productcatalogservice",
+        "pod_uid": "f863dbba-88fd-4dc7-a445-f327c5a18349",
+        "pod_name": "productcatalogservice-6bdf7cd67-rmzsj",
+        "cpu_cores": 0.000218496,
+        "memory_bytes": 47263744,
+        "rx_bytes": 427311,
+        "tx_bytes": 382284,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      }
+    ]
+  },
+  "history_filter": {
+    "node_id": "boutique-e2-rdvsny-control-plane",
+    "service_id": "paymentservice",
+    "start": "2026-11-24T14:09:06.646+00:00",
+    "end": "2026-11-24T14:09:06.647000+00:00"
+  },
+  "first_boot_history": {
+    "resources": [
+      {
+        "node_id": "boutique-e2-rdvsny-control-plane",
+        "observed_at": "2026-11-24T14:09:06.646000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "paymentservice",
+        "pod_uid": "f5abc3a1-ea44-4421-a242-6863ac5de12d",
+        "pod_name": "paymentservice-7f4c7d8747-hd4f7",
+        "cpu_cores": 0.001802056,
+        "memory_bytes": 69066752,
+        "rx_bytes": 182025,
+        "tx_bytes": 139092,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      }
+    ]
+  }
+}

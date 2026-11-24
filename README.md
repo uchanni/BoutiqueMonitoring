@@ -1,11 +1,11 @@
 # Online Boutique 분산 모니터링
 
-기존 쇼핑몰의 결제 서비스를 외부에서 점검하고, 중단과 복구를 한 화면에서 확인하는 분산처리 과제다. Kubernetes에 Online Boutique의 앱 서비스 10개를 배포한다. 현재 모니터링 구현 범위는 결제 서비스 한 개와 E2 서비스 중단 실험이다. 전체 과제의 범위와 배점은 [제품 요구사항](PRD.md)에 있다.
+Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 각 서비스 Pod의 CPU·메모리·네트워크 사용량을 수집한다. 노드별 Heartbeat로 관측 단절을 감시한다. 서비스 가용성은 현재 결제에 대해 점검하며, 실제 결제 중단과 복구(E2)를 검증했다. 전체 과제의 범위와 배점은 [제품 요구사항](PRD.md)에 있다.
 
 ## 실행과 확인
 
-1. [로컬 배포 가이드](deploy/README.md)를 따라 전용 kind 클러스터에 쇼핑몰, 결제 점검 Agent, Collector를 배포한다.
-2. 가이드의 포트 포워딩을 실행한 뒤 `http://127.0.0.1:18092/`에서 결제 상태와 사건 이력을 확인한다. `python3 deploy/normal_order.py --port 18091`로 테스트 주문 한 건을 생성하고 확인번호를 받는다.
+1. [로컬 배포 가이드](deploy/README.md)를 따라 전용 kind 클러스터에 쇼핑몰, Collector, 결제 점검 Agent와 노드별 DaemonSet을 배포한다.
+2. 가이드의 포트 포워딩을 실행한 뒤 `http://127.0.0.1:18092/`에서 결제 상태와 사건 이력을 확인한다. 같은 주소의 `/resources`에서는 노드의 마지막 Heartbeat와 서비스별 Pod 사용량·추이를 확인한다. `python3 deploy/normal_order.py --port 18091`로 테스트 주문 한 건을 생성하고 확인번호를 받는다.
 3. [E2 기록지](experiments/e2-record.md)의 사전 조건과 원복 절차에 따라 실험한다. 결제 복제 수, 사용자 주문 결과, 표본의 관측 시각과 사건 판정 시각을 함께 기록한다.
 
 ## 구현과 검증 자료
@@ -16,3 +16,6 @@
 | [탐지 규칙](src/detection/payment.py) · [화면](src/dashboard/index.html) | 지정 출발지의 3개 연속 실패 주기로 장애를 열고, 2개 연속 정상 주기로 같은 사건을 닫는다. |
 | [API 계약](docs/payment-api.md) · [정상 기준 자료](deploy/baseline/) | 전송 단위, 결측 처리, 실제 정상 주문과 상태 표본을 확인한다. |
 | [합성 검증](experiments/e2-review.md) · [실제 장애 실험 보고서](reports/experiments.md) | 재전송·결측 등 규칙의 경계 조건과 실제 클러스터에서 관측한 주문·사건을 각각 검증한다. |
+| [노드 Agent](src/agent/node_agent.py) · [리소스 API](docs/resource-api.md) · [시스템 구성](docs/architecture.md) | 노드와 Pod를 식별하고 kubelet 카운터로부터 CPU 코어, 메모리 바이트, 초당 수신·송신 바이트를 구한다. |
+| [리소스 검증 보고서](reports/resources.md) · [실제 화면](evidence/dashboard/resources-live-01/pod.png) | 단일 노드 쇼핑몰에서 앱 10개의 표본과 조회 결과를 대조했다. |
+| [두 노드의 관측 기록](evidence/experiments/resources-multinode-01/observations.json) | 별도 kind 클러스터의 컨트롤 플레인과 워커에서 각 Agent의 Heartbeat와 노드 통계가 한 Collector에 갱신됐다. |

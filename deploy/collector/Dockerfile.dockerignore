@@ -1,9 +1,10 @@
 **
 !src/
 !src/collector/
-!src/collector/main.py
+!src/collector/*.py
+src/collector/test_*.py
 !src/collector/requirements.txt
 !src/detection/
 !src/detection/*.py
 !src/dashboard/
-!src/dashboard/index.html
+!src/dashboard/*.html

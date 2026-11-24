@@ -1,0 +1,342 @@
+[
+  {
+    "retrieved_at": "2026-11-24T14:09:51.511061Z",
+    "node": {
+      "cpu": {
+        "time": "2026-11-24T14:09:44Z",
+        "usageNanoCores": 130022914
+      },
+      "memory": {
+        "time": "2026-11-24T14:09:44Z",
+        "workingSetBytes": 1975644160
+      },
+      "network": {
+        "time": "2026-11-24T14:09:44Z",
+        "rxBytes": 360518241,
+        "txBytes": 6414451
+      }
+    },
+    "pods": {
+      "3e40e4e9-96a5-46b1-a076-6123b1d3c90f": {
+        "cpu": {
+          "time": "2026-11-24T14:09:51Z",
+          "usageNanoCores": 1165824
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:51Z",
+          "workingSetBytes": 79093760
+        },
+        "network": {
+          "time": "2026-11-24T14:09:36Z",
+          "rxBytes": 350332,
+          "txBytes": 278288
+        }
+      },
+      "066c74ec-042f-4bdb-ad74-3d2f9199e266": {
+        "cpu": {
+          "time": "2026-11-24T14:09:41Z",
+          "usageNanoCores": 2236276
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:41Z",
+          "workingSetBytes": 59740160
+        },
+        "network": {
+          "time": "2026-11-24T14:09:46Z",
+          "rxBytes": 662230,
+          "txBytes": 517550
+        }
+      },
+      "f863dbba-88fd-4dc7-a445-f327c5a18349": {
+        "cpu": {
+          "time": "2026-11-24T14:09:49Z",
+          "usageNanoCores": 347128
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:49Z",
+          "workingSetBytes": 47280128
+        },
+        "network": {
+          "time": "2026-11-24T14:09:50Z",
+          "rxBytes": 396339,
+          "txBytes": 360887
+        }
+      },
+      "5ef11d56-e48b-4dbf-a476-5556464da6c8": {
+        "cpu": {
+          "time": "2026-11-24T14:09:44Z",
+          "usageNanoCores": 2944411
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:44Z",
+          "workingSetBytes": 195059712
+        },
+        "network": {
+          "time": "2026-11-24T14:09:49Z",
+          "rxBytes": 232885,
+          "txBytes": 176488
+        }
+      },
+      "2f813e5d-5f2c-4b4d-a0a1-be935913ee56": {
+        "cpu": {
+          "time": "2026-11-24T14:09:40Z",
+          "usageNanoCores": 212307
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:40Z",
+          "workingSetBytes": 54595584
+        },
+        "network": {
+          "time": "2026-11-24T14:09:41Z",
+          "rxBytes": 358440,
+          "txBytes": 307263
+        }
+      },
+      "60659a9c-9dfe-438c-9fcf-9d35e4a3a2c6": {
+        "cpu": {
+          "time": "2026-11-24T14:09:49Z",
+          "usageNanoCores": 292323
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:49Z",
+          "workingSetBytes": 50929664
+        },
+        "network": {
+          "time": "2026-11-24T14:09:33Z",
+          "rxBytes": 401202,
+          "txBytes": 288159
+        }
+      },
+      "9052e920-055c-45cb-8fd3-48f554ffd303": {
+        "cpu": {
+          "time": "2026-11-24T14:09:36Z",
+          "usageNanoCores": 870291
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:36Z",
+          "workingSetBytes": 117805056
+        },
+        "network": {
+          "time": "2026-11-24T14:09:34Z",
+          "rxBytes": 342351,
+          "txBytes": 257486
+        }
+      },
+      "2aebe7e3-b87c-43fa-91e8-d4e207e6ef12": {
+        "cpu": {
+          "time": "2026-11-24T14:09:40Z",
+          "usageNanoCores": 420720
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:40Z",
+          "workingSetBytes": 44998656
+        },
+        "network": {
+          "time": "2026-11-24T14:09:48Z",
+          "rxBytes": 495876,
+          "txBytes": 338994
+        }
+      },
+      "95a10946-0804-4e49-8317-9dd8e50247f5": {
+        "cpu": {
+          "time": "2026-11-24T14:09:46Z",
+          "usageNanoCores": 3129028
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:46Z",
+          "workingSetBytes": 56717312
+        },
+        "network": {
+          "time": "2026-11-24T14:09:43Z",
+          "rxBytes": 703366,
+          "txBytes": 535256
+        }
+      },
+      "f5abc3a1-ea44-4421-a242-6863ac5de12d": {
+        "cpu": {
+          "time": "2026-11-24T14:09:42Z",
+          "usageNanoCores": 972788
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:42Z",
+          "workingSetBytes": 69152768
+        },
+        "network": {
+          "time": "2026-11-24T14:09:50Z",
+          "rxBytes": 194659,
+          "txBytes": 148342
+        }
+      }
+    }
+  },
+  {
+    "retrieved_at": "2026-11-24T14:09:58.604388Z",
+    "node": {
+      "cpu": {
+        "time": "2026-11-24T14:09:54Z",
+        "usageNanoCores": 117135787
+      },
+      "memory": {
+        "time": "2026-11-24T14:09:54Z",
+        "workingSetBytes": 2011832320
+      },
+      "network": {
+        "time": "2026-11-24T14:09:54Z",
+        "rxBytes": 360548469,
+        "txBytes": 6675232
+      }
+    },
+    "pods": {
+      "9052e920-055c-45cb-8fd3-48f554ffd303": {
+        "cpu": {
+          "time": "2026-11-24T14:09:55Z",
+          "usageNanoCores": 4411504
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:55Z",
+          "workingSetBytes": 119865344
+        },
+        "network": {
+          "time": "2026-11-24T14:09:52Z",
+          "rxBytes": 346383,
+          "txBytes": 260382
+        }
+      },
+      "95a10946-0804-4e49-8317-9dd8e50247f5": {
+        "cpu": {
+          "time": "2026-11-24T14:09:46Z",
+          "usageNanoCores": 3129028
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:46Z",
+          "workingSetBytes": 56717312
+        },
+        "network": {
+          "time": "2026-11-24T14:09:43Z",
+          "rxBytes": 703366,
+          "txBytes": 535256
+        }
+      },
+      "2f813e5d-5f2c-4b4d-a0a1-be935913ee56": {
+        "cpu": {
+          "time": "2026-11-24T14:09:55Z",
+          "usageNanoCores": 169471
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:55Z",
+          "workingSetBytes": 54337536
+        },
+        "network": {
+          "time": "2026-11-24T14:09:53Z",
+          "rxBytes": 359621,
+          "txBytes": 308411
+        }
+      },
+      "60659a9c-9dfe-438c-9fcf-9d35e4a3a2c6": {
+        "cpu": {
+          "time": "2026-11-24T14:09:49Z",
+          "usageNanoCores": 292323
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:49Z",
+          "workingSetBytes": 50929664
+        },
+        "network": {
+          "time": "2026-11-24T14:09:52Z",
+          "rxBytes": 405698,
+          "txBytes": 291220
+        }
+      },
+      "066c74ec-042f-4bdb-ad74-3d2f9199e266": {
+        "cpu": {
+          "time": "2026-11-24T14:09:56Z",
+          "usageNanoCores": 2133414
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:56Z",
+          "workingSetBytes": 59740160
+        },
+        "network": {
+          "time": "2026-11-24T14:09:46Z",
+          "rxBytes": 662230,
+          "txBytes": 517550
+        }
+      },
+      "f5abc3a1-ea44-4421-a242-6863ac5de12d": {
+        "cpu": {
+          "time": "2026-11-24T14:09:53Z",
+          "usageNanoCores": 1195028
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:53Z",
+          "workingSetBytes": 69189632
+        },
+        "network": {
+          "time": "2026-11-24T14:09:50Z",
+          "rxBytes": 194659,
+          "txBytes": 148342
+        }
+      },
+      "f863dbba-88fd-4dc7-a445-f327c5a18349": {
+        "cpu": {
+          "time": "2026-11-24T14:09:49Z",
+          "usageNanoCores": 347128
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:49Z",
+          "workingSetBytes": 47280128
+        },
+        "network": {
+          "time": "2026-11-24T14:09:50Z",
+          "rxBytes": 396339,
+          "txBytes": 360887
+        }
+      },
+      "2aebe7e3-b87c-43fa-91e8-d4e207e6ef12": {
+        "cpu": {
+          "time": "2026-11-24T14:09:52Z",
+          "usageNanoCores": 382274
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:52Z",
+          "workingSetBytes": 44998656
+        },
+        "network": {
+          "time": "2026-11-24T14:09:48Z",
+          "rxBytes": 495876,
+          "txBytes": 338994
+        }
+      },
+      "3e40e4e9-96a5-46b1-a076-6123b1d3c90f": {
+        "cpu": {
+          "time": "2026-11-24T14:09:51Z",
+          "usageNanoCores": 1165824
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:51Z",
+          "workingSetBytes": 79093760
+        },
+        "network": {
+          "time": "2026-11-24T14:09:52Z",
+          "rxBytes": 354263,
+          "txBytes": 281326
+        }
+      },
+      "5ef11d56-e48b-4dbf-a476-5556464da6c8": {
+        "cpu": {
+          "time": "2026-11-24T14:09:54Z",
+          "usageNanoCores": 1820369
+        },
+        "memory": {
+          "time": "2026-11-24T14:09:54Z",
+          "workingSetBytes": 195125248
+        },
+        "network": {
+          "time": "2026-11-24T14:09:49Z",
+          "rxBytes": 232885,
+          "txBytes": 176488
+        }
+      }
+    }
+  }
+]

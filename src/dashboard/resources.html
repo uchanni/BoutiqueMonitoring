@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>리소스 관측 · Online Boutique</title>
+<style>
+  :root { color-scheme: light; font: 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, sans-serif; color: #192f35; background: #f1f5f4; }
+  * { box-sizing: border-box; }
+  body, h1, h2, h3, p, figure { margin: 0; }
+  header { background: #18383b; color: white; }
+  header div, main { width: min(1280px, 94%); margin: auto; }
+  header div, .heading, .line { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+  header div { padding: 14px 0; }
+  header a { color: white; text-underline-offset: 3px; }
+  main { padding: 24px 0 48px; }
+  h1 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.045em; }
+  h2 { font-size: 19px; }
+  h3 { font-size: 14px; }
+  .muted, small, summary { color: #486361; }
+  .muted, small { font-size: 13px; }
+  .error { color: #903c17; font-weight: 600; }
+  .panel { border-radius: 10px; border: 1px solid #ccd9d6; background: white; padding: 18px; margin-top: 14px; min-width: 0; }
+  .layout { display: grid; grid-template-columns: minmax(260px, .72fr) minmax(0, 2.1fr); gap: 14px; align-items: start; }
+  button, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 1px solid #cbd9d5; border-radius: 6px; background: #fff; text-align: left; }
+  button:hover { background: #f0f6f3; }
+  button[aria-pressed="true"] { background: #e3f2ec; border-color: #5d8e7d; box-shadow: inset 3px 0 #28705a; }
+  :focus-visible { outline: 3px solid #287cb1; outline-offset: 1px; }
+  #nodes, #services { display: grid; gap: 4px; margin: 8px 0; }
+  #nodes { grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); }
+  #nodes button { padding: 8px 12px; overflow-wrap: anywhere; }
+  #nodes span, #nodes small { display: block; }
+  #services button { padding: 6px 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 3px 8px; font-size: 14px; }
+  .line { gap: 6px 12px; }
+  label { font-weight: 600; margin-right: 6px; }
+  select { max-width: 100%; padding: 4px; border: 1px solid #a7bab4; border-radius: 4px; }
+  .picker { margin: 14px 0 6px; }
+  #identity { overflow-wrap: anywhere; }
+  .stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 12px 0 18px; }
+  .metric { padding: 7px 10px; border-left: 3px solid #c1d5cd; }
+  .metric strong { display: block; font-size: 18px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  figure { background: #f6f8f7; padding: 10px; border-radius: 6px; min-width: 0; }
+  canvas { display: block; width: 100%; height: 96px; }
+  figcaption { font-weight: 600; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; }
+  .scroll { max-height: 300px; overflow: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
+  th, td { border-bottom: 1px solid #dce4e1; padding: 5px 8px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  @media (max-width: 850px) { .layout { grid-template-columns: 1fr; gap: 0; } #services { grid-template-columns: repeat(auto-fit,minmax(min(185px,100%),1fr)); } }
+  @media (max-width: 570px) { .charts { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
+</style>
+<header><div><strong>Online Boutique</strong><nav aria-label="대시보드"><a href="/">결제 서비스 모니터</a></nav></div></header>
+<main>
+  <div class="heading"><h1>리소스 관측</h1><p class="muted">5초마다 갱신 · UTC 기준 · — 결측</p></div>
+  <p id="latestError" class="error" role="status"></p>
+  <section class="panel" aria-labelledby="nodeTitle">
+    <div class="line"><h2 id="nodeTitle">노드 Heartbeat</h2><small id="updated">조회 중</small></div>
+    <div id="nodes"></div>
+  </section>
+  <div class="layout">
+    <section class="panel" aria-labelledby="serviceTitle">
+      <div class="line"><h2 id="serviceTitle">앱별 Pod 관측</h2><small id="coverage"></small></div>
+      <div id="services"></div>
+    </section>
+    <section class="panel" aria-labelledby="target">
+      <h2 id="target">paymentservice</h2>
+      <div class="picker"><label for="instance">관측 대상</label><select id="instance"></select></div>
+      <p id="identity" class="muted"></p>
+      <p id="observed" class="muted"></p>
+      <div id="stats" class="stats"></div>
+      <div class="line"><h3>최근 15분 추이</h3><small id="window"></small></div>
+      <p id="historyError" class="error" role="status"></p>
+      <div class="charts">
+        <figure><figcaption>CPU 사용량 · cores</figcaption><canvas id="cpu" role="img" aria-label="CPU 사용량 추이. 아래 표에서 시간별 값을 확인할 수 있습니다."></canvas></figure>
+        <figure><figcaption>메모리 working set · MiB</figcaption><canvas id="memory" role="img" aria-label="메모리 사용량 추이. 아래 표에서 시간별 값을 확인할 수 있습니다."></canvas></figure>
+      </div>
+      <details><summary id="historyLabel">시간별 관측값</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="선택 대상의 시간별 관측값"><table>
+          <thead><tr><th scope="col">관측 시각 (UTC)</th><th scope="col">CPU (cores)</th><th scope="col">메모리 (MiB)</th><th scope="col">RX (B/s)</th><th scope="col">TX (B/s)</th><th scope="col">누적 RX (B)</th><th scope="col">누적 TX (B)</th></tr></thead>
+          <tbody id="historyRows"></tbody>
+        </table></div>
+      </details>
+    </section>
+  </div>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const services = ['frontend','productcatalogservice','recommendationservice','adservice','cartservice',
+  'currencyservice','checkoutservice','paymentservice','shippingservice','emailservice'];
+const metrics = [
+  ['cpu_cores','CPU','cores',1], ['memory_bytes','메모리','MiB',1048576],
+  ['rx_bytes_per_second','수신 속도','B/s',1], ['tx_bytes_per_second','송신 속도','B/s',1],
+  ['rx_bytes','누적 수신','B',1], ['tx_bytes','누적 송신','B',1]
+];
+const heartbeat = {HEALTHY:'신선', SUSPECTED:'단절 의심', UNKNOWN:'관측 불가'};
+const period = 5000;
+const historySpan = 15 * 60 * 1000;
+// A gap in two expected 5 s samples is shown as a break in the trend.
+const gapMs = period * 1.5;
+const format = new Intl.NumberFormat('ko-KR',{maximumSignificantDigits:6});
+const bytes = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
+let snapshot = {nodes:[], resources:[]};
+let latestReceived = false;
+let target = {scope:'pod', value:'paymentservice'};
+let history = [], windowEnd = null, historyRequest = null;
+let instance = '', latestBusy = false;
+
+function utc(value) {
+  return value ? new Date(value).toISOString().replace('T',' ').slice(0,23) : '—';
+}
+function number(value, factor=1, exact=false) {
+  if (!Number.isFinite(value)) return '—';
+  return (exact ? bytes : format).format(value / factor);
+}
+function metricValue(record, metric) {
+  return number(record?.[metric[0]], metric[3], ['rx_bytes','tx_bytes'].includes(metric[0]));
+}
+function isOld(row) {
+  return Date.now() - Date.parse(row.observed_at) > 20000;
+}
+function belongs(row) {
+  return row.scope === target.scope && (target.scope === 'pod' ? row.service_id : row.node_id) === target.value;
+}
+function key(row) {
+  return row.scope === 'pod' ? row.pod_uid : row.node_id;
+}
+// Reuse controls so a poll never blurs a focused button or a native selector.
+function updateButton(parent, value, scope) {
+  let button = Array.from(parent.children).find(child => child.dataset.value === value);
+  if (!button) {
+    button = document.createElement('button');
+    button.dataset.value = value;
+    button.addEventListener('click', () => selectTarget(scope, value));
+    parent.append(button);
+  }
+  button.setAttribute('aria-pressed', String(target.scope === scope && target.value === value));
+  return button;
+}
+function line(tag,text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+function renderLists() {
+  const nodes = el('nodes');
+  const nodeIds = new Set(snapshot.nodes.map(n => n.node_id));
+  for (const child of Array.from(nodes.children)) if (!nodeIds.has(child.dataset.value)) child.remove();
+  if (!nodeIds.size) nodes.append(line('small',latestReceived ? '수신된 노드 정보가 없습니다.' : '노드 정보 대기 중'));
+  for (const n of snapshot.nodes) {
+    const button = updateButton(nodes,n.node_id,'node');
+    button.replaceChildren(line('strong',n.node_id),line('span',(heartbeat[n.status] ?? '관측 불가')+' · '+n.status),
+      line('small','최종 Heartbeat '+utc(n.last_heartbeat_at)));
+  }
+  let seen = 0;
+  for (const service of services) {
+    const rows = snapshot.resources.filter(r => r.scope === 'pod' && r.service_id === service);
+    const fresh = rows.filter(r => !isOld(r)).length;
+    if (fresh) seen++;
+    const count = !latestReceived ? '조회 대기' : rows.length ? 'Pod '+rows.length+'개' : '미관측';
+    const stale = rows.length - fresh;
+    updateButton(el('services'),service,'pod').replaceChildren(line('span',service),
+      line('small',count + (stale ? ' · 지연 '+stale+'개' : '')));
+  }
+  el('coverage').textContent = latestReceived ? '최근 20초 '+seen+' / '+services.length+'개 앱' : '';
+}
+function renderDetails() {
+  const current = snapshot.resources.filter(belongs);
+  const currentIds = new Set(current.map(key));
+  const all = new Map(current.map(row => [key(row),row]));
+  for (const row of history) if (!all.has(key(row))) all.set(key(row),row);
+  if (!all.has(instance)) instance = all.keys().next().value ?? '';
+  const picker = el('instance');
+  const options = [...all].map(([id,row]) => [id, (row.pod_name ?? row.node_id) + (currentIds.has(id) ? '' : ' · 과거 관측') + (row.pod_uid ? ' · '+row.pod_uid : '')]);
+  if (!options.length) options.push(['','관측 대상 없음']);
+  const previous = Array.from(picker.options,o=>[o.value,o.text]);
+  if (JSON.stringify(previous) !== JSON.stringify(options)) {
+    picker.replaceChildren(...options.map(([id,name])=>new Option(name,id)));
+  }
+  picker.value = instance;
+  picker.disabled = !all.size;
+  const row = all.get(instance);
+  const latest = current.find(r=>key(r)===instance);
+  el('target').textContent = target.value;
+  el('identity').textContent = row?.scope === 'pod' ? [row.namespace, row.node_id, 'UID '+row.pod_uid].join(' · ') : '';
+  el('observed').textContent = latest ? '최종 관측 '+utc(latest.observed_at) + (isOld(latest) ? ' · 리소스 관측 지연 (20초 초과)' : '') : (latestReceived ? '최신 스냅샷에 관측값 없음' : '최신 스냅샷 대기 중');
+  el('stats').replaceChildren(...metrics.map(m=>{
+    const div=line('div',''); div.className='metric';
+    div.append(line('small',m[1]+' · '+m[2]),line('strong',metricValue(latest,m))); return div;
+  }));
+  const selected = history.filter(r=>key(r)===instance);
+  el('historyLabel').textContent='시간별 관측값 · '+selected.length+'개 표본';
+  el('historyRows').replaceChildren(...selected.slice().reverse().map(r=>{
+    const tr=document.createElement('tr');
+    [utc(r.observed_at), ...metrics.map(m=>metricValue(r,m))].forEach(text=>tr.insertCell().textContent=text);
+    return tr;
+  }));
+  el('window').textContent = windowEnd ? utc(windowEnd-historySpan).slice(11,19)+' – '+utc(windowEnd).slice(11,19)+' UTC' : '';
+  draw(el('cpu'),selected,metrics[0],'#196b55');
+  draw(el('memory'),selected,metrics[1],'#356696');
+}
+function draw(canvas, rows, metric, color) {
+  const w=canvas.clientWidth, h=canvas.clientHeight, scale=window.devicePixelRatio || 1;
+  canvas.width=Math.round(w*scale); canvas.height=Math.round(h*scale);
+  const ctx=canvas.getContext('2d');
+  ctx.scale(scale,scale); ctx.font='11px sans-serif';
+  const values=rows.map(r=>r[metric[0]]).filter(Number.isFinite);
+  ctx.fillStyle='#455c59';
+  if (!values.length) { ctx.fillText('수치 표본 없음',8,h/2); return; }
+  const top=Math.max(...values) / metric[3];
+  const left=Math.ceil(ctx.measureText(number(top)).width)+8;
+  ctx.fillText(number(top),1,12); ctx.fillText('0',1,h-3);
+  ctx.strokeStyle='#cddad6'; ctx.beginPath(); ctx.moveTo(left,10); ctx.lineTo(left,h-6); ctx.lineTo(w-5,h-6); ctx.stroke();
+  let previous=null;
+  for (const r of rows) {
+    const value=r[metric[0]];
+    if (!Number.isFinite(value)) { previous=null; continue; }
+    const t=Date.parse(r.observed_at);
+    const x=left+(w-left-5)*(t-(windowEnd-historySpan))/historySpan;
+    const y=h-6-(h-16)*(top ? value/metric[3]/top : 0);
+    ctx.fillStyle=color; ctx.strokeStyle=color; ctx.lineWidth=1.7;
+    if (previous && t-previous.t<=gapMs) {
+      ctx.beginPath(); ctx.moveTo(previous.x,previous.y); ctx.lineTo(x,y); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(x,y,1.6,0,2*Math.PI); ctx.fill();
+    previous={t,x,y};
+  }
+}
+async function read(path, signal) {
+  const response=await fetch(path,{signal,cache:'no-store'});
+  if (!response.ok) throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if (!Array.isArray(data.resources)) throw new Error('resources 배열 누락');
+  return data;
+}
+async function refreshHistory() {
+  historyRequest?.abort();
+  const request=new AbortController(); historyRequest=request;
+  const timer=setTimeout(()=>request.abort(),4500);
+  const end=Date.now();
+  const query=new URLSearchParams({[target.scope==='node'?'node_id':'service_id']:target.value,
+    start:new Date(end-historySpan).toISOString(),end:new Date(end).toISOString()});
+  try {
+    const data=await read('/api/v1/resources/history?'+query,request.signal);
+    if (historyRequest!==request) return;
+    history=data.resources.filter(belongs); windowEnd=end;
+    el('historyError').textContent='';
+    renderDetails();
+  } catch {
+    if (historyRequest===request) el('historyError').textContent='이력 조회 실패 · 자동 재시도 중'+(windowEnd?' · 마지막 조회 구간 표시':'');
+  } finally { clearTimeout(timer); }
+}
+async function refreshLatest() {
+  if (latestBusy) return;
+  latestBusy=true;
+  try {
+    const data=await read('/api/v1/resources/latest',AbortSignal.timeout(4500));
+    if (!Array.isArray(data.nodes)) throw new Error('nodes 배열 누락');
+    snapshot=data; latestReceived=true;
+    el('updated').textContent='최근 조회 '+utc(Date.now());
+    el('latestError').textContent='';
+    renderLists(); renderDetails();
+  } catch {
+    el('latestError').textContent='최신 관측 조회 실패 · 자동 재시도 중'+(latestReceived?' · 마지막 조회 시점의 Heartbeat와 리소스 표시':'');
+    renderLists(); renderDetails();
+  } finally { latestBusy=false; }
+}
+function selectTarget(scope,value) {
+  if (target.scope===scope && target.value===value) return;
+  target={scope,value}; instance=''; history=[]; windowEnd=null;
+  el('historyError').textContent='';
+  renderLists(); renderDetails(); refreshHistory();
+}
+el('instance').addEventListener('change',e=>{instance=e.target.value; renderDetails();});
+window.addEventListener('resize',renderDetails);
+renderLists(); renderDetails();
+function refresh() { refreshLatest(); refreshHistory(); }
+refresh(); setInterval(refresh,period);
+</script>
+</html>

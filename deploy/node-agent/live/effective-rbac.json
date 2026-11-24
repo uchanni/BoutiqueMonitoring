@@ -1,0 +1,7 @@
+{
+  "get nodes --subresource=stats": "yes",
+  "get nodes --subresource=proxy": "no",
+  "list pods -n boutique": "yes",
+  "list pods -n monitoring": "no",
+  "get secrets -n boutique": "no"
+}

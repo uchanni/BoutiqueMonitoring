@@ -1,0 +1,20 @@
+# 노드·Pod 리소스 수집 계약
+
+노드별 DaemonSet이 5초마다 Heartbeat를 보내고, 별도로 노드와 Online Boutique 앱 10개의 Pod 통계를 전송한다. 결제 가용성 점검과 기존 결제 API는 계속 동작한다. 아래 예시는 개발용이며 실측 자료는 검증 보고서에 따로 기록한다.
+
+## 쓰기
+
+두 POST 경로의 공통 JSON 필드는 `agent_id`, `boot_id`, `seq`, `node_id`, `observed_at`(UTC)이다. 이 Agent에서는 agent_id가 노드 이름이고 boot_id는 기동마다 바뀐다. seq는 기동 내 메시지마다 증가한다. 재전송은 동일 키와 본문을 유지하고 Collector가 수신 시각을 부여한다.
+
+- `POST /api/v1/heartbeats`는 공통 필드만 받는다. 메트릭 조회 실패도 Heartbeat 전송을 막지 않는다.
+- `POST /api/v1/resource-snapshots`는 공통 필드와 `resources` 배열을 받는다. 배열은 해당 노드의 한 시점 관측 목록이다. 레코드 필드는 `scope`(node/pod), `namespace`, `service_id`, `pod_uid`, `pod_name`, `cpu_cores`, `memory_bytes`, `rx_bytes`, `tx_bytes`, `rx_bytes_per_second`, `tx_bytes_per_second`다. 노드의 Pod 식별 필드는 null이다. Pod는 네임스페이스와 UID로 구분한다. 전체 조회 실패 시 정상 빈 목록을 만들지 않는다.
+- CPU는 코어, 메모리는 working set 바이트, 네트워크는 누적 바이트와 초당 변화량이다. 사용할 수 없는 값은 null로 보낸다. 변화량은 동일한 대상에서 시간차가 있는 원시 카운터를 두 번 읽은 후 계산한다. 첫 관측, 카운터 리셋, 새 UID의 첫 관측은 해당 속도를 결측 처리한다.
+- 같은 키·내용은 멱등 처리하고 같은 키에 내용이 다르면 충돌로 반환한다. 늦게 도착한 표본은 이력에만 남긴다. Heartbeat 신선도는 유효한 새 표본으로 갱신한다.
+
+## 읽기
+
+`GET /api/v1/resources/latest`의 응답은 `{"nodes": [...], "resources": [...]}`이다. nodes 항목은 node_id, last_heartbeat_at(UTC 또는 null), status(`HEALTHY`, `SUSPECTED`, `UNKNOWN`)를 담는다. resources 항목은 쓰기 레코드에 node_id와 observed_at을 더한 값이다. 노드별 최신 스냅샷을 선택해 현재 Pod 목록을 구성한다. 관측 공백은 화면에 시각과 함께 표시한다. 마지막 유효 수신 후 20초가 지나면 중앙 타이머가 노드 상태를 SUSPECTED로 바꾸고 WARNING 사건을 연다. 유효한 새 Heartbeat 두 건이 들어오면 같은 사건을 닫는다. 이 규칙으로 관측 단절과 회복을 판정한다.
+
+`GET /api/v1/resources/history`는 node_id, service_id, pod_uid, start, end로 필터링한다. 시간은 UTC, 구간은 시작 포함·끝 미포함이다. 응답의 resources 배열은 시간순이며 단위는 최신 조회와 같다. 보존 기간은 PRD에 지정한 7일이다.
+
+브라우저 진입점은 `/resources`이며 기존 결제 화면은 `/`에 유지한다. 여러 Pod가 있으면 실제 Pod의 UID와 관측 시각을 추적할 수 있어야 한다. 리소스가 관측됐다는 이유만으로 서비스의 UP을 선언하지 않는다.

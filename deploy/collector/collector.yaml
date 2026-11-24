@@ -34,7 +34,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: collector
-          image: boutique-payment-collector:local
+          image: boutique-payment-collector:resources-v1
           imagePullPolicy: Never
           ports:
             - containerPort: 8000

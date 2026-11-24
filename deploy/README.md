@@ -27,8 +27,8 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 ```sh
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:local src/agent
-docker build -t boutique-payment-collector:local -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:local boutique-payment-collector:local --name "$cluster"
+docker build -t boutique-payment-collector:resources-v1 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:local boutique-payment-collector:resources-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" -n monitoring rollout status deploy/collector
@@ -39,7 +39,7 @@ kubectl --context "$ctx" -n monitoring logs deploy/payment-probe --tail=5
 
 결제 전용 Agent는 `monitoring`의 단일 복제 Deployment이며 업데이트 전략은 Recreate다. 지정 출발지 `payment-probe`에서 5초 UTC 창마다 EndpointSlice 조회와 결제 Service TCP 연결을 함께 시작한다. ServiceAccount에는 `boutique`의 EndpointSlice 목록 읽기 권한만 부여한다. 조회 오류나 명시적 Ready 조건 누락은 null로 처리한다. 같은 Pod UID가 여러 Slice에 나타나도 한 번만 센다. 정상 DNS 조회 후 새 TCP 연결의 제한시간은 1초이고, `latency_ms`는 연결 성공 시 DNS 시간을 제외한 경과 밀리초다. DNS 조회 실패는 unknown, TCP 연결 실패는 error 또는 timeout이다.
 
-표본을 `http://collector.monitoring.svc:8000/api/v1/payment-samples`로 보내며, 전송 실패 시 같은 본문으로 한 번 재시도한다. 두 번 모두 실패한 표본은 Agent 로그에 `delivered:false`로 남는다. 단일 Collector가 PVC의 SQLite에 기록한다. 첫 구현의 수집 범위는 결제 가용성이다. 노드별 DaemonSet의 리소스 수집과 Heartbeat는 후속 단계다.
+표본을 `http://collector.monitoring.svc:8000/api/v1/payment-samples`로 보내며, 전송 실패 시 같은 본문으로 한 번 재시도한다. 두 번 모두 실패한 표본은 Agent 로그에 `delivered:false`로 남는다. 단일 Collector가 PVC의 SQLite에 기록한다. 이 Deployment는 결제 가용성을 수집한다. 노드·Pod 리소스와 Heartbeat는 아래의 별도 DaemonSet이 전송한다.
 
 ## 주문과 상태 확인
 
@@ -66,3 +66,38 @@ kill "$frontend_pf" "$collector_pf"
 - UTC 13:45:00.006에 관측한 seq 12는 Ready 1, TCP 성공 0.205ms였다. 이때 Collector가 아직 배포되기 전이어서 해당 표본은 Agent 로그에 남았다. [Agent 로그 발췌](baseline/probe-observations.jsonl)
 - UTC 13:47:10.005에 관측한 seq 38은 Ready 1, TCP 성공 0.308ms였다. Agent의 전송 성공, SQLite 행의 관측·수신 시각, 같은 관측 시각의 결제 UP 응답을 대조했다. [저장 행](baseline/stored-sample.json) · [상태 응답](baseline/payment-state.json)
 - 단일 노드에 배치된 대상 10개 서비스와 Redis의 Pod 이름·UID·Ready 상태를 저장했다. [배치 원자료](baseline/pods.txt)
+
+## 노드별 DaemonSet과 kubelet 인증
+
+위에서 준비한 kind 클러스터의 `monitoring`·`boutique` 네임스페이스와 자원 API를 제공하는 Collector를 사용한다. Agent는 독립적인 두 작업으로 5초마다 Heartbeat와 해당 노드의 자원 스냅샷을 POST한다. kubelet 조회나 스냅샷 전송이 지연돼도 Heartbeat 작업은 계속된다.
+
+```sh
+python3 -B -m unittest discover -s src/agent -v
+python3 -B deploy/node-agent/kind-serving-ca.py --cluster "$cluster" --kubeconfig "$KUBECONFIG"
+docker build -t boutique-node-agent:resources-v1 -f src/agent/Dockerfile.node src/agent
+kind load docker-image boutique-node-agent:resources-v1 --name "$cluster"
+kubectl --context "$ctx" apply -f deploy/node-agent/agent.yaml
+kubectl --context "$ctx" -n monitoring rollout status ds/node-agent
+kubectl --context "$ctx" -n monitoring get pods -l app=node-agent -o wide
+kubectl --context "$ctx" -n monitoring logs -l app=node-agent --tail=6
+```
+
+kind에서는 노드마다 자체 kubelet serving CA가 있다. 준비 스크립트는 전용 kubeconfig의 노드 이름과 Docker의 kind 클러스터 라벨을 대조하고, 노드 컨테이너의 **공개** 인증서 묶음에서 체인과 DNS 이름을 검증해 CA 인증서만 `monitoring/node-agent-serving-ca` ConfigMap에 넣는다. 노드를 다시 만들거나 CA가 교체되면 스크립트를 다시 실행한다. 다른 Kubernetes 환경에서는 동일 ConfigMap의 `<노드이름>.crt` 키에 관리자가 확인한 serving CA를 제공한다. 인증서는 노드 이름의 DNS SAN을 포함해야 한다.
+
+Agent는 Downward API로 받은 hostIP의 10250 포트에 연결하고 노드 DNS 이름으로 TLS 인증서를 검증한다. 매 요청에 현재 ServiceAccount 토큰을 읽는다. kubelet 권한은 `get nodes/stats`, 서비스 매핑 권한은 `boutique`의 `list pods`다. kubelet과 Pod 목록 API가 모두 응답해야 스냅샷을 만든다. [공식 kubelet 접근 제어](https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/#kubelet-authorization) · [실환경 RBAC 조회 결과](node-agent/live/effective-rbac.json)
+
+Pod 목록은 현재 노드와 공식 앱 10개의 `app` 라벨로 좁힌다. Summary의 Pod와 API 메타데이터는 namespace·Pod UID로 연결한다. 노드 행의 Pod 식별 필드는 null이다. CPU는 `usageNanoCores / 10⁹` 코어, 메모리는 `workingSetBytes` 바이트다. 네트워크는 Summary가 보고하는 기본 인터페이스의 누적 RX/TX 바이트다. 각 방향의 초당 바이트는 같은 UID·시작 시각·인터페이스의 두 카운터 차이를 **kubelet network.time의 차이**로 나눈다. 첫 읽기, 역행·중복 시각, 새 UID, 감소한 방향의 카운터와 누락 필드는 해당 값을 null로 기록한다. kubelet이 같은 시각의 통계를 여러 번 반환할 수 있다. [Kubernetes v1.34 통계 필드](https://github.com/kubernetes/kubelet/blob/v0.34.0/pkg/apis/stats/v1alpha1/types.go)
+
+로그에는 요청 경로, 메시지 키, 관측 UTC 및 HTTP 상태가 남는다. 증거용으로 기동 후 처음 여섯 스냅샷에는 같은 조회에서 읽은 kubelet 필드와 실제 전송 본문도 남긴다. Collector 포트포워드가 열린 동안 `/api/v1/resources/latest`로 노드와 Pod를 확인하고, `/api/v1/resources/history?pod_uid=<UID>`로 같은 UID의 연속 표본을 조회한다. [전송·조회 계약](../docs/resource-api.md) · [실제 적용된 DaemonSet](node-agent/live/deployed-daemonset.yaml)
+
+### 단일 노드 실측
+
+전용 `kind-boutique-e2-rdvsny`의 `boutique-e2-rdvsny-control-plane`에서 확인했다. 중앙 업그레이드 전에는 Agent가 실제 통계를 읽었고 두 수신 경로가 HTTP 404를 반환했다. [업그레이드 전 통계와 전송 본문](node-agent/live/before-collector.jsonl) · [실패 응답](node-agent/live/before-collector-status.txt)
+
+업그레이드 후 UTC 2026-11-24 14:11:27–14:11:53 구간에 최종 Agent의 Heartbeat 6건과 스냅샷 6건이 모두 HTTP 200을 받았다. 6회 × (노드 1개 + 서비스 Pod 10개)로 history의 66개 행을 재검산했다. 첫 노드 표본의 CPU는 0.154146241코어, working set은 2,047,066,112바이트였다. 첫 RX/TX 속도는 null이었다. seq 10에서는 노드 RX 39.2 B/s·TX 19.2 B/s, 결제 Pod RX 272.9444 B/s·TX 200.9444 B/s였다. 후속 latest 응답에서 노드 상태는 HEALTHY였다. [기동 후 전송 원본과 원시 필드](node-agent/live/accepted.jsonl) · [조회한 이력](node-agent/live/history.json) · [최신 조회](node-agent/live/latest.json)
+
+```sh
+python3 -B deploy/node-agent/verify-capture.py
+```
+
+검산은 관측 UTC와 Pod UID로 조회 행을 찾아 전송 필드를 대조하고, kubelet 원시 시각·카운터로 방향별 속도를 다시 계산한다. 재생성·카운터 리셋·통계 조회 오류·재전송은 단위 테스트로 검증했다. 이번 단일 노드 실측은 다중 VM E5 검증과 별개다.

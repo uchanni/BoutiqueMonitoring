@@ -3,20 +3,20 @@
 import os
 import sqlite3
 from contextlib import asynccontextmanager, closing
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 
+from src.collector.common import Count, Identifier, UtcTimestamp, utc_text
+from src.collector.resources import resource_lifespan, resource_router
 from src.detection.payment import SLOT_SECONDS, STALE_SECONDS, apply_vote, classify
 
 
 DASHBOARD = Path(__file__).resolve().parents[1] / "dashboard" / "index.html"
-Identifier = Annotated[str, Field(min_length=1, pattern=r"\S")]
-Count = Annotated[int, Field(strict=True, ge=0, le=2**63 - 1)]
 
 
 class PaymentSample(BaseModel):
@@ -24,24 +24,10 @@ class PaymentSample(BaseModel):
     boot_id: Identifier
     seq: Count
     source_id: Identifier
-    observed_at: datetime
+    observed_at: UtcTimestamp
     ready_endpoints: Count | None
     probe_result: Literal["success", "error", "timeout", "unknown"]
     latency_ms: Annotated[float, Field(strict=True, ge=0, allow_inf_nan=False)] | None
-
-    @field_validator("observed_at", mode="before")
-    @classmethod
-    def require_iso_timestamp(cls, value):
-        if not isinstance(value, str) or "T" not in value:
-            raise ValueError("observed_at must be an ISO 8601 UTC timestamp")
-        return value
-
-    @field_validator("observed_at")
-    @classmethod
-    def require_utc(cls, value: datetime):
-        if value.utcoffset() != timedelta(0):
-            raise ValueError("observed_at must have UTC offset zero")
-        return value
 
 
 SCHEMA = """
@@ -65,10 +51,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS one_open_payment ON events((1)) WHERE recovere
 """
 
 
-def utc_text(value: datetime) -> str:
-    return value.astimezone(timezone.utc).isoformat(timespec="microseconds").replace("+00:00", "Z")
-
-
 def utc_now():
     return datetime.now(timezone.utc)
 
@@ -88,9 +70,12 @@ def create_app(db_path=None, source_id=None, clock=utc_now) -> FastAPI:
         path.parent.mkdir(parents=True, exist_ok=True)
         with closing(connect()) as db:
             db.executescript(SCHEMA)
-        yield
+        async with resource_lifespan(connect, clock):
+            yield
 
     app = FastAPI(title="E2 Payment Collector", lifespan=lifespan)
+
+    app.include_router(resource_router(connect, clock))
 
     @app.post("/api/v1/payment-samples")
     def ingest(sample: PaymentSample):
