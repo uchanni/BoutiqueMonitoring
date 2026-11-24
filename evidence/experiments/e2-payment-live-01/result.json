@@ -1,0 +1,11 @@
+{
+  "run_id": "e2-payment-live-01",
+  "attempt": 1,
+  "valid_injection": true,
+  "missed_event": true,
+  "detection_delay_s": null,
+  "recovery_delay_s": null,
+  "events": [],
+  "order_after_recovery": "b813d9a3-e80e-11f1-a7be-4a24295767a1",
+  "reason": "Ready-null on Kubernetes endpoints:null caused UNKNOWN throughout the predeclared DOWN observation window"
+}

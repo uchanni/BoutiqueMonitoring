@@ -1,0 +1,41 @@
+{
+  "run_id": "e2-payment-live-02",
+  "api": {
+    "timeline_at": "2026-11-24T13:56:29.752606Z",
+    "source": "../normal-state.json",
+    "body": {
+      "service_id": "paymentservice",
+      "status": "UP",
+      "last_observed_at": "2026-11-24T13:56:25.002000Z",
+      "events": []
+    }
+  },
+  "state_sample": {
+    "id": 119,
+    "agent_id": "boutique-e2-rdvsny-control-plane",
+    "boot_id": "62149c36-b459-44b8-8a36-3d2727d1b118",
+    "seq": 2,
+    "source_id": "payment-probe",
+    "observed_at": "2026-11-24T13:56:25.002000Z",
+    "received_at": "2026-11-24T13:56:25.015641Z",
+    "ready_endpoints": 1,
+    "probe_result": "success",
+    "latency_ms": 0.387,
+    "slot": 359105717,
+    "voted": 1
+  },
+  "first_run_good_sample": {
+    "id": 120,
+    "agent_id": "boutique-e2-rdvsny-control-plane",
+    "boot_id": "62149c36-b459-44b8-8a36-3d2727d1b118",
+    "seq": 3,
+    "source_id": "payment-probe",
+    "observed_at": "2026-11-24T13:56:30.000000Z",
+    "received_at": "2026-11-24T13:56:30.008604Z",
+    "ready_endpoints": 1,
+    "probe_result": "success",
+    "latency_ms": 0.116,
+    "slot": 359105718,
+    "voted": 1
+  }
+}

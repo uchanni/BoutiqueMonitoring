@@ -1,0 +1,28 @@
+[
+  {
+    "client_request_id": "e2-payment-live-01-normal-709c04887d",
+    "started_at": "2026-11-24T13:53:09.323808Z",
+    "completed_at": "2026-11-24T13:53:09.521190Z",
+    "method": "GET",
+    "path": "/",
+    "http_status": 200
+  },
+  {
+    "client_request_id": "e2-payment-live-01-normal-3e10f2abec",
+    "started_at": "2026-11-24T13:53:09.521532Z",
+    "completed_at": "2026-11-24T13:53:09.537717Z",
+    "method": "GET",
+    "path": "/product/OLJCESPC7Z",
+    "http_status": 200,
+    "product_in_body": true
+  },
+  {
+    "client_request_id": "e2-payment-live-01-normal-4d70617c85",
+    "started_at": "2026-11-24T13:53:09.537976Z",
+    "completed_at": "2026-11-24T13:53:09.552074Z",
+    "method": "POST",
+    "path": "/cart",
+    "http_status": 500,
+    "error_detail": "rpc error: code = Unavailable desc = error reading from server: EOF\nfailed to add to cart\nmain.(*frontendServer).addToCartHandler\n\t/src/handlers.go:232\nnet/http.HandlerFunc.ServeHTTP\n\t/usr/local/go/src/net/http/server.go:2338\ngithub.com/gorilla/mux.(*Router).ServeHTTP\n\t/go/pkg/mod/github.com/gorilla/mux@v1.8.1/mux.go:212\nmain.(*logHandler).ServeHTTP\n\t/src/middleware.go:82\nmain.ensureSessionID.func1\n\t/src/middleware.go:109\nnet/http.HandlerFunc.ServeHTTP\n\t/usr/local/go/src/net/http/server.go:2338\ngo.opentelemetry.io/contrib/instrumentation/net/http/otelhttp.(*middleware).serveHTTP\n\t/go/pkg/mod/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0/handler.go:185\ngo.opentelemetry.io/contrib/instrumentation/net/http/otelhttp.NewMiddleware.func2.1\n\t/go/pkg/mod/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0/handler.go:67\nnet/http.HandlerFunc.ServeHTTP\n\t/usr/local/go/src/net/http/server.go:2338\nnet/http.serverHandler.ServeHTTP\n\t/usr/local/go/src/net/http/server.go:3413\nnet/http.(*conn).serve\n\t/usr/local/go/src/net/http/server.go:2137\nruntime.goexit\n\t/usr/local/go/src/runtime/asm_amd64.s:1264"
+  }
+]

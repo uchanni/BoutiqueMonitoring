@@ -1,0 +1,26 @@
+{
+  "run_id": "e2-payment-live-02",
+  "context": "kind-boutique-e2-rdvsny",
+  "namespace": "monitoring",
+  "pod": "collector-867f8f79cc-njfjf",
+  "database": "/data/payment.sqlite3",
+  "api": {
+    "retrieved_at": "2026-11-24T13:58:56.022563Z",
+    "http_status": 200,
+    "body": {
+      "service_id": "paymentservice",
+      "status": "UP",
+      "last_observed_at": "2026-11-24T13:58:55.007000Z",
+      "events": [
+        {
+          "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+          "severity": "CRITICAL",
+          "opened_at": "2026-11-24T13:56:50.026349Z",
+          "recovered_at": "2026-11-24T13:57:15.021117Z",
+          "reason": "payment-probe에서 5초 주기 3회 연속 Ready 0개 및 TCP 점검 실패"
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-11-24T13:58:56.023505Z"
+}

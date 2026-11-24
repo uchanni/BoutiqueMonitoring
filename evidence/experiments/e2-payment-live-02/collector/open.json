@@ -1,0 +1,84 @@
+{
+  "run_id": "e2-payment-live-02",
+  "context": "kind-boutique-e2-rdvsny",
+  "namespace": "monitoring",
+  "pod": "collector-867f8f79cc-njfjf",
+  "database": "/data/payment.sqlite3",
+  "api": {
+    "retrieved_at": "2026-11-24T13:56:56.755563Z",
+    "http_status": 200,
+    "body": {
+      "service_id": "paymentservice",
+      "status": "DOWN",
+      "last_observed_at": "2026-11-24T13:56:55.005000Z",
+      "events": [
+        {
+          "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+          "severity": "CRITICAL",
+          "opened_at": "2026-11-24T13:56:50.026349Z",
+          "recovered_at": null,
+          "reason": "payment-probe에서 5초 주기 3회 연속 Ready 0개 및 TCP 점검 실패"
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+      "severity": "CRITICAL",
+      "rule_version": "payment-down-v1",
+      "reason": "payment-probe에서 5초 주기 3회 연속 Ready 0개 및 TCP 점검 실패",
+      "opened_at": "2026-11-24T13:56:50.026349Z",
+      "recovered_at": null,
+      "first_bad_sample": 122,
+      "opening_sample": 124,
+      "last_bad_sample": 125,
+      "recovery_sample": null
+    }
+  ],
+  "exported_at": "2026-11-24T13:56:56.756393Z",
+  "opening_samples": [
+    {
+      "id": 122,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "62149c36-b459-44b8-8a36-3d2727d1b118",
+      "seq": 5,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:56:40.006000Z",
+      "received_at": "2026-11-24T13:56:40.018861Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "slot": 359105720,
+      "voted": 1
+    },
+    {
+      "id": 123,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "62149c36-b459-44b8-8a36-3d2727d1b118",
+      "seq": 6,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:56:45.002000Z",
+      "received_at": "2026-11-24T13:56:45.020018Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "slot": 359105721,
+      "voted": 1
+    },
+    {
+      "id": 124,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "62149c36-b459-44b8-8a36-3d2727d1b118",
+      "seq": 7,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:56:50.007000Z",
+      "received_at": "2026-11-24T13:56:50.026349Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "slot": 359105722,
+      "voted": 1
+    }
+  ]
+}

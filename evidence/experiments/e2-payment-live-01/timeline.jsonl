@@ -1,0 +1,7 @@
+{"at": "2026-11-24T13:53:53.109910Z", "action": "observed-normal", "status": "UP", "event_ids": []}
+{"at": "2026-11-24T13:53:55.133023Z", "action": "normal-order", "order_id": "7d11872c-e80e-11f1-a7be-4a24295767a1"}
+{"at": "2026-11-24T13:54:17.290411Z", "action": "screen-wait-ended", "stage": "normal", "exists": true, "captured_after_order": true, "file": "evidence/dashboard/e2-payment-live-01/normal.png"}
+{"at": "2026-11-24T13:54:17.340874Z", "action": "T1", "requested_at": "2026-11-24T13:54:17.290948Z", "replicas": 0, "reply": "deployment.apps/paymentservice scaled"}
+{"at": "2026-11-24T13:55:18.059162Z", "action": "T3", "requested_at": "2026-11-24T13:55:18.012490Z", "replicas": 1, "reply": "deployment.apps/paymentservice scaled"}
+{"at": "2026-11-24T13:55:33.611429Z", "action": "observed-recovered", "status": "UP", "event_ids": []}
+{"at": "2026-11-24T13:55:34.098171Z", "action": "recovered-order", "order_id": "b813d9a3-e80e-11f1-a7be-4a24295767a1"}

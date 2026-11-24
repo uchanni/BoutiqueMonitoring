@@ -1,0 +1,76 @@
+{
+  "run_id": "e2-payment-live-02",
+  "source": "live",
+  "context": "kind-boutique-e2-rdvsny",
+  "service": "monitoring/collector",
+  "page_url": "http://127.0.0.1:50434/",
+  "api_path": "/api/v1/payment-state",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "captures": [
+    {
+      "scene": "normal",
+      "filename": "normal.png",
+      "capture_started_at": "2026-11-24T13:56:30.341Z",
+      "captured_at": "2026-11-24T13:56:30.377Z",
+      "event_id": null,
+      "api_response": {
+        "service_id": "paymentservice",
+        "status": "UP",
+        "last_observed_at": "2026-11-24T13:56:30.000000Z",
+        "events": []
+      },
+      "sha256": "24f1c900a0b7576ba18e36d0d8f329699492d09300b7e17105979cf4dbce3a3c"
+    },
+    {
+      "scene": "down",
+      "filename": "down.png",
+      "capture_started_at": "2026-11-24T13:56:55.104Z",
+      "captured_at": "2026-11-24T13:56:55.131Z",
+      "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+      "api_response": {
+        "service_id": "paymentservice",
+        "status": "DOWN",
+        "last_observed_at": "2026-11-24T13:56:50.007000Z",
+        "events": [
+          {
+            "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+            "severity": "CRITICAL",
+            "opened_at": "2026-11-24T13:56:50.026349Z",
+            "recovered_at": null,
+            "reason": "payment-probe에서 5초 주기 3회 연속 Ready 0개 및 TCP 점검 실패"
+          }
+        ]
+      },
+      "sha256": "ea9e4f9a0b18ca0cc698b1d3ea4fe9ea43460145988d2ba11aa6699cf3dea20f"
+    },
+    {
+      "scene": "recovered",
+      "filename": "recovered.png",
+      "capture_started_at": "2026-11-24T13:57:20.148Z",
+      "captured_at": "2026-11-24T13:57:20.180Z",
+      "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+      "api_response": {
+        "service_id": "paymentservice",
+        "status": "UP",
+        "last_observed_at": "2026-11-24T13:57:15.005000Z",
+        "events": [
+          {
+            "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+            "severity": "CRITICAL",
+            "opened_at": "2026-11-24T13:56:50.026349Z",
+            "recovered_at": "2026-11-24T13:57:15.021117Z",
+            "reason": "payment-probe에서 5초 주기 3회 연속 Ready 0개 및 TCP 점검 실패"
+          }
+        ]
+      },
+      "sha256": "0d2b4538c7e193c1ac4eb66174974977ccb4c6f6a62b36fa8b2cf0571fb885ec"
+    }
+  ],
+  "browser": "Google Chrome 158.0.8127.37",
+  "normal_order_id": "d94d3764-e80e-11f1-a7be-4a24295767a1",
+  "normal_order_completed_at": "2026-11-24T13:56:29.842643Z",
+  "served_html_sha256": "6fc9fb48f74d8e1b2fca74df08884459b3350bb6b004cd070c94056f4d44ba6d"
+}

@@ -1,0 +1,14 @@
+{"at": "2026-11-24T13:56:29.752606Z", "action": "observed-normal", "status": "UP", "event_ids": []}
+{"at": "2026-11-24T13:56:29.842875Z", "action": "normal-order", "order_id": "d94d3764-e80e-11f1-a7be-4a24295767a1"}
+{"at": "2026-11-24T13:56:30.849568Z", "action": "screen-wait-ended", "stage": "normal", "exists": true, "captured_after_order": true, "file": "evidence/dashboard/e2-payment-live-02/normal.png"}
+{"at": "2026-11-24T13:56:30.912751Z", "action": "T1", "requested_at": "2026-11-24T13:56:30.850028Z", "replicas": 0, "reply": "deployment.apps/paymentservice scaled"}
+{"at": "2026-11-24T13:56:50.086735Z", "action": "observed-down", "status": "DOWN", "event_ids": ["415adeb0-d292-4a38-81cb-4ae2ef0cc8c8"]}
+{"at": "2026-11-24T13:56:50.086946Z", "action": "T2", "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8", "collector_time": "2026-11-24T13:56:50.026349Z"}
+{"at": "2026-11-24T13:56:50.671216Z", "action": "down-order", "http_status": 500}
+{"at": "2026-11-24T13:56:55.726492Z", "action": "observed-down-repeat", "status": "DOWN", "event_ids": ["415adeb0-d292-4a38-81cb-4ae2ef0cc8c8"]}
+{"at": "2026-11-24T13:56:55.726738Z", "action": "screen-wait-ended", "stage": "down", "exists": true, "captured_after_order": true, "file": "evidence/dashboard/e2-payment-live-02/down.png"}
+{"at": "2026-11-24T13:56:55.789598Z", "action": "T3", "requested_at": "2026-11-24T13:56:55.726835Z", "replicas": 1, "reply": "deployment.apps/paymentservice scaled"}
+{"at": "2026-11-24T13:57:15.991672Z", "action": "observed-recovered", "status": "UP", "event_ids": ["415adeb0-d292-4a38-81cb-4ae2ef0cc8c8"]}
+{"at": "2026-11-24T13:57:15.991758Z", "action": "T4", "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8", "collector_time": "2026-11-24T13:57:15.021117Z"}
+{"at": "2026-11-24T13:57:40.110344Z", "action": "recovered-order-first-failed", "client_request_id": "e2-payment-live-02-recovered-e1fb64bfc4", "completed_at": "2026-11-24T13:57:16.497800Z", "http_status": 500}
+{"at": "2026-11-24T13:58:50.942749Z", "action": "recovered-order", "order_id": "2d6799f7-e80f-11f1-a7be-4a24295767a1"}

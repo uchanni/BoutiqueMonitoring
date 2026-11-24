@@ -1,0 +1,37 @@
+[
+  {
+    "client_request_id": "e2-payment-live-02-normal-b01ea935c6",
+    "started_at": "2026-11-24T13:56:29.758520Z",
+    "completed_at": "2026-11-24T13:56:29.779286Z",
+    "method": "GET",
+    "path": "/",
+    "http_status": 200
+  },
+  {
+    "client_request_id": "e2-payment-live-02-normal-2b8d7cdd8e",
+    "started_at": "2026-11-24T13:56:29.779569Z",
+    "completed_at": "2026-11-24T13:56:29.792939Z",
+    "method": "GET",
+    "path": "/product/OLJCESPC7Z",
+    "http_status": 200,
+    "product_in_body": true
+  },
+  {
+    "client_request_id": "e2-payment-live-02-normal-e8488a2e9e",
+    "started_at": "2026-11-24T13:56:29.793230Z",
+    "completed_at": "2026-11-24T13:56:29.808518Z",
+    "method": "POST",
+    "path": "/cart",
+    "http_status": 200
+  },
+  {
+    "client_request_id": "e2-payment-live-02-normal-63a234fb28",
+    "started_at": "2026-11-24T13:56:29.808860Z",
+    "completed_at": "2026-11-24T13:56:29.842643Z",
+    "method": "POST",
+    "path": "/cart/checkout",
+    "http_status": 200,
+    "order_id": "d94d3764-e80e-11f1-a7be-4a24295767a1",
+    "completion_message": true
+  }
+]

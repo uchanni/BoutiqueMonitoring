@@ -1,0 +1,46 @@
+{
+  "run_id": "e2-payment-live-01",
+  "context": "kind-boutique-e2-rdvsny",
+  "namespace": "monitoring",
+  "pod": "collector-867f8f79cc-njfjf",
+  "database": "/data/payment.sqlite3",
+  "api": {
+    "retrieved_at": "2026-11-24T13:52:19.131988Z",
+    "http_status": 200,
+    "body": {
+      "service_id": "paymentservice",
+      "status": "UP",
+      "last_observed_at": "2026-11-24T13:52:15.005000Z",
+      "events": []
+    }
+  },
+  "exported_at": "2026-11-24T13:52:19.132308Z",
+  "first_good_sample": {
+    "id": 1,
+    "agent_id": "boutique-e2-rdvsny-control-plane",
+    "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517",
+    "seq": 31,
+    "source_id": "payment-probe",
+    "observed_at": "2026-11-24T13:46:35.006000Z",
+    "received_at": "2026-11-24T13:46:35.022327Z",
+    "ready_endpoints": 1,
+    "probe_result": "success",
+    "latency_ms": 0.301,
+    "slot": 359105599,
+    "voted": 1
+  },
+  "latest_sample": {
+    "id": 69,
+    "agent_id": "boutique-e2-rdvsny-control-plane",
+    "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517",
+    "seq": 99,
+    "source_id": "payment-probe",
+    "observed_at": "2026-11-24T13:52:15.005000Z",
+    "received_at": "2026-11-24T13:52:15.014791Z",
+    "ready_endpoints": 1,
+    "probe_result": "success",
+    "latency_ms": 0.179,
+    "slot": 359105667,
+    "voted": 1
+  }
+}

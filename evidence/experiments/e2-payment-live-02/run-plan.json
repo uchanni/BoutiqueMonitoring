@@ -1,0 +1,17 @@
+{
+  "run_id": "e2-payment-live-02",
+  "start_at": "2026-11-24T13:56:29.324323Z",
+  "context": "kind-boutique-e2-rdvsny",
+  "app": "v0.10.7",
+  "rule": "payment-down-v1",
+  "source_id": "payment-probe",
+  "period_s": 5,
+  "probe_timeout_s": 1,
+  "normal_window": "start_at through T1",
+  "detection_deadline_s_after_T1": 60,
+  "down_max_screen_wait_s": 90,
+  "recovery_deadline_s_after_T3": 120,
+  "normal_max_screen_wait_s": 90,
+  "expected": "one new CRITICAL payment event and checkout failure, product still available; same event recovers",
+  "scope": "single node, loadgenerator 0, manual orders, payment-only API"
+}

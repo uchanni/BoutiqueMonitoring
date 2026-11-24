@@ -1,0 +1,14 @@
+[
+  {
+    "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+    "severity": "CRITICAL",
+    "rule_version": "payment-down-v1",
+    "reason": "payment-probe에서 5초 주기 3회 연속 Ready 0개 및 TCP 점검 실패",
+    "opened_at": "2026-11-24T13:56:50.026349Z",
+    "recovered_at": "2026-11-24T13:57:15.021117Z",
+    "first_bad_sample": 122,
+    "opening_sample": 124,
+    "last_bad_sample": 127,
+    "recovery_sample": 129
+  }
+]

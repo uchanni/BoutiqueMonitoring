@@ -1,0 +1,7 @@
+{
+  "at": "2026-11-24T13:55:33.999657Z",
+  "source": "deploy/payment-probe",
+  "target": "checkoutservice.boutique.svc:5050",
+  "result": "success",
+  "tcp_and_dns_ms": 3.2221660000004704
+}

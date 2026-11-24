@@ -1,0 +1,24 @@
+{
+  "collector": {
+    "pod_time": "2026-11-24T13:54:16.378577+00:00",
+    "file_sha256": {
+      "src/collector/main.py": "82261acdd2369690ce1a45a39f81deb5688be9d097ae699a330e7df71c8afac4",
+      "src/detection/payment.py": "b12241ea758c8b76432089e25d7635c91edd1b547ace588e2820ccc94ceac7c6",
+      "src/dashboard/index.html": "6fc9fb48f74d8e1b2fca74df08884459b3350bb6b004cd070c94056f4d44ba6d"
+    },
+    "host_call_started_at": "2026-11-24T13:54:16.266562+00:00",
+    "host_call_completed_at": "2026-11-24T13:54:16.387842+00:00",
+    "pod_minus_host_lower_bound_ms": -9.265,
+    "pod_minus_host_upper_bound_ms": 112.015
+  },
+  "payment-probe": {
+    "pod_time": "2026-11-24T13:54:16.665875+00:00",
+    "file_sha256": {
+      "payment_agent.py": "6adbfecf5dae8bca51f8da9759744d11eec3cc8061a058a91ad201448225b83f"
+    },
+    "host_call_started_at": "2026-11-24T13:54:16.387880+00:00",
+    "host_call_completed_at": "2026-11-24T13:54:16.671953+00:00",
+    "pod_minus_host_lower_bound_ms": -6.078,
+    "pod_minus_host_upper_bound_ms": 277.995
+  }
+}

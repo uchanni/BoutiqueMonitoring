@@ -1,0 +1,133 @@
+{
+  "run_id": "e2-payment-live-01",
+  "context": "kind-boutique-e2-rdvsny",
+  "namespace": "monitoring",
+  "pod": "collector-867f8f79cc-njfjf",
+  "database": "/data/payment.sqlite3",
+  "api": {
+    "retrieved_at": "2026-11-24T13:54:54.796678Z",
+    "http_status": 200,
+    "body": {
+      "service_id": "paymentservice",
+      "status": "UNKNOWN",
+      "last_observed_at": "2026-11-24T13:54:50.002000Z",
+      "events": []
+    }
+  },
+  "events": [],
+  "exported_at": "2026-11-24T13:54:54.797090Z",
+  "recent_samples": [
+    {
+      "id": 93,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517",
+      "seq": 123,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:54:15.002000Z",
+      "received_at": "2026-11-24T13:54:15.014442Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 0.233,
+      "slot": 359105691,
+      "voted": 1
+    },
+    {
+      "id": 94,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517",
+      "seq": 124,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:54:20.002000Z",
+      "received_at": "2026-11-24T13:54:20.017873Z",
+      "ready_endpoints": 0,
+      "probe_result": "success",
+      "latency_ms": 2.312,
+      "slot": 359105692,
+      "voted": 1
+    },
+    {
+      "id": 95,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517",
+      "seq": 125,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:54:25.005000Z",
+      "received_at": "2026-11-24T13:54:25.018855Z",
+      "ready_endpoints": null,
+      "probe_result": "error",
+      "latency_ms": null,
+      "slot": 359105693,
+      "voted": 1
+    },
+    {
+      "id": 96,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517",
+      "seq": 126,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:54:30.001000Z",
+      "received_at": "2026-11-24T13:54:30.015383Z",
+      "ready_endpoints": null,
+      "probe_result": "error",
+      "latency_ms": null,
+      "slot": 359105694,
+      "voted": 1
+    },
+    {
+      "id": 97,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517",
+      "seq": 127,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:54:35.001000Z",
+      "received_at": "2026-11-24T13:54:35.013795Z",
+      "ready_endpoints": null,
+      "probe_result": "error",
+      "latency_ms": null,
+      "slot": 359105695,
+      "voted": 1
+    },
+    {
+      "id": 98,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517",
+      "seq": 128,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:54:40.000000Z",
+      "received_at": "2026-11-24T13:54:40.010936Z",
+      "ready_endpoints": null,
+      "probe_result": "error",
+      "latency_ms": null,
+      "slot": 359105696,
+      "voted": 1
+    },
+    {
+      "id": 99,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517",
+      "seq": 129,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:54:45.000000Z",
+      "received_at": "2026-11-24T13:54:45.009440Z",
+      "ready_endpoints": null,
+      "probe_result": "error",
+      "latency_ms": null,
+      "slot": 359105697,
+      "voted": 1
+    },
+    {
+      "id": 100,
+      "agent_id": "boutique-e2-rdvsny-control-plane",
+      "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517",
+      "seq": 130,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-24T13:54:50.002000Z",
+      "received_at": "2026-11-24T13:54:50.015438Z",
+      "ready_endpoints": null,
+      "probe_result": "error",
+      "latency_ms": null,
+      "slot": 359105698,
+      "voted": 1
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "e2-payment-live-01",
+  "source": "live",
+  "context": "kind-boutique-e2-rdvsny",
+  "service": "monitoring/collector",
+  "page_url": "http://127.0.0.1:50434/",
+  "api_path": "/api/v1/payment-state",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "captures": [
+    {
+      "scene": "restored-without-event",
+      "filename": "restored-without-event.png",
+      "capture_started_at": "2026-11-24T13:55:50.778Z",
+      "captured_at": "2026-11-24T13:55:50.822Z",
+      "event_id": null,
+      "api_response": {
+        "service_id": "paymentservice",
+        "status": "UP",
+        "last_observed_at": "2026-11-24T13:55:50.002000Z",
+        "events": []
+      },
+      "sha256": "12ebd943ca86f1a7651221e436d90326cb7ac007699ebeca4583220625c2bc07"
+    }
+  ],
+  "browser": "Google Chrome 158.0.8127.37",
+  "served_html_sha256": "6fc9fb48f74d8e1b2fca74df08884459b3350bb6b004cd070c94056f4d44ba6d"
+}

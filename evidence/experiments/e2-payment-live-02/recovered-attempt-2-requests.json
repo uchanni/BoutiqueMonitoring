@@ -1,0 +1,11 @@
+[
+  {
+    "client_request_id": "e2-payment-live-02-recovered-b8c44f2ad7",
+    "started_at": "2026-11-24T13:57:40.118592Z",
+    "completed_at": "2026-11-24T13:57:40.129895Z",
+    "method": "GET",
+    "path": "/",
+    "http_status": 500,
+    "error_detail": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.96.198.240:7070: connect: connection refused\"\ncould not retrieve cart\nmain.(*frontendServer).homeHandler\n\t/src/handlers.go:74\nnet/http.HandlerFunc.ServeHTTP\n\t/usr/local/go/src/net/http/server.go:2338\ngithub.com/gorilla/mux.(*Router).ServeHTTP\n\t/go/pkg/mod/github.com/gorilla/mux@v1.8.1/mux.go:212\nmain.(*logHandler).ServeHTTP\n\t/src/middleware.go:82\nmain.ensureSessionID.func1\n\t/src/middleware.go:109\nnet/http.HandlerFunc.ServeHTTP\n\t/usr/local/go/src/net/http/server.go:2338\ngo.opentelemetry.io/contrib/instrumentation/net/http/otelhttp.(*middleware).serveHTTP\n\t/go/pkg/mod/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0/handler.go:185\ngo.opentelemetry.io/contrib/instrumentation/net/http/otelhttp.NewMiddleware.func2.1\n\t/go/pkg/mod/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0/handler.go:67\nnet/http.HandlerFunc.ServeHTTP\n\t/usr/local/go/src/net/http/server.go:2338\nnet/http.serverHandler.ServeHTTP\n\t/usr/local/go/src/net/http/server.go:3413\nnet/http.(*conn).serve\n\t/usr/local/go/src/net/http/server.go:2137\nruntime.goexit\n\t/usr/local/go/src/runtime/asm_amd64.s:1264"
+  }
+]

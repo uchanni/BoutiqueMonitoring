@@ -1,0 +1,18 @@
+{
+  "run_id": "e2-payment-live-01",
+  "context": "kind-boutique-e2-rdvsny",
+  "namespace": "monitoring",
+  "pod": "collector-867f8f79cc-njfjf",
+  "database": "/data/payment.sqlite3",
+  "api": {
+    "retrieved_at": "2026-11-24T13:55:47.451697Z",
+    "http_status": 200,
+    "body": {
+      "service_id": "paymentservice",
+      "status": "UP",
+      "last_observed_at": "2026-11-24T13:55:45.004000Z",
+      "events": []
+    }
+  },
+  "exported_at": "2026-11-24T13:55:47.451994Z"
+}

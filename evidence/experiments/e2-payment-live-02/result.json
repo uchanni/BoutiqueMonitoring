@@ -1,0 +1,16 @@
+{
+  "run_id": "e2-payment-live-02",
+  "T1": "2026-11-24T13:56:30.912751Z",
+  "T2": "2026-11-24T13:56:50.026349Z",
+  "T3": "2026-11-24T13:56:55.789598Z",
+  "T4": "2026-11-24T13:57:15.021117Z",
+  "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+  "normal_order": "d94d3764-e80e-11f1-a7be-4a24295767a1",
+  "first_order_after_T4_status": 500,
+  "expected_event_count": 1,
+  "detection_delay_s": 19.113598,
+  "recovery_delay_s": 19.231519,
+  "recovered_order": "2d6799f7-e80f-11f1-a7be-4a24295767a1",
+  "recovered_order_completed_at": "2026-11-24T13:58:50.942263Z",
+  "first_success_s_after_T4": 95.921146
+}
