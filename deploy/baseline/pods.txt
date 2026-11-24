@@ -1,0 +1,12 @@
+APP                     POD                                     UID                                    NODE                               READY
+adservice               adservice-7547b47487-9s5zp              5ef11d56-e48b-4dbf-a476-5556464da6c8   boutique-e2-rdvsny-control-plane   true
+cartservice             cartservice-698479576d-ct87j            9052e920-055c-45cb-8fd3-48f554ffd303   boutique-e2-rdvsny-control-plane   true
+checkoutservice         checkoutservice-b79f777f5-wgnlz         60659a9c-9dfe-438c-9fcf-9d35e4a3a2c6   boutique-e2-rdvsny-control-plane   true
+currencyservice         currencyservice-5d9895f889-b4cns        3e40e4e9-96a5-46b1-a076-6123b1d3c90f   boutique-e2-rdvsny-control-plane   true
+emailservice            emailservice-9ccd97667-74ljv            066c74ec-042f-4bdb-ad74-3d2f9199e266   boutique-e2-rdvsny-control-plane   true
+frontend                frontend-56cd46574b-qlkvv               2f813e5d-5f2c-4b4d-a0a1-be935913ee56   boutique-e2-rdvsny-control-plane   true
+paymentservice          paymentservice-7f4c7d8747-2n2wv         6df5c480-f084-4118-9145-d1f0f313aaba   boutique-e2-rdvsny-control-plane   true
+productcatalogservice   productcatalogservice-6bdf7cd67-rmzsj   f863dbba-88fd-4dc7-a445-f327c5a18349   boutique-e2-rdvsny-control-plane   true
+recommendationservice   recommendationservice-57d7654c9-kr744   95a10946-0804-4e49-8317-9dd8e50247f5   boutique-e2-rdvsny-control-plane   true
+redis-cart              redis-cart-c8ff86559-j6mkd              76985488-9849-4745-aab1-5b736154c01b   boutique-e2-rdvsny-control-plane   true
+shippingservice         shippingservice-78df7c94c-zwqlb         2aebe7e3-b87c-43fa-91e8-d4e207e6ef12   boutique-e2-rdvsny-control-plane   true

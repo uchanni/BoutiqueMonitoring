@@ -1,0 +1,1 @@
+{"id": 8, "agent_id": "boutique-e2-rdvsny-control-plane", "boot_id": "e3ee2f71-9cc4-4054-8979-7cc45152f517", "seq": 38, "source_id": "payment-probe", "observed_at": "2026-11-24T13:47:10.005000Z", "received_at": "2026-11-24T13:47:10.018970Z", "ready_endpoints": 1, "probe_result": "success", "latency_ms": 0.308, "slot": 359105606, "voted": 1}
