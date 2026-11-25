@@ -1,0 +1,32 @@
+{
+  "e5-server": {
+    "name": "e5-server",
+    "status": "Running",
+    "dir": "/private/tmp/boutique-e5/vms/e5-server",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "machine_id": "c3a9412f29484af1896bd12e3d98efeb",
+    "node_uid": "8932146b-d8a3-4b6e-a47b-a9a66e79fd20",
+    "boot_id": "9aa75384-3d5d-40a2-8aa9-ff6233b69150"
+  },
+  "e5-worker-a": {
+    "name": "e5-worker-a",
+    "status": "Running",
+    "dir": "/private/tmp/boutique-e5/vms/e5-worker-a",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "machine_id": "af044f8357234db488760a72a788b1d1",
+    "node_uid": "6f8889cc-c12d-4654-b36f-5eaa03d21ae2",
+    "boot_id": "869e942b-7de7-41ff-b71b-7b81f1a3347c"
+  },
+  "e5-worker-b": {
+    "name": "e5-worker-b",
+    "status": "Running",
+    "dir": "/private/tmp/boutique-e5/vms/e5-worker-b",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "machine_id": "e2a30e390d904900be1dc0fd7dbb53ec",
+    "node_uid": "4456562c-cdb2-4268-824d-3529fdc3d59c",
+    "boot_id": "d054e71e-bca1-4194-9339-71b048af5f8e"
+  }
+}

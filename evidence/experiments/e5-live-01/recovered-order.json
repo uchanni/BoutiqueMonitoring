@@ -1,0 +1,16 @@
+{
+  "start": "2026-11-25T14:49:37.130871Z",
+  "requests": [
+    {
+      "path": "/",
+      "start": "2026-11-25T14:49:37.130892Z",
+      "result": "http_error",
+      "http_status": 500,
+      "response_or_error_at": "2026-11-25T14:49:37.135528Z"
+    }
+  ],
+  "ok": false,
+  "exception_type": "HTTPError",
+  "detail": "HTTP Error 500: Internal Server Error",
+  "end": "2026-11-25T14:49:37.135565Z"
+}

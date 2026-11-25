@@ -1,0 +1,23 @@
+{
+  "e5-server": {
+    "name": "e5-server",
+    "status": "Running",
+    "dir": "/private/tmp/boutique-e5/vms/e5-server",
+    "vmType": "vz",
+    "arch": "aarch64"
+  },
+  "e5-worker-a": {
+    "name": "e5-worker-a",
+    "status": "Running",
+    "dir": "/private/tmp/boutique-e5/vms/e5-worker-a",
+    "vmType": "vz",
+    "arch": "aarch64"
+  },
+  "e5-worker-b": {
+    "name": "e5-worker-b",
+    "status": "Running",
+    "dir": "/private/tmp/boutique-e5/vms/e5-worker-b",
+    "vmType": "vz",
+    "arch": "aarch64"
+  }
+}

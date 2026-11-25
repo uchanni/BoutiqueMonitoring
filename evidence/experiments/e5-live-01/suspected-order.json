@@ -1,0 +1,36 @@
+{
+  "start": "2026-11-25T14:44:53.466021Z",
+  "requests": [
+    {
+      "path": "/",
+      "start": "2026-11-25T14:44:53.466052Z",
+      "result": "response",
+      "http_status": 200,
+      "response_or_error_at": "2026-11-25T14:44:53.578928Z"
+    },
+    {
+      "path": "/product/OLJCESPC7Z",
+      "start": "2026-11-25T14:44:53.579093Z",
+      "result": "response",
+      "http_status": 200,
+      "response_or_error_at": "2026-11-25T14:44:53.638992Z"
+    },
+    {
+      "path": "/cart",
+      "start": "2026-11-25T14:44:53.639087Z",
+      "result": "response",
+      "http_status": 200,
+      "response_or_error_at": "2026-11-25T14:44:53.653629Z"
+    },
+    {
+      "path": "/cart/checkout",
+      "start": "2026-11-25T14:44:53.653927Z",
+      "result": "client_timeout",
+      "response_or_error_at": "2026-11-25T14:45:13.656205Z"
+    }
+  ],
+  "ok": false,
+  "exception_type": "TimeoutError",
+  "detail": "timed out",
+  "end": "2026-11-25T14:45:13.656292Z"
+}

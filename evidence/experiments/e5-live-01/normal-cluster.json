@@ -1,0 +1,507 @@
+{
+  "start": "2026-11-25T14:44:31.667093Z",
+  "errors": {},
+  "node_state": {
+    "nodes": [
+      {
+        "node_id": "e5-server",
+        "status": "HEALTHY",
+        "last_heartbeat_at": "2026-11-25T14:44:29.773809Z",
+        "recovery_count": 0,
+        "last_heartbeat": {
+          "sample_id": 77,
+          "agent_id": "e5-server",
+          "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+          "seq": 51,
+          "node_id": "e5-server",
+          "observed_at": "2026-11-25T14:44:29.768000Z",
+          "received_at": "2026-11-25T14:44:29.773809Z",
+          "accepted": true
+        }
+      },
+      {
+        "node_id": "e5-worker-a",
+        "status": "HEALTHY",
+        "last_heartbeat_at": "2026-11-25T14:44:31.186131Z",
+        "recovery_count": 0,
+        "last_heartbeat": {
+          "sample_id": 79,
+          "agent_id": "e5-worker-a",
+          "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+          "seq": 53,
+          "node_id": "e5-worker-a",
+          "observed_at": "2026-11-25T14:44:31.181000Z",
+          "received_at": "2026-11-25T14:44:31.186131Z",
+          "accepted": true
+        }
+      },
+      {
+        "node_id": "e5-worker-b",
+        "status": "HEALTHY",
+        "last_heartbeat_at": "2026-11-25T14:44:30.068002Z",
+        "recovery_count": 0,
+        "last_heartbeat": {
+          "sample_id": 78,
+          "agent_id": "e5-worker-b",
+          "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+          "seq": 51,
+          "node_id": "e5-worker-b",
+          "observed_at": "2026-11-25T14:44:30.058000Z",
+          "received_at": "2026-11-25T14:44:30.068002Z",
+          "accepted": true
+        }
+      }
+    ],
+    "events": []
+  },
+  "payment_state": {
+    "service_id": "paymentservice",
+    "status": "UP",
+    "last_observed_at": "2026-11-25T14:44:30.004000Z",
+    "events": []
+  },
+  "nodes": [
+    {
+      "name": "e5-server",
+      "uid": "8932146b-d8a3-4b6e-a47b-a9a66e79fd20",
+      "addresses": [
+        {
+          "address": "192.168.64.2",
+          "type": "InternalIP"
+        },
+        {
+          "address": "lima-e5-server",
+          "type": "Hostname"
+        }
+      ],
+      "system_uuid": "c8cb9cb8-bb77-9340-8f3d-8ac47fc2e543",
+      "machine_id": "c3a9412f29484af1896bd12e3d98efeb",
+      "boot_id": "9aa75384-3d5d-40a2-8aa9-ff6233b69150",
+      "ready": {
+        "lastHeartbeatTime": "2026-11-25T14:41:27Z",
+        "lastTransitionTime": "2026-11-25T14:38:59Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    },
+    {
+      "name": "e5-worker-a",
+      "uid": "6f8889cc-c12d-4654-b36f-5eaa03d21ae2",
+      "addresses": [
+        {
+          "address": "192.168.64.3",
+          "type": "InternalIP"
+        },
+        {
+          "address": "lima-e5-worker-a",
+          "type": "Hostname"
+        }
+      ],
+      "system_uuid": "0e23f914-195a-4646-8609-1eca0022f7e7",
+      "machine_id": "af044f8357234db488760a72a788b1d1",
+      "boot_id": "869e942b-7de7-41ff-b71b-7b81f1a3347c",
+      "ready": {
+        "lastHeartbeatTime": "2026-11-25T14:42:18Z",
+        "lastTransitionTime": "2026-11-25T14:40:13Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    },
+    {
+      "name": "e5-worker-b",
+      "uid": "4456562c-cdb2-4268-824d-3529fdc3d59c",
+      "addresses": [
+        {
+          "address": "192.168.64.4",
+          "type": "InternalIP"
+        },
+        {
+          "address": "lima-e5-worker-b",
+          "type": "Hostname"
+        }
+      ],
+      "system_uuid": "b4dd62a6-a69a-5e46-8562-d96cfa905787",
+      "machine_id": "e2a30e390d904900be1dc0fd7dbb53ec",
+      "boot_id": "d054e71e-bca1-4194-9339-71b048af5f8e",
+      "ready": {
+        "lastHeartbeatTime": "2026-11-25T14:42:22Z",
+        "lastTransitionTime": "2026-11-25T14:41:03Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    }
+  ],
+  "boutique_pods": [
+    {
+      "namespace": "boutique",
+      "name": "adservice-7547b47487-h2xjh",
+      "uid": "594fec04-cd68-410e-a8c1-fbf93189dca2",
+      "service": "adservice",
+      "node": "e5-worker-a",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:fbb9ee23e8c9113e9a8c5d7cec7b0bf89bc1857db308234689514c5bba142299"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "boutique",
+      "name": "cartservice-698479576d-k7d5d",
+      "uid": "5bcb1a2b-f5fe-466a-a77c-d467adebf081",
+      "service": "cartservice",
+      "node": "e5-server",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:e66d543a5dacfa9a828967f981625caa4d5ef3f83d19f1079c5078ae1095b94b"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "boutique",
+      "name": "checkoutservice-79b5dc7879-5r9dd",
+      "uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+      "service": "checkoutservice",
+      "node": "e5-worker-a",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "path-probe",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:a1e8ba3b096fead4edab52dbd343b38f5afc56c29df670cf8a48f470a6800124"
+        },
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:f16a168b97dd23d3f4942fbafa8ac7af12ff5c78510b488c3e5b278e6d1449db"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "boutique",
+      "name": "currencyservice-5d9895f889-hr7tg",
+      "uid": "1ce9e0cb-ba01-49ad-a910-bc403a764ecb",
+      "service": "currencyservice",
+      "node": "e5-worker-a",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:c22acb0b5dfcc76088e568a33a02c0284d3f18cbd6e30e1e89c2fd968beeba9a"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "boutique",
+      "name": "emailservice-9ccd97667-dttms",
+      "uid": "60a3148c-29b7-4f3a-9a80-1ffcd1a1ac7e",
+      "service": "emailservice",
+      "node": "e5-worker-a",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:2d8b0d1d15bab8efce2d55bc3843b5fd28fd20b4da0f3c22116f838ddffa9226"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "boutique",
+      "name": "frontend-56cd46574b-fqhkg",
+      "uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "service": "frontend",
+      "node": "e5-server",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:ac6b81776bdf663185a32683921421c054f7d55ebfeb26fb2ef45a9f28f3761a"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "boutique",
+      "name": "paymentservice-67587b995d-k9m94",
+      "uid": "f90dc1ef-7b5b-4704-9ff3-39624f0e2b67",
+      "service": "paymentservice",
+      "node": "e5-worker-b",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "boutique",
+      "name": "productcatalogservice-6bdf7cd67-bkpvw",
+      "uid": "abfb72b1-aa6c-4fd2-9f43-b4dd6de06838",
+      "service": "productcatalogservice",
+      "node": "e5-server",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:bef01b21858dc5489b0789ac1aa67bb30785ee9b2a1470a7110e663fb4ae01da"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "boutique",
+      "name": "recommendationservice-57d7654c9-dbb7m",
+      "uid": "d2f9691d-c63d-415e-877d-51803bb7c33c",
+      "service": "recommendationservice",
+      "node": "e5-worker-a",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:df6d6ddde2e22c86fec9543e88f6abbeeabf202fd0bc8e7e31e527cde6fc0de9"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "boutique",
+      "name": "redis-cart-c8ff86559-9dt56",
+      "uid": "5e34a458-da5f-40e4-b4a4-7233ab935661",
+      "service": "redis-cart",
+      "node": "e5-worker-a",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "redis",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:db0c453ec2f712af2dd84861feb7ac1d3a082f21ca08a8dde52d5d1e1bf69e91"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "boutique",
+      "name": "shippingservice-78df7c94c-qrljf",
+      "uid": "10ec7b1e-8bb9-4a86-b2fb-6eb1a256f409",
+      "service": "shippingservice",
+      "node": "e5-server",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:4a99b91fd17998e092f4303ba16908577e06209ae865de29092b542180f0624d"
+        }
+      ],
+      "pvcs": []
+    }
+  ],
+  "monitoring_pods": [
+    {
+      "namespace": "monitoring",
+      "name": "collector-5b5ffc9954-6gkw2",
+      "uid": "4c51231e-d1f6-4326-b363-c93a8ce3ca08",
+      "service": "collector",
+      "node": "e5-server",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "collector",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:d48160b266d9bd4bd7a3924f73c3ac339942c35d597c71ddff13dd7749d0c8d1"
+        }
+      ],
+      "pvcs": [
+        "payment-collector-data"
+      ]
+    },
+    {
+      "namespace": "monitoring",
+      "name": "node-agent-2h95q",
+      "uid": "2a06729a-e23b-4f24-aab5-61d0b1c20a70",
+      "service": "node-agent",
+      "node": "e5-worker-b",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "agent",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:9c7c2fb4512b0499e1e77ba8145791c5c0a1461ce7cad3b446d0a8954725f0f2"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "monitoring",
+      "name": "node-agent-l67ls",
+      "uid": "82c08112-cbc2-44c1-82e8-71b229fcb85f",
+      "service": "node-agent",
+      "node": "e5-server",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "agent",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:9c7c2fb4512b0499e1e77ba8145791c5c0a1461ce7cad3b446d0a8954725f0f2"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "monitoring",
+      "name": "node-agent-rkbwj",
+      "uid": "9ced447e-11d2-4ead-be37-9c5059fa5b73",
+      "service": "node-agent",
+      "node": "e5-worker-a",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "agent",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:9c7c2fb4512b0499e1e77ba8145791c5c0a1461ce7cad3b446d0a8954725f0f2"
+        }
+      ],
+      "pvcs": []
+    },
+    {
+      "namespace": "monitoring",
+      "name": "payment-probe-78b6bcc6d4-lg22v",
+      "uid": "60debed2-60be-4f28-bcfa-033ed5b98745",
+      "service": "payment-probe",
+      "node": "e5-worker-a",
+      "deleted_at": null,
+      "phase": "Running",
+      "ready": "True",
+      "containers": [
+        {
+          "name": "agent",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:012282fd12ff411d29004073c966149223a884b94f2bf52a589b952df4292bab"
+        },
+        {
+          "name": "path-probe",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "sha256:a1e8ba3b096fead4edab52dbd343b38f5afc56c29df670cf8a48f470a6800124"
+        }
+      ],
+      "pvcs": []
+    }
+  ],
+  "payment_endpoints": [
+    {
+      "pod": {
+        "kind": "Pod",
+        "name": "paymentservice-67587b995d-k9m94",
+        "namespace": "boutique",
+        "uid": "f90dc1ef-7b5b-4704-9ff3-39624f0e2b67"
+      },
+      "addresses": [
+        "10.42.2.2"
+      ],
+      "conditions": {
+        "ready": true,
+        "serving": true,
+        "terminating": false
+      },
+      "node": "e5-worker-b"
+    }
+  ],
+  "storage": [
+    {
+      "volume": "pvc-80718ade-06ed-4d49-87a9-d09ae381ed78",
+      "claim": "payment-collector-data",
+      "node_affinity": {
+        "required": {
+          "nodeSelectorTerms": [
+            {
+              "matchExpressions": [
+                {
+                  "key": "kubernetes.io/hostname",
+                  "operator": "In",
+                  "values": [
+                    "e5-server"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "phase": "Bound",
+      "storage_class": "local-path"
+    }
+  ],
+  "end": "2026-11-25T14:44:31.806164Z"
+}

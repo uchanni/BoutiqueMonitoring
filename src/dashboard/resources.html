@@ -49,6 +49,12 @@
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
   th, td { border-bottom: 1px solid #dce4e1; padding: 5px 8px; text-align: right; white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
+  #nodeIncident { margin: 7px 0; border: 1px solid #c4d5d0; border-radius: 7px; padding: 9px 12px; }
+  #nodeIncident article { border-top: 1px solid #d4dfdb; margin-top: 5px; padding-top: 5px; }
+  #nodeEvents { overflow: auto; max-height: 190px; overflow-wrap: anywhere; }
+  .placements { overflow-wrap: anywhere; font-size: 13px; }
+  #nodes button[data-status="SUSPECTED"] { border-color: #a86c26; background: #fff1d8; }
+  #nodeStatus[data-status="SUSPECTED"] { color: #874a00; }
   #containerCpu { border: 1px solid #b8cfc5; background: #f5faf7; border-radius: 7px; padding: 8px 12px; margin-top: 6px; }
   .cpu-reading, .cpu-event { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 3px 0; }
   .cpu-reading [data-state] { border-radius: 4px; background: #e3eae7; padding: 0 5px; }
@@ -75,6 +81,7 @@
   <p id="latestError" class="error" role="status"></p>
   <section class="panel" aria-labelledby="nodeTitle">
     <div class="line"><h2 id="nodeTitle">노드 Heartbeat</h2><small id="updated">조회 중</small></div>
+    <p id="nodeError" class="error" role="status"></p>
     <div id="nodes"></div>
   </section>
   <div class="layout">
@@ -84,6 +91,12 @@
     </section>
     <section class="panel" aria-labelledby="target">
       <h2 id="target">paymentservice</h2>
+      <section id="nodeIncident" hidden aria-label="선택 노드의 Heartbeat와 배치">
+        <div class="line"><strong id="nodeStatus"></strong><small>Heartbeat 20초 만료 · 새 Heartbeat 2회 연속 수신 시 복구</small></div>
+        <p id="nodeAge" class="muted"></p>
+        <p id="lastPlacement" class="placements"></p>
+        <div id="nodeEvents" role="region" aria-label="노드 관측 단절 사건"></div>
+      </section>
       <section id="containerCpu" aria-labelledby="cpuTitle">
         <div class="line"><h3 id="cpuTitle">컨테이너 CPU · limit 대비</h3><small>경고 ≥ 80% 3회 연속 · 복구 &lt; 70% 2회 연속</small></div>
         <p id="cpuError" role="status" class="error"></p>
@@ -129,8 +142,11 @@ const format = new Intl.NumberFormat('ko-KR',{maximumSignificantDigits:6});
 const bytes = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
 let snapshot = {nodes:[], resources:[]};
 let latestReceived = false;
-const initialService = new URLSearchParams(location.search).get('service');
-let target = {scope:'pod', value:services.includes(initialService) ? initialService : 'paymentservice'};
+const params = new URLSearchParams(location.search);
+const initialService = params.get('service');
+let target = params.get('node') ? {scope:'node', value:params.get('node')}
+  : {scope:'pod', value:services.includes(initialService) ? initialService : 'paymentservice'};
+let nodeState = null;
 let cpuState = null;
 let history = [], windowEnd = null, historyRequest = null;
 let instance = '', latestBusy = false;
@@ -173,11 +189,13 @@ function line(tag,text) {
 }
 function renderLists() {
   const nodes = el('nodes');
-  const nodeIds = new Set(snapshot.nodes.map(n => n.node_id));
+  const observedNodes = nodeState?.nodes ?? snapshot.nodes;
+  const nodeIds = new Set(observedNodes.map(n => n.node_id));
   for (const child of Array.from(nodes.children)) if (!nodeIds.has(child.dataset.value)) child.remove();
   if (!nodeIds.size) nodes.append(line('small',latestReceived ? '수신된 노드 정보가 없습니다.' : '노드 정보 대기 중'));
-  for (const n of snapshot.nodes) {
+  for (const n of observedNodes) {
     const button = updateButton(nodes,n.node_id,'node');
+    Object.assign(button.dataset,{status:n.status,heartbeat:n.last_heartbeat_at ?? ''});
     button.replaceChildren(line('strong',n.node_id),line('span',(heartbeat[n.status] ?? '관측 불가')+' · '+n.status),
       line('small','최종 Heartbeat '+utc(n.last_heartbeat_at)));
   }
@@ -218,7 +236,7 @@ function renderDetails() {
     const div=line('div',''); div.className='metric';
     div.append(line('small',m[1]+' · '+m[2]),line('strong',metricValue(latest,m))); return div;
   }));
-  renderCpu();
+  renderCpu(); renderNodeIncident();
   const selected = history.filter(r=>key(r)===instance);
   el('historyLabel').textContent='시간별 관측값 · '+selected.length+'개 표본';
   el('historyRows').replaceChildren(...selected.slice().reverse().map(r=>{
@@ -281,6 +299,53 @@ async function refreshHistory() {
     if (historyRequest===request) el('historyError').textContent='이력 조회 실패 · 자동 재시도 중'+(windowEnd?' · 마지막 조회 구간 표시':'');
   } finally { clearTimeout(timer); }
 }
+function podLabel(pod) {
+  return pod.namespace+'/'+pod.service_id+' · '+pod.pod_name+' · UID '+pod.pod_uid;
+}
+function renderNodeIncident() {
+  const panel = el('nodeIncident');
+  panel.hidden = target.scope!=='node';
+  if (panel.hidden) return;
+  const node = (nodeState?.nodes ?? snapshot.nodes).find(n=>n.node_id===target.value);
+  const status = node?.status ?? 'UNKNOWN';
+  const progress = status==='SUSPECTED' && node?.recovery_count===1 ? ' · 복구 Heartbeat 1/2' : '';
+  el('nodeStatus').textContent = (heartbeat[status] ?? '관측 불가')+' · '+status+progress;
+  el('nodeStatus').dataset.status = status;
+  const last = node?.last_heartbeat_at;
+  const age = last ? Math.floor((Date.now()-Date.parse(last))/1000) : null;
+  el('nodeAge').textContent = '마지막 유효 Heartbeat '+utc(last)+(Number.isFinite(age) && age>=0 ? ' UTC · '+age+'초 전' : '');
+  const pods = snapshot.resources.filter(r=>r.scope==='pod' && r.node_id===target.value);
+  const latestNode = snapshot.resources.find(r=>r.scope==='node' && r.node_id===target.value);
+  const observed = latestNode?.observed_at ?? pods[0]?.observed_at;
+  const placement = el('lastPlacement');
+  placement.textContent = observed ? '최근 배치 관측 '+utc(observed)+' UTC · '+pods.length+'개 Pod' :
+    (latestReceived ? '최근 배치 관측 없음' : '최근 배치 조회 대기 중');
+  for (const pod of pods) {
+    const row = line('span',podLabel(pod));
+    row.style.display='block';
+    row.dataset.uid=pod.pod_uid;
+    placement.append(row);
+  }
+  const events = (nodeState?.events ?? []).filter(e=>e.node_id===target.value)
+    .sort((a,b)=>Number(Boolean(a.recovered_at))-Number(Boolean(b.recovered_at)) || Date.parse(b.opened_at)-Date.parse(a.opened_at));
+  const entries = events.map(e=>{
+    const entry = document.createElement('article');
+    Object.assign(entry.dataset,{eventId:e.event_id,opened:e.opened_at,recovered:e.recovered_at ?? '',lastHeartbeat:e.last_heartbeat_at ?? ''});
+    entry.append(line('strong',(e.recovered_at ? '복구' : '열림')+' · '+e.severity+' · '+e.event_id),
+      line('p','장애 직전 Heartbeat '+utc(e.last_heartbeat_at)+' · 발생 '+utc(e.opened_at)+' · 복구 '+utc(e.recovered_at)));
+    const affected = e.affected_services;
+    const known = e.placement_known!==false && Array.isArray(affected);
+    const label = known ? '사건 당시 마지막 배치 · '+affected.length+'개 Pod' : '사건 당시 배치 기록 없음';
+    entry.append(line('small',label+(e.placement_observed_at ? ' · '+utc(e.placement_observed_at)+' UTC' : '')));
+    if (e.recovery_sample_ids?.length) entry.append(line('p','복구 Heartbeat 표본 '+e.recovery_sample_ids.join(', ')));
+    for (const p of affected ?? []) {
+      const row = line('p',podLabel(p)); row.className='placements'; row.dataset.uid=p.pod_uid; entry.append(row);
+    }
+    return entry;
+  });
+  el('nodeEvents').replaceChildren(...entries);
+  if (!entries.length) el('nodeEvents').append(line('small',nodeState ? '기록된 노드 사건 없음' : '노드 사건 조회 대기 중'));
+}
 function renderCpu() {
   const panel = el('containerCpu');
   panel.hidden = target.scope !== 'pod';
@@ -342,6 +407,19 @@ async function refreshCpu() {
   }
   renderCpu();
 }
+async function refreshNodes() {
+  try {
+    const response = await fetch('/api/v1/node-state',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+    if (!response.ok) throw new Error('노드 조회 실패');
+    const state = await response.json();
+    if (!Array.isArray(state.nodes) || !Array.isArray(state.events)) throw new Error('응답 형식 오류');
+    nodeState=state;
+    el('nodeError').textContent='';
+  } catch {
+    el('nodeError').textContent=nodeState ? '노드 사건 조회 실패 · 마지막 조회 결과 표시 · 자동 재시도 중' : '노드 사건 조회 실패 · 자동 재시도 중';
+  }
+  renderLists(); renderNodeIncident();
+}
 async function refreshLatest() {
   if (latestBusy) return;
   latestBusy=true;
@@ -349,7 +427,7 @@ async function refreshLatest() {
     const data=await read('/api/v1/resources/latest',AbortSignal.timeout(4500));
     if (!Array.isArray(data.nodes)) throw new Error('nodes 배열 누락');
     snapshot=data; latestReceived=true;
-    el('updated').textContent='최근 조회 '+utc(Date.now());
+    el('updated').textContent='최근 리소스 조회 '+utc(Date.now());
     el('latestError').textContent='';
     renderLists(); renderDetails();
   } catch {
@@ -366,7 +444,7 @@ function selectTarget(scope,value) {
 el('instance').addEventListener('change',e=>{instance=e.target.value; renderDetails();});
 window.addEventListener('resize',renderDetails);
 renderLists(); renderDetails();
-function refresh() { refreshLatest(); refreshHistory(); refreshCpu(); }
+function refresh() { refreshLatest(); refreshHistory(); refreshCpu(); refreshNodes(); }
 refresh(); setInterval(refresh,period);
 </script>
 </html>

@@ -2,6 +2,8 @@
 
 프로젝트 루트에서 Docker 엔진, kind v0.30.0과 kubectl v1.34.x를 사용한다. 이번 실측은 Docker Desktop의 Linux/ARM64 노드 한 대에서 수행했다. kind가 없는 환경에서는 [공식 설치 안내](https://kind.sigs.k8s.io/docs/user/quick-start/#installation)의 OS·아키텍처별 바이너리와 릴리스 체크섬을 확인한다.
 
+노드 중지 실험은 [E5 전용 VM 배포](e5/README.md)를 사용한다. 아래 단일 노드 배포는 정상 주문과 서비스·통신 장애 실험용이다.
+
 ## 전용 클러스터
 
 같은 셸에서 실행한다. 새 임시 디렉터리로 실행마다 고유한 클러스터 이름과 kubeconfig를 만든다. macOS Docker Desktop에서는 먼저 `docker desktop start` 후 `docker --context desktop-linux info`로 응답을 확인한다.
@@ -27,8 +29,8 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 ```sh
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:local src/agent
-docker build -t boutique-payment-collector:e4-v1 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:local boutique-payment-collector:e4-v1 --name "$cluster"
+docker build -t boutique-payment-collector:e5-v1 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:local boutique-payment-collector:e5-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" -n monitoring rollout status deploy/collector

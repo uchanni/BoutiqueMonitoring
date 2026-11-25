@@ -1,0 +1,90 @@
+{
+  "paths": [
+    {
+      "source_id": "checkoutservice",
+      "destination_id": "paymentservice",
+      "port": 50051,
+      "method": "tcp_connect",
+      "status": "NORMAL",
+      "open_event_ids": {},
+      "last_observed_at": "2026-11-25T15:01:00.004000Z",
+      "result": "success",
+      "latency_ms": 0.6112559999564837,
+      "source_pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+      "p95_ms": 1.509976000079405,
+      "attempt_count": 180,
+      "success_count": 180,
+      "error_count": 0,
+      "timeout_count": 0,
+      "error_rate": 0.0
+    },
+    {
+      "source_id": "payment-probe",
+      "destination_id": "paymentservice",
+      "port": 50051,
+      "method": "tcp_connect",
+      "status": "NORMAL",
+      "open_event_ids": {},
+      "last_observed_at": "2026-11-25T15:01:00.003000Z",
+      "result": "success",
+      "latency_ms": 0.47708800002510543,
+      "source_pod_uid": "60debed2-60be-4f28-bcfa-033ed5b98745",
+      "p95_ms": 1.6428849999101658,
+      "attempt_count": 180,
+      "success_count": 180,
+      "error_count": 0,
+      "timeout_count": 0,
+      "error_rate": 0.0
+    }
+  ],
+  "events": [
+    {
+      "event_id": "1a1d4423-768f-4a4a-9aec-ec27de6f8522",
+      "opened_at": "2026-11-25T14:44:46.031707Z",
+      "last_observed_at": "2026-11-25T14:45:45.006000Z",
+      "recovered_at": "2026-11-25T14:45:45.014991Z",
+      "last_sample_id": 76,
+      "severity": "CRITICAL",
+      "rule_version": "path-failure-v1",
+      "threshold_ms": 250.0,
+      "opening_sample_ids": [
+        48,
+        50,
+        53
+      ],
+      "recovery_sample_ids": [
+        74,
+        76
+      ],
+      "source_id": "checkoutservice",
+      "destination_id": "paymentservice",
+      "port": 50051,
+      "method": "tcp_connect"
+    },
+    {
+      "event_id": "72aa07b1-b9a6-424f-a3ff-f1f3863dbb0a",
+      "opened_at": "2026-11-25T14:44:46.026387Z",
+      "last_observed_at": "2026-11-25T14:45:45.007000Z",
+      "recovered_at": "2026-11-25T14:45:45.035575Z",
+      "last_sample_id": 77,
+      "severity": "CRITICAL",
+      "rule_version": "path-failure-v1",
+      "threshold_ms": 250.0,
+      "opening_sample_ids": [
+        49,
+        51,
+        52
+      ],
+      "recovery_sample_ids": [
+        75,
+        77
+      ],
+      "source_id": "payment-probe",
+      "destination_id": "paymentservice",
+      "port": 50051,
+      "method": "tcp_connect"
+    }
+  ],
+  "window_start": "2026-11-25T14:46:04.716273Z",
+  "window_end": "2026-11-25T15:01:04.716273Z"
+}

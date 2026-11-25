@@ -1,0 +1,9 @@
+{"action": "baseline-start", "at": "2026-11-25T14:44:01.652967Z"}
+{"action": "stop-request", "at": "2026-11-25T14:44:31.982140Z"}
+{"action": "T1", "at": "2026-11-25T14:44:37.236928Z"}
+{"action": "start-request", "at": "2026-11-25T14:45:19.895273Z"}
+{"action": "T3", "at": "2026-11-25T14:45:20.971685Z"}
+{"action": "order-window-expired", "at": "2026-11-25T14:49:58.800565Z", "last_observation": "2026-11-25T14:49:37.217558Z"}
+{"action": "observation-end", "at": "2026-11-25T14:49:58.800565Z"}
+{"at": "2026-11-25T14:49:59.622830Z", "action": "extended-start"}
+{"at": "2026-11-25T15:00:30.408295Z", "action": "extended-end"}

@@ -1,0 +1,2032 @@
+{
+  "start": "2026-11-25T14:44:01.652967Z",
+  "end": "2026-11-25T14:49:58.800565Z",
+  "by_node": {
+    "e5-server": [
+      {
+        "sample_id": 62,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 41,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:04.770000Z",
+        "received_at": "2026-11-25T14:44:04.776563Z"
+      },
+      {
+        "sample_id": 65,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 43,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:09.768000Z",
+        "received_at": "2026-11-25T14:44:09.773800Z"
+      },
+      {
+        "sample_id": 68,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 45,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:14.767000Z",
+        "received_at": "2026-11-25T14:44:14.771449Z"
+      },
+      {
+        "sample_id": 71,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 47,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:19.771000Z",
+        "received_at": "2026-11-25T14:44:19.776334Z"
+      },
+      {
+        "sample_id": 74,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 49,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:24.770000Z",
+        "received_at": "2026-11-25T14:44:24.773844Z"
+      },
+      {
+        "sample_id": 77,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 51,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:29.768000Z",
+        "received_at": "2026-11-25T14:44:29.773809Z"
+      },
+      {
+        "sample_id": 80,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 53,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:34.769000Z",
+        "received_at": "2026-11-25T14:44:34.773367Z"
+      },
+      {
+        "sample_id": 82,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 55,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:39.767000Z",
+        "received_at": "2026-11-25T14:44:39.772236Z"
+      },
+      {
+        "sample_id": 84,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 57,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:44.772000Z",
+        "received_at": "2026-11-25T14:44:44.775785Z"
+      },
+      {
+        "sample_id": 86,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 59,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:49.768000Z",
+        "received_at": "2026-11-25T14:44:49.771606Z"
+      },
+      {
+        "sample_id": 88,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 61,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:54.768000Z",
+        "received_at": "2026-11-25T14:44:54.772964Z"
+      },
+      {
+        "sample_id": 90,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 63,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:44:59.774000Z",
+        "received_at": "2026-11-25T14:44:59.777113Z"
+      },
+      {
+        "sample_id": 92,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 65,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:04.770000Z",
+        "received_at": "2026-11-25T14:45:04.774931Z"
+      },
+      {
+        "sample_id": 94,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 67,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:09.775000Z",
+        "received_at": "2026-11-25T14:45:09.779727Z"
+      },
+      {
+        "sample_id": 96,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 69,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:14.772000Z",
+        "received_at": "2026-11-25T14:45:14.776790Z"
+      },
+      {
+        "sample_id": 98,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 71,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:19.767000Z",
+        "received_at": "2026-11-25T14:45:19.771415Z"
+      },
+      {
+        "sample_id": 100,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 73,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:24.769000Z",
+        "received_at": "2026-11-25T14:45:24.770926Z"
+      },
+      {
+        "sample_id": 102,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 75,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:29.768000Z",
+        "received_at": "2026-11-25T14:45:29.774276Z"
+      },
+      {
+        "sample_id": 105,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 77,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:34.767000Z",
+        "received_at": "2026-11-25T14:45:34.770654Z"
+      },
+      {
+        "sample_id": 108,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 79,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:39.776000Z",
+        "received_at": "2026-11-25T14:45:39.780722Z"
+      },
+      {
+        "sample_id": 111,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 81,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:44.768000Z",
+        "received_at": "2026-11-25T14:45:44.771427Z"
+      },
+      {
+        "sample_id": 114,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 83,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:49.770000Z",
+        "received_at": "2026-11-25T14:45:49.772367Z"
+      },
+      {
+        "sample_id": 117,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 85,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:54.768000Z",
+        "received_at": "2026-11-25T14:45:54.771490Z"
+      },
+      {
+        "sample_id": 120,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 87,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:59.768000Z",
+        "received_at": "2026-11-25T14:45:59.772476Z"
+      },
+      {
+        "sample_id": 123,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 89,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:04.774000Z",
+        "received_at": "2026-11-25T14:46:04.779529Z"
+      },
+      {
+        "sample_id": 126,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 91,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:09.767000Z",
+        "received_at": "2026-11-25T14:46:09.771999Z"
+      },
+      {
+        "sample_id": 129,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 93,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:14.779000Z",
+        "received_at": "2026-11-25T14:46:14.783505Z"
+      },
+      {
+        "sample_id": 132,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 95,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:19.769000Z",
+        "received_at": "2026-11-25T14:46:19.770671Z"
+      },
+      {
+        "sample_id": 135,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 97,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:24.768000Z",
+        "received_at": "2026-11-25T14:46:24.772810Z"
+      },
+      {
+        "sample_id": 138,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 99,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:29.769000Z",
+        "received_at": "2026-11-25T14:46:29.773786Z"
+      },
+      {
+        "sample_id": 141,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 101,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:34.769000Z",
+        "received_at": "2026-11-25T14:46:34.773684Z"
+      },
+      {
+        "sample_id": 144,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 103,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:39.768000Z",
+        "received_at": "2026-11-25T14:46:39.773159Z"
+      },
+      {
+        "sample_id": 147,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 105,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:44.768000Z",
+        "received_at": "2026-11-25T14:46:44.771858Z"
+      },
+      {
+        "sample_id": 150,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 107,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:49.770000Z",
+        "received_at": "2026-11-25T14:46:49.774566Z"
+      },
+      {
+        "sample_id": 153,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 109,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:54.768000Z",
+        "received_at": "2026-11-25T14:46:54.772119Z"
+      },
+      {
+        "sample_id": 156,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 111,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:46:59.768000Z",
+        "received_at": "2026-11-25T14:46:59.772680Z"
+      },
+      {
+        "sample_id": 159,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 113,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:04.778000Z",
+        "received_at": "2026-11-25T14:47:04.781761Z"
+      },
+      {
+        "sample_id": 162,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 115,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:09.771000Z",
+        "received_at": "2026-11-25T14:47:09.776758Z"
+      },
+      {
+        "sample_id": 165,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 117,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:14.768000Z",
+        "received_at": "2026-11-25T14:47:14.772433Z"
+      },
+      {
+        "sample_id": 168,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 119,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:19.767000Z",
+        "received_at": "2026-11-25T14:47:19.771620Z"
+      },
+      {
+        "sample_id": 171,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 121,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:24.773000Z",
+        "received_at": "2026-11-25T14:47:24.777567Z"
+      },
+      {
+        "sample_id": 174,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 123,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:29.770000Z",
+        "received_at": "2026-11-25T14:47:29.773326Z"
+      },
+      {
+        "sample_id": 177,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 125,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:34.768000Z",
+        "received_at": "2026-11-25T14:47:34.771328Z"
+      },
+      {
+        "sample_id": 180,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 127,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:39.774000Z",
+        "received_at": "2026-11-25T14:47:39.778014Z"
+      },
+      {
+        "sample_id": 183,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 129,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:44.768000Z",
+        "received_at": "2026-11-25T14:47:44.769702Z"
+      },
+      {
+        "sample_id": 186,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 131,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:49.770000Z",
+        "received_at": "2026-11-25T14:47:49.774134Z"
+      },
+      {
+        "sample_id": 189,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 133,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:54.769000Z",
+        "received_at": "2026-11-25T14:47:54.772296Z"
+      },
+      {
+        "sample_id": 192,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 135,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:47:59.768000Z",
+        "received_at": "2026-11-25T14:47:59.773145Z"
+      },
+      {
+        "sample_id": 195,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 137,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:04.771000Z",
+        "received_at": "2026-11-25T14:48:04.776279Z"
+      },
+      {
+        "sample_id": 198,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 139,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:09.768000Z",
+        "received_at": "2026-11-25T14:48:09.772262Z"
+      },
+      {
+        "sample_id": 201,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 141,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:14.770000Z",
+        "received_at": "2026-11-25T14:48:14.774710Z"
+      },
+      {
+        "sample_id": 204,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 143,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:19.777000Z",
+        "received_at": "2026-11-25T14:48:19.780921Z"
+      },
+      {
+        "sample_id": 207,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 145,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:24.769000Z",
+        "received_at": "2026-11-25T14:48:24.774281Z"
+      },
+      {
+        "sample_id": 210,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 147,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:29.767000Z",
+        "received_at": "2026-11-25T14:48:29.770710Z"
+      },
+      {
+        "sample_id": 213,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 149,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:34.774000Z",
+        "received_at": "2026-11-25T14:48:34.778829Z"
+      },
+      {
+        "sample_id": 216,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 151,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:39.773000Z",
+        "received_at": "2026-11-25T14:48:39.776005Z"
+      },
+      {
+        "sample_id": 219,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 153,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:44.767000Z",
+        "received_at": "2026-11-25T14:48:44.768698Z"
+      },
+      {
+        "sample_id": 222,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 155,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:49.767000Z",
+        "received_at": "2026-11-25T14:48:49.768873Z"
+      },
+      {
+        "sample_id": 225,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 157,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:54.770000Z",
+        "received_at": "2026-11-25T14:48:54.771376Z"
+      },
+      {
+        "sample_id": 228,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 159,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:48:59.767000Z",
+        "received_at": "2026-11-25T14:48:59.768419Z"
+      },
+      {
+        "sample_id": 231,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 161,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:04.768000Z",
+        "received_at": "2026-11-25T14:49:04.770972Z"
+      },
+      {
+        "sample_id": 234,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 163,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:09.777000Z",
+        "received_at": "2026-11-25T14:49:09.780704Z"
+      },
+      {
+        "sample_id": 237,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 165,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:14.772000Z",
+        "received_at": "2026-11-25T14:49:14.775184Z"
+      },
+      {
+        "sample_id": 240,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 167,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:19.769000Z",
+        "received_at": "2026-11-25T14:49:19.774000Z"
+      },
+      {
+        "sample_id": 243,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 169,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:24.772000Z",
+        "received_at": "2026-11-25T14:49:24.775771Z"
+      },
+      {
+        "sample_id": 246,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 171,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:29.778000Z",
+        "received_at": "2026-11-25T14:49:29.782429Z"
+      },
+      {
+        "sample_id": 249,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 173,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:34.769000Z",
+        "received_at": "2026-11-25T14:49:34.772936Z"
+      },
+      {
+        "sample_id": 252,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 175,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:39.776000Z",
+        "received_at": "2026-11-25T14:49:39.780292Z"
+      },
+      {
+        "sample_id": 255,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 177,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:44.769000Z",
+        "received_at": "2026-11-25T14:49:44.770413Z"
+      },
+      {
+        "sample_id": 258,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 179,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:49.769000Z",
+        "received_at": "2026-11-25T14:49:49.772776Z"
+      },
+      {
+        "sample_id": 261,
+        "accepted": true,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 181,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:49:54.774000Z",
+        "received_at": "2026-11-25T14:49:54.779611Z"
+      }
+    ],
+    "e5-worker-a": [
+      {
+        "sample_id": 64,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 43,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:06.187000Z",
+        "received_at": "2026-11-25T14:44:06.191802Z"
+      },
+      {
+        "sample_id": 67,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 45,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:11.180000Z",
+        "received_at": "2026-11-25T14:44:11.183009Z"
+      },
+      {
+        "sample_id": 70,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 47,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:16.180000Z",
+        "received_at": "2026-11-25T14:44:16.185026Z"
+      },
+      {
+        "sample_id": 73,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 49,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:21.188000Z",
+        "received_at": "2026-11-25T14:44:21.193222Z"
+      },
+      {
+        "sample_id": 76,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 51,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:26.182000Z",
+        "received_at": "2026-11-25T14:44:26.186782Z"
+      },
+      {
+        "sample_id": 79,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 53,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:31.181000Z",
+        "received_at": "2026-11-25T14:44:31.186131Z"
+      },
+      {
+        "sample_id": 81,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 55,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:36.181000Z",
+        "received_at": "2026-11-25T14:44:36.189186Z"
+      },
+      {
+        "sample_id": 83,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 57,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:41.180000Z",
+        "received_at": "2026-11-25T14:44:41.186603Z"
+      },
+      {
+        "sample_id": 85,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 59,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:46.181000Z",
+        "received_at": "2026-11-25T14:44:46.187507Z"
+      },
+      {
+        "sample_id": 87,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 61,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:51.181000Z",
+        "received_at": "2026-11-25T14:44:51.187447Z"
+      },
+      {
+        "sample_id": 89,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 63,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:44:56.183000Z",
+        "received_at": "2026-11-25T14:44:56.189608Z"
+      },
+      {
+        "sample_id": 91,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 65,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:01.186000Z",
+        "received_at": "2026-11-25T14:45:01.192448Z"
+      },
+      {
+        "sample_id": 93,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 67,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:06.181000Z",
+        "received_at": "2026-11-25T14:45:06.188264Z"
+      },
+      {
+        "sample_id": 95,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 69,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:11.187000Z",
+        "received_at": "2026-11-25T14:45:11.193734Z"
+      },
+      {
+        "sample_id": 97,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 71,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:16.184000Z",
+        "received_at": "2026-11-25T14:45:16.190808Z"
+      },
+      {
+        "sample_id": 99,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 73,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:21.184000Z",
+        "received_at": "2026-11-25T14:45:21.187363Z"
+      },
+      {
+        "sample_id": 101,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 75,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:26.182000Z",
+        "received_at": "2026-11-25T14:45:26.189853Z"
+      },
+      {
+        "sample_id": 103,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 77,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:31.180000Z",
+        "received_at": "2026-11-25T14:45:31.184331Z"
+      },
+      {
+        "sample_id": 106,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 79,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:36.186000Z",
+        "received_at": "2026-11-25T14:45:36.192712Z"
+      },
+      {
+        "sample_id": 109,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 81,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:41.190000Z",
+        "received_at": "2026-11-25T14:45:41.198112Z"
+      },
+      {
+        "sample_id": 112,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 83,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:46.185000Z",
+        "received_at": "2026-11-25T14:45:46.191606Z"
+      },
+      {
+        "sample_id": 115,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 85,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:51.181000Z",
+        "received_at": "2026-11-25T14:45:51.186099Z"
+      },
+      {
+        "sample_id": 118,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 87,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:56.183000Z",
+        "received_at": "2026-11-25T14:45:56.191666Z"
+      },
+      {
+        "sample_id": 121,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 89,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:01.184000Z",
+        "received_at": "2026-11-25T14:46:01.193004Z"
+      },
+      {
+        "sample_id": 124,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 91,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:06.180000Z",
+        "received_at": "2026-11-25T14:46:06.188370Z"
+      },
+      {
+        "sample_id": 127,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 93,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:11.182000Z",
+        "received_at": "2026-11-25T14:46:11.191235Z"
+      },
+      {
+        "sample_id": 130,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 95,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:16.178000Z",
+        "received_at": "2026-11-25T14:46:16.186568Z"
+      },
+      {
+        "sample_id": 133,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 97,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:21.181000Z",
+        "received_at": "2026-11-25T14:46:21.190797Z"
+      },
+      {
+        "sample_id": 136,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 99,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:26.190000Z",
+        "received_at": "2026-11-25T14:46:26.198477Z"
+      },
+      {
+        "sample_id": 139,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 101,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:31.189000Z",
+        "received_at": "2026-11-25T14:46:31.199952Z"
+      },
+      {
+        "sample_id": 142,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 103,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:36.178000Z",
+        "received_at": "2026-11-25T14:46:36.187267Z"
+      },
+      {
+        "sample_id": 145,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 105,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:41.175000Z",
+        "received_at": "2026-11-25T14:46:41.183508Z"
+      },
+      {
+        "sample_id": 148,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 107,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:46.188000Z",
+        "received_at": "2026-11-25T14:46:46.194794Z"
+      },
+      {
+        "sample_id": 151,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 109,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:51.183000Z",
+        "received_at": "2026-11-25T14:46:51.196392Z"
+      },
+      {
+        "sample_id": 154,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 111,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:46:56.180000Z",
+        "received_at": "2026-11-25T14:46:56.189284Z"
+      },
+      {
+        "sample_id": 157,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 113,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:01.180000Z",
+        "received_at": "2026-11-25T14:47:01.190467Z"
+      },
+      {
+        "sample_id": 160,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 115,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:06.180000Z",
+        "received_at": "2026-11-25T14:47:06.190560Z"
+      },
+      {
+        "sample_id": 163,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 117,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:11.182000Z",
+        "received_at": "2026-11-25T14:47:11.195234Z"
+      },
+      {
+        "sample_id": 166,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 119,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:16.179000Z",
+        "received_at": "2026-11-25T14:47:16.191265Z"
+      },
+      {
+        "sample_id": 169,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 121,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:21.181000Z",
+        "received_at": "2026-11-25T14:47:21.191855Z"
+      },
+      {
+        "sample_id": 172,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 123,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:26.180000Z",
+        "received_at": "2026-11-25T14:47:26.193164Z"
+      },
+      {
+        "sample_id": 175,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 125,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:31.179000Z",
+        "received_at": "2026-11-25T14:47:31.194362Z"
+      },
+      {
+        "sample_id": 178,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 127,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:36.184000Z",
+        "received_at": "2026-11-25T14:47:36.195894Z"
+      },
+      {
+        "sample_id": 181,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 129,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:41.180000Z",
+        "received_at": "2026-11-25T14:47:41.194918Z"
+      },
+      {
+        "sample_id": 184,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 131,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:46.185000Z",
+        "received_at": "2026-11-25T14:47:46.201493Z"
+      },
+      {
+        "sample_id": 187,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 133,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:51.179000Z",
+        "received_at": "2026-11-25T14:47:51.193669Z"
+      },
+      {
+        "sample_id": 190,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 135,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:47:56.178000Z",
+        "received_at": "2026-11-25T14:47:56.193910Z"
+      },
+      {
+        "sample_id": 193,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 137,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:01.180000Z",
+        "received_at": "2026-11-25T14:48:01.193594Z"
+      },
+      {
+        "sample_id": 196,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 139,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:06.180000Z",
+        "received_at": "2026-11-25T14:48:06.198419Z"
+      },
+      {
+        "sample_id": 199,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 141,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:11.179000Z",
+        "received_at": "2026-11-25T14:48:11.196598Z"
+      },
+      {
+        "sample_id": 202,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 143,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:16.176000Z",
+        "received_at": "2026-11-25T14:48:16.194011Z"
+      },
+      {
+        "sample_id": 205,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 145,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:21.180000Z",
+        "received_at": "2026-11-25T14:48:21.201116Z"
+      },
+      {
+        "sample_id": 208,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 147,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:26.180000Z",
+        "received_at": "2026-11-25T14:48:26.198747Z"
+      },
+      {
+        "sample_id": 211,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 149,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:31.176000Z",
+        "received_at": "2026-11-25T14:48:31.195873Z"
+      },
+      {
+        "sample_id": 214,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 151,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:36.179000Z",
+        "received_at": "2026-11-25T14:48:36.198575Z"
+      },
+      {
+        "sample_id": 217,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 153,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:41.189000Z",
+        "received_at": "2026-11-25T14:48:41.209941Z"
+      },
+      {
+        "sample_id": 220,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 155,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:46.180000Z",
+        "received_at": "2026-11-25T14:48:46.196828Z"
+      },
+      {
+        "sample_id": 223,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 157,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:51.181000Z",
+        "received_at": "2026-11-25T14:48:51.197636Z"
+      },
+      {
+        "sample_id": 226,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 159,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:48:56.177000Z",
+        "received_at": "2026-11-25T14:48:56.193652Z"
+      },
+      {
+        "sample_id": 229,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 161,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:01.182000Z",
+        "received_at": "2026-11-25T14:49:01.197706Z"
+      },
+      {
+        "sample_id": 232,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 163,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:06.180000Z",
+        "received_at": "2026-11-25T14:49:06.199453Z"
+      },
+      {
+        "sample_id": 235,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 165,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:11.190000Z",
+        "received_at": "2026-11-25T14:49:11.207500Z"
+      },
+      {
+        "sample_id": 238,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 167,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:16.180000Z",
+        "received_at": "2026-11-25T14:49:16.199165Z"
+      },
+      {
+        "sample_id": 241,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 169,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:21.187000Z",
+        "received_at": "2026-11-25T14:49:21.205878Z"
+      },
+      {
+        "sample_id": 244,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 171,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:26.175000Z",
+        "received_at": "2026-11-25T14:49:26.190439Z"
+      },
+      {
+        "sample_id": 247,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 173,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:31.183000Z",
+        "received_at": "2026-11-25T14:49:31.202151Z"
+      },
+      {
+        "sample_id": 250,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 175,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:36.182000Z",
+        "received_at": "2026-11-25T14:49:36.199917Z"
+      },
+      {
+        "sample_id": 253,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 177,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:41.180000Z",
+        "received_at": "2026-11-25T14:49:41.197335Z"
+      },
+      {
+        "sample_id": 256,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 179,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:46.180000Z",
+        "received_at": "2026-11-25T14:49:46.198268Z"
+      },
+      {
+        "sample_id": 259,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 181,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:51.184000Z",
+        "received_at": "2026-11-25T14:49:51.203775Z"
+      },
+      {
+        "sample_id": 262,
+        "accepted": true,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 183,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:49:56.180000Z",
+        "received_at": "2026-11-25T14:49:56.198897Z"
+      }
+    ],
+    "e5-worker-b": [
+      {
+        "sample_id": 63,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+        "seq": 41,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:44:05.055000Z",
+        "received_at": "2026-11-25T14:44:05.063418Z"
+      },
+      {
+        "sample_id": 66,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+        "seq": 43,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:44:10.058000Z",
+        "received_at": "2026-11-25T14:44:10.067981Z"
+      },
+      {
+        "sample_id": 69,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+        "seq": 45,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:44:15.056000Z",
+        "received_at": "2026-11-25T14:44:15.064318Z"
+      },
+      {
+        "sample_id": 72,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+        "seq": 47,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:44:20.056000Z",
+        "received_at": "2026-11-25T14:44:20.064751Z"
+      },
+      {
+        "sample_id": 75,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+        "seq": 49,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:44:25.056000Z",
+        "received_at": "2026-11-25T14:44:25.075935Z"
+      },
+      {
+        "sample_id": 78,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+        "seq": 51,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:44:30.058000Z",
+        "received_at": "2026-11-25T14:44:30.068002Z"
+      },
+      {
+        "sample_id": 104,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 1,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:45:31.572000Z",
+        "received_at": "2026-11-25T14:45:31.556457Z"
+      },
+      {
+        "sample_id": 107,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 3,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:45:36.576000Z",
+        "received_at": "2026-11-25T14:45:36.467083Z"
+      },
+      {
+        "sample_id": 110,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 5,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:45:41.574000Z",
+        "received_at": "2026-11-25T14:45:41.467237Z"
+      },
+      {
+        "sample_id": 113,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 7,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:45:46.574000Z",
+        "received_at": "2026-11-25T14:45:46.466536Z"
+      },
+      {
+        "sample_id": 116,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 9,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:45:51.576000Z",
+        "received_at": "2026-11-25T14:45:51.465977Z"
+      },
+      {
+        "sample_id": 119,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 11,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:45:56.579000Z",
+        "received_at": "2026-11-25T14:45:56.473201Z"
+      },
+      {
+        "sample_id": 122,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 13,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:01.576000Z",
+        "received_at": "2026-11-25T14:46:01.470078Z"
+      },
+      {
+        "sample_id": 125,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 15,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:06.575000Z",
+        "received_at": "2026-11-25T14:46:06.514419Z"
+      },
+      {
+        "sample_id": 128,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 17,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:11.576000Z",
+        "received_at": "2026-11-25T14:46:11.550253Z"
+      },
+      {
+        "sample_id": 131,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 19,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:16.577000Z",
+        "received_at": "2026-11-25T14:46:16.571173Z"
+      },
+      {
+        "sample_id": 134,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 21,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:21.574000Z",
+        "received_at": "2026-11-25T14:46:21.578239Z"
+      },
+      {
+        "sample_id": 137,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 23,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:26.573000Z",
+        "received_at": "2026-11-25T14:46:26.581537Z"
+      },
+      {
+        "sample_id": 140,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 25,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:31.573000Z",
+        "received_at": "2026-11-25T14:46:31.587108Z"
+      },
+      {
+        "sample_id": 143,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 27,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:36.576000Z",
+        "received_at": "2026-11-25T14:46:36.589623Z"
+      },
+      {
+        "sample_id": 146,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 29,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:41.576000Z",
+        "received_at": "2026-11-25T14:46:41.590076Z"
+      },
+      {
+        "sample_id": 149,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 31,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:46.576000Z",
+        "received_at": "2026-11-25T14:46:46.590554Z"
+      },
+      {
+        "sample_id": 152,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 33,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:51.577000Z",
+        "received_at": "2026-11-25T14:46:51.592012Z"
+      },
+      {
+        "sample_id": 155,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 35,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:46:56.576000Z",
+        "received_at": "2026-11-25T14:46:56.591376Z"
+      },
+      {
+        "sample_id": 158,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 37,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:01.576000Z",
+        "received_at": "2026-11-25T14:47:01.593403Z"
+      },
+      {
+        "sample_id": 161,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 39,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:06.574000Z",
+        "received_at": "2026-11-25T14:47:06.589797Z"
+      },
+      {
+        "sample_id": 164,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 41,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:11.576000Z",
+        "received_at": "2026-11-25T14:47:11.594238Z"
+      },
+      {
+        "sample_id": 167,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 43,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:16.574000Z",
+        "received_at": "2026-11-25T14:47:16.592552Z"
+      },
+      {
+        "sample_id": 170,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 45,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:21.574000Z",
+        "received_at": "2026-11-25T14:47:21.592377Z"
+      },
+      {
+        "sample_id": 173,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 47,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:26.576000Z",
+        "received_at": "2026-11-25T14:47:26.594740Z"
+      },
+      {
+        "sample_id": 176,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 49,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:31.576000Z",
+        "received_at": "2026-11-25T14:47:31.594227Z"
+      },
+      {
+        "sample_id": 179,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 51,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:36.580000Z",
+        "received_at": "2026-11-25T14:47:36.600574Z"
+      },
+      {
+        "sample_id": 182,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 53,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:41.576000Z",
+        "received_at": "2026-11-25T14:47:41.595298Z"
+      },
+      {
+        "sample_id": 185,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 55,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:46.576000Z",
+        "received_at": "2026-11-25T14:47:46.595417Z"
+      },
+      {
+        "sample_id": 188,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 57,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:51.576000Z",
+        "received_at": "2026-11-25T14:47:51.593400Z"
+      },
+      {
+        "sample_id": 191,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 59,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:47:56.573000Z",
+        "received_at": "2026-11-25T14:47:56.591146Z"
+      },
+      {
+        "sample_id": 194,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 61,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:01.574000Z",
+        "received_at": "2026-11-25T14:48:01.596363Z"
+      },
+      {
+        "sample_id": 197,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 63,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:06.576000Z",
+        "received_at": "2026-11-25T14:48:06.594033Z"
+      },
+      {
+        "sample_id": 200,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 65,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:11.576000Z",
+        "received_at": "2026-11-25T14:48:11.594514Z"
+      },
+      {
+        "sample_id": 203,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 67,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:16.577000Z",
+        "received_at": "2026-11-25T14:48:16.596684Z"
+      },
+      {
+        "sample_id": 206,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 69,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:21.575000Z",
+        "received_at": "2026-11-25T14:48:21.595639Z"
+      },
+      {
+        "sample_id": 209,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 71,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:26.576000Z",
+        "received_at": "2026-11-25T14:48:26.595096Z"
+      },
+      {
+        "sample_id": 212,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 73,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:31.575000Z",
+        "received_at": "2026-11-25T14:48:31.594018Z"
+      },
+      {
+        "sample_id": 215,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 75,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:36.576000Z",
+        "received_at": "2026-11-25T14:48:36.595960Z"
+      },
+      {
+        "sample_id": 218,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 77,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:41.574000Z",
+        "received_at": "2026-11-25T14:48:41.595478Z"
+      },
+      {
+        "sample_id": 221,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 79,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:46.573000Z",
+        "received_at": "2026-11-25T14:48:46.590721Z"
+      },
+      {
+        "sample_id": 224,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 81,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:51.574000Z",
+        "received_at": "2026-11-25T14:48:51.591726Z"
+      },
+      {
+        "sample_id": 227,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 83,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:48:56.574000Z",
+        "received_at": "2026-11-25T14:48:56.590812Z"
+      },
+      {
+        "sample_id": 230,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 85,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:01.576000Z",
+        "received_at": "2026-11-25T14:49:01.591951Z"
+      },
+      {
+        "sample_id": 233,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 87,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:06.576000Z",
+        "received_at": "2026-11-25T14:49:06.598022Z"
+      },
+      {
+        "sample_id": 236,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 89,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:11.576000Z",
+        "received_at": "2026-11-25T14:49:11.594701Z"
+      },
+      {
+        "sample_id": 239,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 91,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:16.576000Z",
+        "received_at": "2026-11-25T14:49:16.594772Z"
+      },
+      {
+        "sample_id": 242,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 93,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:21.576000Z",
+        "received_at": "2026-11-25T14:49:21.596040Z"
+      },
+      {
+        "sample_id": 245,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 95,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:26.574000Z",
+        "received_at": "2026-11-25T14:49:26.590442Z"
+      },
+      {
+        "sample_id": 248,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 97,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:31.574000Z",
+        "received_at": "2026-11-25T14:49:31.592813Z"
+      },
+      {
+        "sample_id": 251,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 99,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:36.574000Z",
+        "received_at": "2026-11-25T14:49:36.593566Z"
+      },
+      {
+        "sample_id": 254,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 101,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:41.576000Z",
+        "received_at": "2026-11-25T14:49:41.593396Z"
+      },
+      {
+        "sample_id": 257,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 103,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:46.576000Z",
+        "received_at": "2026-11-25T14:49:46.592510Z"
+      },
+      {
+        "sample_id": 260,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 105,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:51.576000Z",
+        "received_at": "2026-11-25T14:49:51.601395Z"
+      },
+      {
+        "sample_id": 263,
+        "accepted": true,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 107,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:49:56.577000Z",
+        "received_at": "2026-11-25T14:49:56.595763Z"
+      }
+    ]
+  }
+}

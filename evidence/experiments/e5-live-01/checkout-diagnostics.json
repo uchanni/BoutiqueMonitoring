@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-25T14:47:44.576968+00:00",
+  "payment_cluster_ip": "10.43.175.31",
+  "checkout_netns_ipv4_payment_sockets": [
+    {
+      "state_hex": "01",
+      "remote": "1FAF2B0A:C383",
+      "tx_rx_queue": "000001F7:00000000",
+      "timer_expiry": "01:00000653",
+      "retransmissions_hex": "0000000C"
+    }
+  ],
+  "cart": {
+    "node": "e5-server",
+    "name": "cartservice-698479576d-k7d5d",
+    "uid": "5bcb1a2b-f5fe-466a-a77c-d467adebf081",
+    "restart_count": 1,
+    "last_state": {
+      "terminated": {
+        "containerID": "containerd://b1bcc4651af90385882b497af21ea0eed64774aa74dfe5c29619ba99aa8f4531",
+        "exitCode": 137,
+        "finishedAt": "2026-11-25T14:45:51Z",
+        "reason": "OOMKilled",
+        "startedAt": "2026-11-25T14:41:51Z"
+      }
+    }
+  }
+}

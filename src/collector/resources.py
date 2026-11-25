@@ -13,7 +13,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from src.collector import cpu, paths
+from src.collector import cpu, nodes, paths
 from src.collector.common import Count, Identifier, UtcTimestamp, utc_text
 from src.detection.heartbeat import TIMEOUT, expire_nodes, observe_heartbeat
 
@@ -127,7 +127,7 @@ def maintain(connect, clock):
 @asynccontextmanager
 async def resource_lifespan(connect, clock):
     with closing(connect()) as db:
-        db.executescript(SCHEMA + cpu.SCHEMA + paths.SCHEMA)
+        db.executescript(SCHEMA + cpu.SCHEMA + paths.SCHEMA + nodes.SCHEMA)
     maintain(connect, clock)
     stop = asyncio.Event()
 
@@ -174,7 +174,7 @@ def advance_node(db, message, kind, message_id, now):
     if (seq is not None and message.seq <= seq) or (previous and observed <= previous):
         return False
     if kind == "heartbeat":
-        observe_heartbeat(db, node, message, utc_text(now))
+        observe_heartbeat(db, node, message, message_id, utc_text(now))
     else:
         db.execute("UPDATE resource_nodes SET latest_snapshot=?,snap_seq=?,snap_observed=? WHERE node_id=?",
                    (message_id, message.seq, observed, message.node_id))
@@ -186,6 +186,7 @@ def advance_node(db, message, kind, message_id, now):
 def resource_router(connect, clock):
     router = APIRouter()
     router.include_router(cpu.cpu_router(connect, clock, RETENTION))
+    router.include_router(nodes.node_router(connect, clock, RETENTION))
 
     def ingest(message, kind):
         key = (message.agent_id, message.boot_id, message.seq)
@@ -218,6 +219,8 @@ def resource_router(connect, clock):
                 previous = db.execute("SELECT latest_snapshot FROM resource_nodes WHERE node_id=?",
                                       (message.node_id,)).fetchone()
             advanced = advance_node(db, message, kind, stored.lastrowid, now)
+            if kind == "heartbeat" and not advanced:
+                db.execute("INSERT INTO heartbeat_observations(message_id,accepted) VALUES (?,0)", (stored.lastrowid,))
             if kind == "snapshot" and message.container_cpu:
                 cpu.save_cpu(db, message, stored.lastrowid, previous[0] if previous else None, advanced, now)
         return {"result": "evaluated" if advanced else "stored"}

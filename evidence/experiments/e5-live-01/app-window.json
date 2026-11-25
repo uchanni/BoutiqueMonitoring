@@ -1,0 +1,673 @@
+{
+  "since": "2026-11-25T14:44:01.447044Z",
+  "exported_at": "2026-11-25T15:01:02.043851+00:00",
+  "frontend": [
+    {
+      "at": "2026-11-25T23:44:01.703867276+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "f8e1804e-d63f-42db-b27d-f37dce6dbc9c"
+    },
+    {
+      "at": "2026-11-25T23:44:01.764271652+09:00",
+      "message": "order placed",
+      "severity": "info",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "f8e1804e-d63f-42db-b27d-f37dce6dbc9c"
+    },
+    {
+      "at": "2026-11-25T23:44:01.768127065+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "f8e1804e-d63f-42db-b27d-f37dce6dbc9c",
+      "http.resp.status": 200
+    },
+    {
+      "at": "2026-11-25T23:44:53.775189709+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e30e9f5c-87b1-49e3-a782-71fcd03f9b9a"
+    },
+    {
+      "at": "2026-11-25T23:45:14.780234902+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e30e9f5c-87b1-49e3-a782-71fcd03f9b9a"
+    },
+    {
+      "at": "2026-11-25T23:45:14.783358323+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e30e9f5c-87b1-49e3-a782-71fcd03f9b9a",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:45:48.872853341+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "b4e891ca-7de7-4f39-b635-dd121da2e2b8"
+    },
+    {
+      "at": "2026-11-25T23:46:09.876802022+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "b4e891ca-7de7-4f39-b635-dd121da2e2b8"
+    },
+    {
+      "at": "2026-11-25T23:46:09.877134038+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "b4e891ca-7de7-4f39-b635-dd121da2e2b8",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:46:13.986236819+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"",
+      "http.req.path": "/",
+      "http.req.id": "26f8c362-c868-4abe-abdc-9450d6c738a0"
+    },
+    {
+      "at": "2026-11-25T23:46:20.473378035+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "3b117eac-225f-4eb8-9c2a-39428a1b7d3a"
+    },
+    {
+      "at": "2026-11-25T23:46:41.480718663+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "3b117eac-225f-4eb8-9c2a-39428a1b7d3a"
+    },
+    {
+      "at": "2026-11-25T23:46:41.480763623+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "3b117eac-225f-4eb8-9c2a-39428a1b7d3a",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:46:45.649318928+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "da3f01ba-c2b2-400b-8c84-4dfb5e9174bc"
+    },
+    {
+      "at": "2026-11-25T23:47:06.653074234+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "da3f01ba-c2b2-400b-8c84-4dfb5e9174bc"
+    },
+    {
+      "at": "2026-11-25T23:47:06.653647475+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "da3f01ba-c2b2-400b-8c84-4dfb5e9174bc",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:47:10.852463361+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "48d4a364-360f-48f5-bb5d-2af0db055b3a"
+    },
+    {
+      "at": "2026-11-25T23:47:31.856712081+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "48d4a364-360f-48f5-bb5d-2af0db055b3a"
+    },
+    {
+      "at": "2026-11-25T23:47:31.857146732+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "48d4a364-360f-48f5-bb5d-2af0db055b3a",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:47:36.054682291+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "ff912b94-230c-4f88-a993-9ce010d8879f"
+    },
+    {
+      "at": "2026-11-25T23:47:57.059454459+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "ff912b94-230c-4f88-a993-9ce010d8879f"
+    },
+    {
+      "at": "2026-11-25T23:47:57.060507315+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "ff912b94-230c-4f88-a993-9ce010d8879f",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:48:01.257024124+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "1599f825-973a-4f15-b9a1-0346c53abdca"
+    },
+    {
+      "at": "2026-11-25T23:48:22.262352338+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "1599f825-973a-4f15-b9a1-0346c53abdca"
+    },
+    {
+      "at": "2026-11-25T23:48:22.262373381+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "1599f825-973a-4f15-b9a1-0346c53abdca",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:48:26.438102263+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "d12e4b94-37fc-4231-901e-04f3afacbbb0"
+    },
+    {
+      "at": "2026-11-25T23:48:47.440917480+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "d12e4b94-37fc-4231-901e-04f3afacbbb0"
+    },
+    {
+      "at": "2026-11-25T23:48:47.441199922+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "d12e4b94-37fc-4231-901e-04f3afacbbb0",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:48:51.668998402+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "d5331fe8-8b9d-40d6-a340-66170f18c6cc"
+    },
+    {
+      "at": "2026-11-25T23:49:12.672697266+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "d5331fe8-8b9d-40d6-a340-66170f18c6cc"
+    },
+    {
+      "at": "2026-11-25T23:49:12.672717681+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "d5331fe8-8b9d-40d6-a340-66170f18c6cc",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:49:16.805312437+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"",
+      "http.req.path": "/",
+      "http.req.id": "2175ef86-f21c-41e6-a3f4-3ea0230e09fd"
+    },
+    {
+      "at": "2026-11-25T23:49:21.924176153+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"",
+      "http.req.path": "/",
+      "http.req.id": "1df1cc54-b9d6-4189-ba1f-adf12d6f5cd6"
+    },
+    {
+      "at": "2026-11-25T23:49:27.031628507+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"",
+      "http.req.path": "/",
+      "http.req.id": "ece6b0fc-7987-41f9-b154-bb5d97da5377"
+    },
+    {
+      "at": "2026-11-25T23:49:32.143117365+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"",
+      "http.req.path": "/",
+      "http.req.id": "b0158a8a-58bd-45a5-90c4-1265d2daf8c3"
+    },
+    {
+      "at": "2026-11-25T23:49:37.269484876+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"",
+      "http.req.path": "/",
+      "http.req.id": "11e1d01c-655a-4902-9262-439b99fe171a"
+    },
+    {
+      "at": "2026-11-25T23:49:59.800163466+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"",
+      "http.req.path": "/",
+      "http.req.id": "9684b54f-5e9f-4579-8e51-868cb4657e62"
+    },
+    {
+      "at": "2026-11-25T23:50:46.556804285+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "1054d2c9-dc2d-4dd0-a958-f406d73a4432"
+    },
+    {
+      "at": "2026-11-25T23:51:07.565055041+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "1054d2c9-dc2d-4dd0-a958-f406d73a4432"
+    },
+    {
+      "at": "2026-11-25T23:51:07.565104333+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "1054d2c9-dc2d-4dd0-a958-f406d73a4432",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:51:30.002836255+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "99cfde67-283b-4061-b745-ac61128b798b"
+    },
+    {
+      "at": "2026-11-25T23:51:51.007193694+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "99cfde67-283b-4061-b745-ac61128b798b"
+    },
+    {
+      "at": "2026-11-25T23:51:51.008050423+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "99cfde67-283b-4061-b745-ac61128b798b",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:52:14.928473845+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "524fc858-f487-4e92-b23d-23908bb8128a"
+    },
+    {
+      "at": "2026-11-25T23:52:35.933824855+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "524fc858-f487-4e92-b23d-23908bb8128a"
+    },
+    {
+      "at": "2026-11-25T23:52:35.933897649+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "524fc858-f487-4e92-b23d-23908bb8128a",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:52:59.981260994+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "6c8f98ab-c80a-4da5-bf51-7ebfeaf77f3f"
+    },
+    {
+      "at": "2026-11-25T23:53:20.986404475+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "6c8f98ab-c80a-4da5-bf51-7ebfeaf77f3f"
+    },
+    {
+      "at": "2026-11-25T23:53:20.986440476+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "6c8f98ab-c80a-4da5-bf51-7ebfeaf77f3f",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:53:44.961217150+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "caa67542-2b79-493d-8800-e132c01850a1"
+    },
+    {
+      "at": "2026-11-25T23:54:05.968263893+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "caa67542-2b79-493d-8800-e132c01850a1"
+    },
+    {
+      "at": "2026-11-25T23:54:05.968297644+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "caa67542-2b79-493d-8800-e132c01850a1",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:54:30.003035350+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "9168b00b-2587-4435-afa4-90d57fdf2a1f"
+    },
+    {
+      "at": "2026-11-25T23:54:51.006250058+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "9168b00b-2587-4435-afa4-90d57fdf2a1f"
+    },
+    {
+      "at": "2026-11-25T23:54:51.007514988+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "9168b00b-2587-4435-afa4-90d57fdf2a1f",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:55:14.973794091+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e913f823-5ca4-4b46-bb90-fc4b75809b7f"
+    },
+    {
+      "at": "2026-11-25T23:55:35.982889626+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e913f823-5ca4-4b46-bb90-fc4b75809b7f"
+    },
+    {
+      "at": "2026-11-25T23:55:35.982941337+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e913f823-5ca4-4b46-bb90-fc4b75809b7f",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:55:59.985041836+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "163f0677-1d5c-409a-820a-cc3563e3a6ef"
+    },
+    {
+      "at": "2026-11-25T23:56:20.991368104+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "163f0677-1d5c-409a-820a-cc3563e3a6ef"
+    },
+    {
+      "at": "2026-11-25T23:56:20.991398397+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "163f0677-1d5c-409a-820a-cc3563e3a6ef",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:56:45.076657434+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "7e3c50c4-2efd-4385-9a07-bf217ca4a618"
+    },
+    {
+      "at": "2026-11-25T23:57:06.081390977+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "7e3c50c4-2efd-4385-9a07-bf217ca4a618"
+    },
+    {
+      "at": "2026-11-25T23:57:06.081433562+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "7e3c50c4-2efd-4385-9a07-bf217ca4a618",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:57:29.880024724+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"",
+      "http.req.path": "/",
+      "http.req.id": "4d0e3224-16d4-495c-8fc7-2ddad2e1c3f4"
+    },
+    {
+      "at": "2026-11-25T23:58:16.788052173+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "69534797-8325-4fa0-bf1d-4f8aac6d729e"
+    },
+    {
+      "at": "2026-11-25T23:58:37.794091733+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "69534797-8325-4fa0-bf1d-4f8aac6d729e"
+    },
+    {
+      "at": "2026-11-25T23:58:37.795227231+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "69534797-8325-4fa0-bf1d-4f8aac6d729e",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:59:00.053566779+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "a55c9c6a-575e-4c57-ad82-b424ffd6f97c"
+    },
+    {
+      "at": "2026-11-25T23:59:21.056647964+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "a55c9c6a-575e-4c57-ad82-b424ffd6f97c"
+    },
+    {
+      "at": "2026-11-25T23:59:21.056694005+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "a55c9c6a-575e-4c57-ad82-b424ffd6f97c",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-25T23:59:45.004821352+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "aaa50f7a-41d3-4280-8133-7e9c517c3acd"
+    },
+    {
+      "at": "2026-11-26T00:00:06.008922354+09:00",
+      "message": "request error",
+      "severity": "error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "aaa50f7a-41d3-4280-8133-7e9c517c3acd"
+    },
+    {
+      "at": "2026-11-26T00:00:06.008946979+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "aaa50f7a-41d3-4280-8133-7e9c517c3acd",
+      "http.resp.status": 500
+    },
+    {
+      "at": "2026-11-26T00:00:30.007437807+09:00",
+      "message": "request started",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e3bcd6e4-ddc7-4ee1-a687-6a75d0bc1219"
+    },
+    {
+      "at": "2026-11-26T00:00:30.173556697+09:00",
+      "message": "order placed",
+      "severity": "info",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e3bcd6e4-ddc7-4ee1-a687-6a75d0bc1219"
+    },
+    {
+      "at": "2026-11-26T00:00:30.178035188+09:00",
+      "message": "request complete",
+      "severity": "debug",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e3bcd6e4-ddc7-4ee1-a687-6a75d0bc1219",
+      "http.resp.status": 200
+    }
+  ],
+  "apps": [
+    {
+      "app": "cartservice",
+      "pod": "cartservice-698479576d-k7d5d",
+      "uid": "5bcb1a2b-f5fe-466a-a77c-d467adebf081",
+      "node": "e5-server",
+      "containers": [
+        {
+          "name": "server",
+          "ready": false,
+          "restart_count": 3,
+          "last_termination": {
+            "containerID": "containerd://c5b1ce3509fcb3ce8b6807f3fa21bc806134f5063b40e977ff6b3ae3ee92f37e",
+            "exitCode": 137,
+            "finishedAt": "2026-11-25T15:00:42Z",
+            "reason": "OOMKilled",
+            "startedAt": "2026-11-25T14:57:16Z"
+          }
+        }
+      ]
+    },
+    {
+      "app": "checkoutservice",
+      "pod": "checkoutservice-79b5dc7879-5r9dd",
+      "uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "path-probe",
+          "ready": true,
+          "restart_count": 0,
+          "last_termination": null
+        },
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "app": "frontend",
+      "pod": "frontend-56cd46574b-fqhkg",
+      "uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "node": "e5-server",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "last_termination": null
+        }
+      ]
+    },
+    {
+      "app": "paymentservice",
+      "pod": "paymentservice-67587b995d-k9m94",
+      "uid": "f90dc1ef-7b5b-4704-9ff3-39624f0e2b67",
+      "node": "e5-worker-b",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 1,
+          "last_termination": {
+            "containerID": "containerd://5bf7a1e9f7febaa68f6113c2c406505e955aa3c17df83f2ac74ac71fa0e92a2f",
+            "exitCode": 255,
+            "finishedAt": "2026-11-25T14:45:26Z",
+            "reason": "Unknown",
+            "startedAt": "2026-11-25T14:41:52Z"
+          }
+        }
+      ]
+    }
+  ]
+}

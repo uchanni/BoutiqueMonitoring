@@ -1,0 +1,474 @@
+{
+  "run_id": "e5-live-01",
+  "stage": "recovered",
+  "source": "live",
+  "url": "http://127.0.0.1:13892/resources?node=e5-worker-b",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "158.0.8127.37",
+  "capture_started_at": "2026-11-25T14:45:38.094Z",
+  "captured_at": "2026-11-25T14:45:38.143Z",
+  "served_html_sha256": "2cde3cccd9968089326b4e7b11765463c5dcec013b67982ad98666e25aadcd07",
+  "sha256": "7fbc8030c8b3750950ae79a474f05e14e053f407362d98539fa5f5902a6a46f5",
+  "target": {
+    "node_id": "e5-worker-b",
+    "status": "HEALTHY",
+    "last_heartbeat_at": "2026-11-25T14:45:36.467083Z",
+    "recovery_count": 0,
+    "last_heartbeat": {
+      "sample_id": 107,
+      "agent_id": "e5-worker-b",
+      "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+      "seq": 3,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-25T14:45:36.576000Z",
+      "received_at": "2026-11-25T14:45:36.467083Z",
+      "accepted": true
+    }
+  },
+  "controls": [
+    {
+      "node_id": "e5-server",
+      "status": "HEALTHY",
+      "last_heartbeat_at": "2026-11-25T14:45:34.770654Z",
+      "recovery_count": 0,
+      "last_heartbeat": {
+        "sample_id": 105,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 77,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:34.767000Z",
+        "received_at": "2026-11-25T14:45:34.770654Z",
+        "accepted": true
+      }
+    },
+    {
+      "node_id": "e5-worker-a",
+      "status": "HEALTHY",
+      "last_heartbeat_at": "2026-11-25T14:45:36.192712Z",
+      "recovery_count": 0,
+      "last_heartbeat": {
+        "sample_id": 106,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 79,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:36.186000Z",
+        "received_at": "2026-11-25T14:45:36.192712Z",
+        "accepted": true
+      }
+    }
+  ],
+  "event": {
+    "event_id": "1d764b91-e827-4132-b8e1-4ca7783db8d6",
+    "node_id": "e5-worker-b",
+    "rule_version": "heartbeat-v1",
+    "severity": "WARNING",
+    "opened_at": "2026-11-25T14:44:51.037056Z",
+    "last_heartbeat_at": "2026-11-25T14:44:30.068002Z",
+    "recovered_at": "2026-11-25T14:45:36.467083Z",
+    "placement_known": true,
+    "placement_snapshot": {
+      "message_id": 156,
+      "node_id": "e5-worker-b",
+      "agent_id": "e5-worker-b",
+      "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+      "seq": 52,
+      "observed_at": "2026-11-25T14:44:30.070000Z",
+      "received_at": "2026-11-25T14:44:30.078006Z"
+    },
+    "placement_observed_at": "2026-11-25T14:44:30.070000Z",
+    "affected_services": [
+      {
+        "service_id": "paymentservice",
+        "pod_uid": "f90dc1ef-7b5b-4704-9ff3-39624f0e2b67",
+        "pod_name": "paymentservice-67587b995d-k9m94",
+        "namespace": "boutique"
+      }
+    ],
+    "opening_heartbeat": {
+      "sample_id": 78,
+      "agent_id": "e5-worker-b",
+      "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+      "seq": 51,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-25T14:44:30.058000Z",
+      "received_at": "2026-11-25T14:44:30.068002Z",
+      "accepted": true
+    },
+    "recovery_heartbeats": [
+      {
+        "sample_id": 104,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 1,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:45:31.572000Z",
+        "received_at": "2026-11-25T14:45:31.556457Z",
+        "accepted": true
+      },
+      {
+        "sample_id": 107,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 3,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:45:36.576000Z",
+        "received_at": "2026-11-25T14:45:36.467083Z",
+        "accepted": true
+      }
+    ],
+    "opening_sample_ids": [
+      78
+    ],
+    "recovery_sample_ids": [
+      104,
+      107
+    ],
+    "recovery_evidence_complete": true
+  },
+  "prior_ids": [
+    "1d764b91-e827-4132-b8e1-4ca7783db8d6"
+  ],
+  "node_state": {
+    "nodes": [
+      {
+        "node_id": "e5-server",
+        "status": "HEALTHY",
+        "last_heartbeat_at": "2026-11-25T14:45:34.770654Z",
+        "recovery_count": 0,
+        "last_heartbeat": {
+          "sample_id": 105,
+          "agent_id": "e5-server",
+          "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+          "seq": 77,
+          "node_id": "e5-server",
+          "observed_at": "2026-11-25T14:45:34.767000Z",
+          "received_at": "2026-11-25T14:45:34.770654Z",
+          "accepted": true
+        }
+      },
+      {
+        "node_id": "e5-worker-a",
+        "status": "HEALTHY",
+        "last_heartbeat_at": "2026-11-25T14:45:36.192712Z",
+        "recovery_count": 0,
+        "last_heartbeat": {
+          "sample_id": 106,
+          "agent_id": "e5-worker-a",
+          "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+          "seq": 79,
+          "node_id": "e5-worker-a",
+          "observed_at": "2026-11-25T14:45:36.186000Z",
+          "received_at": "2026-11-25T14:45:36.192712Z",
+          "accepted": true
+        }
+      },
+      {
+        "node_id": "e5-worker-b",
+        "status": "HEALTHY",
+        "last_heartbeat_at": "2026-11-25T14:45:36.467083Z",
+        "recovery_count": 0,
+        "last_heartbeat": {
+          "sample_id": 107,
+          "agent_id": "e5-worker-b",
+          "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+          "seq": 3,
+          "node_id": "e5-worker-b",
+          "observed_at": "2026-11-25T14:45:36.576000Z",
+          "received_at": "2026-11-25T14:45:36.467083Z",
+          "accepted": true
+        }
+      }
+    ],
+    "events": [
+      {
+        "event_id": "1d764b91-e827-4132-b8e1-4ca7783db8d6",
+        "node_id": "e5-worker-b",
+        "rule_version": "heartbeat-v1",
+        "severity": "WARNING",
+        "opened_at": "2026-11-25T14:44:51.037056Z",
+        "last_heartbeat_at": "2026-11-25T14:44:30.068002Z",
+        "recovered_at": "2026-11-25T14:45:36.467083Z",
+        "placement_known": true,
+        "placement_snapshot": {
+          "message_id": 156,
+          "node_id": "e5-worker-b",
+          "agent_id": "e5-worker-b",
+          "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+          "seq": 52,
+          "observed_at": "2026-11-25T14:44:30.070000Z",
+          "received_at": "2026-11-25T14:44:30.078006Z"
+        },
+        "placement_observed_at": "2026-11-25T14:44:30.070000Z",
+        "affected_services": [
+          {
+            "service_id": "paymentservice",
+            "pod_uid": "f90dc1ef-7b5b-4704-9ff3-39624f0e2b67",
+            "pod_name": "paymentservice-67587b995d-k9m94",
+            "namespace": "boutique"
+          }
+        ],
+        "opening_heartbeat": {
+          "sample_id": 78,
+          "agent_id": "e5-worker-b",
+          "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+          "seq": 51,
+          "node_id": "e5-worker-b",
+          "observed_at": "2026-11-25T14:44:30.058000Z",
+          "received_at": "2026-11-25T14:44:30.068002Z",
+          "accepted": true
+        },
+        "recovery_heartbeats": [
+          {
+            "sample_id": 104,
+            "agent_id": "e5-worker-b",
+            "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+            "seq": 1,
+            "node_id": "e5-worker-b",
+            "observed_at": "2026-11-25T14:45:31.572000Z",
+            "received_at": "2026-11-25T14:45:31.556457Z",
+            "accepted": true
+          },
+          {
+            "sample_id": 107,
+            "agent_id": "e5-worker-b",
+            "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+            "seq": 3,
+            "node_id": "e5-worker-b",
+            "observed_at": "2026-11-25T14:45:36.576000Z",
+            "received_at": "2026-11-25T14:45:36.467083Z",
+            "accepted": true
+          }
+        ],
+        "opening_sample_ids": [
+          78
+        ],
+        "recovery_sample_ids": [
+          104,
+          107
+        ],
+        "recovery_evidence_complete": true
+      }
+    ]
+  },
+  "resources_latest": {
+    "nodes": [
+      {
+        "node_id": "e5-server",
+        "last_heartbeat_at": "2026-11-25T14:45:34.770654Z",
+        "status": "HEALTHY"
+      },
+      {
+        "node_id": "e5-worker-a",
+        "last_heartbeat_at": "2026-11-25T14:45:36.192712Z",
+        "status": "HEALTHY"
+      },
+      {
+        "node_id": "e5-worker-b",
+        "last_heartbeat_at": "2026-11-25T14:45:36.467083Z",
+        "status": "HEALTHY"
+      }
+    ],
+    "resources": [
+      {
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:34.867000Z",
+        "scope": "node",
+        "namespace": null,
+        "service_id": null,
+        "pod_uid": null,
+        "pod_name": null,
+        "cpu_cores": 0.169926345,
+        "memory_bytes": 1479168000,
+        "rx_bytes": 52171,
+        "tx_bytes": 81871,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:34.867000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "shippingservice",
+        "pod_uid": "10ec7b1e-8bb9-4a86-b2fb-6eb1a256f409",
+        "pod_name": "shippingservice-78df7c94c-qrljf",
+        "cpu_cores": 0.000429208,
+        "memory_bytes": 47251456,
+        "rx_bytes": 74840,
+        "tx_bytes": 50009,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:34.867000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "cartservice",
+        "pod_uid": "5bcb1a2b-f5fe-466a-a77c-d467adebf081",
+        "pod_name": "cartservice-698479576d-k7d5d",
+        "cpu_cores": 0.005236624,
+        "memory_bytes": 133533696,
+        "rx_bytes": 58615,
+        "tx_bytes": 41049,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:34.867000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "productcatalogservice",
+        "pod_uid": "abfb72b1-aa6c-4fd2-9f43-b4dd6de06838",
+        "pod_name": "productcatalogservice-6bdf7cd67-bkpvw",
+        "cpu_cores": 0.000180583,
+        "memory_bytes": 64618496,
+        "rx_bytes": 73094,
+        "tx_bytes": 73456,
+        "rx_bytes_per_second": 265.125,
+        "tx_bytes_per_second": 193.4375
+      },
+      {
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T14:45:34.867000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "frontend",
+        "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+        "pod_name": "frontend-56cd46574b-fqhkg",
+        "cpu_cores": 0.00036118,
+        "memory_bytes": 68247552,
+        "rx_bytes": 96126,
+        "tx_bytes": 76281,
+        "rx_bytes_per_second": 144.33333333333334,
+        "tx_bytes_per_second": 159.91666666666666
+      },
+      {
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:36.277000Z",
+        "scope": "node",
+        "namespace": null,
+        "service_id": null,
+        "pod_uid": null,
+        "pod_name": null,
+        "cpu_cores": 0.040347069,
+        "memory_bytes": 1158078464,
+        "rx_bytes": 47215,
+        "tx_bytes": 62913,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:36.277000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "currencyservice",
+        "pod_uid": "1ce9e0cb-ba01-49ad-a910-bc403a764ecb",
+        "pod_name": "currencyservice-5d9895f889-hr7tg",
+        "cpu_cores": 0.004622941,
+        "memory_bytes": 101187584,
+        "rx_bytes": 65952,
+        "tx_bytes": 49726,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:36.277000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "adservice",
+        "pod_uid": "594fec04-cd68-410e-a8c1-fbf93189dca2",
+        "pod_name": "adservice-7547b47487-h2xjh",
+        "cpu_cores": 0.004793643,
+        "memory_bytes": 170102784,
+        "rx_bytes": 39308,
+        "tx_bytes": 23203,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:36.277000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "emailservice",
+        "pod_uid": "60a3148c-29b7-4f3a-9a80-1ffcd1a1ac7e",
+        "pod_name": "emailservice-9ccd97667-dttms",
+        "cpu_cores": 0.00166822,
+        "memory_bytes": 60882944,
+        "rx_bytes": 90819,
+        "tx_bytes": 64572,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:36.277000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "checkoutservice",
+        "pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+        "pod_name": "checkoutservice-79b5dc7879-5r9dd",
+        "cpu_cores": 0.000485591,
+        "memory_bytes": 73777152,
+        "rx_bytes": 190421,
+        "tx_bytes": 151069,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T14:45:36.277000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "recommendationservice",
+        "pod_uid": "d2f9691d-c63d-415e-877d-51803bb7c33c",
+        "pod_name": "recommendationservice-57d7654c9-dbb7m",
+        "cpu_cores": 0.002374564,
+        "memory_bytes": 57704448,
+        "rx_bytes": 112093,
+        "tx_bytes": 77206,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:45:36.672000Z",
+        "scope": "node",
+        "namespace": null,
+        "service_id": null,
+        "pod_uid": null,
+        "pod_name": null,
+        "cpu_cores": 1.118584537,
+        "memory_bytes": 266989568,
+        "rx_bytes": 684,
+        "tx_bytes": 2010,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:45:36.672000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "paymentservice",
+        "pod_uid": "f90dc1ef-7b5b-4704-9ff3-39624f0e2b67",
+        "pod_name": "paymentservice-67587b995d-k9m94",
+        "cpu_cores": 0,
+        "memory_bytes": 0,
+        "rx_bytes": 442,
+        "tx_bytes": 292,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      }
+    ]
+  }
+}

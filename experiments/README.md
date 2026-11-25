@@ -47,3 +47,24 @@ python3 -B experiments/verify_e4.py evidence/experiments/e4-live-02
 준비 주문과 두 probe의 정상 상태를 먼저 확인한다. 실행기는 checkout Pod의 결제 Service TCP 50051 출력 큐에만 유한한 패킷 손실을 한 번 적용한다. 노드 타이머 상한은 110초이며 실행기 입력이 닫히면 해당 큐를 해제한다. `queue-restored.json`에서 기본 qdisc와 빈 필터를 확인한다. 결과는 `evidence/experiments/<실행 ID>/`, 세 화면은 `evidence/dashboard/<실행 ID>/`에 저장한다. 타임라인이 생긴 실행 ID는 재사용할 수 없다.
 
 `failure-order.json`은 HTTP 오류에 상태 코드를 기록한다. 클라이언트가 응답 마감시간을 넘기면 `client_timeout`과 해당 요청 경로를 기록한다. 서버가 이후 기록한 응답은 frontend 주문 로그의 요청 ID로 별도 확인한다. 팀의 실측 기준과 이번 실행의 준비 주문 실패는 [E4 결과](../reports/experiments.md#e4--체크아웃에서-결제로-가는-tcp-연결-실패)에 있다.
+
+## E5 · 다중 VM 워커의 관측 단절
+
+서버 1대와 워커 2대를 새 전용 Lima 홈에 구성하고 쇼핑몰·Collector·노드 Agent를 배포한다. `e5-worker-b`에 결제 Pod가 있고 Collector와 DB 볼륨은 다른 노드에서 동작해야 한다. 실험기는 각 게스트의 machine-id와 Kubernetes Node의 machineID를 대조한다. [배포 환경](../deploy/e5/README.md) · [판정 기준](../evidence/experiments/e5-live-01/criteria.md)
+
+```sh
+python3 experiments/run_e5.py e5-live-02 --state "$E5_STATE" --context "$E5_CONTEXT" --kubeconfig "$KUBECONFIG" --check-only
+python3 experiments/run_e5.py e5-live-02 --state "$E5_STATE" --context "$E5_CONTEXT" --kubeconfig "$KUBECONFIG"
+python3 experiments/verify_e5.py evidence/experiments/e5-live-02
+```
+
+`--check-only`는 세 VM과 노드의 식별자를 읽는다. 다음 명령은 정상 주문·30초 대조와 정상 화면을 확보한 뒤 지정 워커를 중지하고 복귀시킨다. 모든 VM은 실험 종료 후 기동 상태로 남는다. 기본 로컬 포트는 frontend 13891과 Collector 13892이며 CLI 옵션으로 바꿀 수 있다. 실측 자료에는 세 단계의 Pod UID·노드·EndpointSlice·결제 상태, Heartbeat 수신 이력, 하이퍼바이저 전원 상태, 주문 시도별 HTTP 결과, 화면과 원시 응답이 있다. 원자료는 실행 ID가 붙은 실험 디렉터리와 대시보드 디렉터리로 모인다.
+
+임시 DB의 규칙 검증은 Collector 테스트 의존성을 설치한 환경에서 `python3 -m unittest experiments.test_e5_contract`로 실행한다. 이 테스트는 20초 만료, 서로 다른 두 유효 Heartbeat의 복구, 중복·이전 기동 표본 배제, 장애 당시 Pod UID 보존을 확인한다.
+
+첫 주문 관측 창에서 성공을 확인하지 못하면 해당 창의 원자료를 보존한다. 같은 실행을 연장할 때 아래 명령은 워커 복귀 후 20분까지 검증 주문과 상태 조회만 수행한다. 대조 시 `recovered-order.json`은 첫 창의 결과, `extended-order.json`은 연장 창의 결과다. 두 창의 시작·종료 및 조회 간격은 타임라인과 각각의 observations 파일에 있다.
+
+```sh
+python3 experiments/extend_e5.py e5-live-02 --state "$E5_STATE" --context "$E5_CONTEXT" --kubeconfig "$KUBECONFIG"
+python3 experiments/verify_e5.py evidence/experiments/e5-live-02
+```
