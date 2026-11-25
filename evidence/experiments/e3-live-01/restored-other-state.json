@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-25T05:06:05.081982Z",
+  "payment": {
+    "service_id": "paymentservice",
+    "status": "UP",
+    "last_observed_at": "2026-11-25T05:06:05.002000Z",
+    "events": [
+      {
+        "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+        "severity": "CRITICAL",
+        "opened_at": "2026-11-24T13:56:50.026349Z",
+        "recovered_at": "2026-11-24T13:57:15.021117Z",
+        "reason": "payment-probe에서 5초 주기 3회 연속 Ready 0개 및 TCP 점검 실패"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "boutique-e2-rdvsny-control-plane",
+      "last_heartbeat_at": "2026-11-25T05:06:02.860363Z",
+      "status": "HEALTHY"
+    }
+  ],
+  "cpu_events": [
+    {
+      "event_id": "3d876315-5183-4ba0-b1e9-63fcc9bd3a93",
+      "node_id": "boutique-e2-rdvsny-control-plane",
+      "namespace": "boutique",
+      "pod_uid": "2f813e5d-5f2c-4b4d-a0a1-be935913ee56",
+      "container_name": "server",
+      "container_started_at": "2026-11-24T13:43:52.000000Z",
+      "service_id": "frontend",
+      "opened_at": "2026-11-24T17:51:43.839271Z",
+      "last_observed_at": "2026-11-24T17:52:18.000000Z",
+      "recovered_at": "2026-11-24T17:52:18.833851Z",
+      "severity": "WARNING",
+      "rule_version": "cpu-overload-v1",
+      "opening_sample_ids": [
+        286,
+        316,
+        346
+      ],
+      "recovery_sample_ids": [
+        386,
+        416
+      ],
+      "last_sample_id": 416,
+      "open_threshold_pct": 80,
+      "open_required": 3,
+      "recovery_threshold_pct": 70,
+      "recovery_required": 2
+    }
+  ]
+}

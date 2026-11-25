@@ -1,0 +1,155 @@
+{
+  "run_id": "e3-live-01",
+  "stage": "recovered",
+  "source": "live",
+  "url": "http://127.0.0.1:12892/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "158.0.8127.37",
+  "capture_started_at": "2026-11-25T05:06:03.186Z",
+  "captured_at": "2026-11-25T05:06:03.215Z",
+  "served_html_sha256": "e12138fa42f6e91f1ce34896aa0942bf943361fd0e8eb94e6392f183905aed42",
+  "sha256": "9c577b89cfe45dcccd90cdb923737d88338ebe016514dc83552fdee539980314",
+  "target": {
+    "source_id": "checkoutservice",
+    "destination_id": "paymentservice",
+    "port": 50051,
+    "method": "tcp_connect",
+    "status": "NORMAL",
+    "last_observed_at": "2026-11-25T05:06:00.005000Z",
+    "result": "success",
+    "latency_ms": 0.27162499998212297,
+    "source_pod_uid": "7f4649a5-f296-4854-bee1-c787eed4811e",
+    "p95_ms": 351.0957919999669,
+    "attempt_count": 37,
+    "success_count": 37,
+    "error_count": 0,
+    "timeout_count": 0,
+    "error_rate": 0
+  },
+  "control": {
+    "source_id": "payment-probe",
+    "destination_id": "paymentservice",
+    "port": 50051,
+    "method": "tcp_connect",
+    "status": "NORMAL",
+    "last_observed_at": "2026-11-25T05:06:00.005000Z",
+    "result": "success",
+    "latency_ms": 0.33583299995143534,
+    "source_pod_uid": "6579424f-b1a2-45ab-a2c3-17598c4b462f",
+    "p95_ms": 0.5045839999979762,
+    "attempt_count": 31,
+    "success_count": 31,
+    "error_count": 0,
+    "timeout_count": 0,
+    "error_rate": 0
+  },
+  "event": {
+    "event_id": "75212eef-2e5f-4a8b-9cdc-ef7faa6637e8",
+    "opened_at": "2026-11-25T05:05:50.360508Z",
+    "last_observed_at": "2026-11-25T05:06:00.005000Z",
+    "recovered_at": "2026-11-25T05:06:00.031058Z",
+    "last_sample_id": 68,
+    "severity": "WARNING",
+    "rule_version": "path-latency-v1",
+    "threshold_ms": 250,
+    "opening_sample_ids": [
+      60,
+      62,
+      64
+    ],
+    "recovery_sample_ids": [
+      66,
+      68
+    ],
+    "source_id": "checkoutservice",
+    "destination_id": "paymentservice",
+    "port": 50051,
+    "method": "tcp_connect"
+  },
+  "prior_ids": [
+    "75212eef-2e5f-4a8b-9cdc-ef7faa6637e8"
+  ],
+  "path_state": {
+    "paths": [
+      {
+        "source_id": "checkoutservice",
+        "destination_id": "paymentservice",
+        "port": 50051,
+        "method": "tcp_connect",
+        "status": "NORMAL",
+        "last_observed_at": "2026-11-25T05:06:00.005000Z",
+        "result": "success",
+        "latency_ms": 0.27162499998212297,
+        "source_pod_uid": "7f4649a5-f296-4854-bee1-c787eed4811e",
+        "p95_ms": 351.0957919999669,
+        "attempt_count": 37,
+        "success_count": 37,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate": 0
+      },
+      {
+        "source_id": "payment-probe",
+        "destination_id": "paymentservice",
+        "port": 50051,
+        "method": "tcp_connect",
+        "status": "NORMAL",
+        "last_observed_at": "2026-11-25T05:06:00.005000Z",
+        "result": "success",
+        "latency_ms": 0.33583299995143534,
+        "source_pod_uid": "6579424f-b1a2-45ab-a2c3-17598c4b462f",
+        "p95_ms": 0.5045839999979762,
+        "attempt_count": 31,
+        "success_count": 31,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate": 0
+      }
+    ],
+    "events": [
+      {
+        "event_id": "75212eef-2e5f-4a8b-9cdc-ef7faa6637e8",
+        "opened_at": "2026-11-25T05:05:50.360508Z",
+        "last_observed_at": "2026-11-25T05:06:00.005000Z",
+        "recovered_at": "2026-11-25T05:06:00.031058Z",
+        "last_sample_id": 68,
+        "severity": "WARNING",
+        "rule_version": "path-latency-v1",
+        "threshold_ms": 250,
+        "opening_sample_ids": [
+          60,
+          62,
+          64
+        ],
+        "recovery_sample_ids": [
+          66,
+          68
+        ],
+        "source_id": "checkoutservice",
+        "destination_id": "paymentservice",
+        "port": 50051,
+        "method": "tcp_connect"
+      }
+    ],
+    "window_start": "2026-11-25T04:51:02.964604Z",
+    "window_end": "2026-11-25T05:06:02.964604Z"
+  },
+  "payment_state": {
+    "service_id": "paymentservice",
+    "status": "UP",
+    "last_observed_at": "2026-11-25T05:06:00.004000Z",
+    "events": [
+      {
+        "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+        "severity": "CRITICAL",
+        "opened_at": "2026-11-24T13:56:50.026349Z",
+        "recovered_at": "2026-11-24T13:57:15.021117Z",
+        "reason": "payment-probe에서 5초 주기 3회 연속 Ready 0개 및 TCP 점검 실패"
+      }
+    ]
+  },
+  "payment_view": "UP · 정상"
+}

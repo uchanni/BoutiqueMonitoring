@@ -13,7 +13,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from src.collector import cpu
+from src.collector import cpu, paths
 from src.collector.common import Count, Identifier, UtcTimestamp, utc_text
 from src.detection.heartbeat import TIMEOUT, expire_nodes, observe_heartbeat
 
@@ -117,6 +117,7 @@ def maintain(connect, clock):
         now = clock()
         expire_nodes(db, now)
         cutoff = utc_text(now - RETENTION)
+        paths.prune(db, cutoff)
         db.execute("DELETE FROM resource_messages WHERE observed_at < ?", (cutoff,))
         db.execute("DELETE FROM cpu_events WHERE recovered_at < ?", (cutoff,))
         db.execute("DELETE FROM cpu_tracks WHERE poll_at < ?", (cutoff,))
@@ -126,7 +127,7 @@ def maintain(connect, clock):
 @asynccontextmanager
 async def resource_lifespan(connect, clock):
     with closing(connect()) as db:
-        db.executescript(SCHEMA + cpu.SCHEMA)
+        db.executescript(SCHEMA + cpu.SCHEMA + paths.SCHEMA)
     maintain(connect, clock)
     stop = asyncio.Event()
 

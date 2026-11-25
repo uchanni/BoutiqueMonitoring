@@ -142,3 +142,27 @@ Agent 표본 20건(seq 119–138)의 원문과 DB 행을 대조했다. 주입과
 [b-ck1]: ../evidence/experiments/e2-payment-live-02/normal-checkout-control.json
 [b-ck2]: ../evidence/experiments/e2-payment-live-02/down-checkout-control.json
 [b-ck3]: ../evidence/experiments/e2-payment-live-02/recovered-checkout-control.json
+
+## E3 · 체크아웃에서 결제로 가는 TCP 연결 지연
+
+**e3-live-01 합격.** 2026-11-25 14:05 KST, 전용 단일 노드 kind에서 checkout Pod의 결제 방향에 350ms 지연을 적용했다. 지연 중 새 TCP 연결 3회는 **350.535~351.124ms**, 별도 Pod에서 같은 결제 포트로 연결한 대조 3회는 **0.262~0.344ms**였다. 결제 서비스는 세 단계에서 UP이었고, 체크아웃 경로의 경고 한 건이 같은 ID로 복구됐다. 아래 시각은 모두 당일 UTC다. [사전 판정 기준](../evidence/experiments/e3-live-01/criteria.md) · [이미지·Pod UID](../evidence/experiments/e3-live-01/deployment.json) · [독립 검산](../evidence/experiments/e3-live-01/independent-check.json)
+
+| 사건 ID | T1 지연 적용 확인 | T2 WARNING 개방 | T3 원복 확인 | T4 같은 사건 복구 | 탐지 / 복구 지연 |
+|---|---|---|---|---|---|
+| `75212eef-2e5f-4a8b-9cdc-ef7faa6637e8` | 05:05:38.941292 | 05:05:50.360508 | 05:05:54.462885 | 05:06:00.031058 | 11.419216초 / 5.568173초 |
+
+T1·T3은 실험 호스트에서 적용·원복을 확인한 시각이고 T2·T4는 Collector 시각이다. 5초 주기의 성공 표본 **60, 62, 64**가 각각 350.535, 351.124, 351.096ms여서 `path-latency-v1`이 경고를 열었다. 원복 후 표본 **66, 68**은 0.256, 0.272ms로 복구 기준인 250ms 이하를 연속 충족했다. 각 표본의 출발지 Pod UID, Agent 기동 ID, 순번, 관측 시각과 지연값을 두 probe 로그와 대조했다. [시간 기록](../evidence/experiments/e3-live-01/timeline.jsonl) · [표본과 수신 시각](../evidence/experiments/e3-live-01/history.json) · [checkout 로그](../evidence/experiments/e3-live-01/checkoutservice-agent.jsonl) · [대조 로그](../evidence/experiments/e3-live-01/payment-probe-agent.jsonl)
+
+| TCP 관측 창 | checkout 성공/시도 · 구간 p95 | payment-probe 성공/시도 · 구간 p95 | 주문 POST /cart/checkout |
+|---|---:|---:|---|
+| 정상 05:05:07.084694 ~ T1 | 6/6 · 0.296ms | 6/6 · 0.388ms | [정상 주문](../evidence/experiments/e3-live-01/normal-order.json) 05:05:06.162167~07.069695 · 200 · 907.528ms |
+| 지연 T1 ~ T3 | 3/3 · 351.124ms | 3/3 · 0.344ms | [지연 중 주문](../evidence/experiments/e3-live-01/delay-order.json) 05:05:41.329797~41.723735 · 200 · 393.938ms |
+| 원복 T3 ~ 05:06:05.194141 | 3/3 · 0.272ms | 3/3 · 0.336ms | [복구 후 주문](../evidence/experiments/e3-live-01/restored-order.json) 05:06:05.056538~05.073978 · 200 · 17.440ms |
+
+구간별 p95는 성공 연결의 최근접 순위로 계산했다. 24개 표본 모두 성공했고 timeout·error·unknown은 각각 0건이다. 세 주문의 확인번호가 모두 달랐다. 정상 주문 완료 직후 TCP 기준 창을 시작했다. 그 전 준비 시도 2회는 장바구니 조회에서 HTTP 500으로 끝났다. 첫 시도는 EOF, 다음 시도는 cartservice:7070 연결 거절이었다. 주문 1건씩의 HTTP 경과에는 앱 처리와 다른 서비스 호출도 포함돼 지연 주입에 따른 주문 성능 차이를 추정하기 어렵다. [준비 구간 frontend 로그](../evidence/experiments/e3-live-01/preflight-frontend.json)
+
+**주입 범위와 원복.** checkout Pod UID와 CRI sandbox의 netns inode `4026536677`을 교차 확인했다. 해당 netns의 eth0에서 결제 ClusterIP `10.96.98.113:50051/TCP`로 향하는 IPv4 패킷에만 지연 큐를 연결했다. SYN용 큐의 전송 카운터는 **0→3**, 나머지 일치 패킷 큐는 **0→19**였다. 적용 시간은 15.522초였고 원복 직후 eth0는 처음과 같은 `noqueue`였다. 이번 실행의 활성 필터 조회는 root에서 수행해 세부 출력이 비었다. SYN 매칭의 실측 근거는 분리한 큐의 카운터와 실제 세 연결이다. 재현 CLI는 활성 qdisc의 parent에서 필터도 읽는다. [사전 환경](../evidence/experiments/e3-live-01/preflight.json) · [규칙](../experiments/e3_queue.sh) · [적용 직후](../evidence/experiments/e3-live-01/queue-active.json) · [해제 직전](../evidence/experiments/e3-live-01/queue-before-release.json) · [원복 전 기준](../evidence/experiments/e3-live-01/queue-before.json) · [원복 결과](../evidence/experiments/e3-live-01/queue-restored.json)
+
+**화면과 오탐·미탐.** 정상 대조 31.857초 동안 두 경로의 신규 오탐 0건, 유효 주입 1회에서 미탐 0/1, 중복 0건이었다. 전체 관측 58.109초 동안 결제·CPU·Heartbeat 신규 사건은 각각 0건이었다. 세 단계 모두 노드 Heartbeat는 HEALTHY였고, 이전 E1·E2의 사건 및 복구 기록도 남아 있었다. 15분 창을 화면의 조회 시각별로 다시 계산하면 checkout p95는 정상 0.377ms(26회), 경고 351.096ms(35회), 복구 351.096ms(37회)다. 복구 화면의 최신 연결은 0.272ms이고 15분 창에는 지연 표본이 아직 들어 있다. 세 화면 모두 대조 경로는 NORMAL이었다. 단일 노드·한 번의 주입으로 장기 오탐률이나 다중 노드에서의 결과를 추정할 수 없다. [DB 사건 범위 조회](../evidence/experiments/e3-live-01/events-in-window.json) · [기존 사건과 복구 후 상태](../evidence/experiments/e3-live-01/restored-other-state.json) · [15분 창 원자료](../evidence/experiments/e3-live-01/ui-window-history.json) · [정상 화면](../evidence/dashboard/e3-live-01/normal.png) · [경고 화면](../evidence/dashboard/e3-live-01/warn.png) · [복구 화면](../evidence/dashboard/e3-live-01/recovered.png)
+
+클러스터 없이 저장된 증거를 검산할 수 있다. 실제 재현에는 기존 자료를 보존하도록 새 실행 ID를 사용한다. [재현 명령과 환경](../experiments/README.md)

@@ -1,0 +1,15 @@
+{
+  "start": "2026-11-25T05:05:07.084694Z",
+  "end": "2026-11-25T05:06:05.194141Z",
+  "events": [],
+  "heartbeat_events": [],
+  "cpu_events": [],
+  "path_events": [
+    {
+      "event_id": "75212eef-2e5f-4a8b-9cdc-ef7faa6637e8",
+      "rule_version": "path-latency-v1",
+      "opened_at": "2026-11-25T05:05:50.360508Z",
+      "recovered_at": "2026-11-25T05:06:00.031058Z"
+    }
+  ]
+}

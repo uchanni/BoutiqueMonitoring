@@ -1,0 +1,44 @@
+spec:
+  template:
+    spec:
+      # Keep the original default container first for kubectl logs/exec on either Deployment.
+      $setElementOrder/containers:
+        - name: server
+        - name: agent
+        - name: path-probe
+      containers:
+        - name: path-probe
+          image: boutique-path-agent:e3-v1
+          imagePullPolicy: Never
+          env:
+            - name: SOURCE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['app']
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 5m
+              memory: 24Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - name: path-probe-no-token
+              mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              readOnly: true
+      volumes:
+        - name: path-probe-no-token
+          emptyDir:
+            medium: Memory

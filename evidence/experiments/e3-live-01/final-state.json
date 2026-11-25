@@ -1,0 +1,65 @@
+{
+  "paths": [
+    {
+      "source_id": "checkoutservice",
+      "destination_id": "paymentservice",
+      "port": 50051,
+      "method": "tcp_connect",
+      "status": "NORMAL",
+      "last_observed_at": "2026-11-25T05:06:05.002000Z",
+      "result": "success",
+      "latency_ms": 0.08620800002745455,
+      "source_pod_uid": "7f4649a5-f296-4854-bee1-c787eed4811e",
+      "p95_ms": 351.0957919999669,
+      "attempt_count": 38,
+      "success_count": 38,
+      "error_count": 0,
+      "timeout_count": 0,
+      "error_rate": 0.0
+    },
+    {
+      "source_id": "payment-probe",
+      "destination_id": "paymentservice",
+      "port": 50051,
+      "method": "tcp_connect",
+      "status": "NORMAL",
+      "last_observed_at": "2026-11-25T05:06:05.002000Z",
+      "result": "success",
+      "latency_ms": 0.11670899999671747,
+      "source_pod_uid": "6579424f-b1a2-45ab-a2c3-17598c4b462f",
+      "p95_ms": 0.5045839999979762,
+      "attempt_count": 32,
+      "success_count": 32,
+      "error_count": 0,
+      "timeout_count": 0,
+      "error_rate": 0.0
+    }
+  ],
+  "events": [
+    {
+      "event_id": "75212eef-2e5f-4a8b-9cdc-ef7faa6637e8",
+      "opened_at": "2026-11-25T05:05:50.360508Z",
+      "last_observed_at": "2026-11-25T05:06:00.005000Z",
+      "recovered_at": "2026-11-25T05:06:00.031058Z",
+      "last_sample_id": 68,
+      "severity": "WARNING",
+      "rule_version": "path-latency-v1",
+      "threshold_ms": 250.0,
+      "opening_sample_ids": [
+        60,
+        62,
+        64
+      ],
+      "recovery_sample_ids": [
+        66,
+        68
+      ],
+      "source_id": "checkoutservice",
+      "destination_id": "paymentservice",
+      "port": 50051,
+      "method": "tcp_connect"
+    }
+  ],
+  "window_start": "2026-11-25T04:51:05.173408Z",
+  "window_end": "2026-11-25T05:06:05.173408Z"
+}

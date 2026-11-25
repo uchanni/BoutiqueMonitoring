@@ -38,6 +38,22 @@
   td:last-child { min-width: 16ch; }
   tr:last-child td { border-bottom: 0; }
   #empty { padding: 22px; text-align: center; }
+  .path-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 18px 0 8px; }
+  .path-heading h2 { margin: 0; }
+  .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .path-card { padding: 12px 16px; min-width: 0; }
+  .path-card h3 { margin: 0 0 3px; font-size: 16px; }
+  .path-card .status { margin-right: 6px; }
+  .path-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 8px 0; }
+  .path-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .path-meta { color: #50666a; font-size: 13px; }
+  [data-status="NORMAL"] { background: #dbf2e6; color: #11633d; }
+  #path-events { padding: 8px 16px; max-height: 125px; overflow: auto; margin-top: 8px; }
+  #path-events article { padding: 3px 0; font-size: 14px; overflow-wrap: anywhere; }
+  #path-events article + article { border-top: 1px solid #d1dddd; }
+  #path-error { color: #923513; font-size: 14px; }
+  @media (min-width: 721px) { main { padding-top: 18px; } .intro { margin-bottom: 10px; } dl.panel { padding: 12px 18px; } h2 { margin-top: 17px; } }
+  @media (max-width: 720px) { .path-grid { grid-template-columns: 1fr; } }
   @media (max-width: 720px) { dl { grid-template-columns: 1fr; } main { padding-top: 22px; } }
 </style>
 <header><div>Online Boutique <span>서비스 모니터링</span> <a href="/resources">리소스 관측</a></div></header>
@@ -49,8 +65,14 @@
     <div><dt>최종 관측 시각</dt><dd class="mono" id="observed">—</dd></div>
   </dl>
   <p id="notice" role="status"></p>
+  <section id="paths" aria-labelledby="path-title">
+    <div class="path-heading"><h2 id="path-title">결제 TCP 연결</h2><p class="muted">지연 경고 &gt; 250 ms 3회 연속 성공 · 복구 ≤ 250 ms 2회 연속 성공</p></div>
+    <p id="path-error" role="status"></p>
+    <div class="path-grid" id="path-cards"></div>
+    <div class="panel" id="path-events" role="region" aria-label="경로 지연 사건"></div>
+  </section>
   <section>
-    <h2>장애 사건</h2>
+    <h2>결제 서비스 장애 사건</h2>
     <div class="panel scroll">
       <table id="events" hidden>
         <caption>결제 서비스 장애 사건 · 최신순</caption>
@@ -118,7 +140,87 @@
       pending = false;
     }
   }
-  refresh();
-  setInterval(refresh, interval);
+  const sources = ['checkoutservice', 'payment-probe'];
+  const destination = 'paymentservice';
+  const endpointPort = 50051;
+  const method = 'tcp_connect';
+  const numberFormat = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:3});
+  const show = value => Number.isFinite(value) ? numberFormat.format(value) : '—';
+  const observedTime = value => value ? utc(value) : '—';
+  function item(tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function pathCard(source, row) {
+    const card = item('article','','panel path-card');
+    card.dataset.source = source;
+    if (row) Object.assign(card.dataset,{status:row.status, observed:row.last_observed_at, result:row.result,
+      latency:row.latency_ms, p95:row.p95_ms, timeouts:row.timeout_count});
+    card.append(item('h3',source+' → '+destination));
+    const resultNames = {success:'성공',timeout:'시간 초과',error:'연결 오류',unknown:'관측 불가'};
+    const status = item('b',row?.status ?? '미관측','status');
+    status.dataset.status = row?.status ?? 'UNKNOWN';
+    const metadata = item('p','','path-meta');
+    metadata.append(status,document.createTextNode((source === 'payment-probe' ? '독립 대조' : '체크아웃 Pod')+
+      ' · TCP connect · 포트 '+endpointPort+' · 최근 결과 '+(resultNames[row?.result] ?? '—')));
+    const stats = item('dl','','path-stats');
+    for (const [label, value] of [['최근 연결 (ms)',row?.latency_ms],['15분 성공 p95 (ms)',row?.p95_ms],
+      ['15분 시도 (건)',row?.attempt_count],['15분 Timeout (건)',row?.timeout_count]]) {
+      const pair = item('div','');
+      pair.append(item('dt',label),item('dd',show(value))); stats.append(pair);
+    }
+    const rate = Number.isFinite(row?.error_rate) ? show(row.error_rate*100)+'%' : '—';
+    card.append(metadata,stats,item('p','15분 성공 '+show(row?.success_count)+'건 · 연결 오류 '+show(row?.error_count)+
+      '건 · Timeout 포함 오류율 '+rate,'path-meta'),item('p','최종 관측 '+observedTime(row?.last_observed_at),'path-meta'));
+    return card;
+  }
+
+  function pathEvent(event) {
+    const article = item('article','');
+    Object.assign(article.dataset,{eventId:event.event_id,recovered:Boolean(event.recovered_at)});
+    article.append(item('strong',(event.recovered_at ? '복구' : '열림')+' · '+event.severity),
+      document.createTextNode('　'+event.source_id+' → '+event.destination_id+'　'),
+      item('span',event.event_id,'mono'));
+    const times = '발생 '+observedTime(event.opened_at)+(event.recovered_at ? ' · 복구 '+observedTime(event.recovered_at) : '');
+    const samples = ids => Array.isArray(ids) && ids.length ? ids.join(', ') : '—';
+    article.append(item('p',times+' · 발생 표본 '+samples(event.opening_sample_ids)+
+      (event.recovered_at ? ' · 복구 표본 '+samples(event.recovery_sample_ids) : ''),'path-meta'));
+    return article;
+  }
+
+  let lastPaths = null;
+  function renderPaths(state) {
+    get('path-cards').replaceChildren(...sources.map(source=>pathCard(source,state?.paths.find(row=>
+      row.source_id===source && row.destination_id===destination && row.port===endpointPort && row.method===method))));
+    const events = (state?.events ?? []).filter(e=>sources.includes(e.source_id) && e.destination_id===destination &&
+      (e.port===undefined || e.port===endpointPort) && (e.method===undefined || e.method===method));
+    events.sort((a,b)=>Number(Boolean(a.recovered_at))-Number(Boolean(b.recovered_at)) || Date.parse(b.opened_at)-Date.parse(a.opened_at));
+    get('path-events').replaceChildren(...events.map(pathEvent));
+    if (!events.length) get('path-events').append(item('p',state ? '기록된 경로 지연 사건 없음' : '경로 표본 대기 중','muted'));
+  }
+
+  let pathPending = false;
+  async function refreshPaths() {
+    if (pathPending) return;
+    pathPending = true;
+    try {
+      const res = await fetch('/api/v1/path-state',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+      if (!res.ok) throw new Error('경로 조회 실패');
+      const state = await res.json();
+      if (!Array.isArray(state.paths) || !Array.isArray(state.events)) throw new Error('응답 형식 오류');
+      renderPaths(state);
+      lastPaths = state;
+      get('path-error').textContent = '';
+    } catch {
+      get('path-error').textContent = '경로 조회 실패 · 자동 재시도 중'+(lastPaths ? ' · 마지막 조회 결과 표시' : '');
+    } finally { pathPending = false; }
+  }
+  renderPaths(null);
+  function poll() { refresh(); refreshPaths(); }
+  poll();
+  setInterval(poll, interval);
 </script>
 </html>

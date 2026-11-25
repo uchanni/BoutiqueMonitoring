@@ -12,7 +12,8 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from src.collector.common import Count, Identifier, UtcTimestamp, utc_text
-from src.collector.resources import resource_lifespan, resource_router
+from src.collector.paths import path_router
+from src.collector.resources import RETENTION, resource_lifespan, resource_router
 from src.detection.payment import SLOT_SECONDS, STALE_SECONDS, apply_vote, classify
 
 
@@ -76,6 +77,7 @@ def create_app(db_path=None, source_id=None, clock=utc_now) -> FastAPI:
     app = FastAPI(title="E2 Payment Collector", lifespan=lifespan)
 
     app.include_router(resource_router(connect, clock))
+    app.include_router(path_router(connect, clock, RETENTION))
 
     @app.post("/api/v1/payment-samples")
     def ingest(sample: PaymentSample):

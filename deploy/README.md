@@ -27,8 +27,8 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 ```sh
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:local src/agent
-docker build -t boutique-payment-collector:e1-v1.1 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:local boutique-payment-collector:e1-v1.1 --name "$cluster"
+docker build -t boutique-payment-collector:e3-v1 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:local boutique-payment-collector:e3-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" -n monitoring rollout status deploy/collector
@@ -40,6 +40,10 @@ kubectl --context "$ctx" -n monitoring logs deploy/payment-probe --tail=5
 결제 전용 Agent는 `monitoring`의 단일 복제 Deployment이며 업데이트 전략은 Recreate다. 지정 출발지 `payment-probe`에서 5초 UTC 창마다 EndpointSlice 조회와 결제 Service TCP 연결을 함께 시작한다. ServiceAccount에는 `boutique`의 EndpointSlice 목록 읽기 권한만 부여한다. 조회 오류나 명시적 Ready 조건 누락은 null로 처리한다. 같은 Pod UID가 여러 Slice에 나타나도 한 번만 센다. 정상 DNS 조회 후 새 TCP 연결의 제한시간은 1초이고, `latency_ms`는 연결 성공 시 DNS 시간을 제외한 경과 밀리초다. DNS 조회 실패는 unknown, TCP 연결 실패는 error 또는 timeout이다.
 
 표본을 `http://collector.monitoring.svc:8000/api/v1/payment-samples`로 보내며, 전송 실패 시 같은 본문으로 한 번 재시도한다. 두 번 모두 실패한 표본은 Agent 로그에 `delivered:false`로 남는다. 단일 Collector가 PVC의 SQLite에 기록한다. 이 Deployment는 결제 가용성을 수집한다. 노드·Pod 리소스와 Heartbeat는 아래의 별도 DaemonSet이 전송한다.
+
+## E3 경로 측정
+
+Collector가 준비되면 [경로 probe 배포 안내](paths/README.md)를 따라 체크아웃 Pod와 결제 대조 Pod에 측정 컨테이너를 배치한다. `GET /api/v1/path-state`에서 두 출발지가 모두 최근 성공 표본을 보내는지 확인한다.
 
 ## 주문과 상태 확인
 

@@ -1,11 +1,11 @@
 # Online Boutique 분산 모니터링
 
-Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 각 서비스 Pod의 CPU·메모리·네트워크 사용량을 수집한다. 노드별 Heartbeat로 관측 단절을 감시하고, 앱 컨테이너의 CPU가 설정된 한도를 얼마나 사용하는지 추적한다. frontend에 일반 HTTP 요청을 집중한 E1 실험에서 CPU 과부하 경고와 복구를 검증했다. 서비스 가용성은 현재 결제에 대해 점검하며, 실제 결제 중단과 복구(E2)를 검증했다. 전체 과제의 범위와 배점은 [제품 요구사항](PRD.md)에 있다.
+Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 각 서비스 Pod의 CPU·메모리·네트워크 사용량을 수집한다. 노드별 Heartbeat로 관측 단절을 감시하고, 앱 컨테이너의 CPU가 설정된 한도를 얼마나 사용하는지 추적한다. frontend에 일반 HTTP 요청을 집중한 E1 실험에서 CPU 과부하 경고와 복구를 검증했다. 서비스 가용성은 현재 결제에 대해 점검하며, 실제 결제 중단과 복구(E2)를 검증했다. 체크아웃→결제 경로의 지연(E3)은 같은 결제 포트로 가는 독립 경로와 비교해 판정한다. 전체 과제의 범위와 배점은 [제품 요구사항](PRD.md)에 있다.
 
 ## 실행과 확인
 
 1. [로컬 배포 가이드](deploy/README.md)를 따라 전용 kind 클러스터에 쇼핑몰, Collector, 결제 점검 Agent와 노드별 DaemonSet을 배포한다.
-2. 가이드의 포트 포워딩을 실행한 뒤 `http://127.0.0.1:18092/`에서 결제 상태와 사건 이력을 확인한다. 같은 주소의 `/resources`에서는 노드의 마지막 Heartbeat와 서비스별 Pod 사용량·추이를 확인한다. `python3 deploy/normal_order.py --port 18091`로 테스트 주문 한 건을 생성하고 확인번호를 받는다.
+2. 가이드의 포트 포워딩을 실행한 뒤 `http://127.0.0.1:18092/`에서 결제 상태와 사건 이력, 체크아웃 및 대조 경로의 최신 연결 시간과 15분 p95를 확인한다. 같은 주소의 `/resources`에서는 노드의 마지막 Heartbeat와 서비스별 Pod 사용량·추이를 확인한다. `python3 deploy/normal_order.py --port 18091`로 테스트 주문 한 건을 생성하고 확인번호를 받는다.
 3. `/resources?service=frontend`에서 frontend의 컨테이너 CPU, 한도 대비 사용률, 결제 대조값과 CPU 사건을 확인한다. E1 판정은 서로 다른 원시 CPU 관측을 기준으로 한다. 80% 이상이 3회 연속이면 경고를 열고 70% 미만이 2회 연속이면 같은 사건을 닫는다.
 4. [E2 기록지](experiments/e2-record.md)의 사전 조건과 원복 절차에 따라 실험한다. 결제 복제 수, 사용자 주문 결과, 표본의 관측 시각과 사건 판정 시각을 함께 기록한다.
 
@@ -21,3 +21,4 @@ Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 
 | [리소스 검증 보고서](reports/resources.md) · [실제 화면](evidence/dashboard/resources-live-01/pod.png) | 단일 노드 쇼핑몰에서 앱 10개의 표본과 조회 결과를 대조했다. |
 | [두 노드의 관측 기록](evidence/experiments/resources-multinode-01/observations.json) | 별도 kind 클러스터의 컨트롤 플레인과 워커에서 각 Agent의 Heartbeat와 노드 통계가 한 Collector에 갱신됐다. |
 | [E1 실험 보고서](reports/experiments.md) · [경고 화면](evidence/dashboard/e1-live-01/warn.png) · [복구 화면](evidence/dashboard/e1-live-01/recovered.png) | frontend의 0.2코어 한도 대비 사용률, 결제 대조군, 사건의 개방·복구 근거를 한 실행에서 확인했다. |
+| [E3 경로 API](docs/path-api.md) · [경고 화면](evidence/dashboard/e3-live-01/warn.png) · [복구 화면](evidence/dashboard/e3-live-01/recovered.png) | 체크아웃 경로에 350ms 지연을 적용했을 때 해당 경로에 경고가 열렸다. 대조 경로와 실제 주문 결과, 원복 후 같은 사건 ID를 확인했다. |

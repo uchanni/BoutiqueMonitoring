@@ -1,0 +1,34 @@
+[
+  {
+    "timestamp": "2026-11-25T05:04:15.701395461Z",
+    "message": "request error",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = error reading from server: EOF",
+    "severity": "error",
+    "http.req.method": "GET",
+    "http.req.path": "/"
+  },
+  {
+    "timestamp": "2026-11-25T05:04:15.712404711Z",
+    "message": "request complete",
+    "severity": "debug",
+    "http.req.method": "GET",
+    "http.req.path": "/",
+    "http.resp.status": 500
+  },
+  {
+    "timestamp": "2026-11-25T05:04:55.156922216Z",
+    "message": "request error",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.96.198.240:7070: connect: connection refused\"",
+    "severity": "error",
+    "http.req.method": "GET",
+    "http.req.path": "/"
+  },
+  {
+    "timestamp": "2026-11-25T05:04:55.157994382Z",
+    "message": "request complete",
+    "severity": "debug",
+    "http.req.method": "GET",
+    "http.req.path": "/",
+    "http.resp.status": 500
+  }
+]

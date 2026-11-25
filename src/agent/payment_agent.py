@@ -21,6 +21,7 @@ SLICE_URL = (
 )
 COLLECTOR_URL = "http://collector.monitoring.svc:8000/api/v1/payment-samples"
 PAYMENT_HOST = "paymentservice.boutique.svc"
+PAYMENT_PORT = 50051
 
 
 def ready_count(document):
@@ -54,11 +55,12 @@ def read_endpoints():
         return None
 
 
-async def probe():
+async def probe(*, deadline=None):
     loop = asyncio.get_running_loop()
     try:
+        lookup_timeout = 1 if deadline is None else max(0, deadline - loop.time())
         addresses = await asyncio.wait_for(
-            loop.getaddrinfo(PAYMENT_HOST, 50051, type=socket.SOCK_STREAM), timeout=1
+            loop.getaddrinfo(PAYMENT_HOST, PAYMENT_PORT, type=socket.SOCK_STREAM), timeout=lookup_timeout
         )
     except OSError as error:
         logging.warning("payment DNS lookup failed: %s", error)
@@ -70,17 +72,19 @@ async def probe():
         connection.setblocking(False)
         started = time.monotonic()
         try:
-            await asyncio.wait_for(loop.sock_connect(connection, address), timeout=1)
+            remaining = 1 if deadline is None else max(0, deadline - loop.time())
+            await asyncio.wait_for(loop.sock_connect(connection, address), timeout=remaining)
         except TimeoutError:
             return "timeout", None
         except OSError:
             return "error", None
-        return "success", round((time.monotonic() - started) * 1000, 3)
+        latency_ms = (time.monotonic() - started) * 1000
+        return "success", latency_ms
 
 
-def publish(sample):
+def publish(sample, collector_url=COLLECTOR_URL):
     payload = json.dumps(sample).encode()
-    request = Request(COLLECTOR_URL, data=payload, headers={"Content-Type": "application/json"})
+    request = Request(collector_url, data=payload, headers={"Content-Type": "application/json"})
     # A lost acknowledgement must not produce a different (agent_id, boot_id, seq).
     for attempt in range(2):
         try:
@@ -91,10 +95,7 @@ def publish(sample):
     return False
 
 
-async def main():
-    boot_id = str(uuid4())
-    agent_id = os.environ["AGENT_ID"]
-    source_id = os.getenv("SOURCE_ID", "payment-probe")
+async def observation_slots():
     # Start at the next window. If collection runs long, skip elapsed windows.
     first_slot = int(time.time() // PERIOD) + 1
     slot = first_slot
@@ -103,20 +104,28 @@ async def main():
         now = time.time()
         slot = max(slot, int(now // PERIOD))
         observed_at = datetime.fromtimestamp(now, timezone.utc).isoformat(timespec="milliseconds")
+        yield slot - first_slot + 1, observed_at
+        slot = max(slot + 1, int(time.time() // PERIOD) + 1)
+
+
+async def main():
+    boot_id = str(uuid4())
+    agent_id = os.environ["AGENT_ID"]
+    source_id = os.getenv("SOURCE_ID", "payment-probe")
+    async for seq, observed_at in observation_slots():
         ready, (result, latency) = await asyncio.gather(asyncio.to_thread(read_endpoints), probe())
         sample = {
             "agent_id": agent_id,
             "boot_id": boot_id,
-            "seq": slot - first_slot + 1,
+            "seq": seq,
             "source_id": source_id,
             "observed_at": observed_at,
             "ready_endpoints": ready,
             "probe_result": result,
-            "latency_ms": latency,
+            "latency_ms": round(latency, 3) if latency is not None else None,
         }
         delivered = publish(sample)
         print(json.dumps({"delivered": delivered, "sample": sample}), flush=True)
-        slot = max(slot + 1, int(time.time() // PERIOD) + 1)
 
 
 if __name__ == "__main__":
