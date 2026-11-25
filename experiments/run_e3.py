@@ -29,13 +29,14 @@ def setup(kube, docker, context):
     meta = pod["metadata"]
     node = pod["spec"]["nodeName"]
     service = read("-n", "boutique", "get", "svc", "paymentservice", "-o", "json")
+    assert service["spec"].get("selector", {}).get("app") == "paymentservice"
     address = str(ipaddress.IPv4Address(service["spec"]["clusterIP"]))
     assert any(p["port"] == 50051 and p["protocol"] == "TCP" for p in service["spec"]["ports"])
     assert not pod["spec"].get("hostNetwork") and "path-probe" in {s["name"] for s in pod["spec"]["containers"]}
-    runtime = json.loads(subprocess.check_output([*docker, "inspect", node], timeout=8))[0]
-    assert context == "kind-" + runtime["Config"]["Labels"]["io.x-k8s.kind.cluster"]
     host = subprocess.check_output([*docker,"context","inspect","--format","{{.Endpoints.docker.Host}}"],text=True).strip()
     assert host.startswith("unix://"), "requires local Docker Engine"
+    runtime = json.loads(subprocess.check_output([*docker, "inspect", node], timeout=8))[0]
+    assert context == "kind-" + runtime["Config"]["Labels"]["io.x-k8s.kind.cluster"]
     cmd = [*docker, "exec", node]
     def node_read(*args):
         return subprocess.check_output([*cmd, *args], text=True, timeout=8)
@@ -68,14 +69,14 @@ def setup(kube, docker, context):
     return info, qdisc, stats, read
 
 
-def collect_context(kube, folder, screens):
+def collect_context(kube, folder, screens, incident_stage="warn"):
     """Read evidence spanning the screenshot windows and other live rule families."""
     timeline = {r["action"]: r["at"] for r in map(json.loads, (folder/"timeline.jsonl").read_text().splitlines())}
     def store(name, args):
         payload = json.loads(subprocess.check_output([*kube, *args], timeout=15))
         (folder/name).write_text(json.dumps(payload, indent=2)+"\n")
     states = [json.loads((screens/(stage+".json")).read_text())["path_state"]
-              for stage in ("normal", "warn", "recovered") if (screens/(stage+".json")).exists()]
+              for stage in ("normal", incident_stage, "recovered") if (screens/(stage+".json")).exists()]
     if states:
         end = datetime.fromisoformat(max(s["window_end"] for s in states).replace("Z","+00:00"))
         query = urlencode({"start": min(s["window_start"] for s in states),
@@ -98,7 +99,10 @@ print(json.dumps(out))
                                     timeline["baseline-start"],timeline["observation-end"]])
 
 
-def main(opt):
+def main(opt, experiment="e3"):
+    failure = experiment == "e4"
+    phase = "failure" if failure else "delay"
+    incident_stage = "failed" if failure else "warn"
     kube = ["kubectl","--context",opt.context]
     if opt.kubeconfig:
         kube += ["--kubeconfig",opt.kubeconfig]
@@ -112,7 +116,7 @@ def main(opt):
         return
     out.mkdir(parents=True,exist_ok=True)
     if (out/"timeline.jsonl").exists() or (screen/"normal.json").exists():
-        raise SystemExit("Choose a new E3 execution ID")
+        raise SystemExit("Choose a new execution ID")
     def save(name,data):
         (out/name).write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n")
     def record(file,**fields):
@@ -121,8 +125,14 @@ def main(opt):
     def event(action,**fields): record("timeline.jsonl",action=action,**fields)
     def order(phase):
         start=now()
-        proc=subprocess.run([sys.executable,str(ROOT/"deploy/normal_order.py"),"--port",str(opt.frontend_port)],
+        script = ROOT/("experiments/e4_order.py" if failure else "deploy/normal_order.py")
+        proc=subprocess.run([sys.executable,"-B",str(script),"--port",str(opt.frontend_port)],
                             capture_output=True,text=True,timeout=45)
+        if failure:
+            result = json.loads(proc.stdout)
+            save(phase+"-order.json",result)
+            record("order-attempts.jsonl",phase=phase,response=result)
+            return result["ok"]
         result=dict(start=start,end=now(),ok=proc.returncode==0)
         if proc.returncode: result["error"]=proc.stderr[-1200:]
         else: result["receipt"]=json.loads(proc.stdout)
@@ -154,7 +164,7 @@ def main(opt):
         event("baseline-start")
         inspect_phase("normal")
         capture_log=stack.enter_context((out/"capture.log").open("w"))
-        capture=subprocess.Popen(["node",str(ROOT/"src/dashboard/capture_e3.cjs"),"--url",
+        capture=subprocess.Popen(["node",str(ROOT/f"src/dashboard/capture_{experiment}.cjs"),"--url",
                                   f"http://127.0.0.1:{opt.collector_port}","--run",opt.run,"--stage","all",
                                   "--timeout-s","160"],cwd=ROOT,stdout=capture_log,stderr=subprocess.STDOUT)
         stack.callback(stop_process,capture)
@@ -170,7 +180,7 @@ def main(opt):
         confirmed, _, _, _ = setup(kube, docker, opt.context)
         assert all(confirmed[k]==info[k] for k in ("uid","sandbox","inode","payment_ip","control_uid","qdisc"))
         cmd=[*docker,"exec","-i",info["node"],"sh","-c",(Path(__file__).with_name("e3_queue.sh")).read_text(),
-             "e3-livedelay",info["namespace"],info["payment_ip"],info["inode"]]
+             "boutique-path-trial",info["namespace"],info["payment_ip"],info["inode"],experiment,info["node"]]
         error=stack.enter_context((out/"queue-stderr.log").open("w"))
         actuator=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=error,text=True)
         applied=False
@@ -183,15 +193,20 @@ def main(opt):
             save("queue-active.json",stats())
             begin=time.monotonic()
             while time.monotonic()-begin<52:
-                snapshot=poll("delay")
-                if any(r["source_id"]==TARGET and (r.get("latency_ms") or 0)>250 for r in snapshot["paths"]): break
+                snapshot=poll(phase)
+                target = next(r for r in snapshot["paths"] if r["source_id"]==TARGET)
+                if (target["result"] in ("error","timeout") if failure else (target.get("latency_ms") or 0)>250): break
                 time.sleep(2)
-            order("delay")
+            order(phase)
+            if failure:
+                outcome=json.loads((out/"failure-order.json").read_text())
+                if not any(r["path"]=="/cart/checkout" for r in outcome["requests"]) and time.monotonic()-begin < 45:
+                    order(phase)
             while time.monotonic()-begin<100 and actuator.poll() is None:
-                poll("delay")
-                if (screen/"warn.png").exists(): break
+                poll(phase)
+                if (screen/(incident_stage+".json")).exists(): break
                 time.sleep(2)
-            inspect_phase("delay")
+            inspect_phase(phase)
             save("queue-before-release.json",stats())
             if actuator.poll() is not None: raise RuntimeError("delay expired before observed release")
         finally:
@@ -206,7 +221,12 @@ def main(opt):
             poll("restored")
             if (screen/"recovered.png").exists(): break
             time.sleep(2)
-        order("restored")
+        restored = order("restored")
+        if failure:
+            for _ in range(3):
+                if restored or time.monotonic()-begin >= 75: break
+                time.sleep(3)
+                restored = order("restored")
         inspect_phase("restored")
         end=now()
         event("observation-end")
@@ -221,7 +241,7 @@ def main(opt):
                         parsed=json.loads(line)
                         if parsed.get("sample",{}).get("source_id")==source:
                             print(json.dumps(parsed),file=output)
-        collect_context(kube, out, screen)
+        collect_context(kube, out, screen, incident_stage)
 
 
 if __name__=="__main__":

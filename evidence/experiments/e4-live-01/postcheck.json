@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-25T07:57:53.637354Z",
+  "context": "kind-boutique-e2-rdvsny",
+  "node": "boutique-e2-rdvsny-control-plane",
+  "pod": "checkoutservice-79b5dc7879-bflgt",
+  "uid": "7f4649a5-f296-4854-bee1-c787eed4811e",
+  "sandbox": "58a220da5df79448c9a45cea5bef8f15c0ce1d7a15f072ca7bebb27ec609c9a5",
+  "namespace": "cni-f574ceba-141e-d21a-9231-65db5c76f64f",
+  "inode": "4026536677",
+  "payment_ip": "10.96.98.113",
+  "service_uid": "2a4d7cf4-2d40-4347-915e-9e6c5b5bff6a",
+  "control_uid": "6579424f-b1a2-45ab-a2c3-17598c4b462f",
+  "kernel": "6.12.76-linuxkit",
+  "kernel_config": "CONFIG_NET_SCH_PRIO=y\nCONFIG_NET_SCH_NETEM=y\nCONFIG_NET_CLS_U32=y\n",
+  "qdisc": [
+    {
+      "kind": "noqueue",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {}
+    }
+  ]
+}

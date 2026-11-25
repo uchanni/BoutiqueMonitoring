@@ -1,0 +1,48 @@
+{
+  "start": "2026-11-25T07:56:27.961804Z",
+  "requests": [
+    {
+      "path": "/",
+      "start": "2026-11-25T07:56:27.961906Z",
+      "result": "response",
+      "http_status": 200,
+      "response_or_error_at": "2026-11-25T07:56:27.990647Z"
+    },
+    {
+      "path": "/product/OLJCESPC7Z",
+      "start": "2026-11-25T07:56:27.990696Z",
+      "result": "response",
+      "http_status": 200,
+      "response_or_error_at": "2026-11-25T07:56:28.002500Z"
+    },
+    {
+      "path": "/cart",
+      "start": "2026-11-25T07:56:28.002565Z",
+      "result": "response",
+      "http_status": 200,
+      "response_or_error_at": "2026-11-25T07:56:28.036398Z"
+    },
+    {
+      "path": "/cart/checkout",
+      "start": "2026-11-25T07:56:28.036515Z",
+      "result": "response",
+      "http_status": 200,
+      "response_or_error_at": "2026-11-25T07:56:28.052782Z"
+    }
+  ],
+  "ok": true,
+  "receipt": {
+    "checkout_started_at": "2026-11-25T07:56:28.036462+00:00",
+    "completed_at": "2026-11-25T07:56:28.052932+00:00",
+    "product_id": "OLJCESPC7Z",
+    "quantity": 1,
+    "http_status": {
+      "/": 200,
+      "/product/OLJCESPC7Z": 200,
+      "/cart": 200,
+      "/cart/checkout": 200
+    },
+    "order_id": "b80e498d-e8a5-11f1-bd38-ba929db0c297"
+  },
+  "end": "2026-11-25T07:56:28.052937Z"
+}

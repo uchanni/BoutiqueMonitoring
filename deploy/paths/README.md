@@ -1,4 +1,4 @@
-# E3 결제 TCP 경로 probe
+# E3·E4 결제 TCP 경로 probe
 
 두 출발지에서 5초 UTC 구간마다 같은 결제 Service에 새 TCP 연결을 한 번 시도한다. 연결을 닫은 뒤 `monitoring/collector:8000`의 `POST /api/v1/path-samples`에 측정 결과를 보낸다.
 
@@ -48,3 +48,5 @@ curl -fsS 'http://127.0.0.1:18095/api/v1/path-history?source_id=payment-probe'
 ```
 
 각 출발지 로그에서 `delivered:true`를 확인하고 history의 Pod UID와 실제 Pod UID를 대조한다. 기존 E2 가용성은 `GET /api/v1/payment-state`로 확인한다. E3의 실험 기준은 대상 경로에서 250ms 초과 성공 3회 연속으로 WARNING 사건이 열리고, 250ms 이하 성공 2회 연속으로 같은 사건이 닫히는 것이다. 대조 경로의 성공 표본과 실제 주문도 같은 실행 구간에 기록한다.
+
+E4는 같은 두 probe와 목적지를 사용한다. 체크아웃 경로에서 3회 연속 오류 또는 시간 초과가 발생하면 Collector에 CRITICAL 사건이 열린다. 같은 화면에서 대조 경로의 연결 성공과 결제 서비스의 UP 상태를 확인할 수 있다. [경로 데이터와 판정 계약](../../docs/path-api.md)

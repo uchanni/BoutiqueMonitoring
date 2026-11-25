@@ -150,6 +150,163 @@ class PathApiTests(unittest.TestCase):
         self.assertEqual(self.state()["paths"][0]["status"], "UNKNOWN")
         self.assertEqual(len(self.state()["events"]), 1)
 
+    def test_failure_mixed_results_priority_staleness_and_independent_payment(self):
+        pay = {
+            "agent_id": "node-a",
+            "boot_id": "pay-boot",
+            "seq": 1,
+            "source_id": "payment-probe",
+            "observed_at": self.stamp(0),
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1,
+        }
+        self.assertEqual(self.client.post("/api/v1/payment-samples", json=pay).status_code, 200)
+        for t, result in [(0, "error"), (5, "timeout"), (10, "error")]:
+            self.send(t, None, result=result)
+            self.send(t, 1, source="payment-probe")
+        state = self.state()
+        failure = state["events"][0]
+        paths = {p["source_id"]: p for p in state["paths"]}
+        self.assertEqual((failure["rule_version"], failure["severity"]), ("path-failure-v1", "CRITICAL"))
+        self.assertEqual(failure["opened_at"], self.stamp(10))
+        self.assertEqual(paths["checkoutservice"]["status"], "FAILED")
+        self.assertEqual(paths["checkoutservice"]["open_event_ids"], {"path-failure-v1": failure["event_id"]})
+        self.assertEqual(paths["payment-probe"]["status"], "NORMAL")
+        self.assertEqual(self.client.get("/api/v1/payment-state").json()["status"], "UP")
+        self.assertEqual(self.send(10, None, result="error"), "duplicate")
+        self.assertEqual(self.post(self.sample(10, None, result="timeout")).status_code, 409)
+        self.assertEqual(self.send(11, None, result="timeout"), "stored")
+        self.assertEqual(self.send(15, None, result="timeout"), "evaluated")
+        path = self.state()["paths"][0]
+        self.assertEqual(
+            (path["timeout_count"], path["error_count"], path["error_rate"], path["p95_ms"]), (3, 2, 1, None)
+        )
+        self.send(20, None, result="unknown")
+        self.assertEqual(self.state()["paths"][0]["status"], "UNKNOWN")
+        self.assertIsNone(self.state()["events"][0]["recovered_at"])
+        self.send(25, 250)
+        self.assertEqual(self.state()["paths"][0]["status"], "FAILED")
+        self.send(30, 250.000001)  # a slow success interrupts recovery
+        self.send(35, 250)
+        self.restart()
+        self.now += timedelta(seconds=15)
+        self.assertEqual(self.state()["paths"][0]["status"], "UNKNOWN")
+        self.send(50, 249)
+        self.assertIsNone(self.state()["events"][0]["recovered_at"])
+        self.send(55, 250)
+        closed = self.state()["events"][0]
+        self.assertEqual((closed["event_id"], closed["recovered_at"]), (failure["event_id"], self.stamp(55)))
+        self.assertEqual(self.state()["paths"][0]["open_event_ids"], {})
+        history = {s["sample_id"]: s for s in self.history(source_id="checkoutservice")}
+        self.assertEqual(
+            [history[i]["result"] for i in closed["opening_sample_ids"]], ["error", "timeout", "error"]
+        )
+        self.assertEqual(
+            [history[i]["observed_at"] for i in closed["recovery_sample_ids"]], [self.stamp(50), self.stamp(55)]
+        )
+        for t in (60, 65, 70):
+            self.send(t, None, result="timeout")
+        events = self.state()["events"]
+        self.assertEqual(len(events), 2)
+        self.assertNotEqual(events[0]["event_id"], failure["event_id"])
+        self.assertEqual(events[1], closed)
+
+    def test_failure_streak_restarts_after_gap_unknown_or_new_probe(self):
+        for t in (0, 5):
+            self.send(t, None, result="timeout")
+        self.send(10, None, result="unknown")
+        self.send(15, None, result="error")
+        self.send(25, None, result="error")
+        self.assertEqual(self.send(20, None, result="timeout"), "stored")
+        self.send(30, None, result="timeout")
+        self.send(35, None, result="error", boot_id="new")
+        self.assertEqual(self.send(40, None, result="timeout", boot_id="a"), "stored")
+        self.send(40, None, result="timeout", boot_id="new", seq=1041)
+        self.send(45, None, result="error", boot_id="new", source_pod_uid="replacement")
+        self.send(50, None, result="timeout", boot_id="new", source_pod_uid="replacement")
+        self.restart()
+        self.assertEqual(self.state()["events"], [])
+        self.send(55, None, result="error", boot_id="new", source_pod_uid="replacement")
+        self.assertEqual(self.state()["paths"][0]["status"], "FAILED")
+        self.assertEqual(self.state()["events"][0]["opened_at"], self.stamp(55))
+
+    def test_opening_retries_and_slow_successes_during_failure(self):
+        self.send(0, None, result="timeout")
+        self.send(5, None, result="timeout")
+        self.now = self.base + timedelta(seconds=10)
+        third = self.sample(10, None, result="timeout")
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            replies = list(pool.map(self.post, [third] * 4))
+        self.assertCountEqual([r.json()["result"] for r in replies], ["evaluated"] + ["duplicate"] * 3)
+        failure = self.state()["events"][0]
+        path = self.state()["paths"][0]
+        self.assertEqual((path["timeout_count"], path["attempt_count"], path["p95_ms"]), (3, 3, None))
+        for t in (15, 20, 25):
+            self.send(t, 250.000001)
+        state = self.state()
+        self.assertEqual(state["paths"][0]["status"], "FAILED")
+        latency, still_failed = state["events"]
+        self.assertEqual((latency["rule_version"], latency["severity"]), ("path-latency-v1", "WARNING"))
+        self.assertEqual(still_failed["event_id"], failure["event_id"])
+        self.assertIsNone(still_failed["recovered_at"])
+        self.send(30, 250)
+        self.send(35, 1, boot_id="second")
+        self.assertEqual(self.state()["paths"][0]["status"], "FAILED")
+        self.send(40, 250, boot_id="second")
+        closed = self.state()["events"]
+        self.assertEqual([e["event_id"] for e in closed], [latency["event_id"], failure["event_id"]])
+        self.assertTrue(all(e["recovered_at"] == self.stamp(40) for e in closed))
+
+    def test_e3_index_upgrade_keeps_ids_and_allows_overlapping_incidents(self):
+        # Seed one historical and one ongoing E3 incident, then reopen with the exact E3 index.
+        for t, ms in [(0, 300), (5, 320), (10, 330), (15, 250), (20, 250), (25, 310), (30, 300), (35, 320)]:
+            self.send(t, ms)
+        opened, historical = self.state()["events"]
+        samples = self.history()
+        with closing(sqlite3.connect(self.path)) as db:
+            db.executescript("""BEGIN IMMEDIATE;
+                CREATE UNIQUE INDEX path_one_open ON path_events(path_id) WHERE recovered_at IS NULL;
+                DROP INDEX path_one_open_per_rule; COMMIT;""")
+        self.restart()
+        self.assertEqual(self.state()["events"], [opened, historical])
+        self.assertEqual(self.history(), samples)
+        for t, r in [(40, "error"), (45, "timeout"), (50, "error")]:
+            self.send(t, None, result=r)
+        state = self.state()
+        failure, latency, old = state["events"]
+        self.assertEqual(state["paths"][0]["status"], "FAILED")
+        self.assertEqual(old, historical)
+        self.assertEqual(latency["event_id"], opened["event_id"])
+        self.assertNotEqual(failure["event_id"], latency["event_id"])
+        self.assertEqual(
+            state["paths"][0]["open_event_ids"],
+            {"path-failure-v1": failure["event_id"], "path-latency-v1": latency["event_id"]},
+        )
+        with closing(sqlite3.connect(self.path)) as db:
+            indexes = {r[1] for r in db.execute("PRAGMA index_list(path_events)")}
+            self.assertNotIn("path_one_open", indexes)
+            self.assertIn("path_one_open_per_rule", indexes)
+            with self.assertRaises(sqlite3.IntegrityError):
+                db.execute(
+                    """INSERT INTO path_events SELECT 'another-id',path_id,opened_at,last_observed_at,
+                              NULL,last_sample_id,severity,rule_version,threshold_ms,opening_sample_ids,'[]'
+                              FROM path_events WHERE event_id=?""",
+                    (failure["event_id"],),
+                )
+        self.send(55, 250)
+        self.restart()
+        self.assertEqual(self.state()["paths"][0]["status"], "FAILED")
+        self.send(60, 250)
+        final = self.state()
+        self.assertEqual(final["paths"][0]["status"], "NORMAL")
+        self.assertEqual(final["events"][2], historical)
+        for before, after in zip((failure, latency), final["events"][:2]):
+            self.assertEqual(after["event_id"], before["event_id"])
+            self.assertEqual(after["opening_sample_ids"], before["opening_sample_ids"])
+            self.assertEqual(after["recovered_at"], self.stamp(60))
+        self.assertEqual(final["events"][0]["recovery_sample_ids"], final["events"][1]["recovery_sample_ids"])
+
     def test_window_nearest_rank_timeouts_and_unknown_denominator(self):
         # At t=900 the successful outlier at t=0 is outside the trailing window.
         self.send(0, 999)

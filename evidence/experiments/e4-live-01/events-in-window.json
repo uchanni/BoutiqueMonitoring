@@ -1,0 +1,15 @@
+{
+  "start": "2026-11-25T07:55:20.962710Z",
+  "end": "2026-11-25T07:56:28.168525Z",
+  "events": [],
+  "heartbeat_events": [],
+  "cpu_events": [],
+  "path_events": [
+    {
+      "event_id": "10d12f10-28e4-4b6e-92cf-47272f9958bc",
+      "rule_version": "path-failure-v1",
+      "opened_at": "2026-11-25T07:56:06.009821Z",
+      "recovered_at": "2026-11-25T07:56:25.006790Z"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""TCP probe samples, E3 incident history and the operator's 15-minute view."""
+"""TCP probe samples, path incidents and 15-minute statistics."""
 
 import json
 from contextlib import closing
@@ -9,7 +9,14 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from src.collector.common import Count, Identifier, UtcTimestamp, utc_text
-from src.detection.path import FRESHNESS, SLOT_SECONDS, admit, evaluate
+from src.detection.path import (
+    FAILURE_RULE,
+    FRESHNESS,
+    LATENCY_RULE,
+    SLOT_SECONDS,
+    admit,
+    evaluate,
+)
 
 WINDOW = timedelta(minutes=15)
 
@@ -56,7 +63,11 @@ CREATE TABLE IF NOT EXISTS path_events (
     last_sample_id INTEGER NOT NULL, severity TEXT NOT NULL, rule_version TEXT NOT NULL,
     threshold_ms REAL NOT NULL, opening_sample_ids TEXT NOT NULL, recovery_sample_ids TEXT NOT NULL DEFAULT '[]'
 );
-CREATE UNIQUE INDEX IF NOT EXISTS path_one_open ON path_events(path_id) WHERE recovered_at IS NULL;
+-- Older E3 databases admit only one incident per path. Keep every event and sample intact.
+BEGIN IMMEDIATE;
+CREATE UNIQUE INDEX IF NOT EXISTS path_one_open_per_rule ON path_events(path_id,rule_version) WHERE recovered_at IS NULL;
+DROP INDEX IF EXISTS path_one_open;
+COMMIT;
 CREATE INDEX IF NOT EXISTS path_recovery ON path_events(recovered_at);
 """
 
@@ -158,13 +169,13 @@ def path_router(connect, clock, retention):
             start, end = utc_text(now - WINDOW), utc_text(now)
             cutoff = utc_text(now - FRESHNESS)
             events = []
-            open_paths = set()
+            open_events = {}
             for row in db.execute(f"""SELECT e.*, {PATH_FIELDS} FROM path_events e JOIN tcp_paths p USING(path_id)
                                       ORDER BY e.opened_at DESC,e.rowid DESC"""):
                 event = dict(row)
                 path_id = event.pop("path_id")
                 if event["recovered_at"] is None:
-                    open_paths.add(path_id)
+                    open_events.setdefault(path_id, {})[event["rule_version"]] = event["event_id"]
                 for field in ("opening_sample_ids", "recovery_sample_ids"):
                     event[field] = json.loads(event[field])
                 events.append(event)
@@ -183,17 +194,16 @@ def path_router(connect, clock, retention):
                                            ORDER BY observed_at DESC,sample_id DESC LIMIT 1""",
                         (path_id,),
                     ).fetchone()
+                active = open_events.get(path_id, {})
                 status = "UNKNOWN"
-                if (
-                    latest
-                    and latest["voted"]
-                    and latest["observed_at"] > cutoff
-                    and latest["result"] == "success"
-                    and latest["latency_ms"] is not None
-                ):
-                    status = "WARN" if path_id in open_paths else "NORMAL"
+                if latest and latest["voted"] and latest["observed_at"] > cutoff and latest["result"] != "unknown":
+                    if FAILURE_RULE in active:
+                        status = "FAILED"
+                    elif latest["result"] == "success":
+                        status = "WARN" if LATENCY_RULE in active else "NORMAL"
                 item.update(
                     status=status,
+                    open_event_ids=active,
                     last_observed_at=latest["observed_at"] if latest else None,
                     result=latest["result"] if latest else None,
                     latency_ms=latest["latency_ms"] if latest else None,

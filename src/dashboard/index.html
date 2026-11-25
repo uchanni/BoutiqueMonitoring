@@ -25,7 +25,7 @@
   .status { display: inline-block; padding: 2px 10px; border-radius: 5px; background: #edf0f1; color: #42525a; }
   [data-status="UP"] { background: #dbf2e6; color: #11633d; }
   [data-status="WARN"] { background: #fff0d8; color: #8a4c00; }
-  [data-status="DOWN"] { background: #ffe5e5; color: #992d31; }
+  [data-status="FAILED"], [data-status="DOWN"] { background: #ffe5e5; color: #992d31; }
   #notice { margin-top: 9px; font-size: 14px; }
   .error { color: #9a3220; }
   .scroll { overflow-x: auto; }
@@ -48,7 +48,7 @@
   .path-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
   .path-meta { color: #50666a; font-size: 13px; }
   [data-status="NORMAL"] { background: #dbf2e6; color: #11633d; }
-  #path-events { padding: 8px 16px; max-height: 125px; overflow: auto; margin-top: 8px; }
+  #path-events { padding: 8px 16px; max-height: 170px; overflow: auto; margin-top: 8px; }
   #path-events article { padding: 3px 0; font-size: 14px; overflow-wrap: anywhere; }
   #path-events article + article { border-top: 1px solid #d1dddd; }
   #path-error { color: #923513; font-size: 14px; }
@@ -61,15 +61,15 @@
   <div class="intro"><h1>결제 서비스 모니터</h1><p class="muted">5초마다 갱신 · UTC 기준</p></div>
   <dl class="panel">
     <div><dt>관측 대상</dt><dd class="mono">paymentservice</dd></div>
-    <div><dt>서비스 상태</dt><dd><span class="status" id="status" role="status">조회 중</span></dd></div>
+    <div><dt>결제 서비스 전체 상태</dt><dd><span class="status" id="status" role="status">조회 중</span></dd></div>
     <div><dt>최종 관측 시각</dt><dd class="mono" id="observed">—</dd></div>
   </dl>
   <p id="notice" role="status"></p>
   <section id="paths" aria-labelledby="path-title">
-    <div class="path-heading"><h2 id="path-title">결제 TCP 연결</h2><p class="muted">지연 경고 &gt; 250 ms 3회 연속 성공 · 복구 ≤ 250 ms 2회 연속 성공</p></div>
+    <div class="path-heading"><h2 id="path-title">결제 TCP 연결</h2><p class="muted">지연 · 250 ms 초과 성공 3회 연속　실패 · 오류 또는 Timeout 3회 연속　복구 · 250 ms 이하 성공 2회 연속</p></div>
     <p id="path-error" role="status"></p>
     <div class="path-grid" id="path-cards"></div>
-    <div class="panel" id="path-events" role="region" aria-label="경로 지연 사건"></div>
+    <div class="panel" id="path-events" role="region" aria-label="경로 지연·실패 사건"></div>
   </section>
   <section>
     <h2>결제 서비스 장애 사건</h2>
@@ -160,7 +160,7 @@
     if (row) Object.assign(card.dataset,{status:row.status, observed:row.last_observed_at, result:row.result,
       latency:row.latency_ms, p95:row.p95_ms, timeouts:row.timeout_count});
     card.append(item('h3',source+' → '+destination));
-    const resultNames = {success:'성공',timeout:'시간 초과',error:'연결 오류',unknown:'관측 불가'};
+    const resultNames = {success:'성공',timeout:'Timeout (시간 초과)',error:'Error (연결 오류)',unknown:'관측 불가'};
     const status = item('b',row?.status ?? '미관측','status');
     status.dataset.status = row?.status ?? 'UNKNOWN';
     const metadata = item('p','','path-meta');
@@ -180,13 +180,15 @@
 
   function pathEvent(event) {
     const article = item('article','');
-    Object.assign(article.dataset,{eventId:event.event_id,recovered:Boolean(event.recovered_at)});
-    article.append(item('strong',(event.recovered_at ? '복구' : '열림')+' · '+event.severity),
+    const rule = event.rule_version ?? '';
+    const kind = {'path-failure-v1':'경로 실패','path-latency-v1':'연결 지연'}[rule] ?? '경로 사건';
+    Object.assign(article.dataset,{eventId:event.event_id,rule,recovered:Boolean(event.recovered_at)});
+    article.append(item('strong',kind+' · '+(event.recovered_at ? '복구' : '열림')+' · '+event.severity),
       document.createTextNode('　'+event.source_id+' → '+event.destination_id+'　'),
       item('span',event.event_id,'mono'));
     const times = '발생 '+observedTime(event.opened_at)+(event.recovered_at ? ' · 복구 '+observedTime(event.recovered_at) : '');
     const samples = ids => Array.isArray(ids) && ids.length ? ids.join(', ') : '—';
-    article.append(item('p',times+' · 발생 표본 '+samples(event.opening_sample_ids)+
+    article.append(item('p',(rule ? rule+' · ' : '')+times+' · 발생 표본 '+samples(event.opening_sample_ids)+
       (event.recovered_at ? ' · 복구 표본 '+samples(event.recovery_sample_ids) : ''),'path-meta'));
     return article;
   }
@@ -199,7 +201,7 @@
       (e.port===undefined || e.port===endpointPort) && (e.method===undefined || e.method===method));
     events.sort((a,b)=>Number(Boolean(a.recovered_at))-Number(Boolean(b.recovered_at)) || Date.parse(b.opened_at)-Date.parse(a.opened_at));
     get('path-events').replaceChildren(...events.map(pathEvent));
-    if (!events.length) get('path-events').append(item('p',state ? '기록된 경로 지연 사건 없음' : '경로 표본 대기 중','muted'));
+    if (!events.length) get('path-events').append(item('p',state ? '기록된 경로 사건 없음' : '경로 표본 대기 중','muted'));
   }
 
   let pathPending = false;

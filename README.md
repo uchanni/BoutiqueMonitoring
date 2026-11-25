@@ -1,6 +1,6 @@
 # Online Boutique 분산 모니터링
 
-Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 각 서비스 Pod의 CPU·메모리·네트워크 사용량을 수집한다. 노드별 Heartbeat로 관측 단절을 감시하고, 앱 컨테이너의 CPU가 설정된 한도를 얼마나 사용하는지 추적한다. frontend에 일반 HTTP 요청을 집중한 E1 실험에서 CPU 과부하 경고와 복구를 검증했다. 서비스 가용성은 현재 결제에 대해 점검하며, 실제 결제 중단과 복구(E2)를 검증했다. 체크아웃→결제 경로의 지연(E3)은 같은 결제 포트로 가는 독립 경로와 비교해 판정한다. 전체 과제의 범위와 배점은 [제품 요구사항](PRD.md)에 있다.
+Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 각 서비스 Pod의 CPU·메모리·네트워크 사용량을 수집한다. 노드별 Heartbeat로 관측 단절을 감시하고, 앱 컨테이너의 CPU가 설정된 한도를 얼마나 사용하는지 추적한다. frontend에 일반 HTTP 요청을 집중한 E1 실험에서 CPU 과부하 경고와 복구를 검증했다. 서비스 가용성은 현재 결제에 대해 점검하며, 실제 결제 중단과 복구(E2)를 검증했다. 체크아웃→결제 경로의 지연(E3)과 연결 실패(E4)는 같은 결제 포트로 가는 독립 경로와 비교해 판정한다. 전체 과제의 범위와 배점은 [제품 요구사항](PRD.md)에 있다.
 
 ## 실행과 확인
 
@@ -22,3 +22,4 @@ Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 
 | [두 노드의 관측 기록](evidence/experiments/resources-multinode-01/observations.json) | 별도 kind 클러스터의 컨트롤 플레인과 워커에서 각 Agent의 Heartbeat와 노드 통계가 한 Collector에 갱신됐다. |
 | [E1 실험 보고서](reports/experiments.md) · [경고 화면](evidence/dashboard/e1-live-01/warn.png) · [복구 화면](evidence/dashboard/e1-live-01/recovered.png) | frontend의 0.2코어 한도 대비 사용률, 결제 대조군, 사건의 개방·복구 근거를 한 실행에서 확인했다. |
 | [E3 경로 API](docs/path-api.md) · [경고 화면](evidence/dashboard/e3-live-01/warn.png) · [복구 화면](evidence/dashboard/e3-live-01/recovered.png) | 체크아웃 경로에 350ms 지연을 적용했을 때 해당 경로에 경고가 열렸다. 대조 경로와 실제 주문 결과, 원복 후 같은 사건 ID를 확인했다. |
+| [E4 실험 보고서](reports/experiments.md) · [실패 화면](evidence/dashboard/e4-live-01/failed.png) · [복구 화면](evidence/dashboard/e4-live-01/recovered.png) | 체크아웃 경로의 연결 5회가 모두 시간 초과되는 동안 독립 경로는 5회 모두 성공했다. 차단 해제 후 같은 CRITICAL 사건이 닫히고 새 주문이 완료됐다. |

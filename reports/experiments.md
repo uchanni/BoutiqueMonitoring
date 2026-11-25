@@ -166,3 +166,25 @@ T1·T3은 실험 호스트에서 적용·원복을 확인한 시각이고 T2·T4
 **화면과 오탐·미탐.** 정상 대조 31.857초 동안 두 경로의 신규 오탐 0건, 유효 주입 1회에서 미탐 0/1, 중복 0건이었다. 전체 관측 58.109초 동안 결제·CPU·Heartbeat 신규 사건은 각각 0건이었다. 세 단계 모두 노드 Heartbeat는 HEALTHY였고, 이전 E1·E2의 사건 및 복구 기록도 남아 있었다. 15분 창을 화면의 조회 시각별로 다시 계산하면 checkout p95는 정상 0.377ms(26회), 경고 351.096ms(35회), 복구 351.096ms(37회)다. 복구 화면의 최신 연결은 0.272ms이고 15분 창에는 지연 표본이 아직 들어 있다. 세 화면 모두 대조 경로는 NORMAL이었다. 단일 노드·한 번의 주입으로 장기 오탐률이나 다중 노드에서의 결과를 추정할 수 없다. [DB 사건 범위 조회](../evidence/experiments/e3-live-01/events-in-window.json) · [기존 사건과 복구 후 상태](../evidence/experiments/e3-live-01/restored-other-state.json) · [15분 창 원자료](../evidence/experiments/e3-live-01/ui-window-history.json) · [정상 화면](../evidence/dashboard/e3-live-01/normal.png) · [경고 화면](../evidence/dashboard/e3-live-01/warn.png) · [복구 화면](../evidence/dashboard/e3-live-01/recovered.png)
 
 클러스터 없이 저장된 증거를 검산할 수 있다. 실제 재현에는 기존 자료를 보존하도록 새 실행 ID를 사용한다. [재현 명령과 환경](../experiments/README.md)
+
+## E4 · 체크아웃에서 결제로 가는 TCP 연결 실패
+
+**e4-live-01 합격.** 2026-11-25 16:55~16:56 KST, 단일 노드 전용 kind에서 checkout Pod의 결제 TCP 경로에 한 번 패킷 손실을 적용했다. 주입 중 대상은 5회 모두 1초 연결 제한을 넘겼고, 별도 Pod의 payment-probe는 같은 결제 포트에 5회 모두 성공했다. 결제 서비스 상태는 세 화면에서 모두 UP이었다. 아래 시각은 당일 UTC다. [사전 기준](../evidence/experiments/e4-live-01/criteria.md) · [실행 환경](../evidence/experiments/e4-live-01/preflight.json) · [독립 검산](../evidence/experiments/e4-live-01/independent-check.json)
+
+| 사건 ID · 규칙 | T1 적용 확인 | T2 CRITICAL | T3 원복 확인 | T4 같은 사건 복구 | 탐지 / 복구 지연 |
+|---|---|---|---|---|---|
+| `10d12f10-28e4-4b6e-92cf-47272f9958bc` · `path-failure-v1` | 07:55:52.745242 | 07:56:06.009821 | 07:56:17.479771 | 07:56:25.006790 | 13.264579초 / 7.527019초 |
+
+T1·T3은 호스트에서 적용·원복을 확인한 시각이고, T2·T4는 해당 표본의 Collector 수신 시각이다. 개방 근거는 07:55:55.004, 07:56:00.005, 07:56:05.002에 관측한 timeout 표본 **2068, 2070, 2072**다. 원복 후 표본 **2077, 2079**가 각각 0.248ms, 0.097ms에 성공하면서 같은 사건이 닫혔다. 각 표본을 Agent 기동 ID·순번·Pod UID로 양쪽 로그와 대조했다. [시간 기록](../evidence/experiments/e4-live-01/timeline.jsonl) · [경로 표본](../evidence/experiments/e4-live-01/history.json) · [대상 로그](../evidence/experiments/e4-live-01/checkoutservice-agent.jsonl) · [대조 로그](../evidence/experiments/e4-live-01/payment-probe-agent.jsonl)
+
+| 관측 창 | checkout 성공/시도 · 구간 p95 | 독립 대조 성공/시도 · 구간 p95 | 실제 주문 클라이언트 |
+|---|---|---|---|
+| 정상 07:55:20.962710 ~ T1 | 6/6 · 0.461ms | 6/6 · 0.291ms | [HTTP 200 · 확인번호 발급](../evidence/experiments/e4-live-01/normal-order.json), 0.685초 |
+| 주입 T1 ~ T3 | 0/5 · p95 결측 · timeout 5건, 오류율 100% | 5/5 · 0.304ms | [checkout 응답 대기 시간 초과](../evidence/experiments/e4-live-01/failure-order.json), 20.002초 |
+| 원복 T3 ~ 07:56:28.168525 | 2/2 · 0.248ms | 2/2 · 0.236ms | [HTTP 200 · 새 확인번호 발급](../evidence/experiments/e4-live-01/restored-order.json), 0.016초 |
+
+정상 주문이 끝난 직후 기준 창을 열었다. 주입 중 주문은 홈·상품·장바구니에서 각각 HTTP 200을 받은 뒤 07:55:57.125921에 checkout POST를 보냈다. **클라이언트는 HTTP 응답 없이 시간 초과**했다. 같은 POST의 frontend 요청 ID `e55e078c-3c95-4df3-a266-6527bfb84149`에는 원복 직후인 07:56:18.131에 `context canceled`와 HTTP 500 종료가 기록됐다. 이 요청의 주문 확인번호는 발급 여부를 확인할 수 없었다. 주입 전 별도의 준비 시도 4회는 홈 GET에서 HTTP 500으로 끝났다. 해당 시간에 cartservice가 07:54:09 OOMKilled 후 재시작했으며 장바구니 조회가 실패했다. cartservice가 Ready로 돌아온 뒤 정상 주문을 확인하고 실험을 시작했다. [단계별 주문 시도](../evidence/experiments/e4-live-01/order-attempts.jsonl) · [서버 로그·장바구니 종료 기록](../evidence/experiments/e4-live-01/app-window.json)
+
+24.735초간 checkout Pod의 결제 ClusterIP `10.96.98.113:50051/TCP` 규칙에서 SYN 5개, 나머지 일치 패킷 8개가 손실됐다. 원복 직후와 종료 후 재조회에서 같은 Pod UID·netns의 eth0가 기본 `noqueue`로 돌아왔음을 확인했다. 31.783초의 정상 기준 창에서 경로 오탐 0건, 유효 주입 1회에서 미탐 0/1, 같은 실패 사건 중복 0건이었다. 전체 관측 67.206초간 결제·CPU·Heartbeat 신규 사건은 각각 0건이었다. [필터 매칭과 큐 카운터](../evidence/experiments/e4-live-01/queue-before-release.json) · [원복](../evidence/experiments/e4-live-01/queue-restored.json) · [종료 후 재조회](../evidence/experiments/e4-live-01/postcheck.json) · [DB 신규 사건](../evidence/experiments/e4-live-01/events-in-window.json)
+
+FAILED 화면에서 대상의 최근 15분 오류율은 3/148(2.03%), 성공 표본 p95는 0.463ms였다. 주입 구간만 계산하면 5/5가 timeout이어서 성공 p95는 결측이다. 기존 E3 지연 사건 `75212eef-2e5f-4a8b-9cdc-ef7faa6637e8`의 개방·복구 시각 및 E1·E2 사건도 보존됐다. 한 번의 실환경 주입은 timeout 연속 사례를 검증한다. 혼합 error·timeout, 중복·누락, 오래된 표본과 두 규칙의 동시 개방은 별도 임시 DB 테스트로 확인했다. [15분 원자료](../evidence/experiments/e4-live-01/ui-window-history.json) · [이전 사건 보존](../evidence/experiments/e4-live-01/collector-upgrade.json) · [정상](../evidence/dashboard/e4-live-01/normal.png) · [실패](../evidence/dashboard/e4-live-01/failed.png) · [복구](../evidence/dashboard/e4-live-01/recovered.png) · [경계 조건 테스트](../src/collector/test_paths.py) · [재현 및 오프라인 검산](../experiments/README.md)

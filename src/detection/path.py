@@ -1,4 +1,4 @@
-"""E3 latency rule for a single logical TCP path; called in the ingest transaction."""
+"""Latency and failure rules for one TCP path, evaluated inside the ingest transaction."""
 
 import json
 from datetime import timedelta
@@ -9,7 +9,8 @@ from src.collector.common import utc_text
 THRESHOLD_MS = 250
 SLOT_SECONDS = 5
 FRESHNESS = timedelta(seconds=15)
-RULE_VERSION = "path-latency-v1"
+LATENCY_RULE = "path-latency-v1"
+FAILURE_RULE = "path-failure-v1"
 STREAM = ("agent_id", "boot_id", "source_pod_uid")
 
 
@@ -41,52 +42,61 @@ def admit(db, path_id, sample, slot, now):
     return seen is None
 
 
+def signal(row):
+    if row["result"] in ("error", "timeout"):
+        return FAILURE_RULE
+    if row["result"] == "success" and row["latency_ms"] is not None:
+        return LATENCY_RULE if row["latency_ms"] > THRESHOLD_MS else "recovery"
+    return None
+
+
 def evaluate(db, path_id, now):
     votes = db.execute(
         """SELECT * FROM path_samples WHERE path_id=? AND voted=1
-                          ORDER BY slot DESC LIMIT 3""",
+           ORDER BY slot DESC LIMIT 3""",
         (path_id,),
     ).fetchall()
     latest = votes[0]
-    event = db.execute(
-        "SELECT event_id FROM path_events WHERE path_id=? AND recovered_at IS NULL", (path_id,)
-    ).fetchone()
-    if event:
-        db.execute(
-            "UPDATE path_events SET last_observed_at=?,last_sample_id=? WHERE event_id=?",
-            (latest["observed_at"], latest["sample_id"], event["event_id"]),
-        )
-    required = 2 if event else 3
-    streak = votes[:required]
-    if len(streak) < required:
+    db.execute(
+        """UPDATE path_events SET last_observed_at=?,last_sample_id=?
+           WHERE path_id=? AND recovered_at IS NULL""",
+        (latest["observed_at"], latest["sample_id"], path_id),
+    )
+    outcome = signal(latest)
+    if outcome is None:
         return
-    for i, row in enumerate(streak):
-        if row["slot"] != latest["slot"] - i or stream(row) != stream(latest):
-            return
-        if row["result"] != "success" or row["latency_ms"] is None:
-            return
-        qualifies = row["latency_ms"] <= THRESHOLD_MS if event else row["latency_ms"] > THRESHOLD_MS
-        if not qualifies:
-            return
+    recovering = outcome == "recovery"
+    required = 2 if recovering else 3
+    streak = votes[:required]
+    if len(streak) < required or any(
+        row["slot"] != latest["slot"] - i or stream(row) != stream(latest) or signal(row) != outcome
+        for i, row in enumerate(streak)
+    ):
+        return
     ids = json.dumps([row["sample_id"] for row in reversed(streak)])
-    if event:
+    if recovering:
+        # Both rules require the same two fresh, fast successes. Each keeps its own incident ID.
         db.execute(
-            "UPDATE path_events SET recovered_at=?,recovery_sample_ids=? WHERE event_id=?",
-            (utc_text(now), ids, event["event_id"]),
+            """UPDATE path_events SET recovered_at=?,recovery_sample_ids=?
+               WHERE path_id=? AND rule_version IN (?,?) AND recovered_at IS NULL""",
+            (utc_text(now), ids, path_id, LATENCY_RULE, FAILURE_RULE),
         )
-    else:
-        db.execute(
-            """INSERT INTO path_events(event_id,path_id,opened_at,last_observed_at,last_sample_id,
-                      severity,rule_version,threshold_ms,opening_sample_ids)
-                      VALUES(?,?,?,?,?,'WARNING',?,?,?)""",
-            (
-                str(uuid4()),
-                path_id,
-                utc_text(now),
-                latest["observed_at"],
-                latest["sample_id"],
-                RULE_VERSION,
-                THRESHOLD_MS,
-                ids,
-            ),
-        )
+        return
+    severity = "CRITICAL" if outcome == FAILURE_RULE else "WARNING"
+    db.execute(
+        """INSERT INTO path_events(event_id,path_id,opened_at,last_observed_at,last_sample_id,
+                  severity,rule_version,threshold_ms,opening_sample_ids)
+           VALUES(?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(path_id,rule_version) WHERE recovered_at IS NULL DO NOTHING""",
+        (
+            str(uuid4()),
+            path_id,
+            utc_text(now),
+            latest["observed_at"],
+            latest["sample_id"],
+            severity,
+            outcome,
+            THRESHOLD_MS,
+            ids,
+        ),
+    )

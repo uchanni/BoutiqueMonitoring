@@ -1,0 +1,73 @@
+{
+  "at": "2026-11-25T07:52:29.368174+00:00",
+  "context": "kind-boutique-e2-rdvsny",
+  "retained_events": {
+    "path-state": [
+      {
+        "event_id": "75212eef-2e5f-4a8b-9cdc-ef7faa6637e8",
+        "opened_at": "2026-11-25T05:05:50.360508Z",
+        "recovered_at": "2026-11-25T05:06:00.031058Z",
+        "severity": "WARNING"
+      }
+    ],
+    "payment-state": [
+      {
+        "event_id": "415adeb0-d292-4a38-81cb-4ae2ef0cc8c8",
+        "opened_at": "2026-11-24T13:56:50.026349Z",
+        "recovered_at": "2026-11-24T13:57:15.021117Z",
+        "severity": "CRITICAL"
+      }
+    ],
+    "cpu-state": [
+      {
+        "event_id": "3d876315-5183-4ba0-b1e9-63fcc9bd3a93",
+        "opened_at": "2026-11-24T17:51:43.839271Z",
+        "recovered_at": "2026-11-24T17:52:18.833851Z",
+        "severity": "WARNING"
+      }
+    ]
+  },
+  "baseline_paths": [
+    {
+      "source_id": "checkoutservice",
+      "destination_id": "paymentservice",
+      "port": 50051,
+      "method": "tcp_connect",
+      "status": "NORMAL",
+      "open_event_ids": {},
+      "last_observed_at": "2026-11-25T07:52:25.006000Z",
+      "result": "success",
+      "latency_ms": 0.15162500039878068,
+      "source_pod_uid": "7f4649a5-f296-4854-bee1-c787eed4811e",
+      "p95_ms": 0.4719580001619761,
+      "attempt_count": 104,
+      "success_count": 104,
+      "error_count": 0,
+      "timeout_count": 0,
+      "error_rate": 0.0
+    },
+    {
+      "source_id": "payment-probe",
+      "destination_id": "paymentservice",
+      "port": 50051,
+      "method": "tcp_connect",
+      "status": "NORMAL",
+      "open_event_ids": {},
+      "last_observed_at": "2026-11-25T07:52:25.006000Z",
+      "result": "success",
+      "latency_ms": 0.1229170002261526,
+      "source_pod_uid": "6579424f-b1a2-45ab-a2c3-17598c4b462f",
+      "p95_ms": 0.533999999788648,
+      "attempt_count": 104,
+      "success_count": 104,
+      "error_count": 0,
+      "timeout_count": 0,
+      "error_rate": 0.0
+    }
+  ],
+  "collector": {
+    "uid": "1fbd3748-8e29-48fb-859b-0467620eceff",
+    "image": "boutique-payment-collector:e4-v1",
+    "image_id": "sha256:6d3b94866ea7cfba8bb84ec2b3ca54ecb65c6120d35eba9d30321b9ae4cb8632"
+  }
+}

@@ -9,17 +9,15 @@ from urllib.parse import urlencode
 from urllib.request import build_opener, HTTPCookieProcessor
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, required=True)
-    args = parser.parse_args()
-    base_url = f"http://127.0.0.1:{args.port}"
-    client = build_opener(HTTPCookieProcessor(CookieJar()))
+def place_order(port, open_url=None):
+    base_url = f"http://127.0.0.1:{port}"
+    if open_url is None:
+        open_url = build_opener(HTTPCookieProcessor(CookieJar())).open
     statuses = {}
 
     def visit(path, data=None):
         body = urlencode(data).encode() if data is not None else None
-        with client.open(base_url + path, data=body, timeout=20) as response:
+        with open_url(base_url + path, data=body, timeout=20) as response:
             statuses[path] = response.status
             return response.read().decode()
 
@@ -37,12 +35,19 @@ def main():
     match = re.search(r'Confirmation #\s*</div>\s*<div[^>]*>\s*([^<\s]+)\s*</div>', receipt)
     if "Your order is complete!" not in receipt or not match:
         raise SystemExit("Checkout response did not contain a completed order and confirmation ID")
-    print(json.dumps({
+    return {
         "checkout_started_at": started.isoformat(),
         "completed_at": datetime.now(timezone.utc).isoformat(),
         "product_id": product, "quantity": 1, "http_status": statuses,
         "order_id": match.group(1),
-    }, indent=2))
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, required=True)
+    args = parser.parse_args()
+    print(json.dumps(place_order(args.port), indent=2))
 
 
 if __name__ == "__main__":

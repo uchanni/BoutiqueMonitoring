@@ -1,0 +1,227 @@
+{
+  "cart": {
+    "uid": "9052e920-055c-45cb-8fd3-48f554ffd303",
+    "pod": "cartservice-698479576d-ct87j",
+    "last_termination": {
+      "terminated": {
+        "containerID": "containerd://55bb333436529bad30277cddcd8bebdbd4f591c3357bfa0be770b5cdb06c8611",
+        "exitCode": 137,
+        "finishedAt": "2026-11-25T07:54:09Z",
+        "reason": "OOMKilled",
+        "startedAt": "2026-11-25T05:09:44Z"
+      }
+    },
+    "restarts": 9
+  },
+  "frontend": [
+    {
+      "timestamp": "2026-11-25T07:54:09.429473259Z",
+      "severity": "error",
+      "message": "request error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = error reading from server: EOF",
+      "http.req.method": "GET",
+      "http.req.path": "/",
+      "http.req.id": "599e1c22-4a12-4bc8-8209-f78822f7cfa7"
+    },
+    {
+      "timestamp": "2026-11-25T07:54:09.429809676Z",
+      "severity": "debug",
+      "message": "request complete",
+      "http.req.method": "GET",
+      "http.req.path": "/",
+      "http.resp.status": 500,
+      "http.req.id": "599e1c22-4a12-4bc8-8209-f78822f7cfa7"
+    },
+    {
+      "timestamp": "2026-11-25T07:54:17.554780430Z",
+      "severity": "error",
+      "message": "request error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.96.198.240:7070: connect: connection refused\"",
+      "http.req.method": "GET",
+      "http.req.path": "/",
+      "http.req.id": "a1d74199-9b46-4aaf-9689-e632359c4127"
+    },
+    {
+      "timestamp": "2026-11-25T07:54:17.555080763Z",
+      "severity": "debug",
+      "message": "request complete",
+      "http.req.method": "GET",
+      "http.req.path": "/",
+      "http.resp.status": 500,
+      "http.req.id": "a1d74199-9b46-4aaf-9689-e632359c4127"
+    },
+    {
+      "timestamp": "2026-11-25T07:54:25.679606503Z",
+      "severity": "error",
+      "message": "request error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.96.198.240:7070: connect: connection refused\"",
+      "http.req.method": "GET",
+      "http.req.path": "/",
+      "http.req.id": "2a5cafee-b2d6-4e01-a3f8-9bff7f6fdcfe"
+    },
+    {
+      "timestamp": "2026-11-25T07:54:25.679918920Z",
+      "severity": "debug",
+      "message": "request complete",
+      "http.req.method": "GET",
+      "http.req.path": "/",
+      "http.resp.status": 500,
+      "http.req.id": "2a5cafee-b2d6-4e01-a3f8-9bff7f6fdcfe"
+    },
+    {
+      "timestamp": "2026-11-25T07:54:33.797128548Z",
+      "severity": "error",
+      "message": "request error",
+      "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.96.198.240:7070: connect: connection refused\"",
+      "http.req.method": "GET",
+      "http.req.path": "/",
+      "http.req.id": "f87ce517-b8c5-4039-a58f-7ac77439ccd9"
+    },
+    {
+      "timestamp": "2026-11-25T07:54:33.797571423Z",
+      "severity": "debug",
+      "message": "request complete",
+      "http.req.method": "GET",
+      "http.req.path": "/",
+      "http.resp.status": 500,
+      "http.req.id": "f87ce517-b8c5-4039-a58f-7ac77439ccd9"
+    },
+    {
+      "timestamp": "2026-11-25T07:55:20.263089417Z",
+      "severity": "debug",
+      "message": "request started",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e353fed9-9154-4774-9206-1c4f2c918937"
+    },
+    {
+      "timestamp": "2026-11-25T07:55:20.263097167Z",
+      "severity": "debug",
+      "message": "placing order",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e353fed9-9154-4774-9206-1c4f2c918937"
+    },
+    {
+      "timestamp": "2026-11-25T07:55:20.938476959Z",
+      "severity": "info",
+      "message": "order placed",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e353fed9-9154-4774-9206-1c4f2c918937"
+    },
+    {
+      "timestamp": "2026-11-25T07:55:20.943814209Z",
+      "severity": "debug",
+      "message": "request complete",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.resp.status": 200,
+      "http.req.id": "e353fed9-9154-4774-9206-1c4f2c918937"
+    },
+    {
+      "timestamp": "2026-11-25T07:55:57.127364337Z",
+      "severity": "debug",
+      "message": "request started",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e55e078c-3c95-4df3-a266-6527bfb84149"
+    },
+    {
+      "timestamp": "2026-11-25T07:55:57.127407545Z",
+      "severity": "debug",
+      "message": "placing order",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e55e078c-3c95-4df3-a266-6527bfb84149"
+    },
+    {
+      "timestamp": "2026-11-25T07:56:18.130785847Z",
+      "severity": "error",
+      "message": "request error",
+      "error": "failed to complete the order: rpc error: code = Canceled desc = context canceled",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "e55e078c-3c95-4df3-a266-6527bfb84149"
+    },
+    {
+      "timestamp": "2026-11-25T07:56:18.131287097Z",
+      "severity": "debug",
+      "message": "request complete",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.resp.status": 500,
+      "http.req.id": "e55e078c-3c95-4df3-a266-6527bfb84149"
+    },
+    {
+      "timestamp": "2026-11-25T07:56:28.038449546Z",
+      "severity": "debug",
+      "message": "request started",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "915a8900-24d7-4cca-af72-b441a339efcc"
+    },
+    {
+      "timestamp": "2026-11-25T07:56:28.038561921Z",
+      "severity": "debug",
+      "message": "placing order",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "915a8900-24d7-4cca-af72-b441a339efcc"
+    },
+    {
+      "timestamp": "2026-11-25T07:56:28.048946421Z",
+      "severity": "info",
+      "message": "order placed",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.req.id": "915a8900-24d7-4cca-af72-b441a339efcc"
+    },
+    {
+      "timestamp": "2026-11-25T07:56:28.051930629Z",
+      "severity": "debug",
+      "message": "request complete",
+      "http.req.method": "POST",
+      "http.req.path": "/cart/checkout",
+      "http.resp.status": 200,
+      "http.req.id": "915a8900-24d7-4cca-af72-b441a339efcc"
+    }
+  ],
+  "checkoutservice": [
+    {
+      "timestamp": "2026-11-25T07:55:20.521317792Z",
+      "severity": "info",
+      "message": "[PlaceOrder] user_id=\"187d5680-6a8a-4596-bfc0-ddec333ec642\" user_currency=\"USD\""
+    },
+    {
+      "timestamp": "2026-11-25T07:55:20.750714376Z",
+      "severity": "info",
+      "message": "payment went through (transaction_id: 22cf2a17-dda9-4fff-a7ae-bbef67d3537e)"
+    },
+    {
+      "timestamp": "2026-11-25T07:55:20.938150001Z",
+      "severity": "info",
+      "message": "order confirmation email sent to \"buyer@example.test\""
+    },
+    {
+      "timestamp": "2026-11-25T07:55:57.127722504Z",
+      "severity": "info",
+      "message": "[PlaceOrder] user_id=\"dc0bcfcf-f033-43a4-86a8-994675a4e51e\" user_currency=\"USD\""
+    },
+    {
+      "timestamp": "2026-11-25T07:56:28.038852504Z",
+      "severity": "info",
+      "message": "[PlaceOrder] user_id=\"b7c62e87-4042-4cb2-87de-5427c12c7650\" user_currency=\"USD\""
+    },
+    {
+      "timestamp": "2026-11-25T07:56:28.044591087Z",
+      "severity": "info",
+      "message": "payment went through (transaction_id: 79849e5d-e9e9-4b51-9585-19a8d54101f2)"
+    },
+    {
+      "timestamp": "2026-11-25T07:56:28.048798879Z",
+      "severity": "info",
+      "message": "order confirmation email sent to \"buyer@example.test\""
+    }
+  ]
+}
