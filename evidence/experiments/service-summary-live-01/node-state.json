@@ -1,0 +1,122 @@
+{
+  "nodes": [
+    {
+      "node_id": "e5-server",
+      "status": "HEALTHY",
+      "last_heartbeat_at": "2026-11-25T16:47:29.771943Z",
+      "recovery_count": 0,
+      "last_heartbeat": {
+        "sample_id": 4494,
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 3003,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-25T16:47:29.768000Z",
+        "received_at": "2026-11-25T16:47:29.771943Z",
+        "accepted": true
+      }
+    },
+    {
+      "node_id": "e5-worker-a",
+      "status": "HEALTHY",
+      "last_heartbeat_at": "2026-11-25T16:47:31.191177Z",
+      "recovery_count": 0,
+      "last_heartbeat": {
+        "sample_id": 4495,
+        "agent_id": "e5-worker-a",
+        "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+        "seq": 3005,
+        "node_id": "e5-worker-a",
+        "observed_at": "2026-11-25T16:47:31.181000Z",
+        "received_at": "2026-11-25T16:47:31.191177Z",
+        "accepted": true
+      }
+    },
+    {
+      "node_id": "e5-worker-b",
+      "status": "HEALTHY",
+      "last_heartbeat_at": "2026-11-25T16:47:31.587475Z",
+      "recovery_count": 0,
+      "last_heartbeat": {
+        "sample_id": 4496,
+        "agent_id": "e5-worker-b",
+        "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+        "seq": 2929,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T16:47:31.575000Z",
+        "received_at": "2026-11-25T16:47:31.587475Z",
+        "accepted": true
+      }
+    }
+  ],
+  "events": [
+    {
+      "event_id": "1d764b91-e827-4132-b8e1-4ca7783db8d6",
+      "node_id": "e5-worker-b",
+      "rule_version": "heartbeat-v1",
+      "severity": "WARNING",
+      "opened_at": "2026-11-25T14:44:51.037056Z",
+      "last_heartbeat_at": "2026-11-25T14:44:30.068002Z",
+      "recovered_at": "2026-11-25T14:45:36.467083Z",
+      "placement_known": true,
+      "placement_snapshot": {
+        "message_id": 156,
+        "node_id": "e5-worker-b",
+        "agent_id": "e5-worker-b",
+        "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+        "seq": 52,
+        "observed_at": "2026-11-25T14:44:30.070000Z",
+        "received_at": "2026-11-25T14:44:30.078006Z"
+      },
+      "placement_observed_at": "2026-11-25T14:44:30.070000Z",
+      "affected_services": [
+        {
+          "service_id": "paymentservice",
+          "pod_uid": "f90dc1ef-7b5b-4704-9ff3-39624f0e2b67",
+          "pod_name": "paymentservice-67587b995d-k9m94",
+          "namespace": "boutique"
+        }
+      ],
+      "opening_heartbeat": {
+        "sample_id": 78,
+        "agent_id": "e5-worker-b",
+        "boot_id": "80ef4d57-05b9-4db4-a8b7-5bf539a3b845",
+        "seq": 51,
+        "node_id": "e5-worker-b",
+        "observed_at": "2026-11-25T14:44:30.058000Z",
+        "received_at": "2026-11-25T14:44:30.068002Z",
+        "accepted": true
+      },
+      "recovery_heartbeats": [
+        {
+          "sample_id": 104,
+          "agent_id": "e5-worker-b",
+          "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+          "seq": 1,
+          "node_id": "e5-worker-b",
+          "observed_at": "2026-11-25T14:45:31.572000Z",
+          "received_at": "2026-11-25T14:45:31.556457Z",
+          "accepted": true
+        },
+        {
+          "sample_id": 107,
+          "agent_id": "e5-worker-b",
+          "boot_id": "6e44ae22-4964-4aa1-90cc-0efe610566f3",
+          "seq": 3,
+          "node_id": "e5-worker-b",
+          "observed_at": "2026-11-25T14:45:36.576000Z",
+          "received_at": "2026-11-25T14:45:36.467083Z",
+          "accepted": true
+        }
+      ],
+      "opening_sample_ids": [
+        78
+      ],
+      "recovery_sample_ids": [
+        104,
+        107
+      ],
+      "recovery_evidence_complete": true
+    }
+  ]
+}

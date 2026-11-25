@@ -10,8 +10,21 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
-from src.collector.common import Identifier, NativeTimestamp, UtcTimestamp, native_utc, utc_text
-from src.detection.cpu import FRESHNESS, OPEN_COUNT, OPEN_PCT, RECOVER_COUNT, RECOVER_PCT, evaluate_cpu
+from src.collector.common import (
+    Identifier,
+    NativeTimestamp,
+    UtcTimestamp,
+    native_utc,
+    utc_text,
+)
+from src.detection.cpu import (
+    FRESHNESS,
+    OPEN_COUNT,
+    OPEN_PCT,
+    RECOVER_COUNT,
+    RECOVER_PCT,
+    evaluate_cpu,
+)
 
 
 class ContainerCPU(BaseModel):
@@ -86,19 +99,24 @@ READ_FIELDS = """s.sample_id,s.namespace,s.service_id,s.pod_uid,s.pod_name,s.con
                  m.node_id,m.observed_at,m.received_at,m.agent_id,m.boot_id,m.seq"""
 
 
+def current_containers(db, now, measurement_max_age=FRESHNESS):
+    heartbeat_cutoff = utc_text(now - FRESHNESS)
+    cutoff = utc_text(now - measurement_max_age)
+    return db.execute(f"""SELECT {READ_FIELDS}, CASE WHEN n.status='SUSPECTED' OR n.boot_id!=m.boot_id
+                    OR n.agent_id!=m.agent_id OR n.last_heartbeat_at<=? OR m.observed_at<=? OR rtrim(s.cpu_observed_at,'Z')<=rtrim(?,'Z') THEN 'UNKNOWN'
+                    ELSE s.status END AS status FROM resource_nodes n
+                    JOIN resource_messages m ON m.id=n.latest_snapshot JOIN cpu_samples s ON s.message_id=m.id
+                    ORDER BY s.namespace,s.service_id,s.pod_uid,s.container_name""", (heartbeat_cutoff, cutoff, native_utc(cutoff))).fetchall()
+
+
 def cpu_router(connect, clock, retention: timedelta):
     router = APIRouter()
 
     @router.get("/api/v1/cpu-state")
     def cpu_state():
-        cutoff = utc_text(clock() - FRESHNESS)
         with closing(connect()) as db, db:
             db.execute("BEGIN")
-            rows = db.execute(f"""SELECT {READ_FIELDS}, CASE WHEN n.status='SUSPECTED' OR n.boot_id!=m.boot_id
-                    OR n.agent_id!=m.agent_id OR n.last_heartbeat_at<=? OR m.observed_at<=? OR rtrim(s.cpu_observed_at,'Z')<=rtrim(?,'Z') THEN 'UNKNOWN'
-                    ELSE s.status END AS status FROM resource_nodes n
-                    JOIN resource_messages m ON m.id=n.latest_snapshot JOIN cpu_samples s ON s.message_id=m.id
-                    ORDER BY s.namespace,s.service_id,s.pod_uid,s.container_name""", (cutoff, cutoff, native_utc(cutoff))).fetchall()
+            rows = current_containers(db, clock())
             events = [dict(r) for r in db.execute("SELECT * FROM cpu_events ORDER BY opened_at DESC,rowid DESC")]
         for event in events:
             for field in ("opening_sample_ids","recovery_sample_ids"):

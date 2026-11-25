@@ -5,30 +5,18 @@ import sqlite3
 from contextlib import asynccontextmanager, closing
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
 
-from src.collector.common import Count, Identifier, UtcTimestamp, utc_text
+from src.collector import services
+from src.collector.common import RETENTION
 from src.collector.paths import path_router
-from src.collector.resources import RETENTION, resource_lifespan, resource_router
-from src.detection.payment import SLOT_SECONDS, STALE_SECONDS, apply_vote, classify
-
+from src.collector.resources import resource_lifespan, resource_router
+from src.collector.services import PaymentSample
+from src.detection.payment import PAYMENT, STALE_SECONDS, classify
 
 DASHBOARD = Path(__file__).resolve().parents[1] / "dashboard" / "index.html"
-
-
-class PaymentSample(BaseModel):
-    agent_id: Identifier
-    boot_id: Identifier
-    seq: Count
-    source_id: Identifier
-    observed_at: UtcTimestamp
-    ready_endpoints: Count | None
-    probe_result: Literal["success", "error", "timeout", "unknown"]
-    latency_ms: Annotated[float, Field(strict=True, ge=0, allow_inf_nan=False)] | None
 
 
 SCHEMA = """
@@ -70,7 +58,7 @@ def create_app(db_path=None, source_id=None, clock=utc_now) -> FastAPI:
     async def lifespan(_app):
         path.parent.mkdir(parents=True, exist_ok=True)
         with closing(connect()) as db:
-            db.executescript(SCHEMA)
+            db.executescript(SCHEMA + services.SCHEMA)
         async with resource_lifespan(connect, clock):
             yield
 
@@ -78,44 +66,11 @@ def create_app(db_path=None, source_id=None, clock=utc_now) -> FastAPI:
 
     app.include_router(resource_router(connect, clock))
     app.include_router(path_router(connect, clock, RETENTION))
+    app.include_router(services.service_router(connect, clock, source))
 
     @app.post("/api/v1/payment-samples")
     def ingest(sample: PaymentSample):
-        observed = utc_text(sample.observed_at)
-        payload = (sample.source_id, observed, sample.ready_endpoints,
-                   sample.probe_result, sample.latency_ms)
-        key = (sample.agent_id, sample.boot_id, sample.seq)
-        slot = int(sample.observed_at.timestamp() // SLOT_SECONDS)
-        with closing(connect()) as db, db:
-            db.execute("BEGIN IMMEDIATE")
-            previous = db.execute(
-                """SELECT source_id, observed_at, ready_endpoints, probe_result, latency_ms
-                   FROM samples WHERE agent_id = ? AND boot_id = ? AND seq = ?""", key
-            ).fetchone()
-            if previous is not None:
-                if tuple(previous) != payload:
-                    raise HTTPException(409, "different payload for existing (agent_id, boot_id, seq)")
-                return {"result": "duplicate"}
-
-            now = clock()
-            age = (now - sample.observed_at).total_seconds()
-            if age < -SLOT_SECONDS:
-                raise HTTPException(422, "observed_at is more than one slot ahead of collector time")
-            latest = db.execute(
-                "SELECT MAX(slot) FROM samples WHERE source_id = ? AND voted = 1", (source,)
-            ).fetchone()[0]
-            voted = (sample.source_id == source and age < STALE_SECONDS
-                     and (latest is None or slot > latest))
-            received = utc_text(now)
-            saved = db.execute(
-                """INSERT INTO samples(agent_id, boot_id, seq, source_id, observed_at,
-                          ready_endpoints, probe_result, latency_ms, received_at, slot, voted)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                (*key, *payload, received, slot, voted),
-            )
-            if voted:
-                apply_vote(db, saved.lastrowid, source, received)
-            return {"result": "evaluated" if voted else "stored"}
+        return services.ingest(connect, clock, source, PAYMENT, sample)
 
     @app.get("/api/v1/payment-state")
     def payment_state():

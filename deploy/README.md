@@ -28,9 +28,9 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 
 ```sh
 python3 -B -m unittest discover -s src/agent -v
-docker build -t boutique-payment-agent:local src/agent
-docker build -t boutique-payment-collector:e5-v1 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:local boutique-payment-collector:e5-v1 --name "$cluster"
+docker build -t boutique-payment-agent:summary-v1 src/agent
+docker build -t boutique-payment-collector:summary-v2 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:summary-v1 boutique-payment-collector:summary-v2 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" -n monitoring rollout status deploy/collector
@@ -39,9 +39,9 @@ kubectl --context "$ctx" -n monitoring get pvc
 kubectl --context "$ctx" -n monitoring logs deploy/payment-probe --tail=5
 ```
 
-결제 전용 Agent는 `monitoring`의 단일 복제 Deployment이며 업데이트 전략은 Recreate다. 지정 출발지 `payment-probe`에서 5초 UTC 창마다 EndpointSlice 조회와 결제 Service TCP 연결을 함께 시작한다. ServiceAccount에는 `boutique`의 EndpointSlice 목록 읽기 권한만 부여한다. 조회 오류나 명시적 Ready 조건 누락은 null로 처리한다. 같은 Pod UID가 여러 Slice에 나타나도 한 번만 센다. 정상 DNS 조회 후 새 TCP 연결의 제한시간은 1초이고, `latency_ms`는 연결 성공 시 DNS 시간을 제외한 경과 밀리초다. DNS 조회 실패는 unknown, TCP 연결 실패는 error 또는 timeout이다.
+독립 probe는 `monitoring/payment-probe`에서 동작한다. 5초마다 `boutique`의 EndpointSlice 목록을 읽어 서비스별 Ready 수를 구하고, frontend에는 Service 포트 80으로 HTTP GET `/_healthz`를, 내부 서비스 9개에는 각 Service 포트로 TCP 연결을 시도한다. 예를 들어 emailservice는 probe에서 포트 5000으로 접속하고 Kubernetes가 컨테이너 포트 8080으로 전달한다. 같은 Pod가 여러 Slice에 나타나면 한 번만 센다. 목록 조회에 실패한 경우 Ready 수는 null이다.
 
-표본을 `http://collector.monitoring.svc:8000/api/v1/payment-samples`로 보내며, 전송 실패 시 같은 본문으로 한 번 재시도한다. 두 번 모두 실패한 표본은 Agent 로그에 `delivered:false`로 남는다. 단일 Collector가 PVC의 SQLite에 기록한다. 이 Deployment는 결제 가용성을 수집한다. 노드·Pod 리소스와 Heartbeat는 아래의 별도 DaemonSet이 전송한다.
+결제 표본은 기존 `POST /api/v1/payment-samples`에, 나머지 9개 서비스 표본은 `POST /api/v1/service-samples`에 보낸다. Collector는 PVC의 SQLite에 관측 시각·수신 시각과 표본 키를 기록한다. 노드·Pod 자원과 Heartbeat는 아래의 DaemonSet이 전송한다. [10개 서비스 요약 API](../docs/service-summary-api.md)
 
 ## E3·E4 경로 측정
 
@@ -56,6 +56,7 @@ kubectl --context "$ctx" -n monitoring port-forward --address 127.0.0.1 svc/coll
 collector_pf=$!
 # 두 포트가 Forwarding 상태에 들어온 뒤 실행한다.
 python3 -B deploy/normal_order.py --port 18091
+curl -fsS http://127.0.0.1:18092/api/v1/services/summary
 curl -fsS http://127.0.0.1:18092/api/v1/payment-state
 kill "$frontend_pf" "$collector_pf"
 ```

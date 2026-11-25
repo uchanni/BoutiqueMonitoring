@@ -57,7 +57,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: agent
-          image: boutique-payment-agent:local
+          image: boutique-payment-agent:summary-v1
           imagePullPolicy: Never
           env:
             - name: AGENT_ID

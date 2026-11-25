@@ -13,6 +13,13 @@ limactl shell --workdir / e5-server -- uname -a
 kubectl --context "$ctx" get nodes -o wide
 ```
 
+기동 중인 E5 환경에서 아래 명령으로 10개 서비스의 현재 상태와 그 근거를 한 번에 읽을 수 있다. [요약 API 계약](../../docs/service-summary-api.md)
+
+```sh
+kubectl --context "$ctx" get --raw \
+  /api/v1/namespaces/monitoring/services/collector/proxy/api/v1/services/summary | python3 -m json.tool
+```
+
 이미 배포한 환경에서 노드 사건을 다시 보려면 아래 포트 포워딩을 실행한 뒤 `http://127.0.0.1:13892/resources?node=e5-worker-b`를 연다. 포트 포워딩은 Ctrl+C로 종료한다.
 
 ```sh

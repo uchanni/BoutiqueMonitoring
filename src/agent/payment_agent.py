@@ -44,30 +44,39 @@ def ready_count(document):
     return len(ready)
 
 
+def read_slice_list(url):
+    request = Request(url, headers={"Authorization": "Bearer " + (SA / "token").read_text().strip()})
+    context = ssl.create_default_context(cafile=str(SA / "ca.crt"))
+    with urlopen(request, context=context, timeout=1) as response:
+        return json.load(response)
+
+
 def read_endpoints():
     try:
-        request = Request(SLICE_URL, headers={"Authorization": "Bearer " + (SA / "token").read_text().strip()})
-        context = ssl.create_default_context(cafile=str(SA / "ca.crt"))
-        with urlopen(request, context=context, timeout=1) as response:
-            return ready_count(json.load(response))
+        return ready_count(read_slice_list(SLICE_URL))
     except (OSError, http.client.HTTPException, KeyError, TypeError, ValueError) as error:
         logging.warning("EndpointSlice read failed: %s", error)
         return None
 
 
-async def probe(*, deadline=None):
+async def resolve_address(host, port, deadline):
     loop = asyncio.get_running_loop()
     try:
         lookup_timeout = 1 if deadline is None else max(0, deadline - loop.time())
-        addresses = await asyncio.wait_for(
-            loop.getaddrinfo(PAYMENT_HOST, PAYMENT_PORT, type=socket.SOCK_STREAM), timeout=lookup_timeout
-        )
+        addresses = await asyncio.wait_for(loop.getaddrinfo(host, port, type=socket.SOCK_STREAM),
+                                           timeout=lookup_timeout)
     except OSError as error:
-        logging.warning("payment DNS lookup failed: %s", error)
+        logging.warning("%s DNS lookup failed: %s", host, error)
+        return None
+    return addresses[0] if addresses else None
+
+
+async def probe(*, deadline=None, host=PAYMENT_HOST, port=PAYMENT_PORT):
+    loop = asyncio.get_running_loop()
+    resolved = await resolve_address(host, port, deadline)
+    if resolved is None:
         return "unknown", None
-    if not addresses:
-        return "unknown", None
-    family, socktype, protocol, _, address = addresses[0]
+    family, socktype, protocol, _, address = resolved
     with socket.socket(family, socktype, protocol) as connection:
         connection.setblocking(False)
         started = time.monotonic()

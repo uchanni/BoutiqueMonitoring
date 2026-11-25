@@ -1,0 +1,14 @@
+{
+  "service_id": "paymentservice",
+  "status": "UP",
+  "last_observed_at": "2026-11-25T16:52:40.005000Z",
+  "events": [
+    {
+      "event_id": "131f6106-332b-46e1-932e-31314ddba926",
+      "severity": "CRITICAL",
+      "opened_at": "2026-11-25T14:45:30.013753Z",
+      "recovered_at": "2026-11-25T14:45:45.022121Z",
+      "reason": "payment-probe에서 5초 주기 3회 연속 Ready 0개 및 TCP 점검 실패"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "agent": {
+    "src/agent/payment_agent.py": {
+      "deployed": "ec9161745e28f9b0a1577fce5d21a90822c10f9f9f2accfa39ef3c66a198f014",
+      "workspace": "ec9161745e28f9b0a1577fce5d21a90822c10f9f9f2accfa39ef3c66a198f014"
+    },
+    "src/agent/service_agent.py": {
+      "deployed": "1d61931d5ce73926c0abe4c6850e032034cb9e3ea5a4ffd7208df930a07f92c1",
+      "workspace": "1d61931d5ce73926c0abe4c6850e032034cb9e3ea5a4ffd7208df930a07f92c1"
+    },
+    "src/agent/service_catalog.py": {
+      "deployed": "2c394814275c2bd51feda8c01e5643e7d9f2d65999fe8616a48a880c1f3d93c3",
+      "workspace": "2c394814275c2bd51feda8c01e5643e7d9f2d65999fe8616a48a880c1f3d93c3"
+    }
+  },
+  "collector": {
+    "src/collector/main.py": {
+      "deployed": "ae8dea3c47664a210cf3953d76d76e87d469b5fd5d0c287afa9294869c727561",
+      "workspace": "ae8dea3c47664a210cf3953d76d76e87d469b5fd5d0c287afa9294869c727561"
+    },
+    "src/collector/services.py": {
+      "deployed": "847e72690d053269b14a8ea7038946ce81ab642d3f87d31f8c302579088b92d9",
+      "workspace": "95c9a1fc5ae5a4e60b0bd168b83e088b120b7bc1891c906ccac70a699b9277e7"
+    },
+    "src/collector/paths.py": {
+      "deployed": "9a56b8c69b8f5db89292380aee3e49f3c742ee5ac4d38e4bb5eefabf2ada1776",
+      "workspace": "9a56b8c69b8f5db89292380aee3e49f3c742ee5ac4d38e4bb5eefabf2ada1776"
+    },
+    "src/collector/cpu.py": {
+      "deployed": "483c579896c8d9235b7571313af54b92c4b92606349d5c800220d8c1d33ba7ef",
+      "workspace": "483c579896c8d9235b7571313af54b92c4b92606349d5c800220d8c1d33ba7ef"
+    },
+    "src/collector/resources.py": {
+      "deployed": "f60c1a512356dbe39ebb8c920ba66e597fc3260e10a794331fd003479a07dd29",
+      "workspace": "f60c1a512356dbe39ebb8c920ba66e597fc3260e10a794331fd003479a07dd29"
+    },
+    "src/detection/payment.py": {
+      "deployed": "ab451f68ca688ca5360d9c5900bc87522be764e0d75e5d8e6a49b3dccd867dda",
+      "workspace": "e816a1f800b86ed31c836fecb6f32b41b735403877f2ce1b796856b1535ae942"
+    },
+    "src/agent/service_catalog.py": {
+      "deployed": "2c394814275c2bd51feda8c01e5643e7d9f2d65999fe8616a48a880c1f3d93c3",
+      "workspace": "2c394814275c2bd51feda8c01e5643e7d9f2d65999fe8616a48a880c1f3d93c3"
+    }
+  }
+}

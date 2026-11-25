@@ -1,6 +1,6 @@
 # Online Boutique 분산 모니터링
 
-Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 각 서비스 Pod의 CPU·메모리·네트워크 사용량을 수집한다. 노드별 Heartbeat로 관측 단절을 감시하고, 앱 컨테이너의 CPU가 설정된 한도를 얼마나 사용하는지 추적한다. frontend에 일반 HTTP 요청을 집중한 E1 실험에서 CPU 과부하 경고와 복구를 검증했다. 서비스 가용성은 현재 결제에 대해 점검하며, 실제 결제 중단과 복구(E2)를 검증했다. 체크아웃→결제 경로의 지연(E3)과 연결 실패(E4)는 같은 결제 포트로 가는 독립 경로와 비교해 판정한다. 전체 과제의 범위와 배점은 [제품 요구사항](PRD.md)에 있다.
+Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 각 서비스 Pod의 CPU·메모리·네트워크 사용량을 수집한다. 노드별 Heartbeat로 관측 단절을 감시하고, 앱 컨테이너의 CPU가 설정된 한도를 얼마나 사용하는지 추적한다. frontend에 일반 HTTP 요청을 집중한 E1 실험에서 CPU 과부하 경고와 복구를 검증했다. 서비스 가용성은 10개 앱의 Ready 엔드포인트 수와 독립 probe 결과로 판정한다. 결제 서비스의 실제 중단과 복구는 E2에서 검증했다. 체크아웃→결제 경로의 지연(E3)과 연결 실패(E4)는 같은 결제 포트로 가는 독립 경로와 비교해 판정한다. 전체 과제의 범위와 배점은 [제품 요구사항](PRD.md)에 있다.
 
 ## 실행과 확인
 
@@ -9,6 +9,16 @@ Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 
 3. `/resources?service=frontend`에서 frontend의 컨테이너 CPU, 한도 대비 사용률, 결제 대조값과 CPU 사건을 확인한다. E1 판정은 서로 다른 원시 CPU 관측을 기준으로 한다. 80% 이상이 3회 연속이면 경고를 열고 70% 미만이 2회 연속이면 같은 사건을 닫는다.
 4. [E2 기록지](experiments/e2-record.md)의 사전 조건과 원복 절차에 따라 실험한다. 결제 복제 수, 사용자 주문 결과, 표본의 관측 시각과 사건 판정 시각을 함께 기록한다.
 5. 노드 장애 실험에는 [E5 전용 VM 세 대](deploy/e5/README.md)를 사용한다. `/resources?node=e5-worker-b`에서 결제 워커를 선택하면 마지막 Heartbeat, 장애 직전의 Pod 배치, 같은 사건의 개방·복구 시각을 확인할 수 있다.
+
+## 10개 서비스 요약 조회
+
+Collector에 포트 포워딩한 뒤 아래 요청을 실행하면 10개 서비스의 상태별 개수와 서비스별 판정 근거를 받는다. `UNKNOWN`은 관측이 없거나 오래됐거나 Ready 수와 점검 결과가 정상·중단을 뒷받침하지 못할 때 표시한다. frontend는 HTTP 상태를, 나머지 서비스는 TCP 포트에 새 연결을 열 수 있는지를 점검한다. 주문 완료 여부는 별도 주문으로 확인한다. [응답 필드와 원시 표본 조회](docs/service-summary-api.md)
+
+```sh
+curl -fsS http://127.0.0.1:18092/api/v1/services/summary | python3 -m json.tool
+```
+
+전용 VM 세 대에서 10개 서비스의 표본 20건을 Agent 전송 로그·상세 API와 대조하고, 같은 시점의 15분 집계를 원자료로 재계산했다. [실측 결과와 검산 방법](evidence/experiments/service-summary-live-01/README.md)
 
 ## 구현과 검증 자료
 

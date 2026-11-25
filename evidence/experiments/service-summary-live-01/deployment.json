@@ -1,0 +1,51 @@
+{
+  "context": "e5-boutique",
+  "ports": {
+    "adservice": 9555,
+    "cartservice": 7070,
+    "checkoutservice": 5050,
+    "currencyservice": 7000,
+    "emailservice": 5000,
+    "frontend": 80,
+    "paymentservice": 50051,
+    "productcatalogservice": 3550,
+    "recommendationservice": 8080,
+    "shippingservice": 50051
+  },
+  "pods": [
+    {
+      "app": "payment-probe",
+      "name": "payment-probe-54b9ccf877-brrz4",
+      "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "agent",
+          "image": "docker.io/library/boutique-payment-agent:summary-v1",
+          "imageID": "sha256:f6eeec117085182a7a4f5c058b2ae5bb147f185b28eda199ba3a7a413f342b6d",
+          "restarts": 0
+        },
+        {
+          "name": "path-probe",
+          "image": "docker.io/library/boutique-path-agent:e3-v1",
+          "imageID": "sha256:a1e8ba3b096fead4edab52dbd343b38f5afc56c29df670cf8a48f470a6800124",
+          "restarts": 0
+        }
+      ]
+    },
+    {
+      "app": "collector",
+      "name": "collector-557f9dcc64-td7k5",
+      "uid": "8516ad6e-b49d-4e46-8ff6-4d6c951c85d1",
+      "node": "e5-server",
+      "containers": [
+        {
+          "name": "collector",
+          "image": "docker.io/library/boutique-payment-collector:summary-v1",
+          "imageID": "sha256:7b29fe2ff3fc4e143946a63843feae7fb6d2593ea90736f981e8480d5aa949fe",
+          "restarts": 0
+        }
+      ]
+    }
+  ]
+}

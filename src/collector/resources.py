@@ -13,11 +13,10 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from src.collector import cpu, nodes, paths
-from src.collector.common import Count, Identifier, UtcTimestamp, utc_text
+from src.collector import cpu, nodes, paths, services
+from src.collector.common import RETENTION, Count, Identifier, UtcTimestamp, utc_text
 from src.detection.heartbeat import TIMEOUT, expire_nodes, observe_heartbeat
 
-RETENTION = timedelta(days=7)
 RESOURCE_DASHBOARD = Path(__file__).resolve().parents[1] / "dashboard" / "resources.html"
 Nonnegative = Annotated[float, Field(strict=True, ge=0, allow_inf_nan=False)]
 
@@ -118,6 +117,7 @@ def maintain(connect, clock):
         expire_nodes(db, now)
         cutoff = utc_text(now - RETENTION)
         paths.prune(db, cutoff)
+        services.prune(db, cutoff)
         db.execute("DELETE FROM resource_messages WHERE observed_at < ?", (cutoff,))
         db.execute("DELETE FROM cpu_events WHERE recovered_at < ?", (cutoff,))
         db.execute("DELETE FROM cpu_tracks WHERE poll_at < ?", (cutoff,))

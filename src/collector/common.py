@@ -6,7 +6,7 @@ from typing import Annotated
 
 from pydantic import AfterValidator, BeforeValidator, Field
 
-
+RETENTION = timedelta(days=7)
 Identifier = Annotated[str, Field(min_length=1, pattern=r"\S")]
 Count = Annotated[int, Field(strict=True, ge=0, le=2**63 - 1)]
 

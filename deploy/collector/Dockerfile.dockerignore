@@ -1,5 +1,7 @@
 **
 !src/
+!src/agent/
+!src/agent/service_catalog.py
 !src/collector/
 !src/collector/*.py
 src/collector/test_*.py

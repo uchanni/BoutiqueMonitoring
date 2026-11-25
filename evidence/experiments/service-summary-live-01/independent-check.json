@@ -1,0 +1,137 @@
+{
+  "first": "2026-11-25T16:47:21.660811Z",
+  "second": "2026-11-25T16:47:32.716405Z",
+  "counts": [
+    {
+      "UP": 10,
+      "WARN": 0,
+      "DOWN": 0,
+      "UNKNOWN": 0
+    },
+    {
+      "UP": 10,
+      "WARN": 0,
+      "DOWN": 0,
+      "UNKNOWN": 0
+    }
+  ],
+  "samples_matched": 20,
+  "stats_windows_checked": 20,
+  "probe_pod_uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+  "per_service": {
+    "frontend": {
+      "first_seq": 81,
+      "second_seq": 101,
+      "elapsed_observed_seconds": 10.005,
+      "first_sample_id": 1572,
+      "second_sample_id": 1596,
+      "status": "UP",
+      "age_seconds": 2.707405,
+      "attempts": 11,
+      "p95_ms": 9.519
+    },
+    "productcatalogservice": {
+      "first_seq": 82,
+      "second_seq": 102,
+      "elapsed_observed_seconds": 10.005,
+      "first_sample_id": 1578,
+      "second_sample_id": 1590,
+      "status": "UP",
+      "age_seconds": 2.707405,
+      "attempts": 11,
+      "p95_ms": 6.852
+    },
+    "recommendationservice": {
+      "first_seq": 83,
+      "second_seq": 103,
+      "elapsed_observed_seconds": 10.005,
+      "first_sample_id": 1577,
+      "second_sample_id": 1594,
+      "status": "UP",
+      "age_seconds": 2.707405,
+      "attempts": 11,
+      "p95_ms": 5.413
+    },
+    "adservice": {
+      "first_seq": 84,
+      "second_seq": 104,
+      "elapsed_observed_seconds": 10.005,
+      "first_sample_id": 1571,
+      "second_sample_id": 1595,
+      "status": "UP",
+      "age_seconds": 2.707405,
+      "attempts": 11,
+      "p95_ms": 5.304
+    },
+    "cartservice": {
+      "first_seq": 85,
+      "second_seq": 105,
+      "elapsed_observed_seconds": 10.005,
+      "first_sample_id": 1570,
+      "second_sample_id": 1592,
+      "status": "UP",
+      "age_seconds": 2.707405,
+      "attempts": 11,
+      "p95_ms": 5.222
+    },
+    "currencyservice": {
+      "first_seq": 86,
+      "second_seq": 106,
+      "elapsed_observed_seconds": 10.005,
+      "first_sample_id": 1576,
+      "second_sample_id": 1593,
+      "status": "UP",
+      "age_seconds": 2.707405,
+      "attempts": 11,
+      "p95_ms": 5.524
+    },
+    "checkoutservice": {
+      "first_seq": 87,
+      "second_seq": 107,
+      "elapsed_observed_seconds": 10.005,
+      "first_sample_id": 1573,
+      "second_sample_id": 1598,
+      "status": "UP",
+      "age_seconds": 2.707405,
+      "attempts": 11,
+      "p95_ms": 5.018
+    },
+    "paymentservice": {
+      "first_seq": 88,
+      "second_seq": 108,
+      "elapsed_observed_seconds": 10.005,
+      "first_sample_id": 1574,
+      "second_sample_id": 1591,
+      "status": "UP",
+      "age_seconds": 2.707405,
+      "attempts": 178,
+      "p95_ms": 2.631
+    },
+    "shippingservice": {
+      "first_seq": 89,
+      "second_seq": 109,
+      "elapsed_observed_seconds": 10.005,
+      "first_sample_id": 1579,
+      "second_sample_id": 1599,
+      "status": "UP",
+      "age_seconds": 2.707405,
+      "attempts": 11,
+      "p95_ms": 5.115
+    },
+    "emailservice": {
+      "first_seq": 90,
+      "second_seq": 110,
+      "elapsed_observed_seconds": 10.005,
+      "first_sample_id": 1575,
+      "second_sample_id": 1597,
+      "status": "UP",
+      "age_seconds": 2.707405,
+      "attempts": 11,
+      "p95_ms": 4.993
+    }
+  },
+  "retained_node_event": "1d764b91-e827-4132-b8e1-4ca7783db8d6",
+  "retained_payment_events": [
+    "131f6106-332b-46e1-932e-31314ddba926"
+  ]
+}

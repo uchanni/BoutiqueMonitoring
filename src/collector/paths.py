@@ -90,7 +90,12 @@ def window_stats(db, path_id, start, end):
         """SELECT result,latency_ms FROM path_samples WHERE path_id=?
                          AND observed_at>? AND observed_at<=?""",
         (path_id, start, end),
-    ).fetchall()
+    )
+    return probe_stats(rows)
+
+
+def probe_stats(rows):
+    rows = list(rows)
     latencies = sorted(r["latency_ms"] for r in rows if r["result"] == "success" and r["latency_ms"] is not None)
     n = len(latencies)
     attempts = sum(r["result"] != "unknown" for r in rows)
@@ -104,6 +109,16 @@ def window_stats(db, path_id, start, end):
         "timeout_count": timeouts,
         "error_rate": (errors + timeouts) / attempts if attempts else None,
     }
+
+
+def path_status(latest, cutoff, active):
+    status = "UNKNOWN"
+    if latest and latest["voted"] and latest["observed_at"] > cutoff and latest["result"] != "unknown":
+        if FAILURE_RULE in active:
+            status = "FAILED"
+        elif latest["result"] == "success":
+            status = "WARN" if LATENCY_RULE in active else "NORMAL"
+    return status
 
 
 def path_router(connect, clock, retention):
@@ -195,15 +210,11 @@ def path_router(connect, clock, retention):
                         (path_id,),
                     ).fetchone()
                 active = open_events.get(path_id, {})
-                status = "UNKNOWN"
-                if latest and latest["voted"] and latest["observed_at"] > cutoff and latest["result"] != "unknown":
-                    if FAILURE_RULE in active:
-                        status = "FAILED"
-                    elif latest["result"] == "success":
-                        status = "WARN" if LATENCY_RULE in active else "NORMAL"
+                status = path_status(latest, cutoff, active)
                 item.update(
                     status=status,
                     open_event_ids=active,
+                    sample_id=latest["sample_id"] if latest else None,
                     last_observed_at=latest["observed_at"] if latest else None,
                     result=latest["result"] if latest else None,
                     latency_ms=latest["latency_ms"] if latest else None,
