@@ -163,3 +163,25 @@ LIMA_HOME=/private/tmp/boutique-e5/vms python3 -B experiments/run_overview_delay
 ```
 
 [실측 화면·사건·원표본](../evidence/dashboard/path-failure-overview-live-01/README.md)
+
+## E5 기본 화면 시연
+
+저장된 정상·정지·결제 영향·복구 화면을 VM 전원 이력, 사건 ID와 당시 배치, Heartbeat 및 결제 표본과 오프라인으로 대조한다.
+
+```sh
+python3 -B experiments/verify_node_stop_overview.py evidence/dashboard/node-stop-overview-live-01
+```
+
+새 실행은 두 터미널에서 같은 새 출력 디렉터리를 사용한다. 첫 번째 터미널은 결제 추이와 전체 사건 피드를 조회하는 브라우저다. `normal.png`를 저장한 후 최대 20분 동안 새 노드 사건을 기다리고, 사건이 보이면 `stopped.png`를 저장한다. 결제 DOWN이 별도로 관측되면 `payment-impact.png`도 저장한다. 해당 화면의 시각은 VM 재기동 요청 및 Running 확인과 대조한다.
+
+```sh
+node experiments/capture_node_stop_overview.cjs --url http://127.0.0.1:13894 --out evidence/dashboard/node-stop-overview-live-02
+```
+
+두 번째 터미널은 전원 담당자가 사용한다. 전용 E5의 대상 워커를 정지하고 복귀시키며 전원과 배치를 `cluster.json`에 기록한다.
+
+```sh
+python3 -B experiments/run_node_stop_overview.py --state /private/tmp/boutique-e5 --capture-dir evidence/dashboard/node-stop-overview-live-02
+```
+
+[실측 화면·노드 사건·결제 사건·표시 결함](../evidence/dashboard/node-stop-overview-live-01/README.md)

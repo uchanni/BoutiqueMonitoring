@@ -252,3 +252,23 @@ FAILED 화면에서 대상의 최근 15분 오류율은 3/148(2.03%), 성공 표
 **연장 관측.** 첫 창의 마지막 클러스터 조회는 14:49:37.217558에 끝났고 연장 창의 첫 조회는 14:49:59.623900에 시작했다. 호스트 조회 공백은 22.406초였고, 이 사이에도 Collector에는 각 노드별로 유효 Heartbeat 4건씩 기록됐다. 이후 10초 간격으로 상태를 조회하고, 같은 워커를 기동한 상태에서 45초 간격으로 실제 주문을 시도했다. [연장 조회 기록](../evidence/experiments/e5-live-01/observations-extended.jsonl)
 
 연장 창에서 결제를 시도한 15건 중 checkout 응답 시간 초과 12건, 홈 GET HTTP 500이 2건이었다. 직전 주문은 15:00:04.853427에 시간 초과로 끝났다. **15번째 주문은 15:00:30.025840 UTC(11월 26일 00:00:30 KST)에 HTTP 200과 확인번호 `f4a48678-e8e0-11f1-9c72-1221c5534f55`를 받았다.** 워커 Running 확인(T3) 후 909.054155초, 노드 사건 복구(T4) 후 893.558757초에 관측한 첫 성공이다. 시도 사이에는 주문 가능 여부를 측정하지 않았다. 앱·노드 재시작을 추가로 요청하지 않았으며 checkoutservice 컨테이너 재시작 횟수는 0이었다. 성공 후 결제 소켓은 앞선 55486과 다른 로컬 포트 39770에서 송신 대기 0바이트, 재전송 0으로 관측됐다. 동일 VM 복귀·같은 사건 복구·실제 주문 성공을 포함한 최종 오프라인 검산이 통과했다. [성공 주문](../evidence/experiments/e5-live-01/extended-order.json) · [성공 후 소켓](../evidence/experiments/e5-live-01/checkout-sockets-after-order.json) · [최종 VM 식별](../evidence/experiments/e5-live-01/vm-final.json) · [연장 Heartbeat 이력](../evidence/experiments/e5-live-01/heartbeats-extended.json) · [독립 최종 검산](../evidence/experiments/e5-live-01/independent-check.json)
+
+### 기본 대시보드에서 워커와 결제의 상태 구분
+
+2026-11-26 전용 3노드 클러스터에서 결제 Pod가 배치된 `e5-worker-b` VM을 실제 중지하고 동일 VM을 재기동했다. Collector는 `e5-server`, 독립 결제 probe는 `e5-worker-a`에서 계속 실행됐다. 아래는 기본 대시보드의 같은 탭에서 결제를 선택해 촬영한 화면과 UTC 시각이다.
+
+| 화면 | 캡처 시각 | 서로 독립적으로 관측된 상태 |
+|---|---|---|
+| [정상](../evidence/dashboard/node-stop-overview-live-01/normal.png) | 06:07:52.421 | 노드 3대 HEALTHY, 서비스 10개 UP. 결제 Ready 1개와 TCP 성공 |
+| [노드 중지](../evidence/dashboard/node-stop-overview-live-01/stopped.png) · [노드 사건 상세](../evidence/dashboard/node-stop-overview-live-01/stopped-detail.png) | 06:08:12.080 | 워커 Heartbeat 단절로 SUSPECTED·WARNING. 당시 배치는 결제 Pod였고 결제는 Ready 1개·TCP Timeout으로 UNKNOWN, 서비스 DOWN 0개 |
+| [결제 중단](../evidence/dashboard/node-stop-overview-live-01/payment-impact.png) | 06:08:57.403 | Ready 0개와 TCP 오류가 3회 연속 관측돼 별도의 CRITICAL 가용성 사건이 열림. 판정은 워커 재기동 요청 전, 캡처는 요청 약 0.45초 후 |
+| [복구](../evidence/dashboard/node-stop-overview-live-01/recovered.png) · [노드 복구 상세](../evidence/dashboard/node-stop-overview-live-01/recovered-detail.png) | 06:09:27.094 | 노드 3대 HEALTHY, 서비스 10개 UP, 열린 사건 0건. 노드와 결제 사건은 서로 다른 시각에 각각 원래 ID로 닫힘 |
+
+| 대상 | 사건 ID | 발생 판정 | 복구 판정 |
+|---|---|---|---|
+| e5-worker-b | `31c26c11-9e74-4f55-8463-672776ef8d31` | 06:08:10.710. 마지막 Heartbeat 32207을 받은 뒤 20.262초 경과 | 06:09:23.562. 새 Agent 기동의 유효 Heartbeat 32243·32246 연속 수신 |
+| paymentservice | `45208b3c-5557-43a3-aa6f-86e1efcc127b` | 06:08:55.071. 표본 94072·94080·94093에서 Ready 0개·TCP 오류 | 06:09:25.019. 표본 94142·94152에서 Ready 1개·TCP 성공 |
+
+호스트는 VM 정지를 06:07:58.475에, 재기동 후 Running을 06:09:08.025에 확인했다. VM이 꺼져 있는 동안 다른 두 노드의 Heartbeat는 각각 11건과 12건 수신됐다. 대상 워커의 Node UID와 machine-id는 유지되고 OS boot ID가 바뀌었다. 결제 Pod는 같은 UID로 같은 노드에서 다시 Ready가 됐다. 결제로 향하는 두 TCP 경로 사건도 각각 복구됐다. 이 실행에서 서비스 복구는 독립 TCP 점검과 Ready로 확인했으며 주문 트랜잭션은 측정하지 않았다. [전원·배치와 서비스 상태 기록](../evidence/dashboard/node-stop-overview-live-01/cluster.json) · [Collector 원표본 대조](../evidence/dashboard/node-stop-overview-live-01/collector-check.json)
+
+중지 화면의 현재 장애 카드는 더 최근에 열린 통신 경로 사건을 표시했다. 노드의 마지막 Heartbeat 시각과 당시 배치는 같은 화면의 **현재 장애 → 전체 보기**에서 확인했다. 1440×900에서 결제 행의 긴 UNKNOWN 배지가 판정 근거 첫 부분과 일부 겹쳤다. [노드 중지 시연 자료](../evidence/dashboard/node-stop-overview-live-01/)

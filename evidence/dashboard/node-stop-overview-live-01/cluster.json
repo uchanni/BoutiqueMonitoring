@@ -1,0 +1,2973 @@
+{
+  "context": "e5-boutique",
+  "worker": "e5-worker-b",
+  "before": {
+    "e5-server": {
+      "name": "e5-server",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-server",
+      "vmType": "vz",
+      "arch": "aarch64",
+      "machine_id": "c3a9412f29484af1896bd12e3d98efeb",
+      "node_uid": "8932146b-d8a3-4b6e-a47b-a9a66e79fd20",
+      "boot_id": "9aa75384-3d5d-40a2-8aa9-ff6233b69150"
+    },
+    "e5-worker-a": {
+      "name": "e5-worker-a",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-worker-a",
+      "vmType": "vz",
+      "arch": "aarch64",
+      "machine_id": "af044f8357234db488760a72a788b1d1",
+      "node_uid": "6f8889cc-c12d-4654-b36f-5eaa03d21ae2",
+      "boot_id": "869e942b-7de7-41ff-b71b-7b81f1a3347c"
+    },
+    "e5-worker-b": {
+      "name": "e5-worker-b",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-worker-b",
+      "vmType": "vz",
+      "arch": "aarch64",
+      "machine_id": "e2a30e390d904900be1dc0fd7dbb53ec",
+      "node_uid": "4456562c-cdb2-4268-824d-3529fdc3d59c",
+      "boot_id": "50dedaee-5a66-4251-a873-7b614cf2be75"
+    }
+  },
+  "initial": {
+    "at": "2026-11-26T06:07:52.845063Z",
+    "nodes": {
+      "e5-server": "True",
+      "e5-worker-a": "True",
+      "e5-worker-b": "True"
+    },
+    "heartbeats": {
+      "e5-server": {
+        "status": "HEALTHY",
+        "last_at": "2026-11-26T06:07:48.065615Z"
+      },
+      "e5-worker-a": {
+        "status": "HEALTHY",
+        "last_at": "2026-11-26T06:07:49.191226Z"
+      },
+      "e5-worker-b": {
+        "status": "HEALTHY",
+        "last_at": "2026-11-26T06:07:50.448128Z"
+      }
+    },
+    "payment": "UP",
+    "payment_pods": [
+      {
+        "namespace": "boutique",
+        "name": "paymentservice-67587b995d-pz6cj",
+        "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+        "service": "paymentservice",
+        "node": "e5-worker-b",
+        "deleted_at": null,
+        "phase": "Running",
+        "ready": "True",
+        "containers": [
+          {
+            "name": "server",
+            "ready": true,
+            "restarts": 0,
+            "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+          }
+        ],
+        "pvcs": []
+      }
+    ],
+    "endpoints": [
+      {
+        "pod": {
+          "kind": "Pod",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "namespace": "boutique",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+        },
+        "addresses": [
+          "10.42.2.6"
+        ],
+        "conditions": {
+          "ready": true,
+          "serving": true,
+          "terminating": false
+        },
+        "node": "e5-worker-b"
+      }
+    ],
+    "monitoring": [
+      {
+        "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+        "service": "collector",
+        "node": "e5-server",
+        "ready": "True"
+      },
+      {
+        "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+        "service": "payment-probe",
+        "node": "e5-worker-a",
+        "ready": "True"
+      }
+    ]
+  },
+  "times": {
+    "stop_requested": "2026-11-26T06:07:52.845471Z",
+    "stopped_confirmed": "2026-11-26T06:07:58.474887Z",
+    "stopped_screen": "2026-11-26T06:08:13.248616Z",
+    "start_requested": "2026-11-26T06:08:56.948885Z",
+    "running_confirmed": "2026-11-26T06:09:08.025206Z",
+    "recovery_confirmed": "2026-11-26T06:09:26.965000Z"
+  },
+  "observations": [
+    {
+      "at": "2026-11-26T06:07:58.520706Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:58.060509Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:54.185320Z"
+        },
+        "e5-worker-b": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UP",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:00.607947Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:58.060509Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:59.187123Z"
+        },
+        "e5-worker-b": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UP",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:02.686232Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:58.060509Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:59.187123Z"
+        },
+        "e5-worker-b": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:04.761258Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:03.065198Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:04.184888Z"
+        },
+        "e5-worker-b": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:07.039562Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:03.065198Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:04.184888Z"
+        },
+        "e5-worker-b": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:09.122030Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:08.062497Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:04.184888Z"
+        },
+        "e5-worker-b": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:11.181541Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:08.062497Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:09.186959Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:13.248085Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:13.059993Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:09.186959Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:15.325103Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:13.059993Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:14.185785Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:17.420647Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:13.059993Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:14.185785Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:19.553187Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:18.060056Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:19.183461Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:21.667533Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:18.060056Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:19.183461Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:23.739675Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:23.056594Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:19.183461Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:25.820525Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:23.056594Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:24.199809Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:27.904031Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:23.056594Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:24.199809Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:29.985536Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:28.066989Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:29.183556Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:32.071311Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:28.066989Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:29.183556Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:34.163547Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:33.059960Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:29.183556Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:36.229679Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:33.059960Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:34.188241Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:38.302501Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:38.061479Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:34.188241Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:40.393629Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:38.061479Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:39.186505Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:42.474782Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "Unknown"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:38.061479Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:39.186505Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "False",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:44.550525Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "Unknown"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:43.062453Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:44.186590Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "False",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:46.611195Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "Unknown"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:43.062453Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:44.186590Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "False",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:48.679708Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "Unknown"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:48.057949Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:44.186590Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "False",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:50.750614Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "Unknown"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:48.057949Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:49.187933Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "False",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:52.871027Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "Unknown"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:48.057949Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:49.187933Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "False",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:08:54.944909Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "Unknown"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:53.061441Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:08:54.184706Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "UNKNOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "False",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 0,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.6"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:09:08.080323Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:08.061616Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:04.184875Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "DOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "False",
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restarts": 1,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.8"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:09:11.153254Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:08.061616Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:09.187789Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "DOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "False",
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restarts": 1,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.8"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:09:14.235000Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:13.059108Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:14.202343Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "DOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "False",
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restarts": 1,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.8"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:09:17.332295Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:13.059108Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:14.202343Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:07:50.448128Z"
+        }
+      },
+      "payment": "DOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 1,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.8"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:09:20.413704Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:18.063874Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:19.187226Z"
+        },
+        "e5-worker-b": {
+          "status": "SUSPECTED",
+          "last_at": "2026-11-26T06:09:18.550004Z"
+        }
+      },
+      "payment": "DOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 1,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.8"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:09:23.713150Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:23.063486Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:19.187226Z"
+        },
+        "e5-worker-b": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:23.562393Z"
+        }
+      },
+      "payment": "DOWN",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 1,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.8"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T06:09:26.786732Z",
+      "nodes": {
+        "e5-server": "True",
+        "e5-worker-a": "True",
+        "e5-worker-b": "True"
+      },
+      "heartbeats": {
+        "e5-server": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:23.063486Z"
+        },
+        "e5-worker-a": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:24.186377Z"
+        },
+        "e5-worker-b": {
+          "status": "HEALTHY",
+          "last_at": "2026-11-26T06:09:23.562393Z"
+        }
+      },
+      "payment": "UP",
+      "payment_pods": [
+        {
+          "namespace": "boutique",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+          "service": "paymentservice",
+          "node": "e5-worker-b",
+          "deleted_at": null,
+          "phase": "Running",
+          "ready": "True",
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restarts": 1,
+              "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+            }
+          ],
+          "pvcs": []
+        }
+      ],
+      "endpoints": [
+        {
+          "pod": {
+            "kind": "Pod",
+            "name": "paymentservice-67587b995d-pz6cj",
+            "namespace": "boutique",
+            "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+          },
+          "addresses": [
+            "10.42.2.8"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "node": "e5-worker-b"
+        }
+      ],
+      "monitoring": [
+        {
+          "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+          "service": "collector",
+          "node": "e5-server",
+          "ready": "True"
+        },
+        {
+          "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+          "service": "payment-probe",
+          "node": "e5-worker-a",
+          "ready": "True"
+        }
+      ]
+    }
+  ],
+  "stopped": {
+    "e5-server": {
+      "name": "e5-server",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-server",
+      "vmType": "vz",
+      "arch": "aarch64"
+    },
+    "e5-worker-a": {
+      "name": "e5-worker-a",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-worker-a",
+      "vmType": "vz",
+      "arch": "aarch64"
+    },
+    "e5-worker-b": {
+      "name": "e5-worker-b",
+      "status": "Stopped",
+      "dir": "/private/tmp/boutique-e5/vms/e5-worker-b",
+      "vmType": "vz",
+      "arch": "aarch64"
+    }
+  },
+  "running": {
+    "e5-server": {
+      "name": "e5-server",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-server",
+      "vmType": "vz",
+      "arch": "aarch64"
+    },
+    "e5-worker-a": {
+      "name": "e5-worker-a",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-worker-a",
+      "vmType": "vz",
+      "arch": "aarch64"
+    },
+    "e5-worker-b": {
+      "name": "e5-worker-b",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-worker-b",
+      "vmType": "vz",
+      "arch": "aarch64"
+    }
+  },
+  "after": {
+    "e5-server": {
+      "name": "e5-server",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-server",
+      "vmType": "vz",
+      "arch": "aarch64",
+      "machine_id": "c3a9412f29484af1896bd12e3d98efeb",
+      "node_uid": "8932146b-d8a3-4b6e-a47b-a9a66e79fd20",
+      "boot_id": "9aa75384-3d5d-40a2-8aa9-ff6233b69150"
+    },
+    "e5-worker-a": {
+      "name": "e5-worker-a",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-worker-a",
+      "vmType": "vz",
+      "arch": "aarch64",
+      "machine_id": "af044f8357234db488760a72a788b1d1",
+      "node_uid": "6f8889cc-c12d-4654-b36f-5eaa03d21ae2",
+      "boot_id": "869e942b-7de7-41ff-b71b-7b81f1a3347c"
+    },
+    "e5-worker-b": {
+      "name": "e5-worker-b",
+      "status": "Running",
+      "dir": "/private/tmp/boutique-e5/vms/e5-worker-b",
+      "vmType": "vz",
+      "arch": "aarch64",
+      "machine_id": "e2a30e390d904900be1dc0fd7dbb53ec",
+      "node_uid": "4456562c-cdb2-4268-824d-3529fdc3d59c",
+      "boot_id": "4f029dd8-e33b-439a-8f8b-a4f82b3ce5d2"
+    }
+  },
+  "final": {
+    "at": "2026-11-26T06:09:26.786732Z",
+    "nodes": {
+      "e5-server": "True",
+      "e5-worker-a": "True",
+      "e5-worker-b": "True"
+    },
+    "heartbeats": {
+      "e5-server": {
+        "status": "HEALTHY",
+        "last_at": "2026-11-26T06:09:23.063486Z"
+      },
+      "e5-worker-a": {
+        "status": "HEALTHY",
+        "last_at": "2026-11-26T06:09:24.186377Z"
+      },
+      "e5-worker-b": {
+        "status": "HEALTHY",
+        "last_at": "2026-11-26T06:09:23.562393Z"
+      }
+    },
+    "payment": "UP",
+    "payment_pods": [
+      {
+        "namespace": "boutique",
+        "name": "paymentservice-67587b995d-pz6cj",
+        "uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+        "service": "paymentservice",
+        "node": "e5-worker-b",
+        "deleted_at": null,
+        "phase": "Running",
+        "ready": "True",
+        "containers": [
+          {
+            "name": "server",
+            "ready": true,
+            "restarts": 1,
+            "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d"
+          }
+        ],
+        "pvcs": []
+      }
+    ],
+    "endpoints": [
+      {
+        "pod": {
+          "kind": "Pod",
+          "name": "paymentservice-67587b995d-pz6cj",
+          "namespace": "boutique",
+          "uid": "b4c13309-810f-4366-a514-a3853d6aeecb"
+        },
+        "addresses": [
+          "10.42.2.8"
+        ],
+        "conditions": {
+          "ready": true,
+          "serving": true,
+          "terminating": false
+        },
+        "node": "e5-worker-b"
+      }
+    ],
+    "monitoring": [
+      {
+        "uid": "98a76ff3-93cc-4351-86e5-33934e021167",
+        "service": "collector",
+        "node": "e5-server",
+        "ready": "True"
+      },
+      {
+        "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+        "service": "payment-probe",
+        "node": "e5-worker-a",
+        "ready": "True"
+      }
+    ]
+  }
+}

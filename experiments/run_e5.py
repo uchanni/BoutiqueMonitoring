@@ -18,6 +18,29 @@ TARGET = "e5-worker-b"
 MEMBERS = ("e5-server", "e5-worker-a", TARGET)
 
 
+def list_instances(lima, env):
+    lima_home = Path(env["LIMA_HOME"])
+    raw = subprocess.check_output([lima,"list","--json",*MEMBERS],env=env,text=True,timeout=15)
+    instances = {r["name"]:r for r in map(json.loads,raw.splitlines())}
+    assert set(instances)==set(MEMBERS)
+    for name, row in instances.items():
+        assert Path(row["dir"]).resolve(strict=True)==lima_home/name
+    return {name:{k:row.get(k) for k in ("name","status","dir","vmType","arch")} for name,row in instances.items()}
+
+def identify_instances(lima, env, reader):
+    inventory = list_instances(lima, env)
+    assert all(r["status"]=="Running" for r in inventory.values())
+    kube_nodes = {n["name"]:n for n in reader.nodes()}
+    assert set(kube_nodes)==set(MEMBERS)
+    for name in MEMBERS:
+        command = [lima,"shell","--workdir","/",name,"--","cat","/etc/machine-id"]
+        machine = subprocess.check_output(command,env=env,text=True,timeout=20).strip()
+        assert machine and machine==kube_nodes[name]["machine_id"]
+        inventory[name].update(machine_id=machine,node_uid=kube_nodes[name]["uid"],boot_id=kube_nodes[name]["boot_id"])
+    assert len({r["machine_id"] for r in inventory.values()})==3
+    return inventory
+
+
 def execute(o):
     output = ROOT/"evidence/experiments"/o.run
     screens = ROOT/"evidence/dashboard"/o.run
@@ -30,28 +53,7 @@ def execute(o):
     lima = str((state/"lima/bin/limactl").resolve(strict=True))
     env = dict(os.environ,LIMA_HOME=str(lima_home))
 
-    def listed():
-        raw = subprocess.check_output([lima,"list","--json",*MEMBERS],env=env,text=True,timeout=15)
-        instances = {r["name"]:r for r in map(json.loads,raw.splitlines())}
-        assert set(instances)==set(MEMBERS)
-        for name, row in instances.items():
-            assert Path(row["dir"]).resolve(strict=True)==lima_home/name
-        return {name:{k:row.get(k) for k in ("name","status","dir","vmType","arch")} for name,row in instances.items()}
-
-    def identity():
-        inventory = listed()
-        assert all(r["status"]=="Running" for r in inventory.values())
-        kube_nodes = {n["name"]:n for n in reader.nodes()}
-        assert set(kube_nodes)==set(MEMBERS)
-        for name in MEMBERS:
-            command = [lima,"shell","--workdir","/",name,"--","cat","/etc/machine-id"]
-            machine = subprocess.check_output(command,env=env,text=True,timeout=20).strip()
-            assert machine and machine==kube_nodes[name]["machine_id"]
-            inventory[name].update(machine_id=machine,node_uid=kube_nodes[name]["uid"],boot_id=kube_nodes[name]["boot_id"])
-        assert len({r["machine_id"] for r in inventory.values()})==3
-        return inventory
-
-    initial = identity()
+    initial = identify_instances(lima, env, reader)
     if o.check_only:
         print(json.dumps(initial,indent=2))
         return
@@ -109,7 +111,7 @@ def execute(o):
 
     def change_power(verb, expected, key):
         # Do not create an instance if a name disappeared between stop and start.
-        before = listed()
+        before = list_instances(lima, env)
         assert before[TARGET]["dir"]==initial[TARGET]["dir"]
         with (output/("vm-"+verb+".log")).open("a") as log:
             cmd = [lima,verb,"--tty=false",TARGET]
@@ -118,7 +120,7 @@ def execute(o):
             reached = False
             try:
                 while time.monotonic()<deadline:
-                    vm = listed()
+                    vm = list_instances(lima, env)
                     if vm[TARGET]["status"]==expected and not reached:
                         mark(key)
                         save("vm-"+expected.lower()+".json",vm)
@@ -164,7 +166,7 @@ def execute(o):
         validate_baseline(before_stop)
         older = {n["node_id"]:n["last_heartbeat_at"] for n in before["node_state"]["nodes"]}
         assert all(n["last_heartbeat_at"] > older[n["node_id"]] for n in before_stop["node_state"]["nodes"])
-        assert identity()==initial
+        assert identify_instances(lima, env, reader)==initial
         mark("stop-request")
         try:
             change_power("stop","Stopped","T1")
@@ -180,7 +182,7 @@ def execute(o):
             frame("before-restart")
         finally:
             mark("start-request")
-            if listed()[TARGET]["status"]!="Running":
+            if list_instances(lima, env)[TARGET]["status"]!="Running":
                 change_power("start","Running","T3")
             else:
                 mark("already-running")
@@ -195,7 +197,7 @@ def execute(o):
         else:
             mark("order-window-expired")
         # Preserve independent heartbeat and payment evidence even if checkout stays unavailable.
-        after = identity()
+        after = identify_instances(lima, env, reader)
         save("vm-final.json",after)
         end = mark("observation-end")
         by_node = {n:reader.api("node-history?"+urlencode(dict(node_id=n,start=start,end=end)))["heartbeats"] for n in MEMBERS}
