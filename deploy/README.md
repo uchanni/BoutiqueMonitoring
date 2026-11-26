@@ -29,8 +29,8 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 ```sh
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:summary-v1 src/agent
-docker build -t boutique-payment-collector:incidents-v1 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:summary-v1 boutique-payment-collector:incidents-v1 --name "$cluster"
+docker build -t boutique-payment-collector:incidents-v2 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:summary-v1 boutique-payment-collector:incidents-v2 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" -n monitoring rollout status deploy/collector

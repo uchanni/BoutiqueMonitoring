@@ -185,3 +185,13 @@ python3 -B experiments/run_node_stop_overview.py --state /private/tmp/boutique-e
 ```
 
 [실측 화면·노드 사건·결제 사건·표시 결함](../evidence/dashboard/node-stop-overview-live-01/README.md)
+
+## E5 기본 화면 레이아웃 재생
+
+저장소 루트에서 Chrome과 Playwright로 실행한다. 출력은 새 경로를 지정한다. 검증기는 원래 E5 실측에서 저장한 네 장면의 API 응답을 로컬 HTML에 공급한다. 실측 당시 HTML은 같은 저장소의 Git 이력에서 읽어 정지 장면의 배지 간격을 비교한다.
+
+```sh
+node experiments/replay_e5_overview_layout.cjs --out /private/tmp/e5-overview-layout-review
+```
+
+1440×900 기본 화면에서 경고 노드와 Heartbeat 판정 근거, 결제 상태 배지와 오른쪽 글줄 간격, 서비스 10행·차트 4개와 두 사건 카드의 위치를 검사한다. [재생 화면 네 장과 측정값](../evidence/dashboard/e5-overview-layout-replay-01/README.md)

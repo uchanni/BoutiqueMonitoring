@@ -1,0 +1,1706 @@
+{
+  "source": "offline browser replay of recorded E5 responses",
+  "capture": "evidence/dashboard/node-stop-overview-live-01/capture.json",
+  "capture_sha256": "5ee4eef4b894de78c80a352c83f15da0cabf8c4f89d182eaa5f486d90f545584",
+  "original_html_revision": "2feb73d1a6aac8c1b2456995bda5ac4e644e1e42",
+  "original_html_sha256": "a424a9767dd482f3cd29c799d43165a8ad434ccb93c11b190e2f30439c5d8c21",
+  "rendered_html_sha256": "e7aaeb5d65991fa6b294e654cbfd629b938c8883452dbdca5a37046ba851ad1a",
+  "browser": "158.0.8127.37",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "device_scale_factor": 1,
+  "before": {
+    "scenes": {
+      "stopped": {
+        "layout": {
+          "rows": [
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 377.875,
+              "bottom": 422.5625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 422.5625,
+              "bottom": 467.25
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 467.25,
+              "bottom": 511.9375
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 511.9375,
+              "bottom": 556.625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 556.625,
+              "bottom": 601.3125
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 601.3125,
+              "bottom": 646
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 646,
+              "bottom": 692.078125
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 692.078125,
+              "bottom": 738.15625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 738.15625,
+              "bottom": 782.84375
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 782.84375,
+              "bottom": 827.03125
+            }
+          ],
+          "unknown_counter": {
+            "label": "UNKNOWN · 관측 불가",
+            "label_lines": [
+              {
+                "left": 1091.6875,
+                "right": 1240.515625,
+                "top": 125.25,
+                "bottom": 143.25
+              }
+            ],
+            "word_lines": [
+              {
+                "left": 1214.546875,
+                "right": 1240.515625,
+                "top": 125.25,
+                "bottom": 143.25
+              }
+            ],
+            "count": {
+              "left": 1384.890625,
+              "right": 1403.390625,
+              "top": 113.25,
+              "bottom": 146.84375
+            },
+            "bounds": {
+              "left": 1076.6875,
+              "right": 1418.390625,
+              "top": 105.25,
+              "bottom": 152.84375
+            }
+          },
+          "recovered_panel": {
+            "bounds": {
+              "left": 1005.640625,
+              "right": 1418.390625,
+              "top": 552.9375,
+              "bottom": 755.59375
+            },
+            "evidence_lines": [
+              {
+                "left": 1073.90625,
+                "right": 1380.640625,
+                "top": 707.90625,
+                "bottom": 723.90625
+              },
+              {
+                "left": 1020.640625,
+                "right": 1100.875,
+                "top": 726.75,
+                "bottom": 742.75
+              }
+            ]
+          },
+          "badge_text": "UNKNOWN · 관측 불가",
+          "reason": "Ready 수와 점검 결과로 가용성 확인 불가",
+          "badge": {
+            "left": 232.71875,
+            "right": 365.578125,
+            "top": 704.109375,
+            "bottom": 726.109375
+          },
+          "cell": {
+            "left": 226.71875,
+            "right": 333.640625,
+            "top": 692.078125,
+            "bottom": 738.15625
+          },
+          "badge_lines": [
+            {
+              "left": 239.71875,
+              "right": 358.578125,
+              "top": 708.109375,
+              "bottom": 722.109375
+            }
+          ],
+          "reason_lines": [
+            {
+              "left": 339.640625,
+              "right": 530.046875,
+              "top": 695.578125,
+              "bottom": 711.578125
+            },
+            {
+              "left": 339.640625,
+              "right": 362.140625,
+              "top": 712.46875,
+              "bottom": 728.46875
+            }
+          ],
+          "gap_px": -25.9375,
+          "cell_right_margin_px": -31.9375,
+          "alerts": {
+            "visible": false,
+            "text": "",
+            "bounds": null,
+            "visible_text": []
+          },
+          "scroll": {
+            "x": 0,
+            "y": 0,
+            "width": 1440
+          },
+          "dialogs": 0
+        },
+        "incident_panels": {
+          "open": {
+            "count": 3,
+            "bounds": {
+              "x": 1005.640625,
+              "y": 342.28125,
+              "width": 412.75,
+              "height": 202.65625
+            },
+            "fields": {
+              "severity": "CRITICAL",
+              "target": "payment-probe → paymentservice:50051 (TCP)",
+              "kind": "통신 경로",
+              "opened_at": {
+                "utc": "2026-11-26T06:08:11.028996Z",
+                "text": "2026-11-26 06:08:11"
+              },
+              "event_id": "52a76836-6c2d-451a-995a-db59b35953c1",
+              "opening": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout"
+            }
+          },
+          "recovered": {
+            "count": 38,
+            "bounds": {
+              "x": 1005.640625,
+              "y": 552.9375,
+              "width": 412.75,
+              "height": 202.65625
+            },
+            "fields": {
+              "severity": "CRITICAL",
+              "target": "checkoutservice → paymentservice:50051 (TCP)",
+              "kind": "통신 경로",
+              "opened_at": {
+                "utc": "2026-11-26T05:59:45.995125Z",
+                "text": "2026-11-26 05:59:45"
+              },
+              "recovered_at": {
+                "utc": "2026-11-26T05:59:55.014789Z",
+                "text": "2026-11-26 05:59:55"
+              },
+              "event_id": "ef728f00-3685-473e-8c17-5f9b3fefa55a",
+              "recovery": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.395 ms, 1.008 ms"
+            }
+          }
+        },
+        "service_count": 10,
+        "counts": {
+          "UP": 8,
+          "WARN": 1,
+          "DOWN": 0,
+          "UNKNOWN": 1
+        },
+        "last_service_bottom": 816.1875,
+        "charts": [
+          {
+            "metric": "cpu_cores",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 21.59375,
+              "right": 364.78125
+            }
+          },
+          {
+            "metric": "memory_mib",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 372.78125,
+              "right": 715.984375
+            }
+          },
+          {
+            "metric": "p95_ms",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 723.984375,
+              "right": 1067.1875
+            }
+          },
+          {
+            "metric": "timeout_count",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 1075.1875,
+              "right": 1418.390625
+            }
+          }
+        ],
+        "payment_status": "UNKNOWN",
+        "observed_at": "2026-11-26T06:08:10.006000Z",
+        "incidents_generated_at": "2026-11-26T06:08:11.792799Z"
+      }
+    },
+    "page_loads": 1,
+    "actions": {
+      "click": 0,
+      "scroll": 0
+    },
+    "responses": [
+      {
+        "stage": "stopped",
+        "key": "incidents"
+      },
+      {
+        "stage": "stopped",
+        "key": "trends"
+      },
+      {
+        "stage": "stopped",
+        "key": "summary"
+      }
+    ]
+  },
+  "after": {
+    "scenes": {
+      "normal": {
+        "layout": {
+          "rows": [
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 377.875,
+              "bottom": 422.5625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 422.5625,
+              "bottom": 467.25
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 467.25,
+              "bottom": 511.9375
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 511.9375,
+              "bottom": 556.625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 556.625,
+              "bottom": 601.3125
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 601.3125,
+              "bottom": 646
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 646,
+              "bottom": 690.6875
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 690.6875,
+              "bottom": 735.375
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 735.375,
+              "bottom": 780.0625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 780.0625,
+              "bottom": 824.25
+            }
+          ],
+          "unknown_counter": {
+            "label": "UNKNOWN · 관측 불가",
+            "label_lines": [
+              {
+                "left": 668.46875,
+                "right": 817.296875,
+                "top": 125.25,
+                "bottom": 143.25
+              }
+            ],
+            "word_lines": [
+              {
+                "left": 791.328125,
+                "right": 817.296875,
+                "top": 125.25,
+                "bottom": 143.25
+              }
+            ],
+            "count": {
+              "left": 834.609375,
+              "right": 853.109375,
+              "top": 113.25,
+              "bottom": 146.84375
+            },
+            "bounds": {
+              "left": 659.46875,
+              "right": 862.109375,
+              "top": 105.25,
+              "bottom": 152.84375
+            }
+          },
+          "recovered_panel": {
+            "bounds": {
+              "left": 1005.640625,
+              "right": 1418.390625,
+              "top": 425.96875,
+              "bottom": 628.625
+            },
+            "evidence_lines": [
+              {
+                "left": 1073.90625,
+                "right": 1380.640625,
+                "top": 580.9375,
+                "bottom": 596.9375
+              },
+              {
+                "left": 1020.640625,
+                "right": 1100.875,
+                "top": 599.78125,
+                "bottom": 615.78125
+              }
+            ]
+          },
+          "badge_text": "UP · 정상",
+          "reason": "Ready 1개, TCP 점검 성공",
+          "badge": {
+            "left": 232.71875,
+            "right": 293.953125,
+            "top": 702.03125,
+            "bottom": 724.03125
+          },
+          "cell": {
+            "left": 226.71875,
+            "right": 372.515625,
+            "top": 690.6875,
+            "bottom": 735.375
+          },
+          "badge_lines": [
+            {
+              "left": 239.71875,
+              "right": 286.953125,
+              "top": 706.03125,
+              "bottom": 720.03125
+            }
+          ],
+          "reason_lines": [
+            {
+              "left": 378.515625,
+              "right": 521.5625,
+              "top": 701.9375,
+              "bottom": 717.9375
+            }
+          ],
+          "gap_px": 84.5625,
+          "cell_right_margin_px": 78.5625,
+          "alerts": {
+            "visible": true,
+            "text": "노드 Heartbeat\n열린 단절 사건 없음",
+            "bounds": {
+              "left": 876.109375,
+              "right": 1418.390625,
+              "top": 84.703125,
+              "bottom": 121.890625
+            },
+            "visible_text": [
+              {
+                "text": "노드 Heartbeat",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 890.109375,
+                    "right": 993.5,
+                    "top": 93.703125,
+                    "bottom": 111.703125
+                  }
+                ]
+              },
+              {
+                "text": "열린 단절 사건 없음",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 1303.6875,
+                    "right": 1404.390625,
+                    "top": 95.703125,
+                    "bottom": 111.703125
+                  }
+                ]
+              }
+            ]
+          },
+          "scroll": {
+            "x": 0,
+            "y": 0,
+            "width": 1440
+          },
+          "dialogs": 0
+        },
+        "incident_panels": {
+          "open": {
+            "count": 0,
+            "bounds": {
+              "x": 1005.640625,
+              "y": 342.28125,
+              "width": 412.75,
+              "height": 75.6875
+            },
+            "fields": null
+          },
+          "recovered": {
+            "count": 38,
+            "bounds": {
+              "x": 1005.640625,
+              "y": 425.96875,
+              "width": 412.75,
+              "height": 202.65625
+            },
+            "fields": {
+              "severity": "CRITICAL",
+              "target": "checkoutservice → paymentservice:50051 (TCP)",
+              "kind": "통신 경로",
+              "opened_at": {
+                "utc": "2026-11-26T05:59:45.995125Z",
+                "text": "2026-11-26 05:59:45"
+              },
+              "recovered_at": {
+                "utc": "2026-11-26T05:59:55.014789Z",
+                "text": "2026-11-26 05:59:55"
+              },
+              "event_id": "ef728f00-3685-473e-8c17-5f9b3fefa55a",
+              "recovery": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.395 ms, 1.008 ms"
+            }
+          }
+        },
+        "service_count": 10,
+        "counts": {
+          "UP": 10,
+          "WARN": 0,
+          "DOWN": 0,
+          "UNKNOWN": 0
+        },
+        "last_service_bottom": 813.40625,
+        "charts": [
+          {
+            "metric": "cpu_cores",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 21.59375,
+              "right": 364.78125
+            }
+          },
+          {
+            "metric": "memory_mib",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 372.78125,
+              "right": 715.984375
+            }
+          },
+          {
+            "metric": "p95_ms",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 723.984375,
+              "right": 1067.1875
+            }
+          },
+          {
+            "metric": "timeout_count",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 1075.1875,
+              "right": 1418.390625
+            }
+          }
+        ],
+        "payment_status": "UP",
+        "observed_at": "2026-11-26T06:07:50.004000Z",
+        "incidents_generated_at": "2026-11-26T06:07:51.791519Z",
+        "png_sha256": "fc1e4c2973644f17774da69f8f468ed633068606a171108467183bf3910b2099"
+      },
+      "stopped": {
+        "layout": {
+          "rows": [
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 394.890625,
+              "bottom": 439.578125
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 439.578125,
+              "bottom": 484.265625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 484.265625,
+              "bottom": 528.953125
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 528.953125,
+              "bottom": 573.640625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 573.640625,
+              "bottom": 618.328125
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 618.328125,
+              "bottom": 663.015625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 663.015625,
+              "bottom": 709.09375
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 709.09375,
+              "bottom": 755.171875
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 755.171875,
+              "bottom": 799.859375
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 799.859375,
+              "bottom": 844.046875
+            }
+          ],
+          "unknown_counter": {
+            "label": "UNKNOWN · 관측 불가",
+            "label_lines": [
+              {
+                "left": 668.46875,
+                "right": 817.296875,
+                "top": 139.421875,
+                "bottom": 157.421875
+              }
+            ],
+            "word_lines": [
+              {
+                "left": 791.328125,
+                "right": 817.296875,
+                "top": 139.421875,
+                "bottom": 157.421875
+              }
+            ],
+            "count": {
+              "left": 834.609375,
+              "right": 853.109375,
+              "top": 127.421875,
+              "bottom": 161.015625
+            },
+            "bounds": {
+              "left": 659.46875,
+              "right": 862.109375,
+              "top": 119.421875,
+              "bottom": 167.015625
+            }
+          },
+          "recovered_panel": {
+            "bounds": {
+              "left": 1005.640625,
+              "right": 1418.390625,
+              "top": 569.953125,
+              "bottom": 772.609375
+            },
+            "evidence_lines": [
+              {
+                "left": 1073.90625,
+                "right": 1380.640625,
+                "top": 724.921875,
+                "bottom": 740.921875
+              },
+              {
+                "left": 1020.640625,
+                "right": 1100.875,
+                "top": 743.765625,
+                "bottom": 759.765625
+              }
+            ]
+          },
+          "badge_text": "UNKNOWN · 관측 불가",
+          "reason": "Ready 수와 점검 결과로 가용성 확인 불가",
+          "badge": {
+            "left": 232.71875,
+            "right": 365.578125,
+            "top": 721.125,
+            "bottom": 743.125
+          },
+          "cell": {
+            "left": 226.71875,
+            "right": 372.515625,
+            "top": 709.09375,
+            "bottom": 755.171875
+          },
+          "badge_lines": [
+            {
+              "left": 239.71875,
+              "right": 358.578125,
+              "top": 725.125,
+              "bottom": 739.125
+            }
+          ],
+          "reason_lines": [
+            {
+              "left": 378.515625,
+              "right": 531.609375,
+              "top": 712.59375,
+              "bottom": 728.59375
+            },
+            {
+              "left": 378.515625,
+              "right": 441.90625,
+              "top": 729.484375,
+              "bottom": 745.484375
+            }
+          ],
+          "gap_px": 12.9375,
+          "cell_right_margin_px": 6.9375,
+          "alerts": {
+            "visible": true,
+            "text": "노드 Heartbeat\n열린 단절 1건\ne5-worker-b · SUSPECTED\n\nSuspected · 마지막 Heartbeat 수신 후 20.262초 경과 (기준 20초 이상) · 발생 시 배치 paymentservice · 마지막 수신 2026-11-26T06:07:50.448128Z\n\n발생 UTC 2026-11-26 06:08:10 · ID 31c26c11-9e74-4f55-8463-672776ef8d31",
+            "bounds": {
+              "left": 876.109375,
+              "right": 1418.390625,
+              "top": 53.75,
+              "bottom": 169.859375
+            },
+            "visible_text": [
+              {
+                "text": "노드 Heartbeat",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 893.109375,
+                    "right": 996.5,
+                    "top": 62.75,
+                    "bottom": 80.75
+                  }
+                ]
+              },
+              {
+                "text": "열린 단절 1건",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 1335.046875,
+                    "right": 1404.390625,
+                    "top": 64.75,
+                    "bottom": 80.75
+                  }
+                ]
+              },
+              {
+                "text": "e5-worker-b",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 893.109375,
+                    "right": 979.96875,
+                    "top": 88.9375,
+                    "bottom": 105.9375
+                  }
+                ]
+              },
+              {
+                "text": "· SUSPECTED",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 979.96875,
+                    "right": 1076.546875,
+                    "top": 88.9375,
+                    "bottom": 105.9375
+                  }
+                ]
+              },
+              {
+                "text": "Suspected · 마지막 Heartbeat 수신 후 20.262초 경과 (기준 20초 이상) · 발생 시 배치 paymentservice · 마지막 수신 2026-11-26T06:07:50.448128Z",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 1084.546875,
+                    "right": 1402.421875,
+                    "top": 89.9375,
+                    "bottom": 105.9375
+                  },
+                  {
+                    "left": 1084.546875,
+                    "right": 1402.09375,
+                    "top": 108.78125,
+                    "bottom": 124.78125
+                  },
+                  {
+                    "left": 1084.546875,
+                    "right": 1277.578125,
+                    "top": 127.625,
+                    "bottom": 143.625
+                  }
+                ]
+              },
+              {
+                "text": "발생 UTC",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 893.109375,
+                    "right": 945.3125,
+                    "top": 146.46875,
+                    "bottom": 161.46875
+                  }
+                ]
+              },
+              {
+                "text": "2026-11-26 06:08:10",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 945.3125,
+                    "right": 1072.953125,
+                    "top": 146.46875,
+                    "bottom": 161.46875
+                  }
+                ]
+              },
+              {
+                "text": "· ID",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 1072.953125,
+                    "right": 1098.578125,
+                    "top": 146.46875,
+                    "bottom": 161.46875
+                  }
+                ]
+              },
+              {
+                "text": "31c26c11-9e74-4f55-8463-672776ef8d31",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 1098.578125,
+                    "right": 1341.71875,
+                    "top": 146.46875,
+                    "bottom": 161.46875
+                  }
+                ]
+              }
+            ]
+          },
+          "scroll": {
+            "x": 0,
+            "y": 0,
+            "width": 1440
+          },
+          "dialogs": 0
+        },
+        "incident_panels": {
+          "open": {
+            "count": 3,
+            "bounds": {
+              "x": 1005.640625,
+              "y": 359.296875,
+              "width": 412.75,
+              "height": 202.65625
+            },
+            "fields": {
+              "severity": "CRITICAL",
+              "target": "payment-probe → paymentservice:50051 (TCP)",
+              "kind": "통신 경로",
+              "opened_at": {
+                "utc": "2026-11-26T06:08:11.028996Z",
+                "text": "2026-11-26 06:08:11"
+              },
+              "event_id": "52a76836-6c2d-451a-995a-db59b35953c1",
+              "opening": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout"
+            }
+          },
+          "recovered": {
+            "count": 38,
+            "bounds": {
+              "x": 1005.640625,
+              "y": 569.953125,
+              "width": 412.75,
+              "height": 202.65625
+            },
+            "fields": {
+              "severity": "CRITICAL",
+              "target": "checkoutservice → paymentservice:50051 (TCP)",
+              "kind": "통신 경로",
+              "opened_at": {
+                "utc": "2026-11-26T05:59:45.995125Z",
+                "text": "2026-11-26 05:59:45"
+              },
+              "recovered_at": {
+                "utc": "2026-11-26T05:59:55.014789Z",
+                "text": "2026-11-26 05:59:55"
+              },
+              "event_id": "ef728f00-3685-473e-8c17-5f9b3fefa55a",
+              "recovery": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.395 ms, 1.008 ms"
+            }
+          }
+        },
+        "service_count": 10,
+        "counts": {
+          "UP": 8,
+          "WARN": 1,
+          "DOWN": 0,
+          "UNKNOWN": 1
+        },
+        "last_service_bottom": 833.203125,
+        "charts": [
+          {
+            "metric": "cpu_cores",
+            "bounds": {
+              "top": 213.859375,
+              "bottom": 319.546875,
+              "left": 21.59375,
+              "right": 364.78125
+            }
+          },
+          {
+            "metric": "memory_mib",
+            "bounds": {
+              "top": 213.859375,
+              "bottom": 319.546875,
+              "left": 372.78125,
+              "right": 715.984375
+            }
+          },
+          {
+            "metric": "p95_ms",
+            "bounds": {
+              "top": 213.859375,
+              "bottom": 319.546875,
+              "left": 723.984375,
+              "right": 1067.1875
+            }
+          },
+          {
+            "metric": "timeout_count",
+            "bounds": {
+              "top": 213.859375,
+              "bottom": 319.546875,
+              "left": 1075.1875,
+              "right": 1418.390625
+            }
+          }
+        ],
+        "payment_status": "UNKNOWN",
+        "observed_at": "2026-11-26T06:08:10.006000Z",
+        "incidents_generated_at": "2026-11-26T06:08:11.792799Z",
+        "png_sha256": "74650c90ebd328f90c30745c636e1206ed9d29b7b5cb1ad8dcb2b26711caa857"
+      },
+      "payment-impact": {
+        "layout": {
+          "rows": [
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 394.890625,
+              "bottom": 439.578125
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 439.578125,
+              "bottom": 484.265625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 484.265625,
+              "bottom": 528.953125
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 528.953125,
+              "bottom": 573.640625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 573.640625,
+              "bottom": 618.328125
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 618.328125,
+              "bottom": 663.015625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 663.015625,
+              "bottom": 709.09375
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 709.09375,
+              "bottom": 755.171875
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 755.171875,
+              "bottom": 799.859375
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 799.859375,
+              "bottom": 844.046875
+            }
+          ],
+          "unknown_counter": {
+            "label": "UNKNOWN · 관측 불가",
+            "label_lines": [
+              {
+                "left": 668.46875,
+                "right": 817.296875,
+                "top": 139.421875,
+                "bottom": 157.421875
+              }
+            ],
+            "word_lines": [
+              {
+                "left": 791.328125,
+                "right": 817.296875,
+                "top": 139.421875,
+                "bottom": 157.421875
+              }
+            ],
+            "count": {
+              "left": 834.609375,
+              "right": 853.109375,
+              "top": 127.421875,
+              "bottom": 161.015625
+            },
+            "bounds": {
+              "left": 659.46875,
+              "right": 862.109375,
+              "top": 119.421875,
+              "bottom": 167.015625
+            }
+          },
+          "recovered_panel": {
+            "bounds": {
+              "left": 1005.640625,
+              "right": 1418.390625,
+              "top": 548.203125,
+              "bottom": 750.859375
+            },
+            "evidence_lines": [
+              {
+                "left": 1073.90625,
+                "right": 1380.640625,
+                "top": 703.171875,
+                "bottom": 719.171875
+              },
+              {
+                "left": 1020.640625,
+                "right": 1100.875,
+                "top": 722.015625,
+                "bottom": 738.015625
+              }
+            ]
+          },
+          "badge_text": "DOWN · 중단",
+          "reason": "payment-probe에서 5초 주기 3회 연속 Ready 0개 및 TCP 점검 실패",
+          "badge": {
+            "left": 232.71875,
+            "right": 315.484375,
+            "top": 721.125,
+            "bottom": 743.125
+          },
+          "cell": {
+            "left": 226.71875,
+            "right": 372.515625,
+            "top": 709.09375,
+            "bottom": 755.171875
+          },
+          "badge_lines": [
+            {
+              "left": 239.71875,
+              "right": 308.484375,
+              "top": 725.125,
+              "bottom": 739.125
+            }
+          ],
+          "reason_lines": [
+            {
+              "left": 378.515625,
+              "right": 532.25,
+              "top": 712.59375,
+              "bottom": 728.59375
+            },
+            {
+              "left": 378.515625,
+              "right": 517.640625,
+              "top": 729.484375,
+              "bottom": 745.484375
+            },
+            {
+              "left": 378.515625,
+              "right": 455.859375,
+              "top": 746.375,
+              "bottom": 762.375
+            }
+          ],
+          "gap_px": 63.03125,
+          "cell_right_margin_px": 57.03125,
+          "alerts": {
+            "visible": true,
+            "text": "노드 Heartbeat\n열린 단절 1건\ne5-worker-b · SUSPECTED\n\nSuspected · 마지막 Heartbeat 수신 후 20.262초 경과 (기준 20초 이상) · 발생 시 배치 paymentservice · 마지막 수신 2026-11-26T06:07:50.448128Z\n\n발생 UTC 2026-11-26 06:08:10 · ID 31c26c11-9e74-4f55-8463-672776ef8d31",
+            "bounds": {
+              "left": 876.109375,
+              "right": 1418.390625,
+              "top": 53.75,
+              "bottom": 169.859375
+            },
+            "visible_text": [
+              {
+                "text": "노드 Heartbeat",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 893.109375,
+                    "right": 996.5,
+                    "top": 62.75,
+                    "bottom": 80.75
+                  }
+                ]
+              },
+              {
+                "text": "열린 단절 1건",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 1335.046875,
+                    "right": 1404.390625,
+                    "top": 64.75,
+                    "bottom": 80.75
+                  }
+                ]
+              },
+              {
+                "text": "e5-worker-b",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 893.109375,
+                    "right": 979.96875,
+                    "top": 88.9375,
+                    "bottom": 105.9375
+                  }
+                ]
+              },
+              {
+                "text": "· SUSPECTED",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 979.96875,
+                    "right": 1076.546875,
+                    "top": 88.9375,
+                    "bottom": 105.9375
+                  }
+                ]
+              },
+              {
+                "text": "Suspected · 마지막 Heartbeat 수신 후 20.262초 경과 (기준 20초 이상) · 발생 시 배치 paymentservice · 마지막 수신 2026-11-26T06:07:50.448128Z",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 1084.546875,
+                    "right": 1402.421875,
+                    "top": 89.9375,
+                    "bottom": 105.9375
+                  },
+                  {
+                    "left": 1084.546875,
+                    "right": 1402.09375,
+                    "top": 108.78125,
+                    "bottom": 124.78125
+                  },
+                  {
+                    "left": 1084.546875,
+                    "right": 1277.578125,
+                    "top": 127.625,
+                    "bottom": 143.625
+                  }
+                ]
+              },
+              {
+                "text": "발생 UTC",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 893.109375,
+                    "right": 945.3125,
+                    "top": 146.46875,
+                    "bottom": 161.46875
+                  }
+                ]
+              },
+              {
+                "text": "2026-11-26 06:08:10",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 945.3125,
+                    "right": 1072.953125,
+                    "top": 146.46875,
+                    "bottom": 161.46875
+                  }
+                ]
+              },
+              {
+                "text": "· ID",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 1072.953125,
+                    "right": 1098.578125,
+                    "top": 146.46875,
+                    "bottom": 161.46875
+                  }
+                ]
+              },
+              {
+                "text": "31c26c11-9e74-4f55-8463-672776ef8d31",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 1098.578125,
+                    "right": 1341.71875,
+                    "top": 146.46875,
+                    "bottom": 161.46875
+                  }
+                ]
+              }
+            ]
+          },
+          "scroll": {
+            "x": 0,
+            "y": 0,
+            "width": 1440
+          },
+          "dialogs": 0
+        },
+        "incident_panels": {
+          "open": {
+            "count": 4,
+            "bounds": {
+              "x": 1005.640625,
+              "y": 359.296875,
+              "width": 412.75,
+              "height": 180.90625
+            },
+            "fields": {
+              "severity": "CRITICAL",
+              "target": "paymentservice",
+              "kind": "서비스 중단",
+              "opened_at": {
+                "utc": "2026-11-26T06:08:55.070728Z",
+                "text": "2026-11-26 06:08:55"
+              },
+              "event_id": "45208b3c-5557-43a3-aa6f-86e1efcc127b",
+              "opening": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error"
+            }
+          },
+          "recovered": {
+            "count": 38,
+            "bounds": {
+              "x": 1005.640625,
+              "y": 548.203125,
+              "width": 412.75,
+              "height": 202.65625
+            },
+            "fields": {
+              "severity": "CRITICAL",
+              "target": "checkoutservice → paymentservice:50051 (TCP)",
+              "kind": "통신 경로",
+              "opened_at": {
+                "utc": "2026-11-26T05:59:45.995125Z",
+                "text": "2026-11-26 05:59:45"
+              },
+              "recovered_at": {
+                "utc": "2026-11-26T05:59:55.014789Z",
+                "text": "2026-11-26 05:59:55"
+              },
+              "event_id": "ef728f00-3685-473e-8c17-5f9b3fefa55a",
+              "recovery": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.395 ms, 1.008 ms"
+            }
+          }
+        },
+        "service_count": 10,
+        "counts": {
+          "UP": 8,
+          "WARN": 1,
+          "DOWN": 1,
+          "UNKNOWN": 0
+        },
+        "last_service_bottom": 833.203125,
+        "charts": [
+          {
+            "metric": "cpu_cores",
+            "bounds": {
+              "top": 213.859375,
+              "bottom": 319.546875,
+              "left": 21.59375,
+              "right": 364.78125
+            }
+          },
+          {
+            "metric": "memory_mib",
+            "bounds": {
+              "top": 213.859375,
+              "bottom": 319.546875,
+              "left": 372.78125,
+              "right": 715.984375
+            }
+          },
+          {
+            "metric": "p95_ms",
+            "bounds": {
+              "top": 213.859375,
+              "bottom": 319.546875,
+              "left": 723.984375,
+              "right": 1067.1875
+            }
+          },
+          {
+            "metric": "timeout_count",
+            "bounds": {
+              "top": 213.859375,
+              "bottom": 319.546875,
+              "left": 1075.1875,
+              "right": 1418.390625
+            }
+          }
+        ],
+        "payment_status": "DOWN",
+        "observed_at": "2026-11-26T06:08:55.006000Z",
+        "incidents_generated_at": "2026-11-26T06:08:56.793884Z",
+        "png_sha256": "ec2eccc43c3cc301edce0963d557566b04500ccd9b1c562e7c5e3c3419a12359"
+      },
+      "recovered": {
+        "layout": {
+          "rows": [
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 377.875,
+              "bottom": 422.5625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 422.5625,
+              "bottom": 467.25
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 467.25,
+              "bottom": 511.9375
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 511.9375,
+              "bottom": 556.625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 556.625,
+              "bottom": 601.3125
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 601.3125,
+              "bottom": 646
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 646,
+              "bottom": 690.6875
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 690.6875,
+              "bottom": 735.375
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 735.375,
+              "bottom": 780.0625
+            },
+            {
+              "left": 22.59375,
+              "right": 994.640625,
+              "top": 780.0625,
+              "bottom": 824.25
+            }
+          ],
+          "unknown_counter": {
+            "label": "UNKNOWN · 관측 불가",
+            "label_lines": [
+              {
+                "left": 668.46875,
+                "right": 817.296875,
+                "top": 125.25,
+                "bottom": 143.25
+              }
+            ],
+            "word_lines": [
+              {
+                "left": 791.328125,
+                "right": 817.296875,
+                "top": 125.25,
+                "bottom": 143.25
+              }
+            ],
+            "count": {
+              "left": 834.609375,
+              "right": 853.109375,
+              "top": 113.25,
+              "bottom": 146.84375
+            },
+            "bounds": {
+              "left": 659.46875,
+              "right": 862.109375,
+              "top": 105.25,
+              "bottom": 152.84375
+            }
+          },
+          "recovered_panel": {
+            "bounds": {
+              "left": 1005.640625,
+              "right": 1418.390625,
+              "top": 425.96875,
+              "bottom": 606.875
+            },
+            "evidence_lines": [
+              {
+                "left": 1073.90625,
+                "right": 1400.5,
+                "top": 559.1875,
+                "bottom": 575.1875
+              },
+              {
+                "left": 1020.640625,
+                "right": 1362.328125,
+                "top": 578.03125,
+                "bottom": 594.03125
+              }
+            ]
+          },
+          "badge_text": "UP · 정상",
+          "reason": "Ready 1개, TCP 점검 성공",
+          "badge": {
+            "left": 232.71875,
+            "right": 293.953125,
+            "top": 702.03125,
+            "bottom": 724.03125
+          },
+          "cell": {
+            "left": 226.71875,
+            "right": 372.515625,
+            "top": 690.6875,
+            "bottom": 735.375
+          },
+          "badge_lines": [
+            {
+              "left": 239.71875,
+              "right": 286.953125,
+              "top": 706.03125,
+              "bottom": 720.03125
+            }
+          ],
+          "reason_lines": [
+            {
+              "left": 378.515625,
+              "right": 521.5625,
+              "top": 701.9375,
+              "bottom": 717.9375
+            }
+          ],
+          "gap_px": 84.5625,
+          "cell_right_margin_px": 78.5625,
+          "alerts": {
+            "visible": true,
+            "text": "노드 Heartbeat\n열린 단절 사건 없음",
+            "bounds": {
+              "left": 876.109375,
+              "right": 1418.390625,
+              "top": 84.703125,
+              "bottom": 121.890625
+            },
+            "visible_text": [
+              {
+                "text": "노드 Heartbeat",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 890.109375,
+                    "right": 993.5,
+                    "top": 93.703125,
+                    "bottom": 111.703125
+                  }
+                ]
+              },
+              {
+                "text": "열린 단절 사건 없음",
+                "readable": true,
+                "lines": [
+                  {
+                    "left": 1303.6875,
+                    "right": 1404.390625,
+                    "top": 95.703125,
+                    "bottom": 111.703125
+                  }
+                ]
+              }
+            ]
+          },
+          "scroll": {
+            "x": 0,
+            "y": 0,
+            "width": 1440
+          },
+          "dialogs": 0
+        },
+        "incident_panels": {
+          "open": {
+            "count": 0,
+            "bounds": {
+              "x": 1005.640625,
+              "y": 342.28125,
+              "width": 412.75,
+              "height": 75.6875
+            },
+            "fields": null
+          },
+          "recovered": {
+            "count": 42,
+            "bounds": {
+              "x": 1005.640625,
+              "y": 425.96875,
+              "width": 412.75,
+              "height": 180.90625
+            },
+            "fields": {
+              "severity": "CRITICAL",
+              "target": "paymentservice",
+              "kind": "서비스 중단",
+              "opened_at": {
+                "utc": "2026-11-26T06:08:55.070728Z",
+                "text": "2026-11-26 06:08:55"
+              },
+              "recovered_at": {
+                "utc": "2026-11-26T06:09:25.019194Z",
+                "text": "2026-11-26 06:09:25"
+              },
+              "event_id": "45208b3c-5557-43a3-aa6f-86e1efcc127b",
+              "recovery": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success"
+            }
+          }
+        },
+        "service_count": 10,
+        "counts": {
+          "UP": 10,
+          "WARN": 0,
+          "DOWN": 0,
+          "UNKNOWN": 0
+        },
+        "last_service_bottom": 813.40625,
+        "charts": [
+          {
+            "metric": "cpu_cores",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 21.59375,
+              "right": 364.78125
+            }
+          },
+          {
+            "metric": "memory_mib",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 372.78125,
+              "right": 715.984375
+            }
+          },
+          {
+            "metric": "p95_ms",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 723.984375,
+              "right": 1067.1875
+            }
+          },
+          {
+            "metric": "timeout_count",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 1075.1875,
+              "right": 1418.390625
+            }
+          }
+        ],
+        "payment_status": "UP",
+        "observed_at": "2026-11-26T06:09:25.006000Z",
+        "incidents_generated_at": "2026-11-26T06:09:26.791830Z",
+        "png_sha256": "5a9619f49695f32ba06cbb3edadbe16233142d62adbf105a9cbb1eef3b589180"
+      }
+    },
+    "page_loads": 1,
+    "actions": {
+      "click": 0,
+      "scroll": 0
+    },
+    "responses": [
+      {
+        "stage": "normal",
+        "key": "incidents"
+      },
+      {
+        "stage": "normal",
+        "key": "trends"
+      },
+      {
+        "stage": "normal",
+        "key": "summary"
+      },
+      {
+        "stage": "stopped",
+        "key": "incidents"
+      },
+      {
+        "stage": "stopped",
+        "key": "trends"
+      },
+      {
+        "stage": "stopped",
+        "key": "summary"
+      },
+      {
+        "stage": "payment-impact",
+        "key": "incidents"
+      },
+      {
+        "stage": "payment-impact",
+        "key": "trends"
+      },
+      {
+        "stage": "payment-impact",
+        "key": "summary"
+      },
+      {
+        "stage": "recovered",
+        "key": "incidents"
+      },
+      {
+        "stage": "recovered",
+        "key": "trends"
+      },
+      {
+        "stage": "recovered",
+        "key": "summary"
+      }
+    ]
+  }
+}

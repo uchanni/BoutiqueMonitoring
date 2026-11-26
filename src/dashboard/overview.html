@@ -47,7 +47,7 @@
   .service-link, .service-link:visited { color: #124e48; text-decoration-color: #8daaa1; text-underline-offset: 3px; }
   .service-link:hover { text-decoration-color: currentColor; }
   .probe { display: block; font-size: 12px; color: #576c68; }
-  .pill { display: inline-block; border-radius: 4px; padding: 2px 7px; font: 650 12px/1.5 Inter,sans-serif; background: var(--tint,#edf0f1); white-space: nowrap; }
+  .pill { display: inline-block; border-radius: 4px; padding: 2px 7px; font: 650 12px/1.5 Inter,sans-serif; background: var(--tint,#edf0f1); max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
   .reason { border: 0; padding: 0; text-align: left; color: #304946; background: transparent; font: inherit; cursor: pointer; width: 100%; }
   .reason:hover { text-decoration: underline; }
   .reason span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
@@ -90,6 +90,14 @@
   #trend-detail table th:first-child, #trend-detail table td:first-child { text-align: left; }
   .workspace { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 10px; margin-top: 10px; }
   .workspace .board { margin-top: 0; }
+  #node-alerts { margin-top: 8px; min-width: 0; padding: 6px 13px; background: #fff; border: 1px solid #cbd8d4; border-radius: 7px; }
+  #node-alerts[data-active="true"] { border-left: 4px solid #a25c11; background: #fff9ec; }
+  #node-alerts h2 { font-size: 16px; }
+  #node-alerts h3 { font-size: 14px; margin: 4px 0 0; }
+  #node-alerts article { overflow-wrap: anywhere; }
+  #node-alerts .node-proof { font-size: 13px; }
+  #node-alerts .node-id { font-size: 12px; color: #4b635f; }
+  #node-alerts summary { cursor: pointer; }
   #incidents { min-width: 0; display: grid; gap: 8px; }
   .incident-scope { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .incident-scope label { color: #344e48; font-size: 13px; cursor: pointer; }
@@ -119,11 +127,19 @@
   #incidents[data-phase="failed"] .incident-empty { color: #8b3623; }
   @media (min-width: 1260px) {
     header div, main { width: min(1550px,97%); }
+    .overview-head { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); column-gap: 14px; align-items: center; }
+    .overview-head .counter { padding-inline: 8px; gap: 4px; }
+    .overview-head .counter span { word-break: keep-all; }
+    .overview-head .intro, .overview-head #feedback, .overview-head .counters { grid-column: 1; }
+    #node-alerts { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+    #node-alert-list article { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: baseline; column-gap: 8px; }
+    #node-alert-list .node-id { grid-column: 1/-1; }
     .workspace { grid-template-columns: minmax(0,2.36fr) minmax(0,1fr); }
     .board th, .board td { padding-left: 6px; padding-right: 6px; }
     .board th:first-child, .board td:first-child { padding-left: 12px; }
     .board col:first-child { width: 21% !important; }
-    .board col:nth-child(3) { width: 22% !important; }
+    .board col:nth-child(2) { width: 15% !important; }
+    .board col:nth-child(3) { width: 18% !important; }
     .board .service-name { font-size: 13px; }
   }
   @media (min-width: 740px) and (max-width: 1259px) {
@@ -175,9 +191,15 @@
 <body>
 <header><div><strong>Online Boutique</strong><nav aria-label="대시보드"><a href="/" aria-current="page">전체 현황</a><a href="/payment">결제 모니터</a><a href="/resources">리소스 관측</a></nav></div></header>
 <main>
+  <div class="overview-head">
   <div class="intro"><h1>서비스 전체 현황</h1><div><p id="updated">요약 조회 중</p><small>5초마다 갱신 · UTC 기준 · — 값 없음</small></div></div>
   <p id="feedback" class="feedback" role="status"></p>
   <section aria-label="상태별 서비스 수" id="counts" class="counters"></section>
+  <section id="node-alerts" aria-labelledby="node-alert-title" data-phase="loading">
+    <div class="incident-head"><h2 id="node-alert-title">노드 Heartbeat</h2><small id="node-alert-status" role="status">사건 조회 중</small></div>
+    <div id="node-alert-list"></div>
+  </section>
+  </div>
   <section id="trends" aria-labelledby="trend-title">
     <div class="trend-head">
       <div class="trend-tools"><h2 id="trend-title">15분 추이</h2>
@@ -579,7 +601,7 @@ const incidentGroups = [
   {panel:'incident-open', key:'open', count:'open_count', label:'현재 장애', empty:'현재 열린 사건이 없습니다.'},
   {panel:'incident-recovered', key:'recent_recovered', count:'recovered_count', label:'최근 7일 복구', empty:'최근 7일에 복구된 사건이 없습니다.'},
 ];
-let incidentRequest=null;
+const incidentRequests=new Map();
 let incidentData=null;
 let incidentGroup=null;
 const incidentScope=()=>get('incident-filter').checked?'availability':'all';
@@ -644,6 +666,53 @@ function incidentEntry(event,detail) {
   if (detail || !event.recovered_at) article.append(incidentEvidence('opening',event.opening,detail));
   if (event.recovered_at) article.append(incidentEvidence('recovery',event.recovery,detail));
   return article;
+}
+function nodeAlert(event) {
+  const article=element('article');
+  article.dataset.eventId=event.event_id;
+  article.dataset.kind=event.kind;
+  const heading=element('h3');
+  const node=incidentValue('a','target',event.target);
+  node.className='service-link';
+  node.href='/resources?'+new URLSearchParams({node:event.target});
+  heading.append(node,' · SUSPECTED');
+  const opening=event.opening?.summary?.trim() || '발생 근거 기록 없음';
+  const proof=incidentValue('p','opening',opening);
+  proof.className='node-proof';
+  article.append(heading,proof);
+  if (!opening.includes('발생 시 배치')) {
+    const context=element('p','당시 배치 ','node-proof');
+    context.append(incidentValue('span','placement',event.service_ids.join(', ') || '기록 없음'));
+    article.append(context);
+  }
+  const id=element('p','','node-id');
+  id.append(incidentTime('opened_at',event.opened_at,'발생 UTC'),' · ID ',incidentValue('span','event_id',event.event_id));
+  article.append(id);
+  return article;
+}
+let nodeSnapshot;
+function showNodeAlerts(data) {
+  const events=data?.open.filter(event=>event.kind==='node' || event.kind==='heartbeat') ?? null;
+  const signature=JSON.stringify(events);
+  if (nodeSnapshot===signature) return;
+  nodeSnapshot=signature;
+  const root=get('node-alerts'), list=get('node-alert-list');
+  root.dataset.phase=events?'ready':'failed';
+  root.dataset.active=String(Boolean(events?.length));
+  get('node-alert-status').textContent=!events?'조회 실패 · 재시도 중':
+    events.length?'열린 단절 '+events.length+'건':'열린 단절 사건 없음';
+  const expanded=list.querySelector('details')?.open ?? false;
+  const focused=list.contains(document.activeElement)?document.activeElement.closest('article')?.dataset.eventId:null;
+  list.replaceChildren();
+  if (!events?.length) return;
+  list.append(nodeAlert(events[0]));
+  if (events.length>1) {
+    const more=element('details');
+    more.open=expanded;
+    more.append(element('summary','다른 노드 단절 '+(events.length-1)+'건'),...events.slice(1).map(nodeAlert));
+    list.append(more);
+  }
+  if (focused) list.querySelector('article[data-event-id="'+CSS.escape(focused)+'"] a')?.focus({preventScroll:true});
 }
 function validDate(v) { return typeof v==='string' && Number.isFinite(Date.parse(v)); }
 function checkIncidents(data,scope) {
@@ -710,10 +779,10 @@ for (const group of incidentGroups) {
   });
 }
 get('incident-detail').addEventListener('close',()=>{incidentGroup=null;});
-async function refreshIncidents() {
-  if (incidentRequest) return;
-  const scope=incidentScope(), request=new AbortController();
-  incidentRequest=request;
+async function refreshIncidents(scope) {
+  if (incidentRequests.has(scope)) return;
+  const request=new AbortController();
+  incidentRequests.set(scope,request);
   const timeout=setTimeout(()=>request.abort(),4500);
   try {
     const query=scope==='availability'?'?kind=availability':'';
@@ -721,22 +790,31 @@ async function refreshIncidents() {
     if (!res.ok) throw Error('HTTP '+res.status);
     const data=await res.json();
     checkIncidents(data,scope);
-    if (incidentRequest===request) showIncidents(data,'ready');
+    if (incidentRequests.get(scope)!==request) return;
+    if (scope==='all') showNodeAlerts(data);
+    if (scope===incidentScope()) showIncidents(data,'ready');
   } catch {
-    if (incidentRequest===request) showIncidents(null,'failed');
+    if (incidentRequests.get(scope)!==request) return;
+    if (scope==='all') showNodeAlerts(null);
+    if (scope===incidentScope()) showIncidents(null,'failed');
   } finally {
     clearTimeout(timeout);
-    if (incidentRequest===request) incidentRequest=null;
+    if (incidentRequests.get(scope)===request) incidentRequests.delete(scope);
   }
 }
+function pollIncidents() {
+  refreshIncidents('all');
+  if (incidentScope()==='availability') refreshIncidents('availability');
+}
 get('incident-filter').addEventListener('change',()=>{
-  incidentRequest?.abort();
-  incidentRequest=null;
+  const scope=incidentScope();
+  incidentRequests.get(scope)?.abort();
+  incidentRequests.delete(scope);
   showIncidents(null,'loading');
-  refreshIncidents();
+  refreshIncidents(scope);
 });
 showIncidents(null,'loading');
-refreshIncidents(); setInterval(refreshIncidents,5000);
+pollIncidents(); setInterval(pollIncidents,5000);
 
 showTrends(null,'loading');
 refreshTrends(); setInterval(refreshTrends,5000);
