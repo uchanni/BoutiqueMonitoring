@@ -82,3 +82,19 @@ node experiments/verify_overview.cjs --synthetic
 ```sh
 node experiments/verify_overview.cjs --url http://127.0.0.1:18092 --out evidence/dashboard/overview-live-02
 ```
+
+## 선택 서비스의 15분 추이
+
+합성 브라우저 검증은 서비스 행과 선택 메뉴를 번갈아 조작한다. 응답 순서를 바꾼 경우와 503 오류 후 복구, 360px 너비, 원값이 0인 막대와 결측 공백, 15행 상세표를 확인한다. 실측 검증은 첫 선택과 변경한 서비스, 자동 갱신 후의 브라우저 응답을 저장하고 4개 차트의 60개 값·막대 높이·단위와 10개 서비스 상태를 대조한다.
+
+```sh
+node experiments/verify_service_trends.cjs --synthetic
+node experiments/verify_service_trends.cjs --url http://127.0.0.1:18092 --out evidence/dashboard/service-trends-live-02
+```
+
+같은 배포의 Collector에서 화면에 표시된 끝에서 두 번째 1분 구간의 원표본을 읽으려면 다음 명령을 사용한다. SQLite를 읽기 전용으로 열고 대상 Pod 스냅샷과 지정 출발지 점검 표본을 `raw-minute.json`에 보관한다. 보관한 자료는 클러스터 연결 없이 아래 마지막 명령으로 다시 계산할 수 있다.
+
+```sh
+python3 experiments/verify_trend_samples.py evidence/dashboard/service-trends-live-02 --context "$E5_CONTEXT" --kubeconfig "$KUBECONFIG"
+python3 experiments/verify_trend_samples.py evidence/dashboard/service-trends-live-02
+```

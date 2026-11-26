@@ -1,0 +1,433 @@
+{
+  "probes": [
+    {
+      "id": 72501,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71011,
+      "observed_at": "2026-11-26T02:38:25.004000Z",
+      "received_at": "2026-11-26T02:38:25.264178Z",
+      "probe_result": "success",
+      "latency_ms": 5.422
+    },
+    {
+      "id": 72509,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71021,
+      "observed_at": "2026-11-26T02:38:30.004000Z",
+      "received_at": "2026-11-26T02:38:30.159395Z",
+      "probe_result": "success",
+      "latency_ms": 3.019
+    },
+    {
+      "id": 72512,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71031,
+      "observed_at": "2026-11-26T02:38:35.004000Z",
+      "received_at": "2026-11-26T02:38:35.024694Z",
+      "probe_result": "success",
+      "latency_ms": 5.065
+    },
+    {
+      "id": 72528,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71041,
+      "observed_at": "2026-11-26T02:38:40.005000Z",
+      "received_at": "2026-11-26T02:38:40.102368Z",
+      "probe_result": "success",
+      "latency_ms": 4.631
+    },
+    {
+      "id": 72536,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71051,
+      "observed_at": "2026-11-26T02:38:45.007000Z",
+      "received_at": "2026-11-26T02:38:45.039587Z",
+      "probe_result": "success",
+      "latency_ms": 5.18
+    },
+    {
+      "id": 72548,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71061,
+      "observed_at": "2026-11-26T02:38:50.006000Z",
+      "received_at": "2026-11-26T02:38:50.128841Z",
+      "probe_result": "success",
+      "latency_ms": 1.94
+    },
+    {
+      "id": 72557,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71071,
+      "observed_at": "2026-11-26T02:38:55.007000Z",
+      "received_at": "2026-11-26T02:38:55.079488Z",
+      "probe_result": "success",
+      "latency_ms": 8.745
+    },
+    {
+      "id": 72570,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71081,
+      "observed_at": "2026-11-26T02:39:00.005000Z",
+      "received_at": "2026-11-26T02:39:00.094290Z",
+      "probe_result": "success",
+      "latency_ms": 9.296
+    },
+    {
+      "id": 72579,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71091,
+      "observed_at": "2026-11-26T02:39:05.005000Z",
+      "received_at": "2026-11-26T02:39:05.132425Z",
+      "probe_result": "success",
+      "latency_ms": 6.058
+    },
+    {
+      "id": 72588,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71101,
+      "observed_at": "2026-11-26T02:39:10.003000Z",
+      "received_at": "2026-11-26T02:39:10.070106Z",
+      "probe_result": "success",
+      "latency_ms": 6.66
+    },
+    {
+      "id": 72599,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71111,
+      "observed_at": "2026-11-26T02:39:15.004000Z",
+      "received_at": "2026-11-26T02:39:15.081578Z",
+      "probe_result": "success",
+      "latency_ms": 4.704
+    },
+    {
+      "id": 72611,
+      "source_id": "payment-probe",
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 71121,
+      "observed_at": "2026-11-26T02:39:20.005000Z",
+      "received_at": "2026-11-26T02:39:20.103531Z",
+      "probe_result": "success",
+      "latency_ms": 3.648
+    }
+  ],
+  "snapshots": [
+    {
+      "id": 51529,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:38:24.860000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000421408,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51531,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:38:26.289000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51533,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:38:26.672000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51535,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:38:29.871000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000421408,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51537,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:38:31.288000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51539,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:38:31.675000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51541,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:38:34.873000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000421408,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51543,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:38:36.292000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51545,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:38:36.666000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51547,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:38:39.859000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000763623,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51549,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:38:41.275000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51551,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:38:41.669000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51553,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:38:44.865000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000763623,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51555,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:38:46.290000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51557,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:38:46.674000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51559,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:38:49.862000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000371539,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51561,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:38:51.284000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51563,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:38:51.674000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51565,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:38:54.868000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000371539,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51567,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:38:56.294000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51569,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:38:56.680000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51571,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:38:59.868000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000371539,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51573,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:39:01.278000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51575,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:39:01.668000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51577,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:39:04.865000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000553689,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51579,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:39:06.289000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51581,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:39:06.674000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51583,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:39:09.870000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000553689,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51585,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:39:11.278000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51587,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:39:11.666000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51589,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:39:14.857000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.000553689,
+      "memory_bytes": 72867840
+    },
+    {
+      "id": 51591,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:39:16.299000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51593,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:39:16.675000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51595,
+      "node_id": "e5-server",
+      "observed_at": "2026-11-26T02:39:19.859000Z",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "cpu_cores": 0.001055235,
+      "memory_bytes": 73109504
+    },
+    {
+      "id": 51597,
+      "node_id": "e5-worker-a",
+      "observed_at": "2026-11-26T02:39:21.279000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    },
+    {
+      "id": 51599,
+      "node_id": "e5-worker-b",
+      "observed_at": "2026-11-26T02:39:21.671000Z",
+      "pod_uid": null,
+      "cpu_cores": null,
+      "memory_bytes": null
+    }
+  ],
+  "context": "e5-boutique",
+  "pod_name": "collector-77d4fc8464-l8bdc",
+  "pod_uid": "2a926af7-08e2-4e87-bce3-94c837cbf0e5",
+  "service_id": "frontend",
+  "source_id": "payment-probe",
+  "start": "2026-11-26T02:38:24.473047Z",
+  "end": "2026-11-26T02:39:24.473047Z"
+}

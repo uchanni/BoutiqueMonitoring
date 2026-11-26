@@ -11,6 +11,7 @@ from src.agent.service_catalog import SERVICES
 from src.collector.common import RETENTION, Count, Identifier, UtcTimestamp, utc_text
 from src.collector.cpu import current_containers
 from src.collector.paths import WINDOW, path_status, probe_stats
+from src.collector.trends import service_trends
 from src.detection.payment import (
     PAYMENT,
     SLOT_SECONDS,
@@ -295,6 +296,14 @@ def service_router(connect, clock, source):
             "counts": counts,
             "services": services,
         }
+
+    @router.get("/api/v1/services/{service_id}/trends")
+    def trends(service_id: str):
+        if service_id not in SERVICES:
+            raise HTTPException(404, "unknown availability service")
+        with closing(connect()) as db, db:
+            db.execute("BEGIN")
+            return service_trends(db, service_id, source, clock())
 
     @router.get("/api/v1/services/{service_id}/samples/{sample_id}")
     def detail(service_id: str, sample_id: Annotated[int, Field(ge=1, le=2**63 - 1)]):

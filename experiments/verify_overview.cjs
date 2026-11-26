@@ -44,6 +44,19 @@ function fixture(statuses) {
     }),
   };
 }
+function trendFixture(service_id, start = Date.now() - 900000) {
+  const offset = Object.keys(services).indexOf(service_id) + 1;
+  const iso = index => new Date(start + 60000 * index).toISOString();
+  return {service_id, window_start:iso(0), window_end:iso(15), bucket_seconds:60,
+    buckets:Array.from({length:15}, (_, i) => {
+      const missing = i === 4 || i === 14;
+      const cpu = i === 2 ? null : i === 0 ? 0 : (i + offset)/100;
+      const memory = i === 3 ? null : i === 1 ? 0 : 50 + i * offset;
+      return {start:iso(i), end:iso(i + 1), cpu_cores:missing ? null : cpu,
+        memory_mib:missing ? null : memory, p95_ms:missing || i === 8 ? null : i * offset,
+        timeout_count:missing ? null : (i === 8 ? 12 : 0), attempt_count:missing ? 0 : 12};
+    })};
+}
 function checkView(summary, view, checkBounds) {
   assert.deepEqual(summary.services.map(row => row.service_id).sort(), Object.keys(services).sort());
   const expected = Object.fromEntries(summary.services.map(row => [row.service_id, row.status]));
@@ -190,6 +203,8 @@ async function synthetic(browser) {
     } else if (pathname === apiPath && request.method() === 'GET') {
       requests.push({at: new Date().toISOString(), status: next ? 200 : 503});
       await route.fulfill({status: next ? 200 : 503, json: next || {detail:'fixture unavailable'}});
+    } else if (/^\/api\/v1\/services\/[a-z]+\/trends$/.test(pathname)) {
+      await route.fulfill({json:trendFixture(pathname.split('/')[4])});
     } else {
       await route.abort();
     }
@@ -272,4 +287,5 @@ async function checkConnected(page) {
   assert.equal(await page.locator('#feedback').innerText(), '');
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = {browserModule, fixture, trendFixture, readView, checkView, until, htmlPath, viewport, digest};
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });

@@ -62,16 +62,63 @@
   dialog dt { color: #506962; }
   dialog button { border: 1px solid #a9bbb6; background: white; color: inherit; padding: 5px 12px; border-radius: 5px; cursor: pointer; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .trend-head, .trend-tools, .chart-caption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+  .trend-head { margin: 10px 0 5px; }
+  .trend-tools select, .trend-tools button { font: inherit; font-size: 13px; color: #194b43; border: 1px solid #b7cac1; border-radius: 4px; background: white; padding: 3px 5px; }
+  .trend-tools button, .pick { cursor: pointer; }
+  .trend-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+  .trend-grid figure { margin: 0; padding: 7px 12px; border: 1px solid #cbd8d4; border-radius: 6px; background: white; }
+  .chart-caption { color: #294a43; font-size: 13px; }
+  .chart-caption strong { font-size: 15px; }
+  .chart-caption span { font-variant-numeric: tabular-nums; }
+  .plot { display: grid; grid-template-columns: 46px 1fr; align-items: stretch; height: 46px; margin-top: 6px; }
+  .x-axis { display: flex; justify-content: space-between; margin-left: 46px; color: #526762; font-size: 11px; }
+  .scale { display: flex; flex-direction: column; justify-content: space-between; color: #526762; font-size: 11px; }
+  .bins { border-bottom: 1px solid #9bb0a7; border-top: 1px dashed #d7e2dc; display: grid; grid-template-columns: repeat(15,minmax(0,1fr)); align-items: end; gap: 2px; }
+  .bin { height: 100%; display: flex; align-items: end; }
+  .bin i { width: 100%; background: #28796b; min-height: 1px; }
+  .bin[data-value="0"] i { height: 2px; background: #475e56; }
+  #trends[data-phase="failed"] #trend-window { color: #8b3623; }
+  .pick { border: 0; padding: 0; background: none; color: #18493f; text-align: left; }
+  .pick:hover { text-decoration: underline; }
+  .pick[aria-pressed="true"] { font-weight: 750; }
+  tr:has(.pick[aria-pressed="true"]) { background: #ecf5ef; box-shadow: inset 3px 0 #24775c; }
+  .service-meta { display: flex; gap: 8px; align-items: baseline; font-size: 11px; }
+  #trend-detail-body { overflow-x: auto; }
+  #trend-detail table { min-width: 500px; margin-top: 8px; font-size: 13px; }
+  #trend-detail table th, #trend-detail table td { padding: 4px; text-align: right; }
+  #trend-detail table th:first-child, #trend-detail table td:first-child { text-align: left; }
+  @media (min-width: 921px) {
+    header div { padding: 10px 0; }
+    main { padding: 12px 0; }
+    .intro { margin-bottom: 8px; }
+    .counter { padding: 5px 14px; }
+    .counter strong { font-size: 28px; }
+    .board { margin-top: 10px; }
+    .section-heading { padding: 5px 16px; }
+    th, td { padding-top: 3px; padding-bottom: 3px; }
+    .reason { font-size: 13px; line-height: 1.3; }
+  }
+  @media (max-width: 920px) {
+    .trend-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .trend-tools { justify-content: flex-start; }
+    .trend-head { align-items: flex-start; }
+  }
+  @media (max-width: 540px) {
+    .trend-grid { grid-template-columns: 1fr; }
+    .plot { height: 62px; }
+    .pick { padding: 3px 0; }
+  }
   @media (max-width: 920px) {
     .counters { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    table, tbody { display: block; }
-    thead, colgroup { display: none; }
-    tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 10px 14px; gap: 4px 10px; }
-    th, td, td:first-child, td:last-child { display: block; padding: 0; }
-    td:nth-child(2) { text-align: right; }
-    td:nth-child(3) { grid-column: 1/-1; margin: 3px 0; }
-    td[data-label] { text-align: left; font-size: 13px; }
-    td[data-label]::before { content: attr(data-label) " "; color: #536a65; }
+    .board table, .board tbody { display: block; }
+    .board thead, .board colgroup { display: none; }
+    .board tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 10px 14px; gap: 4px 10px; }
+    .board td { display: block; padding: 0; }
+    .board td:nth-child(2) { text-align: right; }
+    .board td:nth-child(3) { grid-column: 1/-1; margin: 3px 0; }
+    .board td[data-label] { text-align: left; font-size: 13px; }
+    .board td[data-label]::before { content: attr(data-label) " "; color: #536a65; }
     .section-heading { align-items: flex-start; }
     #updated { text-align: left; }
   }
@@ -89,6 +136,17 @@
   <div class="intro"><h1>서비스 전체 현황</h1><div><p id="updated">요약 조회 중</p><small>5초마다 갱신 · UTC 기준 · — 값 없음</small></div></div>
   <p id="feedback" class="feedback" role="status"></p>
   <section aria-label="상태별 서비스 수" id="counts" class="counters"></section>
+  <section id="trends" aria-labelledby="trend-title">
+    <div class="trend-head">
+      <div class="trend-tools"><h2 id="trend-title">15분 추이</h2>
+        <select id="trend-service" aria-label="추이를 볼 서비스"><option>paymentservice</option></select>
+        <button type="button" id="trend-values" aria-haspopup="dialog" disabled>구간별 값</button>
+      </div>
+      <p class="muted" id="trend-window">추이 조회 중</p>
+    </div>
+    <p id="trend-notice" class="visually-hidden" role="status"></p>
+    <div id="trend-charts" class="trend-grid"></div>
+  </section>
   <section class="board" aria-labelledby="list-title">
     <div class="section-heading"><h2 id="list-title">서비스별 관측</h2><p class="muted" id="window">통신 통계 · 최근 15분</p></div>
     <table>
@@ -99,6 +157,10 @@
     </table>
     <p id="empty" class="muted">서비스 목록을 조회하고 있습니다.</p>
   </section>
+  <dialog id="trend-detail" aria-labelledby="trend-detail-title">
+    <div class="dialog-heading"><h2 id="trend-detail-title">구간별 값</h2><form method="dialog"><button>닫기</button></form></div>
+    <div id="trend-detail-body"></div>
+  </dialog>
   <dialog id="detail" aria-labelledby="detail-title">
     <div class="dialog-heading"><h2 id="detail-title">판정 상세</h2><form method="dialog"><button>닫기</button></form></div>
     <div id="detail-body"></div>
@@ -143,11 +205,24 @@ for (const status of statuses) {
 function createRow(id) {
   const tr=element('tr');
   tr.dataset.serviceId=id;
-  const link=element('a',id,'service-name service-link');
+  const pick=element('button',id,'service-name pick');
+  pick.setAttribute('aria-label',id+' 추이 선택');
+  pick.setAttribute('aria-controls','trends');
+  pick.setAttribute('aria-pressed',String(id===trendService));
+  pick.addEventListener('click',()=>{
+    selectTrend(id);
+    if (matchMedia('(max-width: 920px)').matches) {
+      get('trend-service').focus();
+      get('trends').scrollIntoView({block:'start'});
+    }
+  });
+  const link=element('a','리소스','service-link');
   link.href='/resources?'+new URLSearchParams({service:id});
   link.setAttribute('aria-label',id+' 리소스 보기');
   const probe=element('span','','probe');
-  tr.insertCell().append(link,probe);
+  const meta=element('div','','service-meta');
+  meta.append(probe,link);
+  tr.insertCell().append(pick,meta);
   const badge=element('span','','pill');
   tr.insertCell().append(badge);
   const reason=element('button','','reason');
@@ -166,7 +241,7 @@ function createRow(id) {
     return cell;
   });
   get('services').append(tr);
-  return {tr,probe,badge,reason,fields};
+  return {tr,probe,badge,reason,fields,pick};
 }
 function renderRow(parts, row) {
   const {tr,probe,badge,reason,fields}=parts;
@@ -257,6 +332,7 @@ function render(data) {
     if (parts.tr!==atIndex) get('services').insertBefore(parts.tr,atIndex ?? null);
     renderRow(parts,r);
   }
+  syncTrendOptions(data.services);
   get('empty').hidden=true;
   renderDetail();
 }
@@ -283,6 +359,160 @@ async function refresh() {
   } catch { failed(); }
   finally { busy=false; }
 }
+const metrics = [
+  {key:'cpu_cores', label:'Pod CPU', unit:'cores'},
+  {key:'memory_mib', label:'메모리 working set', unit:'MiB'},
+  {key:'p95_ms', label:'성공 지연 p95', unit:'ms'},
+  {key:'timeout_count', label:'Timeout', unit:'건'},
+];
+const trendNumber=new Intl.NumberFormat('ko-KR',{maximumSignificantDigits:4});
+const trendFormat=value=>value===null ? '—' : trendNumber.format(value);
+const charts=new Map();
+let trendService='paymentservice';
+let trendRequest=null;
+let trends=null;
+
+for (const {key,label,unit} of metrics) {
+  const figure=element('figure');
+  figure.dataset.metric=key;
+  const caption=element('figcaption','','chart-caption');
+  const current=element('span','—');
+  caption.append(element('strong',label+' ('+unit+')'),current);
+  const plot=element('div','','plot');
+  plot.setAttribute('aria-hidden','true');
+  const scale=element('div','','scale'), peak=element('span','—');
+  scale.append(peak,element('span','0'));
+  const bins=element('div','','bins');
+  const axis=element('div','','x-axis'), first=element('span'), last=element('span');
+  axis.append(first,last); axis.setAttribute('aria-hidden','true');
+  plot.append(scale,bins); figure.append(caption,plot,axis);
+  get('trend-charts').append(figure);
+  charts.set(key,{current,peak,bins,first,last});
+}
+function syncTrendOptions(services) {
+  const select=get('trend-service');
+  const ids=services.map(row=>row.service_id);
+  if (!ids.every((id,i)=>select.options[i]?.value===id) || ids.length!==select.length) {
+    select.replaceChildren(...ids.map(id=>new Option(id,id)));
+  }
+  if (!ids.includes(trendService)) selectTrend(ids[0]);
+  select.value=trendService;
+}
+function selectTrend(id) {
+  if (id===trendService) return;
+  trendRequest?.abort();
+  trendRequest=null;
+  trendService=id;
+  get('trend-service').value=id;
+  for (const [service,parts] of rows) parts.pick.setAttribute('aria-pressed',String(service===id));
+  showTrends(null,'loading');
+  refreshTrends();
+}
+get('trend-service').addEventListener('change',event=>selectTrend(event.target.value));
+
+function checkTrends(data,id) {
+  if (data?.service_id!==id || data.bucket_seconds!==60 || !Array.isArray(data.buckets) || data.buckets.length!==15) {
+    throw Error('잘못된 추이 응답');
+  }
+  let cursor=Date.parse(data.window_start);
+  for (const bucket of data.buckets) {
+    const end=Date.parse(bucket.end);
+    if (Date.parse(bucket.start)!==cursor || end-cursor!==60000 ||
+        !metrics.every(({key})=>bucket[key]===null || (Number.isFinite(bucket[key]) && bucket[key]>=0)) ||
+        !Number.isInteger(bucket.attempt_count) || bucket.attempt_count<0 ||
+        (bucket.attempt_count===0 ? bucket.p95_ms!==null || bucket.timeout_count!==null :
+          !Number.isInteger(bucket.timeout_count) || bucket.timeout_count>bucket.attempt_count)) {
+      throw Error('잘못된 1분 구간');
+    }
+    cursor=end;
+  }
+  if (cursor!==Date.parse(data.window_end)) throw Error('잘못된 조회 구간');
+}
+function detailTrends() {
+  get('trend-detail-title').textContent=trendService+' · 구간별 값';
+  const body=get('trend-detail-body');
+  body.replaceChildren();
+  if (!trends) { body.textContent=get('trend-window').textContent; return; }
+  const table=element('table');
+  table.append(element('caption','UTC 시작 시각부터 60초 · — 값 없음'));
+  const head=table.createTHead().insertRow();
+  for (const label of ['시작 UTC',...metrics.map(m=>m.label+' ('+m.unit+')'),'시도 (건)']) {
+    const col=element('th',label); col.scope='col'; head.append(col);
+  }
+  const tbody=table.createTBody();
+  for (const bucket of trends.buckets) {
+    const row=tbody.insertRow();
+    row.insertCell().append(timeNode(bucket.start));
+    for (const {key} of metrics) row.insertCell().textContent=bucket[key] ?? '—';
+    row.insertCell().textContent=bucket.attempt_count;
+  }
+  body.append(table);
+}
+get('trend-values').addEventListener('click',()=>{
+  detailTrends();
+  get('trend-detail').showModal();
+});
+function showTrends(data,phase) {
+  trends=data;
+  const previous=get('trends').dataset.phase;
+  get('trends').dataset.phase=phase;
+  if (phase!==previous) {
+    get('trend-notice').textContent=phase==='failed'?'추이 조회 실패':
+      phase==='ready'?trendService+' 추이 조회 완료':'추이 조회 중';
+  }
+  get('trends').dataset.serviceId=trendService;
+  const note=get('trend-window');
+  note.textContent=data ? time(data.window_start).slice(0,8)+' – '+time(data.window_end).slice(0,8)+' UTC · 1분 구간 · 공백은 결측' :
+    phase==='failed' ? '추이 조회 실패 · 5초마다 재시도' : '추이 조회 중';
+  note.title=data ? utc(data.window_start)+' – '+utc(data.window_end)+' UTC' : '';
+  get('trend-values').disabled=!data;
+  for (const {key,unit} of metrics) {
+    const {current,peak,bins,first,last}=charts.get(key);
+    first.textContent=data?time(data.window_start).slice(0,5):'';
+    last.textContent=data?time(data.window_end).slice(0,5):'';
+    bins.replaceChildren();
+    current.textContent='최근 1분　'+trendFormat(data?.buckets.at(-1)[key] ?? null);
+    if (!data) { peak.textContent='—'; continue; }
+    const values=data.buckets.map(b=>b[key]).filter(v=>v!==null);
+    const maximum=values.length ? Math.max(...values) || 1 : null;
+    peak.textContent=trendFormat(maximum);
+    for (const bucket of data.buckets) {
+      const value=bucket[key];
+      const bin=element('div','','bin');
+      bin.title=time(bucket.start).slice(0,8)+' UTC · '+(value===null?'값 없음':value+' '+unit);
+      bin.dataset.value=value ?? '';
+      bin.dataset.start=bucket.start;
+      bin.dataset.end=bucket.end;
+      if (value!==null) {
+        const bar=element('i');
+        if (value>0) bar.style.height=(100*value/maximum)+'%';
+        bin.append(bar);
+      }
+      bins.append(bin);
+    }
+  }
+  if (get('trend-detail').open) detailTrends();
+}
+async function refreshTrends() {
+  if (trendRequest) return;
+  const id=trendService, request=new AbortController();
+  trendRequest=request;
+  const timeout=setTimeout(()=>request.abort(),4500);
+  try {
+    const res=await fetch('/api/v1/services/'+encodeURIComponent(id)+'/trends',{cache:'no-store',signal:request.signal});
+    if (!res.ok) throw Error('HTTP '+res.status);
+    const data=await res.json();
+    checkTrends(data,id);
+    if (trendRequest===request) showTrends(data,'ready');
+  } catch {
+    if (trendRequest===request) showTrends(null,'failed');
+  } finally {
+    clearTimeout(timeout);
+    if (trendRequest===request) trendRequest=null;
+  }
+}
+showTrends(null,'loading');
+refreshTrends(); setInterval(refreshTrends,5000);
 refresh(); setInterval(refresh,5000);
 </script>
 </body>
