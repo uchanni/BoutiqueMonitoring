@@ -1,0 +1,19 @@
+{
+  "src/agent/service_catalog.py": "2c394814275c2bd51feda8c01e5643e7d9f2d65999fe8616a48a880c1f3d93c3",
+  "src/collector/common.py": "bd574748c80557d8334432ec9a2e0f1d53081f097c04f12051cb426d9e5ddbb1",
+  "src/collector/cpu.py": "cb2590d39769f35de4cf56b8eae8354acd858eb5274c65045d5f9424fb8a2c88",
+  "src/collector/incidents.py": "9c2dc5c4c43ef3bfdfad122ba4e62f1dbd0fa794ed47cab8ce09d1bd9c916494",
+  "src/collector/main.py": "0d861bf200c031007384211ff306eb1760e48832150497946e3e549d887821b3",
+  "src/collector/nodes.py": "124b61002644c1b0e5caa4aaaf979120a45e2a7e29e12e838511533ee209f890",
+  "src/collector/paths.py": "aa0c3e78022ee086ac71f4c867dab9f1280293d7d06228cb92aed26c70aacb5c",
+  "src/collector/resources.py": "0f45265a86ca2000722c1ce7caa055d425fa823b8ce791e401128e26060d7d05",
+  "src/collector/services.py": "df5881941a22262bda72f16561105f408f19c66372ef7ecb014b3c13035db758",
+  "src/collector/trends.py": "9b087d4e52656f6ce29843485127d87f503492a09741a6a47d818c630adeb435",
+  "src/dashboard/index.html": "8bfc9368ccd9435f6f36df79d5a9db587b096f25439d9d41ef4af7c6faec5a22",
+  "src/dashboard/overview.html": "e7aaeb5d65991fa6b294e654cbfd629b938c8883452dbdca5a37046ba851ad1a",
+  "src/dashboard/resources.html": "5de58983c30e969ba7235ebdeab28f0d044b3c3030605c9b5b6d2013961f9bef",
+  "src/detection/cpu.py": "c110fcf05bc5edfd5417e36a4e4e4cc4a01de71056ed11b8266d4016eb7c689e",
+  "src/detection/heartbeat.py": "1a990c34c7958df77ac477aa14c43e6d9ebe2bf455fe118326fba94bff84a3f3",
+  "src/detection/path.py": "9996f42184171348724d9f5f8c1ad3daa52882e3649b717568dff4348e0c2ff6",
+  "src/detection/payment.py": "27a0ef4615359c2ebae19ca0983e95ba73b448a102031581e4ca0830f9f21521"
+}

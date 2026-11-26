@@ -1,0 +1,11 @@
+Thu Nov 26 09:12:27 UTC 2026
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+boutique-e2-qy2sxi
+boutique-e2-rdvsny
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Deleting cluster "boutique-e2-qy2sxi" ...
+Deleted nodes: ["boutique-e2-qy2sxi-control-plane"]
+Thu Nov 26 09:12:29 UTC 2026
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+boutique-e2-rdvsny
+/boutique-e2-rdvsny-control-plane running

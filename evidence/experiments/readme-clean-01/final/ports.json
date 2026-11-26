@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-26T09:11:58.161928+00:00",
+  "pids": {
+    "frontend": 82775,
+    "collector": 82776
+  },
+  "frontend": 18091,
+  "collector": 18092,
+  "accepting_after_cleanup": {
+    "18091": false,
+    "18092": false
+  }
+}

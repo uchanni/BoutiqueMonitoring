@@ -1,0 +1,9 @@
+Thu Nov 26 09:08:04 UTC 2026
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+boutique-e2-rdvsny
+boutique-readme-6kte3v
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Deleting cluster "boutique-readme-6kte3v" ...
+Deleted nodes: ["boutique-readme-6kte3v-control-plane"]
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+boutique-e2-rdvsny

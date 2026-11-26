@@ -1,0 +1,6 @@
+2026-11-26T09:11:48.571628+00:00 kubectl --context kind-boutique-e2-qy2sxi -n boutique port-forward --address 127.0.0.1 svc/frontend 18091:80
+2026-11-26T09:11:48.775101+00:00 kubectl --context kind-boutique-e2-qy2sxi -n monitoring port-forward --address 127.0.0.1 svc/collector 18092:8000
+2026-11-26T09:11:48.982908+00:00 python3 -B deploy/normal_order.py --port 18091
+2026-11-26T09:11:51.757582+00:00 kubectl --context kind-boutique-e2-qy2sxi get pods -A -o json
+2026-11-26T09:11:51.810742+00:00 node /Users/yuchan/Desktop/git/분산처리 최종/evidence/experiments/readme-clean-01/verify-screen.cjs /private/tmp/boutique-e2.qy2Sxi/source http://127.0.0.1:18092/ /Users/yuchan/Desktop/git/분산처리 최종/evidence/experiments/readme-clean-01/final
+2026-11-26T09:11:58.158597+00:00 closing both port forwards

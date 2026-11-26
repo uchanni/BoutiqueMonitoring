@@ -1,0 +1,373 @@
++ date -u
+Thu Nov 26 09:08:53 UTC 2026
++ run_dir=/private/tmp/boutique-e2.qy2Sxi
++ DOCKER_CONTEXT=desktop-linux
++ KIND_EXPERIMENTAL_PROVIDER=docker
++ export KUBECONFIG=/private/tmp/boutique-e2.qy2Sxi/kubeconfig
++ KUBECONFIG=/private/tmp/boutique-e2.qy2Sxi/kubeconfig
+++ basename /private/tmp/boutique-e2.qy2Sxi
+++ cut -d. -f2
+++ tr '[:upper:]' '[:lower:]'
++ cluster=boutique-e2-qy2sxi
++ ctx=kind-boutique-e2-qy2sxi
++ cd /private/tmp/boutique-e2.qy2Sxi/source
++ test '!' -e /private/tmp/boutique-e2.qy2Sxi/kubeconfig
++ kind get clusters
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+boutique-e2-rdvsny
++ kind create cluster --name boutique-e2-qy2sxi --kubeconfig /private/tmp/boutique-e2.qy2Sxi/kubeconfig --wait 120s
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Creating cluster "boutique-e2-qy2sxi" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+ • Ready after 16s 💚
+Set kubectl context to "kind-boutique-e2-qy2sxi"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-boutique-e2-qy2sxi --kubeconfig /private/tmp/boutique-e2.qy2Sxi/kubeconfig
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
++ kubectl --context kind-boutique-e2-qy2sxi get nodes -o wide
+NAME                               STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION     CONTAINER-RUNTIME
+boutique-e2-qy2sxi-control-plane   Ready    control-plane   20s   v1.34.0   172.21.0.3    <none>        Debian GNU/Linux 12 (bookworm)   6.12.76-linuxkit   containerd://2.1.3
++ kubectl --context kind-boutique-e2-qy2sxi apply -k deploy/boutique
+namespace/boutique created
+serviceaccount/adservice created
+serviceaccount/cartservice created
+serviceaccount/checkoutservice created
+serviceaccount/currencyservice created
+serviceaccount/emailservice created
+serviceaccount/frontend created
+serviceaccount/loadgenerator created
+serviceaccount/paymentservice created
+serviceaccount/productcatalogservice created
+serviceaccount/recommendationservice created
+serviceaccount/shippingservice created
+service/adservice created
+service/cartservice created
+service/checkoutservice created
+service/currencyservice created
+service/emailservice created
+service/frontend created
+service/frontend-external created
+service/paymentservice created
+service/productcatalogservice created
+service/recommendationservice created
+service/redis-cart created
+service/shippingservice created
+deployment.apps/adservice created
+deployment.apps/cartservice created
+deployment.apps/checkoutservice created
+deployment.apps/currencyservice created
+deployment.apps/emailservice created
+deployment.apps/frontend created
+deployment.apps/loadgenerator created
+deployment.apps/paymentservice created
+deployment.apps/productcatalogservice created
+deployment.apps/recommendationservice created
+deployment.apps/redis-cart created
+deployment.apps/shippingservice created
++ kubectl --context kind-boutique-e2-qy2sxi -n boutique wait --for=condition=Available deploy -l 'app!=loadgenerator' --timeout=10m
+deployment.apps/adservice condition met
+deployment.apps/cartservice condition met
+deployment.apps/checkoutservice condition met
+deployment.apps/currencyservice condition met
+deployment.apps/emailservice condition met
+deployment.apps/frontend condition met
+deployment.apps/paymentservice condition met
+deployment.apps/productcatalogservice condition met
+deployment.apps/recommendationservice condition met
+deployment.apps/redis-cart condition met
+deployment.apps/shippingservice condition met
++ kubectl --context kind-boutique-e2-qy2sxi -n boutique get deploy -o wide
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                           SELECTOR
+adservice               1/1     1            1           82s   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7               app=adservice
+cartservice             1/1     1            1           82s   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7             app=cartservice
+checkoutservice         1/1     1            1           82s   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7         app=checkoutservice
+currencyservice         1/1     1            1           82s   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7         app=currencyservice
+emailservice            1/1     1            1           82s   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7            app=emailservice
+frontend                1/1     1            1           82s   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7                app=frontend
+loadgenerator           0/0     0            0           82s   main         us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator:v0.10.7           app=loadgenerator
+paymentservice          1/1     1            1           82s   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7          app=paymentservice
+productcatalogservice   1/1     1            1           82s   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7   app=productcatalogservice
+recommendationservice   1/1     1            1           82s   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7   app=recommendationservice
+redis-cart              1/1     1            1           82s   redis        redis:alpine                                                                                     app=redis-cart
+shippingservice         1/1     1            1           82s   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7         app=shippingservice
++ python3 -B -m unittest discover -s src/agent -v
+test_limit_units_and_unusable_values (test_container_cpu.ContainerCpuTests.test_limit_units_and_unusable_values) ... ok
+test_replacement_missing_limit_and_missing_cpu (test_container_cpu.ContainerCpuTests.test_replacement_missing_limit_and_missing_cpu) ... ok
+test_source_time_and_container_restart (test_container_cpu.ContainerCpuTests.test_source_time_and_container_restart) ... ok
+test_target_control_and_legacy_resource_row (test_container_cpu.ContainerCpuTests.test_target_control_and_legacy_resource_row) ... ok
+test_target_list_and_exclusions (test_container_cpu.ContainerCpuTests.test_target_list_and_exclusions) ... ok
+test_real_snapshot_post_and_independent_heartbeat_shapes (test_container_cpu.WireContractTests.test_real_snapshot_post_and_independent_heartbeat_shapes) ... ok
+test_identical_payload_on_post_retry (test_node_agent.DeliveryTest.test_identical_payload_on_post_retry) ... ok
+test_query_failure_and_slow_read_leave_heartbeat_running (test_node_agent.DeliveryTest.test_query_failure_and_slow_read_leave_heartbeat_running) ... ok
+test_counter_reset_is_directional_and_new_uid_has_no_rate (test_node_agent.ResourceTest.test_counter_reset_is_directional_and_new_uid_has_no_rate) ... ok
+test_label_namespace_node_uid_and_missing_fields (test_node_agent.ResourceTest.test_label_namespace_node_uid_and_missing_fields) ... ok
+test_repeat_and_late_source_time_do_not_advance_baseline (test_node_agent.ResourceTest.test_repeat_and_late_source_time_do_not_advance_baseline) ... ok
+test_units_and_real_source_interval (test_node_agent.ResourceTest.test_units_and_real_source_interval) ... ok
+test_both_sources_publish_exact_payloads (test_path_agent.PathAgentTests.test_both_sources_publish_exact_payloads) ... ok
+test_dns_and_connect_share_the_attempt_deadline (test_path_agent.PathAgentTests.test_dns_and_connect_share_the_attempt_deadline) ... ok
+test_retry_and_unconfigured_identity (test_path_agent.PathAgentTests.test_retry_and_unconfigured_identity) ... ok
+test_tcp_attempt_reuses_no_connection_and_classifies_failures (test_path_agent.PathAgentTests.test_tcp_attempt_reuses_no_connection_and_classifies_failures) ... ok
+test_controller_serialized_empty_slice (test_payment_agent.EndpointTests.test_controller_serialized_empty_slice) ... ok
+test_count_ready_pods_across_slices (test_payment_agent.EndpointTests.test_count_ready_pods_across_slices) ... ok
+test_empty_list_and_failed_api_read (test_payment_agent.EndpointTests.test_empty_list_and_failed_api_read) ... ok
+test_retry_keeps_same_payload (test_payment_agent.EndpointTests.test_retry_keeps_same_payload) ... ok
+test_connect_and_dns_results (test_payment_agent.ProbeTests.test_connect_and_dns_results) ... ok
+test_frontend_requests_only_health_path_and_accepts_2xx (test_service_agent.ProbeTests.test_frontend_requests_only_health_path_and_accepts_2xx) ... ok
+test_http_timeout_and_dns_unknown (test_service_agent.ProbeTests.test_http_timeout_and_dns_unknown) ... ok
+test_ticks_run_in_parallel_preserve_payment_and_retry_only_failed_post (test_service_agent.ProbeTests.test_ticks_run_in_parallel_preserve_payment_and_retry_only_failed_post) ... ok
+test_incomplete_list_and_api_error_are_missing (test_service_agent.ReadyTests.test_incomplete_list_and_api_error_are_missing) ... ok
+test_one_list_and_per_service_missing_readiness (test_service_agent.ReadyTests.test_one_list_and_per_service_missing_readiness) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.206s
+
+OK
++ docker build -t boutique-payment-agent:summary-v1 src/agent
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 199B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 11.37kB done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.12-slim@sha256:a39549e211a16149edf74e5fdc9ef03a6767e46cd987c5048b6659b6c9904c94
+#5 resolve docker.io/library/python:3.12-slim@sha256:a39549e211a16149edf74e5fdc9ef03a6767e46cd987c5048b6659b6c9904c94 done
+#5 DONE 0.0s
+
+#6 [2/3] WORKDIR /app
+#6 CACHED
+
+#7 [3/3] COPY payment_agent.py service_agent.py service_catalog.py ./
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:59f57af84015dca926ffedabdc4344b410ec30894a8090ad546eab75ec28619b done
+#8 exporting config sha256:f6eeec117085182a7a4f5c058b2ae5bb147f185b28eda199ba3a7a413f342b6d done
+#8 exporting attestation manifest sha256:6be90eea491fb064d152e12bdaa73be6655318477b239e3a7e0922f51393029d done
+#8 exporting manifest list sha256:377623389657ed801d84f2dd0d9e552b880e8b36cabf4c9f4d316942734b1c2b done
+#8 naming to docker.io/library/boutique-payment-agent:summary-v1 done
+#8 unpacking to docker.io/library/boutique-payment-agent:summary-v1 done
+#8 DONE 0.0s
+
++ docker build -t boutique-payment-collector:incidents-v2 -f deploy/collector/Dockerfile .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 714B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 175.02kB done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.12-slim@sha256:a39549e211a16149edf74e5fdc9ef03a6767e46cd987c5048b6659b6c9904c94
+#4 resolve docker.io/library/python:3.12-slim@sha256:a39549e211a16149edf74e5fdc9ef03a6767e46cd987c5048b6659b6c9904c94 0.0s done
+#4 DONE 0.0s
+
+#5 [2/8] WORKDIR /app
+#5 CACHED
+
+#6 [3/8] COPY src/collector/requirements.txt .
+#6 CACHED
+
+#7 [4/8] RUN pip install --no-cache-dir -r requirements.txt
+#7 CACHED
+
+#8 [5/8] COPY src/collector/*.py src/collector/
+#8 DONE 0.2s
+
+#9 [6/8] COPY src/agent/service_catalog.py src/agent/
+#9 DONE 0.0s
+
+#10 [7/8] COPY src/detection/ src/detection/
+#10 DONE 0.0s
+
+#11 [8/8] COPY src/dashboard/*.html src/dashboard/
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:cf83d7b851419e4a5ce47bd5b6ad7b40afaf38208dd10f68941383d15061a735
+#12 exporting manifest sha256:cf83d7b851419e4a5ce47bd5b6ad7b40afaf38208dd10f68941383d15061a735 done
+#12 exporting config sha256:c6a001b43a2953efa7211bf723ce9891f2079ab062a121e96622c19a10f54978 done
+#12 exporting attestation manifest sha256:a511de0a57df6fc0a640678e14db2d11c054e6d2f3474628c2cbd4dde58e5193 done
+#12 exporting manifest list sha256:fd62d960e2c1315fa5eaf20a6591cdbfdfca28a8b2d926f95999478b08527a22 done
+#12 naming to docker.io/library/boutique-payment-collector:incidents-v2 done
+#12 unpacking to docker.io/library/boutique-payment-collector:incidents-v2 0.0s done
+#12 DONE 0.1s
+
++ kind load docker-image boutique-payment-agent:summary-v1 boutique-payment-collector:incidents-v2 --name boutique-e2-qy2sxi
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Image: "boutique-payment-agent:summary-v1" with ID "sha256:377623389657ed801d84f2dd0d9e552b880e8b36cabf4c9f4d316942734b1c2b" not yet present on node "boutique-e2-qy2sxi-control-plane", loading...
+Image: "boutique-payment-collector:incidents-v2" with ID "sha256:fd62d960e2c1315fa5eaf20a6591cdbfdfca28a8b2d926f95999478b08527a22" not yet present on node "boutique-e2-qy2sxi-control-plane", loading...
++ kubectl --context kind-boutique-e2-qy2sxi apply -f deploy/payment-agent.yaml
+namespace/monitoring created
+serviceaccount/payment-probe created
+role.rbac.authorization.k8s.io/payment-endpoints-reader created
+rolebinding.rbac.authorization.k8s.io/payment-endpoints-reader created
+deployment.apps/payment-probe created
++ kubectl --context kind-boutique-e2-qy2sxi apply -f deploy/collector/collector.yaml
+persistentvolumeclaim/payment-collector-data created
+deployment.apps/collector created
+service/collector created
++ kubectl --context kind-boutique-e2-qy2sxi -n monitoring rollout status deploy/collector --timeout=180s
+Waiting for deployment "collector" rollout to finish: 0 of 1 updated replicas are available...
+deployment "collector" successfully rolled out
++ kubectl --context kind-boutique-e2-qy2sxi -n monitoring rollout status deploy/payment-probe --timeout=180s
+deployment "payment-probe" successfully rolled out
++ kubectl --context kind-boutique-e2-qy2sxi -n monitoring get pvc
+NAME                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+payment-collector-data   Bound    pvc-7aad34aa-f14d-45ee-8ee8-9539cefce7f4   256Mi      RWO            standard       <unset>                 5s
++ kubectl --context kind-boutique-e2-qy2sxi -n monitoring logs deploy/payment-probe --tail=5
++ docker build -t boutique-path-agent:e3-v1 -f src/agent/Dockerfile.path src/agent
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.path
+#1 transferring dockerfile: 200B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.43kB done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.12-slim@sha256:a39549e211a16149edf74e5fdc9ef03a6767e46cd987c5048b6659b6c9904c94
+#5 resolve docker.io/library/python:3.12-slim@sha256:a39549e211a16149edf74e5fdc9ef03a6767e46cd987c5048b6659b6c9904c94 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] WORKDIR /app
+#6 CACHED
+
+#7 [3/3] COPY payment_agent.py path_agent.py src/agent/
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:e7d63965357f47167ea2ab47e574c1b0a18abce9c5fdc5b8b400bb05acb8b762 done
+#8 exporting config sha256:1bdd8b9fc2e0ab8629818da0c5d850ac4e6befa8ce9d5ca99ffaf6cd26e6b2d6 done
+#8 exporting attestation manifest sha256:1d8d451de1afb25805c44de1b3cdca6690f706c31a4d6f77f8640d068b27441b 0.0s done
+#8 exporting manifest list sha256:a3177a9b7877b426aac39d6e84ef288faa248ad77cf82257eb40d560d483fc03
+#8 exporting manifest list sha256:a3177a9b7877b426aac39d6e84ef288faa248ad77cf82257eb40d560d483fc03 done
+#8 naming to docker.io/library/boutique-path-agent:e3-v1 done
+#8 unpacking to docker.io/library/boutique-path-agent:e3-v1 done
+#8 DONE 0.1s
+
++ kind load docker-image boutique-path-agent:e3-v1 --name boutique-e2-qy2sxi
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Image: "boutique-path-agent:e3-v1" with ID "sha256:a3177a9b7877b426aac39d6e84ef288faa248ad77cf82257eb40d560d483fc03" not yet present on node "boutique-e2-qy2sxi-control-plane", loading...
++ kubectl --context kind-boutique-e2-qy2sxi -n monitoring patch deployment/payment-probe --type=strategic --patch-file deploy/paths/sidecar.patch.yaml
+deployment.apps/payment-probe patched
++ kubectl --context kind-boutique-e2-qy2sxi -n boutique patch deployment/checkoutservice --type=strategic --patch-file deploy/paths/sidecar.patch.yaml
+deployment.apps/checkoutservice patched
++ kubectl --context kind-boutique-e2-qy2sxi -n monitoring rollout status deployment/payment-probe --timeout=180s
+Waiting for deployment "payment-probe" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "payment-probe" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "payment-probe" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "payment-probe" rollout to finish: 0 of 1 updated replicas are available...
+deployment "payment-probe" successfully rolled out
++ kubectl --context kind-boutique-e2-qy2sxi -n boutique rollout status deployment/checkoutservice --timeout=180s
+deployment "checkoutservice" successfully rolled out
++ python3 -B deploy/node-agent/kind-serving-ca.py --cluster boutique-e2-qy2sxi --kubeconfig /private/tmp/boutique-e2.qy2Sxi/kubeconfig
+/var/folders/dn/bkh2fx4j4fs2cycx9rnn91mm0000gn/T/tmpa778nk84/leaf.pem: OK
+configmap/node-agent-serving-ca created
++ docker build -t boutique-node-agent:e1-v1 -f src/agent/Dockerfile.node src/agent
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.node
+#1 transferring dockerfile: 159B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 11.16kB done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.12-slim@sha256:a39549e211a16149edf74e5fdc9ef03a6767e46cd987c5048b6659b6c9904c94
+#5 resolve docker.io/library/python:3.12-slim@sha256:a39549e211a16149edf74e5fdc9ef03a6767e46cd987c5048b6659b6c9904c94 done
+#5 DONE 0.0s
+
+#6 [2/3] WORKDIR /app
+#6 CACHED
+
+#7 [3/3] COPY node_agent.py .
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:9a806430316257683b9c781f8ea0f0ef1f0989a9d9c448fd16a34fed4f63647b done
+#8 exporting config sha256:9c7c2fb4512b0499e1e77ba8145791c5c0a1461ce7cad3b446d0a8954725f0f2 done
+#8 exporting attestation manifest sha256:7b3237774357134ee9e9109cae23b3d2734a9c29ed543323b1055bad5c02a11d done
+#8 exporting manifest list sha256:26d8d1ad5bb7f58bd3335c3cb98c868805389d733dd91227b4c07aa2b13c8e7f done
+#8 naming to docker.io/library/boutique-node-agent:e1-v1 done
+#8 unpacking to docker.io/library/boutique-node-agent:e1-v1 done
+#8 DONE 0.0s
+
++ kind load docker-image boutique-node-agent:e1-v1 --name boutique-e2-qy2sxi
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Image: "boutique-node-agent:e1-v1" with ID "sha256:26d8d1ad5bb7f58bd3335c3cb98c868805389d733dd91227b4c07aa2b13c8e7f" not yet present on node "boutique-e2-qy2sxi-control-plane", loading...
++ kubectl --context kind-boutique-e2-qy2sxi apply -f deploy/node-agent/agent.yaml
+serviceaccount/node-agent created
+clusterrole.rbac.authorization.k8s.io/boutique-node-agent-stats created
+clusterrolebinding.rbac.authorization.k8s.io/boutique-node-agent-stats created
+role.rbac.authorization.k8s.io/node-agent-pod-map created
+rolebinding.rbac.authorization.k8s.io/node-agent-pod-map created
+daemonset.apps/node-agent created
++ kubectl --context kind-boutique-e2-qy2sxi -n monitoring rollout status ds/node-agent --timeout=180s
+Waiting for daemon set "node-agent" rollout to finish: 0 of 1 updated pods are available...
+daemon set "node-agent" successfully rolled out
++ kubectl --context kind-boutique-e2-qy2sxi -n monitoring get pods -l app=node-agent -o wide
+NAME               READY   STATUS    RESTARTS   AGE   IP            NODE                               NOMINATED NODE   READINESS GATES
+node-agent-w49pt   1/1     Running   0          1s    10.244.0.21   boutique-e2-qy2sxi-control-plane   <none>           <none>
++ npm ci
+
+added 3 packages, and audited 4 packages in 473ms
+
+found 0 vulnerabilities
++ node -p 'require("playwright/package.json").version'
+1.62.1
++ shasum -a 256 package-lock.json src/dashboard/overview.html
+25baa0de7717cb7347b19d6e94484b85013ec098bebe010baa119272da190d5a  package-lock.json
+e7aaeb5d65991fa6b294e654cbfd629b938c8883452dbdca5a37046ba851ad1a  src/dashboard/overview.html
++ date -u
+Thu Nov 26 09:11:32 UTC 2026
