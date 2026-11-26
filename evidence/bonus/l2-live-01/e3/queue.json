@@ -1,0 +1,96 @@
+{
+  "context": "e5-boutique",
+  "node": "e5-worker-a",
+  "checkout_pod": "checkoutservice-69654d5b77-r6jkt",
+  "pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+  "sandbox": "6f2a358d8020d3a3b65c7ade61417f83c46de28e644a17c181e3e9b690f5d7b6",
+  "network_namespace": "/var/run/netns/cni-417f1499-5dc2-6a10-9a37-34b066ca672f",
+  "inode": "4026533038",
+  "payment_service_ip": "10.43.175.31",
+  "port": 50051,
+  "experiment": "e3",
+  "before": [
+    {
+      "kind": "noqueue",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {}
+    }
+  ],
+  "delay_ms": 350,
+  "applied_at": "2026-11-26T10:18:03.520469Z",
+  "active": [
+    {
+      "kind": "prio",
+      "handle": "7e30:",
+      "root": true,
+      "refcnt": 3,
+      "options": {
+        "bands": 3,
+        "priomap": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "multiqueue": false
+      }
+    },
+    {
+      "kind": "netem",
+      "handle": "7e32:",
+      "parent": "7e30:3",
+      "options": {
+        "limit": 1000,
+        "delay": {
+          "delay": 0.35,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      }
+    },
+    {
+      "kind": "netem",
+      "handle": "7e31:",
+      "parent": "7e30:2",
+      "options": {
+        "limit": 1000,
+        "delay": {
+          "delay": 0.35,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      }
+    }
+  ],
+  "active_filters": "filter protocol ip pref 10 u32 chain 0 \nfilter protocol ip pref 10 u32 chain 0 fh 800: ht divisor 1 \nfilter protocol ip pref 10 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 *flowid 7e30:2 not_in_hw \n  match 45000000/ff000000 at 0\n  match 00060000/00ff0000 at 8\n  match 0a2baf1f/ffffffff at 16\n  match 0000c383/0000ffff at 20\n  match 00020000/00020000 at 32\nfilter protocol ip pref 20 u32 chain 0 \nfilter protocol ip pref 20 u32 chain 0 fh 801: ht divisor 1 \nfilter protocol ip pref 20 u32 chain 0 fh 801::800 order 2048 key ht 801 bkt 0 *flowid 7e30:3 not_in_hw \n  match 00060000/00ff0000 at 8\n  match 0a2baf1f/ffffffff at 16\n  match 0000c383/0000ffff at 20",
+  "before_release": "qdisc prio 7e30: root refcnt 3 bands 3 priomap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n Sent 10945 bytes 110 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 7e32: parent 7e30:3 limit 1000 delay 350ms\n Sent 720 bytes 12 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 7e31: parent 7e30:2 limit 1000 delay 350ms\n Sent 222 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+  "after": [
+    {
+      "kind": "noqueue",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {}
+    }
+  ],
+  "remaining_root_filters": "",
+  "restored_at": "2026-11-26T10:18:18.649709Z"
+}

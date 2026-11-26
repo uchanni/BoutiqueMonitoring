@@ -83,3 +83,5 @@ node experiments/capture_topology.cjs --url http://127.0.0.1:18092 --frontend-po
 ```
 
 스크립트는 같은 브라우저 탭에서 주문 전 화면을 저장하고, frontend를 통해 주문한 뒤 체크아웃→결제와 frontend→체크아웃의 새 관측을 기다린다. 그 시점의 화면과 5분 창의 방향 그래프·원자료를 함께 저장한다. [실측 화면과 원자료](../../evidence/bonus/l1-live-01/README.md)
+
+체크아웃 → 결제의 품질을 함께 보려면 [두 경로 probe의 배포](../paths/README.md)를 확인한다. 정상 주문 후 `/topology`에 해당 화살표가 생기면, 상단의 독립 결제 상태와 우측의 체크아웃 경로 품질을 같은 시각에 읽을 수 있다. E5에서 수행한 두 실험은 각각 정상·주입·복구 화면과 원자료를 보관한다. [L2 시연 및 검산 절차](../../evidence/bonus/l2-live-01/README.md)

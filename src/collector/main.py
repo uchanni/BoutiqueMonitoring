@@ -73,7 +73,7 @@ def create_app(db_path=None, source_id=None, clock=utc_now) -> FastAPI:
 
     app = FastAPI(title="E2 Payment Collector", lifespan=lifespan)
 
-    app.include_router(topology_router(connect, clock))
+    app.include_router(topology_router(connect, clock, source))
     app.include_router(incident_router(connect, clock))
     app.include_router(resource_router(connect, clock))
     app.include_router(path_router(connect, clock, RETENTION))

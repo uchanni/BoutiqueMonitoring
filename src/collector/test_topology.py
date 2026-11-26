@@ -49,3 +49,109 @@ class TopologyTests(unittest.TestCase):
         self.assertEqual(self.post(destination="redis-cart").status_code, 422)
         self.assertEqual(self.post(observed_at=(self.now - timedelta(days=8)).isoformat()).json()["result"], "expired")
         self.assertEqual(self.client.get(self.url).json()["edges"], [])
+
+    def send_path(self, seq, result="success", latency=1, source="checkoutservice", **changes):
+        body = dict(agent_id=source, boot_id="boot", seq=seq, source_id=source, source_pod_uid=source + "-pod",
+                    destination_id="paymentservice", port=50051, method="tcp_connect", observed_at=self.now.isoformat(),
+                    result=result, latency_ms=latency if result == "success" else None)
+        response = self.client.post("/api/v1/path-samples", json=body | changes)
+        response.raise_for_status()
+        return response.json()["result"]
+
+    def send_payment(self, seq, healthy=True):
+        response = self.client.post("/api/v1/payment-samples", json=dict(
+            agent_id="availability", boot_id="boot", seq=seq, source_id="payment-probe",
+            observed_at=self.now.isoformat(), ready_endpoints=int(healthy),
+            probe_result="success" if healthy else "timeout", latency_ms=1 if healthy else None))
+        response.raise_for_status()
+
+    def graph(self, end=None):
+        return self.client.get(self.url, params={"end": end} if end else {}).json()
+
+    def test_quality_window_disjoins_probes_and_freezes_incidents(self):
+        self.post().raise_for_status()
+        self.post(peers=[self.peer | {"source":"frontend","source_pod_uid":"front-uid","source_ip":"10.42.0.11"}]).raise_for_status()
+        self.assertTrue(all(edge["quality"] is None for edge in self.graph()["edges"]))
+        for i in range(3):
+            self.send_path(i, latency=300+i)
+            self.send_path(i, latency=4200, source="payment-probe")
+            self.send_payment(i)
+            if i < 2:
+                self.now += timedelta(seconds=5)
+        graph = self.graph()
+        warning = graph["edges"][0]["quality"]
+        self.assertEqual(warning["status"], "WARN")
+        self.assertEqual(graph["payment_availability"]["status"], "UP")
+        self.assertIsNone(graph["edges"][1]["quality"])
+        self.assertEqual((warning["p95_ms"], warning["attempt_count"], warning["timeout_count"]), (302, 3, 0))
+        self.assertEqual(self.send_path(2, latency=302), "duplicate")
+        for i in range(3, 6):
+            self.now += timedelta(seconds=5)
+            self.send_path(i, result="timeout")
+            self.send_payment(i)
+        self.send_path(6,result="unknown", agent_id="secondary")
+        failed = self.graph()
+        q = failed["edges"][0]["quality"]
+        self.assertEqual((q["status"], q["attempt_count"], q["timeout_count"],q["error_count"]), ("FAILED",6,3,0))
+        self.assertEqual(failed["payment_availability"]["status"], "UP")
+        raw = self.client.get(self.raw, params={"end":failed["generated_at"]}).json()
+        self.assertEqual(failed["payment_availability"]["sample_id"], raw["payment_sample"]["id"])
+        self.assertEqual(q["sample_ids"], [s["sample_id"] for s in raw["path_samples"]])
+        self.assertEqual(len(raw["path_samples"]),7)
+        self.assertEqual({s["source_id"] for s in raw["path_samples"]}, {"checkoutservice"})
+        self.now += timedelta(seconds=5)
+        self.send_path(7,latency=250)
+        self.send_path(0,latency=800, agent_id="late", observed_at=failed["generated_at"])
+        self.now += timedelta(seconds=5)
+        self.send_path(8,latency=250)
+        recovered = self.graph()["edges"][0]["quality"]
+        self.assertEqual(recovered["status"], "NORMAL")
+        self.assertIn(recovered["recent_recovery"]["event_id"],q["open_event_ids"].values())
+        self.assertEqual(self.graph(failed["generated_at"]), failed)
+        self.assertEqual(self.graph(graph["generated_at"]), graph)
+        self.assertEqual(self.client.get(self.raw, params={"end":failed["generated_at"]}).json(), raw)
+        self.now += timedelta(seconds=15)
+        self.assertEqual(self.graph()["edges"][0]["quality"]["status"],"UNKNOWN")
+
+    def test_long_block_requires_discovered_route_and_expires_after_recovery(self):
+        for i in range(3):
+            self.send_path(i, result="timeout")
+            self.now += timedelta(seconds=5)
+        self.assertEqual(self.graph()["edges"], [])
+        self.post().raise_for_status()
+        first = self.graph()["edges"][0]
+        self.assertEqual(first["visibility_reason"],"observed")
+        self.now += timedelta(minutes=5)
+        self.send_path(3, result="timeout")
+        edge, = self.graph()["edges"]
+        self.assertEqual((edge["visibility_reason"],edge["observations"],edge["quality"]["p95_ms"]),
+                         ("active_incident",0,None))
+        self.assertEqual(edge["last_observed_at"],first["last_observed_at"])
+        self.assertEqual(self.client.get(self.raw).json()["observations"], [])
+        for i in range(4, 6):
+            self.now += timedelta(seconds=5)
+            self.send_path(i)
+        recovered, = self.graph()["edges"]
+        self.assertEqual((recovered["visibility_reason"],recovered["quality"]["status"]), ("recent_recovery","NORMAL"))
+        self.now += timedelta(minutes=5)
+        self.send_path(6)
+        self.assertEqual(self.graph()["edges"], [])
+
+    def test_frozen_independent_payment_status_and_freshness(self):
+        self.send_payment(0)
+        first = self.graph()
+        self.assertEqual(first["payment_availability"]["status"],"UP")
+        for i in range(1, 4):
+            self.now += timedelta(seconds=5)
+            self.send_payment(i,healthy=False)
+        failed = self.graph()
+        self.assertEqual(failed["payment_availability"]["status"],"DOWN")
+        self.assertTrue(failed["payment_availability"]["event_id"])
+        self.now += timedelta(seconds=15)
+        self.assertEqual(self.graph()["payment_availability"]["status"],"UNKNOWN")
+        for i in range(4,6):
+            self.now += timedelta(seconds=5)
+            self.send_payment(i)
+        self.assertEqual(self.graph()["payment_availability"]["status"],"UP")
+        self.assertEqual(self.graph(first["generated_at"]), first)
+        self.assertEqual(self.graph(failed["generated_at"]), failed)

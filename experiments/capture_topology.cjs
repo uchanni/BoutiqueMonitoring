@@ -54,8 +54,17 @@ async function main() {
         const key=JSON.stringify([r.source,r.destination]);
         counts.set(key,(counts.get(key) ?? 0)+1);
       }
-      assert.equal(counts.size,map.edges.length);
-      for (const e of map.edges) assert.equal(counts.get(JSON.stringify([e.source,e.destination])),e.observations);
+      const currentEdges = map.edges.filter(edge => edge.observations > 0);
+      assert.equal(counts.size,currentEdges.length);
+      for (const edge of map.edges) {
+        const key = JSON.stringify([edge.source, edge.destination]);
+        assert.equal(counts.get(key) ?? 0, edge.observations);
+        if (edge.observations === 0) {
+          assert.ok(['WARN', 'FAILED'].includes(edge.quality?.status) ||
+            (edge.quality?.status === 'NORMAL' && edge.visibility_reason === 'recent_recovery'));
+          assert.ok(Date.parse(edge.last_observed_at) <= Date.parse(stamp) - map.window_seconds * 1000);
+        }
+      }
       return {png,data:{map,observations:raw.observations,png_sha256:digest(png)}};
     }
     const scenes = {};

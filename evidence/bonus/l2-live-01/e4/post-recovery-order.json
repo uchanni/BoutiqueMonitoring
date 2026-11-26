@@ -1,0 +1,13 @@
+{
+  "checkout_started_at": "2026-11-26T10:19:54.988599+00:00",
+  "completed_at": "2026-11-26T10:19:55.009311+00:00",
+  "product_id": "OLJCESPC7Z",
+  "quantity": 1,
+  "http_status": {
+    "/": 200,
+    "/product/OLJCESPC7Z": 200,
+    "/cart": 200,
+    "/cart/checkout": 200
+  },
+  "order_id": "ec9b96e6-e982-11f1-81d1-4656bd079bbe"
+}
