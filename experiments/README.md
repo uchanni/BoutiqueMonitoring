@@ -195,3 +195,17 @@ node experiments/replay_e5_overview_layout.cjs --out /private/tmp/e5-overview-la
 ```
 
 1440×900 기본 화면에서 경고 노드와 Heartbeat 판정 근거, 결제 상태 배지와 오른쪽 글줄 간격, 서비스 10행·차트 4개와 두 사건 카드의 위치를 검사한다. [재생 화면 네 장과 측정값](../evidence/dashboard/e5-overview-layout-replay-01/README.md)
+
+## E1 기본 대시보드 실측
+
+E5 전용 클러스터에서 frontend가 CPU 200m 한도로 실행 중일 때 저장소 루트에서 아래 명령을 실행한다. 실행기는 로컬 포트 두 개를 열고, 기본 화면에서 frontend를 선택해 정상 장면을 저장한 뒤 정적 CSS 요청을 시작한다. WARN 장면을 저장하면 부하를 종료하고 같은 사건의 복구 화면을 기다린다. 실행 환경에는 kubectl, ApacheBench, Python 3.11 이상, Node.js, Playwright 및 Chrome이 필요하다. 새 실행에는 비어 있는 새 출력 경로를 지정한다.
+
+```sh
+python3 -B experiments/run_cpu_overview.py --kubeconfig "$KUBECONFIG" --out evidence/dashboard/cpu-overview-live-03
+```
+
+이미 저장된 세 장면과 원표본은 클러스터 연결 없이 검산할 수 있다.
+
+```sh
+python3 -B experiments/verify_cpu_overview.py evidence/dashboard/cpu-overview-live-02
+```

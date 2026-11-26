@@ -16,6 +16,8 @@ Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 
 
 **현재 장애**에서는 어떤 대상에서 언제부터 문제가 관측됐는지 본다. **최근 복구**에서는 같은 사건의 발생·복구 시각과 복구 판정에 쓰인 관측값을 확인한다. 서비스 중단만 보면 Ready 엔드포인트와 HTTP 또는 TCP 점검으로 가용성을 판정한 사건을 찾을 수 있다. 각 패널의 상세 보기에는 사건 ID, 판정 규칙과 발생·복구 표본 ID가 함께 표시된다. 복구 목록은 최근 7일 중 최신 10건을 제공한다. [실제 서비스 복구 화면](evidence/dashboard/incidents-live-01/availability.png) · [사건 조회 계약](docs/incidents-api.md)
 
+E1에서는 frontend에 실제 CPU 부하를 주자 기본 화면의 서비스 10개 중 frontend만 WARN으로 바뀌었다. 현재 장애 카드에는 CPU 한도 대비 사용률 80% 이상인 세 표본이, 부하 종료 후 최근 복구 카드에는 70% 미만인 두 표본이 같은 사건 ID로 표시됐다. [정상](evidence/dashboard/cpu-overview-live-02/normal.png) · [과부하](evidence/dashboard/cpu-overview-live-02/warn.png) · [복구](evidence/dashboard/cpu-overview-live-02/recovered.png) · [검산 결과](reports/experiments.md#기본-대시보드에서-frontend-cpu-과부하와-복구-확인)
+
 결제 서비스를 실제로 중단·복구한 시연에서는 같은 탭에서 결제가 DOWN으로 바뀌고, 같은 사건 ID가 현재 장애에서 최근 복구로 이동했다. [정상 화면](evidence/dashboard/payment-incident-live-01/normal.png) · [중단 화면](evidence/dashboard/payment-incident-live-01/down.png) · [복구 화면](evidence/dashboard/payment-incident-live-01/recovered.png) · [실험 결과](reports/experiments.md#기본-대시보드에서-결제-사건의-발생과-복구-확인)
 
 체크아웃에서 결제로 연결하는 경로에 350ms 지연을 적용한 E3 시연에서는 현재 장애 패널에 출발지·목적지, 임계값, 연속 세 번의 연결 시간이 표시됐다. 지연을 제거하자 같은 사건이 최근 복구로 이동했다. [정상 화면](evidence/dashboard/path-delay-overview-live-01/normal.png) · [지연 화면](evidence/dashboard/path-delay-overview-live-01/delay.png) · [복구 화면](evidence/dashboard/path-delay-overview-live-01/recovered.png) · [실험 결과](reports/experiments.md#기본-대시보드에서-경로-지연-식별)

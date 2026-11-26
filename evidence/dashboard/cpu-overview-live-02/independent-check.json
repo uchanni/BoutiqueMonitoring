@@ -1,0 +1,141 @@
+{
+  "verdict": "pass",
+  "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+  "target_pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+  "context": "e5-boutique",
+  "opened_at": "2026-11-26T07:38:28.175875Z",
+  "recovered_at": "2026-11-26T07:39:03.178599Z",
+  "scenes": {
+    "normal": {
+      "captured_at": "2026-11-26T07:37:26.297Z",
+      "frontend": "UP",
+      "counts": {
+        "UP": 10,
+        "WARN": 0,
+        "DOWN": 0,
+        "UNKNOWN": 0
+      },
+      "cpu": {
+        "frontend": {
+          "sample_id": 118098,
+          "status": "NORMAL",
+          "utilization_pct": 0.3566265
+        },
+        "paymentservice": {
+          "sample_id": 118101,
+          "status": "NORMAL",
+          "utilization_pct": 0.911147
+        }
+      },
+      "control": "UP"
+    },
+    "warn": {
+      "captured_at": "2026-11-26T07:38:26.045Z",
+      "frontend": "WARN",
+      "counts": {
+        "UP": 9,
+        "WARN": 1,
+        "DOWN": 0,
+        "UNKNOWN": 0
+      },
+      "cpu": {
+        "frontend": {
+          "sample_id": 118218,
+          "status": "WARN",
+          "utilization_pct": 99.1084495
+        },
+        "paymentservice": {
+          "sample_id": 118221,
+          "status": "NORMAL",
+          "utilization_pct": 0.2636895
+        }
+      },
+      "control": "UP"
+    },
+    "recovered": {
+      "captured_at": "2026-11-26T07:39:00.926Z",
+      "frontend": "UP",
+      "counts": {
+        "UP": 10,
+        "WARN": 0,
+        "DOWN": 0,
+        "UNKNOWN": 0
+      },
+      "cpu": {
+        "frontend": {
+          "sample_id": 118288,
+          "status": "NORMAL",
+          "utilization_pct": 0.276731
+        },
+        "paymentservice": {
+          "sample_id": 118291,
+          "status": "NORMAL",
+          "utilization_pct": 1.008234
+        }
+      },
+      "control": "UP"
+    }
+  },
+  "opening": [
+    {
+      "sample_id": 118158,
+      "cpu_observed_at": "2026-11-26T07:37:53.000000Z",
+      "received_at": "2026-11-26T07:37:58.162893Z",
+      "cpu_cores": 0.198126078,
+      "cpu_limit_cores": 0.2,
+      "utilization_pct": 99.063039
+    },
+    {
+      "sample_id": 118188,
+      "cpu_observed_at": "2026-11-26T07:38:10.000000Z",
+      "received_at": "2026-11-26T07:38:13.158357Z",
+      "cpu_cores": 0.198054301,
+      "cpu_limit_cores": 0.2,
+      "utilization_pct": 99.0271505
+    },
+    {
+      "sample_id": 118218,
+      "cpu_observed_at": "2026-11-26T07:38:26.000000Z",
+      "received_at": "2026-11-26T07:38:28.175875Z",
+      "cpu_cores": 0.198216899,
+      "cpu_limit_cores": 0.2,
+      "utilization_pct": 99.1084495
+    }
+  ],
+  "recovery": [
+    {
+      "sample_id": 118248,
+      "cpu_observed_at": "2026-11-26T07:38:42.000000Z",
+      "received_at": "2026-11-26T07:38:43.172292Z",
+      "cpu_cores": 0.043505069,
+      "cpu_limit_cores": 0.2,
+      "utilization_pct": 21.7525345
+    },
+    {
+      "sample_id": 118288,
+      "cpu_observed_at": "2026-11-26T07:38:58.000000Z",
+      "received_at": "2026-11-26T07:39:03.178599Z",
+      "cpu_cores": 0.000553462,
+      "cpu_limit_cores": 0.2,
+      "utilization_pct": 0.276731
+    }
+  ],
+  "load_started_at": "2026-11-26T07:37:26.372429Z",
+  "load_stopped_at": "2026-11-26T07:38:26.228828Z",
+  "clock_note": "Load and screenshot times use the operator host clock. CPU events use the Collector clock.",
+  "load_to_warning_screen_seconds": 59.672571,
+  "release_to_recovery_screen_seconds": 34.697172,
+  "control_pod_uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+  "control_window_collector_utc": [
+    "2026-11-26T07:37:29.661936Z",
+    "2026-11-26T07:38:29.660739Z"
+  ],
+  "control_votes_normal_to_warning": [
+    118111,
+    118131,
+    118171,
+    118211
+  ],
+  "control_peak_pct": 0.551617,
+  "other_new_cpu_event_ids": []
+}

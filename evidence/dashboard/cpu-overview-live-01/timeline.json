@@ -1,0 +1,29 @@
+{
+  "context": "e5-boutique",
+  "deployment": [
+    {
+      "service_id": "frontend",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "node_id": "e5-server",
+      "cpu_limit": "200m",
+      "container_started_at": "2026-11-25T14:41:51Z"
+    },
+    {
+      "service_id": "paymentservice",
+      "pod_uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+      "node_id": "e5-worker-b",
+      "cpu_limit": "200m",
+      "container_started_at": "2026-11-26T06:09:07Z"
+    }
+  ],
+  "workload_path": "/static/styles/bot.css",
+  "concurrency": 8,
+  "request_limit": 75000,
+  "duration_limit_seconds": 115,
+  "baseline_at": "2026-11-26T07:35:48.811211Z",
+  "load_started_at": "2026-11-26T07:35:50.332125Z",
+  "stop_reason": "CPU workload reached its limit before WARN was captured",
+  "load_stopped_at": "2026-11-26T07:36:22.388938Z",
+  "benchmark_exit_code": 0,
+  "finished_at": "2026-11-26T07:36:22.389413Z"
+}

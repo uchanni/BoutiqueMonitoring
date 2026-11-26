@@ -1,0 +1,33 @@
+{
+  "context": "e5-boutique",
+  "deployment": [
+    {
+      "service_id": "frontend",
+      "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+      "node_id": "e5-server",
+      "cpu_limit": "200m",
+      "container_started_at": "2026-11-25T14:41:51Z"
+    },
+    {
+      "service_id": "paymentservice",
+      "pod_uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+      "node_id": "e5-worker-b",
+      "cpu_limit": "200m",
+      "container_started_at": "2026-11-26T06:09:07Z"
+    }
+  ],
+  "workload_path": "/static/styles/bot.css",
+  "concurrency": 8,
+  "request_limit": 200000,
+  "duration_limit_seconds": 95,
+  "baseline_at": "2026-11-26T07:37:24.850278Z",
+  "load_started_at": "2026-11-26T07:37:26.372429Z",
+  "stop_reason": "WARN captured",
+  "load_stopped_at": "2026-11-26T07:38:26.228828Z",
+  "benchmark_exit_code": 1,
+  "finished_at": "2026-11-26T07:39:01.005747Z",
+  "cpu_history_window": {
+    "start": "2026-11-26T07:36:59.667293+00:00",
+    "end": "2026-11-26T07:39:04.663802+00:00"
+  }
+}

@@ -1,0 +1,5093 @@
+{
+  "experiment": "E1",
+  "source": "browser and read-only Collector GET",
+  "url": "http://127.0.0.1:13902/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scenes": {
+    "normal": {
+      "capture_started_at": "2026-11-26T07:37:26.255Z",
+      "captured_at": "2026-11-26T07:37:26.297Z",
+      "summary": {
+        "generated_at": "2026-11-26T07:37:29.667293Z",
+        "window_start": "2026-11-26T07:22:29.667293Z",
+        "window_end": "2026-11-26T07:37:29.667293Z",
+        "counts": {
+          "UP": 10,
+          "WARN": 0,
+          "DOWN": 0,
+          "UNKNOWN": 0
+        },
+        "services": [
+          {
+            "service_id": "frontend",
+            "status": "UP",
+            "reason": "Ready 1개, HTTP 점검 성공",
+            "method": "http",
+            "port": 80,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:37:25.005000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "frontend",
+              "sample_id": 104713,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 106891,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:37:25.005000Z",
+              "received_at": "2026-11-26T07:37:25.068383Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 6.025,
+              "voted": 1
+            },
+            "p95_ms": 19.245,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "productcatalogservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 3550,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:37:25.005000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "productcatalogservice",
+              "sample_id": 104712,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 106892,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:37:25.005000Z",
+              "received_at": "2026-11-26T07:37:25.058070Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.708,
+              "voted": 1
+            },
+            "p95_ms": 5.797,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "recommendationservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 8080,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:37:25.005000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "recommendationservice",
+              "sample_id": 104714,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 106893,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:37:25.005000Z",
+              "received_at": "2026-11-26T07:37:25.083702Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.332,
+              "voted": 1
+            },
+            "p95_ms": 4.792,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "adservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 9555,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:37:25.005000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "adservice",
+              "sample_id": 104711,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 106894,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:37:25.005000Z",
+              "received_at": "2026-11-26T07:37:25.052789Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.315,
+              "voted": 1
+            },
+            "p95_ms": 5.515,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "cartservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 7070,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:37:25.005000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "cartservice",
+              "sample_id": 104709,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 106895,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:37:25.005000Z",
+              "received_at": "2026-11-26T07:37:25.046750Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.431,
+              "voted": 1
+            },
+            "p95_ms": 5.006,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "currencyservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 7000,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:37:25.005000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "currencyservice",
+              "sample_id": 104710,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 106896,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:37:25.005000Z",
+              "received_at": "2026-11-26T07:37:25.049429Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.246,
+              "voted": 1
+            },
+            "p95_ms": 4.869,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "checkoutservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 5050,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:37:25.005000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "checkoutservice",
+              "sample_id": 104705,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 106897,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:37:25.005000Z",
+              "received_at": "2026-11-26T07:37:25.021062Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.392,
+              "voted": 1
+            },
+            "p95_ms": 5.007,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "paymentservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 50051,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:37:25.005000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "paymentservice",
+              "sample_id": 104706,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 106898,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:37:25.005000Z",
+              "received_at": "2026-11-26T07:37:25.028294Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.882,
+              "voted": 1
+            },
+            "p95_ms": 5.119,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "shippingservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 50051,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:37:25.005000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "shippingservice",
+              "sample_id": 104707,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 106899,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:37:25.005000Z",
+              "received_at": "2026-11-26T07:37:25.037870Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.535,
+              "voted": 1
+            },
+            "p95_ms": 4.92,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "emailservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 5000,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:37:25.005000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "emailservice",
+              "sample_id": 104708,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 106900,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:37:25.005000Z",
+              "received_at": "2026-11-26T07:37:25.042675Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.181,
+              "voted": 1
+            },
+            "p95_ms": 4.68,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          }
+        ]
+      },
+      "incidents": {
+        "generated_at": "2026-11-26T07:37:29.661936Z",
+        "open_count": 0,
+        "recovered_count": 42,
+        "open": [],
+        "recent_recovered": [
+          {
+            "event_id": "45208b3c-5557-43a3-aa6f-86e1efcc127b",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "paymentservice",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:55.070728Z",
+            "recovered_at": "2026-11-26T06:09:25.019194Z",
+            "rule_version": "payment-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+              "sample_ids": [
+                94072,
+                94080,
+                94093
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+              "sample_ids": [
+                94142,
+                94152
+              ]
+            }
+          },
+          {
+            "event_id": "9d13fbcd-b9cb-4f7d-aa51-7b80af7de809",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:11.017662Z",
+            "recovered_at": "2026-11-26T06:09:25.007892Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout",
+              "sample_ids": [
+                21470,
+                21472,
+                21473
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 1.303 ms, 0.519 ms",
+              "sample_ids": [
+                21502,
+                21504
+              ]
+            }
+          },
+          {
+            "event_id": "52a76836-6c2d-451a-995a-db59b35953c1",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "payment-probe → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:11.028996Z",
+            "recovered_at": "2026-11-26T06:09:25.004163Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout",
+              "sample_ids": [
+                21469,
+                21471,
+                21474
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.977 ms, 2.049 ms",
+              "sample_ids": [
+                21501,
+                21503
+              ]
+            }
+          },
+          {
+            "event_id": "31c26c11-9e74-4f55-8463-672776ef8d31",
+            "kind": "node",
+            "severity": "WARNING",
+            "target": "e5-worker-b",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:10.710067Z",
+            "recovered_at": "2026-11-26T06:09:23.562393Z",
+            "rule_version": "heartbeat-v1",
+            "opening": {
+              "summary": "Suspected · 마지막 Heartbeat 수신 후 20.262초 경과 (기준 20초 이상) · 발생 시 배치 paymentservice · 마지막 수신 2026-11-26T06:07:50.448128Z",
+              "sample_ids": [
+                32207
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 서로 다른 유효 Heartbeat 2회 연속 수신 · 2026-11-26T06:09:18.550004Z, 2026-11-26T06:09:23.562393Z",
+              "sample_ids": [
+                32243,
+                32246
+              ]
+            }
+          },
+          {
+            "event_id": "ef728f00-3685-473e-8c17-5f9b3fefa55a",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:59:45.995125Z",
+            "recovered_at": "2026-11-26T05:59:55.014789Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout",
+              "sample_ids": [
+                21268,
+                21270,
+                21272
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.395 ms, 1.008 ms",
+              "sample_ids": [
+                21273,
+                21275
+              ]
+            }
+          },
+          {
+            "event_id": "8902ce53-fd00-488d-b559-901c03787e8f",
+            "kind": "path",
+            "severity": "WARNING",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:49:30.352224Z",
+            "recovered_at": "2026-11-26T05:49:40.001540Z",
+            "rule_version": "path-latency-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 성공 지연 250 ms 초과 3회 연속 · 351.375 ms, 353.33 ms, 352.328 ms",
+              "sample_ids": [
+                21022,
+                21024,
+                21026
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.393 ms, 0.841 ms",
+              "sample_ids": [
+                21027,
+                21029
+              ]
+            }
+          },
+          {
+            "event_id": "b96293ea-4daf-4757-8d02-8e48878332a6",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "paymentservice",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:36:20.065342Z",
+            "recovered_at": "2026-11-26T05:36:45.009329Z",
+            "rule_version": "payment-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / timeout, Ready 0 / error, Ready 0 / error",
+              "sample_ids": [
+                90166,
+                90175,
+                90187
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+              "sample_ids": [
+                90227,
+                90235
+              ]
+            }
+          },
+          {
+            "event_id": "0c4d54db-2805-4201-b02e-6cd572c0966b",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:36:19.990234Z",
+            "recovered_at": "2026-11-26T05:36:45.003364Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, error, error",
+              "sample_ids": [
+                20706,
+                20707,
+                20709
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 1.296 ms, 0.409 ms",
+              "sample_ids": [
+                20718,
+                20720
+              ]
+            }
+          },
+          {
+            "event_id": "d78fd34c-9bab-4019-9711-366432827a25",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "payment-probe → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:36:19.997683Z",
+            "recovered_at": "2026-11-26T05:36:44.983671Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, error, error",
+              "sample_ids": [
+                20705,
+                20708,
+                20710
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.808 ms, 0.415 ms",
+              "sample_ids": [
+                20717,
+                20719
+              ]
+            }
+          },
+          {
+            "event_id": "ac94c16b-4ed6-466d-957c-5715aab7b5e1",
+            "kind": "node",
+            "severity": "WARNING",
+            "target": "e5-worker-a",
+            "service_ids": [
+              "adservice",
+              "checkoutservice",
+              "currencyservice",
+              "emailservice",
+              "recommendationservice"
+            ],
+            "opened_at": "2026-11-26T03:21:15.415750Z",
+            "recovered_at": "2026-11-26T03:21:24.327372Z",
+            "rule_version": "heartbeat-v1",
+            "opening": {
+              "summary": "Suspected · 마지막 Heartbeat 수신 후 106.55초 경과 (기준 20초 이상) · 발생 시 배치 adservice, checkoutservice, currencyservice, emailservice, recommendationservice · 마지막 수신 2026-11-26T03:19:28.866026Z",
+              "sample_ids": [
+                26205
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 서로 다른 유효 Heartbeat 2회 연속 수신 · 2026-11-26T03:21:19.356273Z, 2026-11-26T03:21:24.327372Z",
+              "sample_ids": [
+                26212,
+                26215
+              ]
+            }
+          }
+        ]
+      },
+      "trends": {
+        "service_id": "frontend",
+        "window_start": "2026-11-26T07:22:29.833493Z",
+        "window_end": "2026-11-26T07:37:29.833493Z",
+        "bucket_seconds": 60,
+        "buckets": [
+          {
+            "start": "2026-11-26T07:22:29.833493Z",
+            "end": "2026-11-26T07:23:29.833493Z",
+            "cpu_cores": 0.0006770156666666666,
+            "memory_mib": 70.5,
+            "p95_ms": 9.908,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:23:29.833493Z",
+            "end": "2026-11-26T07:24:29.833493Z",
+            "cpu_cores": 0.0007423084166666667,
+            "memory_mib": 70.50032552083333,
+            "p95_ms": 15.366,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:24:29.833493Z",
+            "end": "2026-11-26T07:25:29.833493Z",
+            "cpu_cores": 0.0006234200833333334,
+            "memory_mib": 70.50390625,
+            "p95_ms": 11.534,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:25:29.833493Z",
+            "end": "2026-11-26T07:26:29.833493Z",
+            "cpu_cores": 0.000797387,
+            "memory_mib": 70.50390625,
+            "p95_ms": 12.425,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:26:29.833493Z",
+            "end": "2026-11-26T07:27:29.833493Z",
+            "cpu_cores": 0.0007364043333333332,
+            "memory_mib": 70.50390625,
+            "p95_ms": 10.66,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:27:29.833493Z",
+            "end": "2026-11-26T07:28:29.833493Z",
+            "cpu_cores": 0.0006366974166666666,
+            "memory_mib": 70.50390625,
+            "p95_ms": 38.349,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:28:29.833493Z",
+            "end": "2026-11-26T07:29:29.833493Z",
+            "cpu_cores": 0.0007092505833333333,
+            "memory_mib": 70.50390625,
+            "p95_ms": 10.758,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:29:29.833493Z",
+            "end": "2026-11-26T07:30:29.833493Z",
+            "cpu_cores": 0.0006154934166666667,
+            "memory_mib": 70.50390625,
+            "p95_ms": 11.106,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:30:29.833493Z",
+            "end": "2026-11-26T07:31:29.833493Z",
+            "cpu_cores": 0.0006798827500000001,
+            "memory_mib": 70.50390625,
+            "p95_ms": 7.924,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:31:29.833493Z",
+            "end": "2026-11-26T07:32:29.833493Z",
+            "cpu_cores": 0.0006232240833333333,
+            "memory_mib": 70.50390625,
+            "p95_ms": 11.228,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:32:29.833493Z",
+            "end": "2026-11-26T07:33:29.833493Z",
+            "cpu_cores": 0.00099286925,
+            "memory_mib": 70.50390625,
+            "p95_ms": 13.95,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:33:29.833493Z",
+            "end": "2026-11-26T07:34:29.833493Z",
+            "cpu_cores": 0.0006166021666666666,
+            "memory_mib": 70.50846354166667,
+            "p95_ms": 8.17,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:34:29.833493Z",
+            "end": "2026-11-26T07:35:29.833493Z",
+            "cpu_cores": 0.0006188540833333334,
+            "memory_mib": 70.51171875,
+            "p95_ms": 7.184,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:35:29.833493Z",
+            "end": "2026-11-26T07:36:29.833493Z",
+            "cpu_cores": 0.06837949183333333,
+            "memory_mib": 72.75423177083333,
+            "p95_ms": 45.708,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:36:29.833493Z",
+            "end": "2026-11-26T07:37:29.833493Z",
+            "cpu_cores": 0.03941253366666667,
+            "memory_mib": 75.67350260416667,
+            "p95_ms": 30.7,
+            "timeout_count": 0,
+            "attempt_count": 12
+          }
+        ]
+      },
+      "overview": {
+        "width": 1440,
+        "height": 900,
+        "scrollY": 0,
+        "scrollWidth": 1440,
+        "updated": "요약 기준 2026-11-26 07:37:29.667 UTC",
+        "counts": [
+          {
+            "label": "UP · 정상",
+            "status": "UP",
+            "count": 10,
+            "bounds": {
+              "left": 30.59375,
+              "top": 113.25,
+              "right": 215.21875,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "WARN · 경고",
+            "status": "WARN",
+            "count": 0,
+            "bounds": {
+              "left": 243.21875,
+              "top": 113.25,
+              "right": 427.84375,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "DOWN · 중단",
+            "status": "DOWN",
+            "count": 0,
+            "bounds": {
+              "left": 455.84375,
+              "top": 113.25,
+              "right": 640.46875,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "UNKNOWN · 관측 불가",
+            "status": "UNKNOWN",
+            "count": 0,
+            "bounds": {
+              "left": 668.46875,
+              "top": 113.25,
+              "right": 853.109375,
+              "bottom": 146.84375,
+              "width": 184.640625,
+              "height": 33.59375
+            }
+          }
+        ],
+        "services": [
+          {
+            "service_id": "frontend",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:37:25.005000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 384.375,
+              "right": 293.953125,
+              "bottom": 411.21875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "productcatalogservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:37:25.005000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 429.0625,
+              "right": 293.953125,
+              "bottom": 455.90625,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "recommendationservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:37:25.005000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 473.75,
+              "right": 293.953125,
+              "bottom": 500.59375,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "adservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:37:25.005000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 518.4375,
+              "right": 293.953125,
+              "bottom": 545.28125,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "cartservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:37:25.005000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 563.125,
+              "right": 293.953125,
+              "bottom": 589.96875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "currencyservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:37:25.005000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 607.8125,
+              "right": 293.953125,
+              "bottom": 634.65625,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "checkoutservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:37:25.005000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 652.5,
+              "right": 293.953125,
+              "bottom": 679.34375,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "paymentservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:37:25.005000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 697.1875,
+              "right": 293.953125,
+              "bottom": 724.03125,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "shippingservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:37:25.005000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 741.875,
+              "right": 293.953125,
+              "bottom": 768.71875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "emailservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:37:25.005000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 786.5625,
+              "right": 293.953125,
+              "bottom": 813.40625,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          }
+        ]
+      },
+      "panels": {
+        "open": {
+          "count": 0,
+          "bounds": {
+            "x": 1005.640625,
+            "y": 342.28125,
+            "width": 412.75,
+            "height": 75.6875
+          },
+          "fields": null
+        },
+        "recovered": {
+          "count": 42,
+          "bounds": {
+            "x": 1005.640625,
+            "y": 425.96875,
+            "width": 412.75,
+            "height": 180.90625
+          },
+          "fields": {
+            "severity": "CRITICAL",
+            "target": "paymentservice",
+            "kind": "서비스 중단",
+            "opened_at": {
+              "utc": "2026-11-26T06:08:55.070728Z",
+              "text": "2026-11-26 06:08:55"
+            },
+            "recovered_at": {
+              "utc": "2026-11-26T06:09:25.019194Z",
+              "text": "2026-11-26 06:09:25"
+            },
+            "event_id": "45208b3c-5557-43a3-aa6f-86e1efcc127b",
+            "recovery": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success"
+          }
+        }
+      },
+      "charts": {
+        "service": "frontend",
+        "phase": "ready",
+        "pressed": [
+          "frontend"
+        ],
+        "window": "07:22:29 – 07:37:29 UTC · 1분 구간 · 공백은 결측",
+        "charts": [
+          {
+            "metric": "cpu_cores",
+            "caption": "Pod CPU (cores)",
+            "current": "최근 1분　0.03941",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 21.59375,
+              "right": 364.78125
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 0.0006770156666666666,
+                "height": 1,
+                "title": "07:22:29 UTC · 0.0006770156666666666 cores"
+              },
+              {
+                "value": 0.0007423084166666667,
+                "height": 1,
+                "title": "07:23:29 UTC · 0.0007423084166666667 cores"
+              },
+              {
+                "value": 0.0006234200833333334,
+                "height": 1,
+                "title": "07:24:29 UTC · 0.0006234200833333334 cores"
+              },
+              {
+                "value": 0.000797387,
+                "height": 1,
+                "title": "07:25:29 UTC · 0.000797387 cores"
+              },
+              {
+                "value": 0.0007364043333333332,
+                "height": 1,
+                "title": "07:26:29 UTC · 0.0007364043333333332 cores"
+              },
+              {
+                "value": 0.0006366974166666666,
+                "height": 1,
+                "title": "07:27:29 UTC · 0.0006366974166666666 cores"
+              },
+              {
+                "value": 0.0007092505833333333,
+                "height": 1,
+                "title": "07:28:29 UTC · 0.0007092505833333333 cores"
+              },
+              {
+                "value": 0.0006154934166666667,
+                "height": 1,
+                "title": "07:29:29 UTC · 0.0006154934166666667 cores"
+              },
+              {
+                "value": 0.0006798827500000001,
+                "height": 1,
+                "title": "07:30:29 UTC · 0.0006798827500000001 cores"
+              },
+              {
+                "value": 0.0006232240833333333,
+                "height": 1,
+                "title": "07:31:29 UTC · 0.0006232240833333333 cores"
+              },
+              {
+                "value": 0.00099286925,
+                "height": 1,
+                "title": "07:32:29 UTC · 0.00099286925 cores"
+              },
+              {
+                "value": 0.0006166021666666666,
+                "height": 1,
+                "title": "07:33:29 UTC · 0.0006166021666666666 cores"
+              },
+              {
+                "value": 0.0006188540833333334,
+                "height": 1,
+                "title": "07:34:29 UTC · 0.0006188540833333334 cores"
+              },
+              {
+                "value": 0.06837949183333333,
+                "height": 44,
+                "title": "07:35:29 UTC · 0.06837949183333333 cores"
+              },
+              {
+                "value": 0.03941253366666667,
+                "height": 25.359375,
+                "title": "07:36:29 UTC · 0.03941253366666667 cores"
+              }
+            ]
+          },
+          {
+            "metric": "memory_mib",
+            "caption": "메모리 working set (MiB)",
+            "current": "최근 1분　75.67",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 372.78125,
+              "right": 715.984375
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 70.5,
+                "height": 40.984375,
+                "title": "07:22:29 UTC · 70.5 MiB"
+              },
+              {
+                "value": 70.50032552083333,
+                "height": 40.984375,
+                "title": "07:23:29 UTC · 70.50032552083333 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 40.984375,
+                "title": "07:24:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 40.984375,
+                "title": "07:25:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 40.984375,
+                "title": "07:26:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 40.984375,
+                "title": "07:27:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 40.984375,
+                "title": "07:28:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 40.984375,
+                "title": "07:29:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 40.984375,
+                "title": "07:30:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 40.984375,
+                "title": "07:31:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 40.984375,
+                "title": "07:32:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50846354166667,
+                "height": 40.984375,
+                "title": "07:33:29 UTC · 70.50846354166667 MiB"
+              },
+              {
+                "value": 70.51171875,
+                "height": 40.984375,
+                "title": "07:34:29 UTC · 70.51171875 MiB"
+              },
+              {
+                "value": 72.75423177083333,
+                "height": 42.296875,
+                "title": "07:35:29 UTC · 72.75423177083333 MiB"
+              },
+              {
+                "value": 75.67350260416667,
+                "height": 44,
+                "title": "07:36:29 UTC · 75.67350260416667 MiB"
+              }
+            ]
+          },
+          {
+            "metric": "p95_ms",
+            "caption": "성공 지연 p95 (ms)",
+            "current": "최근 1분　30.7",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 723.984375,
+              "right": 1067.1875
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 9.908,
+                "height": 9.53125,
+                "title": "07:22:29 UTC · 9.908 ms"
+              },
+              {
+                "value": 15.366,
+                "height": 14.78125,
+                "title": "07:23:29 UTC · 15.366 ms"
+              },
+              {
+                "value": 11.534,
+                "height": 11.09375,
+                "title": "07:24:29 UTC · 11.534 ms"
+              },
+              {
+                "value": 12.425,
+                "height": 11.953125,
+                "title": "07:25:29 UTC · 12.425 ms"
+              },
+              {
+                "value": 10.66,
+                "height": 10.25,
+                "title": "07:26:29 UTC · 10.66 ms"
+              },
+              {
+                "value": 38.349,
+                "height": 36.90625,
+                "title": "07:27:29 UTC · 38.349 ms"
+              },
+              {
+                "value": 10.758,
+                "height": 10.34375,
+                "title": "07:28:29 UTC · 10.758 ms"
+              },
+              {
+                "value": 11.106,
+                "height": 10.6875,
+                "title": "07:29:29 UTC · 11.106 ms"
+              },
+              {
+                "value": 7.924,
+                "height": 7.625,
+                "title": "07:30:29 UTC · 7.924 ms"
+              },
+              {
+                "value": 11.228,
+                "height": 10.796875,
+                "title": "07:31:29 UTC · 11.228 ms"
+              },
+              {
+                "value": 13.95,
+                "height": 13.421875,
+                "title": "07:32:29 UTC · 13.95 ms"
+              },
+              {
+                "value": 8.17,
+                "height": 7.859375,
+                "title": "07:33:29 UTC · 8.17 ms"
+              },
+              {
+                "value": 7.184,
+                "height": 6.90625,
+                "title": "07:34:29 UTC · 7.184 ms"
+              },
+              {
+                "value": 45.708,
+                "height": 44,
+                "title": "07:35:29 UTC · 45.708 ms"
+              },
+              {
+                "value": 30.7,
+                "height": 29.546875,
+                "title": "07:36:29 UTC · 30.7 ms"
+              }
+            ]
+          },
+          {
+            "metric": "timeout_count",
+            "caption": "Timeout (건)",
+            "current": "최근 1분　0",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 1075.1875,
+              "right": 1418.390625
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:22:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:23:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:24:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:25:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:26:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:27:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:28:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:29:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:30:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:31:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:32:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:33:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:34:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:35:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:36:29 UTC · 0 건"
+              }
+            ]
+          }
+        ],
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440
+      },
+      "frontend": {
+        "service_id": "frontend",
+        "status": "UP",
+        "reason": "Ready 1개, HTTP 점검 성공",
+        "method": "http",
+        "port": 80,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T07:37:25.005000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "frontend",
+          "sample_id": 104713,
+          "agent_id": "e5-worker-a",
+          "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+          "seq": 106891,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T07:37:25.005000Z",
+          "received_at": "2026-11-26T07:37:25.068383Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 6.025,
+          "voted": 1
+        },
+        "p95_ms": 19.245,
+        "attempt_count": 180,
+        "success_count": 180,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate": 0
+      },
+      "event": null,
+      "prior_ids": [],
+      "cpu_state": {
+        "containers": [
+          {
+            "sample_id": 118102,
+            "namespace": "boutique",
+            "service_id": "adservice",
+            "pod_uid": "594fec04-cd68-410e-a8c1-fbf93189dca2",
+            "pod_name": "adservice-7547b47487-h2xjh",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T17:53:16.000000Z",
+            "cpu_observed_at": "2026-11-26T07:37:27.000000Z",
+            "cpu_cores": 0.001808201,
+            "cpu_limit_cores": 0.3,
+            "utilization_pct": 0.6027336666666666,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:37:29.276000Z",
+            "received_at": "2026-11-26T07:37:29.269566Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23640,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118097,
+            "namespace": "boutique",
+            "service_id": "cartservice",
+            "pod_uid": "5bcb1a2b-f5fe-466a-a77c-d467adebf081",
+            "pod_name": "cartservice-698479576d-k7d5d",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T19:17:08.000000Z",
+            "cpu_observed_at": "2026-11-26T07:37:21.000000Z",
+            "cpu_cores": 0.001272989,
+            "cpu_limit_cores": 0.3,
+            "utilization_pct": 0.42432966666666666,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:37:28.167000Z",
+            "received_at": "2026-11-26T07:37:28.169854Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23638,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118103,
+            "namespace": "boutique",
+            "service_id": "checkoutservice",
+            "pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+            "pod_name": "checkoutservice-79b5dc7879-5r9dd",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:53.000000Z",
+            "cpu_observed_at": "2026-11-26T07:37:21.000000Z",
+            "cpu_cores": 0.000468092,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.234046,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:37:29.276000Z",
+            "received_at": "2026-11-26T07:37:29.269566Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23640,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118104,
+            "namespace": "boutique",
+            "service_id": "currencyservice",
+            "pod_uid": "1ce9e0cb-ba01-49ad-a910-bc403a764ecb",
+            "pod_name": "currencyservice-5d9895f889-hr7tg",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "cpu_observed_at": "2026-11-26T07:37:12.000000Z",
+            "cpu_cores": 0.002335443,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 1.1677215,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:37:29.276000Z",
+            "received_at": "2026-11-26T07:37:29.269566Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23640,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118105,
+            "namespace": "boutique",
+            "service_id": "emailservice",
+            "pod_uid": "60a3148c-29b7-4f3a-9a80-1ffcd1a1ac7e",
+            "pod_name": "emailservice-9ccd97667-dttms",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "cpu_observed_at": "2026-11-26T07:37:26.000000Z",
+            "cpu_cores": 0.002998444,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 1.499222,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:37:29.276000Z",
+            "received_at": "2026-11-26T07:37:29.269566Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23640,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118098,
+            "namespace": "boutique",
+            "service_id": "frontend",
+            "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+            "pod_name": "frontend-56cd46574b-fqhkg",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "cpu_observed_at": "2026-11-26T07:37:23.000000Z",
+            "cpu_cores": 0.000713253,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.3566265,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:37:28.167000Z",
+            "received_at": "2026-11-26T07:37:28.169854Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23638,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118101,
+            "namespace": "boutique",
+            "service_id": "paymentservice",
+            "pod_uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+            "pod_name": "paymentservice-67587b995d-pz6cj",
+            "container_name": "server",
+            "container_started_at": "2026-11-26T06:09:07.000000Z",
+            "cpu_observed_at": "2026-11-26T07:37:16.000000Z",
+            "cpu_cores": 0.001822294,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.911147,
+            "node_id": "e5-worker-b",
+            "observed_at": "2026-11-26T07:37:28.464000Z",
+            "received_at": "2026-11-26T07:37:28.459435Z",
+            "agent_id": "e5-worker-b",
+            "boot_id": "a2ca1828-0b8f-4e22-9e64-21038ceed767",
+            "seq": 2117,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118099,
+            "namespace": "boutique",
+            "service_id": "productcatalogservice",
+            "pod_uid": "abfb72b1-aa6c-4fd2-9f43-b4dd6de06838",
+            "pod_name": "productcatalogservice-6bdf7cd67-bkpvw",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:52.000000Z",
+            "cpu_observed_at": "2026-11-26T07:37:12.000000Z",
+            "cpu_cores": 0.000396336,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.198168,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:37:28.167000Z",
+            "received_at": "2026-11-26T07:37:28.169854Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23638,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118106,
+            "namespace": "boutique",
+            "service_id": "recommendationservice",
+            "pod_uid": "d2f9691d-c63d-415e-877d-51803bb7c33c",
+            "pod_name": "recommendationservice-57d7654c9-dbb7m",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:52.000000Z",
+            "cpu_observed_at": "2026-11-26T07:37:23.000000Z",
+            "cpu_cores": 0.002799871,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 1.3999355,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:37:29.276000Z",
+            "received_at": "2026-11-26T07:37:29.269566Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23640,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118100,
+            "namespace": "boutique",
+            "service_id": "shippingservice",
+            "pod_uid": "10ec7b1e-8bb9-4a86-b2fb-6eb1a256f409",
+            "pod_name": "shippingservice-78df7c94c-qrljf",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:53.000000Z",
+            "cpu_observed_at": "2026-11-26T07:37:23.000000Z",
+            "cpu_cores": 0.000766449,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.3832245,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:37:28.167000Z",
+            "received_at": "2026-11-26T07:37:28.169854Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23638,
+            "status": "NORMAL"
+          }
+        ],
+        "events": []
+      },
+      "png_sha256": "2f0914d334ea49d92363cdd5ee20c600302cc1873e85a59bba5e71d9e662eaa2"
+    },
+    "warn": {
+      "capture_started_at": "2026-11-26T07:38:26.004Z",
+      "captured_at": "2026-11-26T07:38:26.045Z",
+      "summary": {
+        "generated_at": "2026-11-26T07:38:29.660660Z",
+        "window_start": "2026-11-26T07:23:29.660660Z",
+        "window_end": "2026-11-26T07:38:29.660660Z",
+        "counts": {
+          "UP": 9,
+          "WARN": 1,
+          "DOWN": 0,
+          "UNKNOWN": 0
+        },
+        "services": [
+          {
+            "service_id": "frontend",
+            "status": "WARN",
+            "reason": "frontend-56cd46574b-fqhkg/server CPU 과부하",
+            "method": "http",
+            "port": 80,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:38:25.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [
+              {
+                "kind": "cpu",
+                "rule_version": "cpu-overload-v1",
+                "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+                "sample_id": 118218,
+                "node_id": "e5-server",
+                "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+                "container_name": "server",
+                "cpu_observed_at": "2026-11-26T07:38:26.000000Z",
+                "utilization_pct": 99.1084495,
+                "reason": "frontend-56cd46574b-fqhkg/server CPU 과부하"
+              }
+            ],
+            "sample": {
+              "service_id": "frontend",
+              "sample_id": 104833,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107011,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:38:25.002000Z",
+              "received_at": "2026-11-26T07:38:25.143865Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 47.587,
+              "voted": 1
+            },
+            "p95_ms": 43.822,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "productcatalogservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 3550,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:38:25.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "productcatalogservice",
+              "sample_id": 104834,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107012,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:38:25.002000Z",
+              "received_at": "2026-11-26T07:38:25.169616Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 1.766,
+              "voted": 1
+            },
+            "p95_ms": 5.599,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "recommendationservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 8080,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:38:25.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "recommendationservice",
+              "sample_id": 104831,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107013,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:38:25.002000Z",
+              "received_at": "2026-11-26T07:38:25.097599Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 2.338,
+              "voted": 1
+            },
+            "p95_ms": 4.614,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "adservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 9555,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:38:25.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "adservice",
+              "sample_id": 104832,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107014,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:38:25.002000Z",
+              "received_at": "2026-11-26T07:38:25.118407Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 1.08,
+              "voted": 1
+            },
+            "p95_ms": 5.515,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "cartservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 7070,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:38:25.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "cartservice",
+              "sample_id": 104829,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107015,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:38:25.002000Z",
+              "received_at": "2026-11-26T07:38:25.084558Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 1.578,
+              "voted": 1
+            },
+            "p95_ms": 4.937,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "currencyservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 7000,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:38:25.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "currencyservice",
+              "sample_id": 104827,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107016,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:38:25.002000Z",
+              "received_at": "2026-11-26T07:38:25.079396Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 1.614,
+              "voted": 1
+            },
+            "p95_ms": 4.869,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "checkoutservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 5050,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:38:25.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "checkoutservice",
+              "sample_id": 104830,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107017,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:38:25.002000Z",
+              "received_at": "2026-11-26T07:38:25.089735Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 1.565,
+              "voted": 1
+            },
+            "p95_ms": 4.996,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "paymentservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 50051,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:38:25.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "paymentservice",
+              "sample_id": 104828,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107018,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:38:25.002000Z",
+              "received_at": "2026-11-26T07:38:25.082145Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 1.688,
+              "voted": 1
+            },
+            "p95_ms": 5.119,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "shippingservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 50051,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:38:25.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "shippingservice",
+              "sample_id": 104825,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107019,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:38:25.002000Z",
+              "received_at": "2026-11-26T07:38:25.061285Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 1.58,
+              "voted": 1
+            },
+            "p95_ms": 4.92,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "emailservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 5000,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:38:25.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "emailservice",
+              "sample_id": 104826,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107020,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:38:25.002000Z",
+              "received_at": "2026-11-26T07:38:25.072740Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.067,
+              "voted": 1
+            },
+            "p95_ms": 4.68,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          }
+        ]
+      },
+      "incidents": {
+        "generated_at": "2026-11-26T07:38:29.660739Z",
+        "open_count": 1,
+        "recovered_count": 42,
+        "open": [
+          {
+            "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+            "kind": "cpu",
+            "severity": "WARNING",
+            "target": "frontend · b0e54b3d-43cf-4710-b56d-281f4a7f4696/server",
+            "service_ids": [
+              "frontend"
+            ],
+            "opened_at": "2026-11-26T07:38:28.175875Z",
+            "recovered_at": null,
+            "rule_version": "cpu-overload-v1",
+            "opening": {
+              "summary": "발생 기준 · CPU limit 대비 사용률 80% 이상 3회 연속 · 99.063%, 99.027%, 99.108%",
+              "sample_ids": [
+                118158,
+                118188,
+                118218
+              ]
+            },
+            "recovery": null
+          }
+        ],
+        "recent_recovered": [
+          {
+            "event_id": "45208b3c-5557-43a3-aa6f-86e1efcc127b",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "paymentservice",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:55.070728Z",
+            "recovered_at": "2026-11-26T06:09:25.019194Z",
+            "rule_version": "payment-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+              "sample_ids": [
+                94072,
+                94080,
+                94093
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+              "sample_ids": [
+                94142,
+                94152
+              ]
+            }
+          },
+          {
+            "event_id": "9d13fbcd-b9cb-4f7d-aa51-7b80af7de809",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:11.017662Z",
+            "recovered_at": "2026-11-26T06:09:25.007892Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout",
+              "sample_ids": [
+                21470,
+                21472,
+                21473
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 1.303 ms, 0.519 ms",
+              "sample_ids": [
+                21502,
+                21504
+              ]
+            }
+          },
+          {
+            "event_id": "52a76836-6c2d-451a-995a-db59b35953c1",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "payment-probe → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:11.028996Z",
+            "recovered_at": "2026-11-26T06:09:25.004163Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout",
+              "sample_ids": [
+                21469,
+                21471,
+                21474
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.977 ms, 2.049 ms",
+              "sample_ids": [
+                21501,
+                21503
+              ]
+            }
+          },
+          {
+            "event_id": "31c26c11-9e74-4f55-8463-672776ef8d31",
+            "kind": "node",
+            "severity": "WARNING",
+            "target": "e5-worker-b",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:10.710067Z",
+            "recovered_at": "2026-11-26T06:09:23.562393Z",
+            "rule_version": "heartbeat-v1",
+            "opening": {
+              "summary": "Suspected · 마지막 Heartbeat 수신 후 20.262초 경과 (기준 20초 이상) · 발생 시 배치 paymentservice · 마지막 수신 2026-11-26T06:07:50.448128Z",
+              "sample_ids": [
+                32207
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 서로 다른 유효 Heartbeat 2회 연속 수신 · 2026-11-26T06:09:18.550004Z, 2026-11-26T06:09:23.562393Z",
+              "sample_ids": [
+                32243,
+                32246
+              ]
+            }
+          },
+          {
+            "event_id": "ef728f00-3685-473e-8c17-5f9b3fefa55a",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:59:45.995125Z",
+            "recovered_at": "2026-11-26T05:59:55.014789Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout",
+              "sample_ids": [
+                21268,
+                21270,
+                21272
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.395 ms, 1.008 ms",
+              "sample_ids": [
+                21273,
+                21275
+              ]
+            }
+          },
+          {
+            "event_id": "8902ce53-fd00-488d-b559-901c03787e8f",
+            "kind": "path",
+            "severity": "WARNING",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:49:30.352224Z",
+            "recovered_at": "2026-11-26T05:49:40.001540Z",
+            "rule_version": "path-latency-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 성공 지연 250 ms 초과 3회 연속 · 351.375 ms, 353.33 ms, 352.328 ms",
+              "sample_ids": [
+                21022,
+                21024,
+                21026
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.393 ms, 0.841 ms",
+              "sample_ids": [
+                21027,
+                21029
+              ]
+            }
+          },
+          {
+            "event_id": "b96293ea-4daf-4757-8d02-8e48878332a6",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "paymentservice",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:36:20.065342Z",
+            "recovered_at": "2026-11-26T05:36:45.009329Z",
+            "rule_version": "payment-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / timeout, Ready 0 / error, Ready 0 / error",
+              "sample_ids": [
+                90166,
+                90175,
+                90187
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+              "sample_ids": [
+                90227,
+                90235
+              ]
+            }
+          },
+          {
+            "event_id": "0c4d54db-2805-4201-b02e-6cd572c0966b",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:36:19.990234Z",
+            "recovered_at": "2026-11-26T05:36:45.003364Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, error, error",
+              "sample_ids": [
+                20706,
+                20707,
+                20709
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 1.296 ms, 0.409 ms",
+              "sample_ids": [
+                20718,
+                20720
+              ]
+            }
+          },
+          {
+            "event_id": "d78fd34c-9bab-4019-9711-366432827a25",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "payment-probe → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:36:19.997683Z",
+            "recovered_at": "2026-11-26T05:36:44.983671Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, error, error",
+              "sample_ids": [
+                20705,
+                20708,
+                20710
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.808 ms, 0.415 ms",
+              "sample_ids": [
+                20717,
+                20719
+              ]
+            }
+          },
+          {
+            "event_id": "ac94c16b-4ed6-466d-957c-5715aab7b5e1",
+            "kind": "node",
+            "severity": "WARNING",
+            "target": "e5-worker-a",
+            "service_ids": [
+              "adservice",
+              "checkoutservice",
+              "currencyservice",
+              "emailservice",
+              "recommendationservice"
+            ],
+            "opened_at": "2026-11-26T03:21:15.415750Z",
+            "recovered_at": "2026-11-26T03:21:24.327372Z",
+            "rule_version": "heartbeat-v1",
+            "opening": {
+              "summary": "Suspected · 마지막 Heartbeat 수신 후 106.55초 경과 (기준 20초 이상) · 발생 시 배치 adservice, checkoutservice, currencyservice, emailservice, recommendationservice · 마지막 수신 2026-11-26T03:19:28.866026Z",
+              "sample_ids": [
+                26205
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 서로 다른 유효 Heartbeat 2회 연속 수신 · 2026-11-26T03:21:19.356273Z, 2026-11-26T03:21:24.327372Z",
+              "sample_ids": [
+                26212,
+                26215
+              ]
+            }
+          }
+        ]
+      },
+      "trends": {
+        "service_id": "frontend",
+        "window_start": "2026-11-26T07:23:29.660897Z",
+        "window_end": "2026-11-26T07:38:29.660897Z",
+        "bucket_seconds": 60,
+        "buckets": [
+          {
+            "start": "2026-11-26T07:23:29.660897Z",
+            "end": "2026-11-26T07:24:29.660897Z",
+            "cpu_cores": 0.0007423084166666667,
+            "memory_mib": 70.50032552083333,
+            "p95_ms": 15.366,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:24:29.660897Z",
+            "end": "2026-11-26T07:25:29.660897Z",
+            "cpu_cores": 0.0006234200833333334,
+            "memory_mib": 70.50390625,
+            "p95_ms": 11.534,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:25:29.660897Z",
+            "end": "2026-11-26T07:26:29.660897Z",
+            "cpu_cores": 0.000797387,
+            "memory_mib": 70.50390625,
+            "p95_ms": 12.425,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:26:29.660897Z",
+            "end": "2026-11-26T07:27:29.660897Z",
+            "cpu_cores": 0.0007364043333333332,
+            "memory_mib": 70.50390625,
+            "p95_ms": 10.66,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:27:29.660897Z",
+            "end": "2026-11-26T07:28:29.660897Z",
+            "cpu_cores": 0.0006366974166666666,
+            "memory_mib": 70.50390625,
+            "p95_ms": 38.349,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:28:29.660897Z",
+            "end": "2026-11-26T07:29:29.660897Z",
+            "cpu_cores": 0.0007092505833333333,
+            "memory_mib": 70.50390625,
+            "p95_ms": 10.758,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:29:29.660897Z",
+            "end": "2026-11-26T07:30:29.660897Z",
+            "cpu_cores": 0.0006154934166666667,
+            "memory_mib": 70.50390625,
+            "p95_ms": 11.106,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:30:29.660897Z",
+            "end": "2026-11-26T07:31:29.660897Z",
+            "cpu_cores": 0.0006798827500000001,
+            "memory_mib": 70.50390625,
+            "p95_ms": 7.924,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:31:29.660897Z",
+            "end": "2026-11-26T07:32:29.660897Z",
+            "cpu_cores": 0.0006232240833333333,
+            "memory_mib": 70.50390625,
+            "p95_ms": 11.228,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:32:29.660897Z",
+            "end": "2026-11-26T07:33:29.660897Z",
+            "cpu_cores": 0.00099286925,
+            "memory_mib": 70.50390625,
+            "p95_ms": 13.95,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:33:29.660897Z",
+            "end": "2026-11-26T07:34:29.660897Z",
+            "cpu_cores": 0.0006166021666666666,
+            "memory_mib": 70.50846354166667,
+            "p95_ms": 8.17,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:34:29.660897Z",
+            "end": "2026-11-26T07:35:29.660897Z",
+            "cpu_cores": 0.0006188540833333334,
+            "memory_mib": 70.51171875,
+            "p95_ms": 7.184,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:35:29.660897Z",
+            "end": "2026-11-26T07:36:29.660897Z",
+            "cpu_cores": 0.06837949183333333,
+            "memory_mib": 72.75423177083333,
+            "p95_ms": 45.708,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:36:29.660897Z",
+            "end": "2026-11-26T07:37:29.660897Z",
+            "cpu_cores": 0.03941253366666667,
+            "memory_mib": 75.67350260416667,
+            "p95_ms": 30.7,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:37:29.660897Z",
+            "end": "2026-11-26T07:38:29.660897Z",
+            "cpu_cores": 0.14536522408333333,
+            "memory_mib": 77.66829427083333,
+            "p95_ms": 47.587,
+            "timeout_count": 0,
+            "attempt_count": 12
+          }
+        ]
+      },
+      "overview": {
+        "width": 1440,
+        "height": 900,
+        "scrollY": 0,
+        "scrollWidth": 1440,
+        "updated": "요약 기준 2026-11-26 07:38:29.660 UTC",
+        "counts": [
+          {
+            "label": "UP · 정상",
+            "status": "UP",
+            "count": 9,
+            "bounds": {
+              "left": 30.59375,
+              "top": 113.25,
+              "right": 215.21875,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "WARN · 경고",
+            "status": "WARN",
+            "count": 1,
+            "bounds": {
+              "left": 243.21875,
+              "top": 113.25,
+              "right": 427.84375,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "DOWN · 중단",
+            "status": "DOWN",
+            "count": 0,
+            "bounds": {
+              "left": 455.84375,
+              "top": 113.25,
+              "right": 640.46875,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "UNKNOWN · 관측 불가",
+            "status": "UNKNOWN",
+            "count": 0,
+            "bounds": {
+              "left": 668.46875,
+              "top": 113.25,
+              "right": 853.109375,
+              "bottom": 146.84375,
+              "width": 184.640625,
+              "height": 33.59375
+            }
+          }
+        ],
+        "services": [
+          {
+            "service_id": "frontend",
+            "status": "WARN",
+            "label": "WARN · 경고",
+            "observed_at": "2026-11-26T07:38:25.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 385.0625,
+              "right": 314.15625,
+              "bottom": 411.90625,
+              "width": 279.5625,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "productcatalogservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:38:25.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 430.453125,
+              "right": 293.953125,
+              "bottom": 457.296875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "recommendationservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:38:25.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 475.140625,
+              "right": 293.953125,
+              "bottom": 501.984375,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "adservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:38:25.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 519.828125,
+              "right": 293.953125,
+              "bottom": 546.671875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "cartservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:38:25.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 564.515625,
+              "right": 293.953125,
+              "bottom": 591.359375,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "currencyservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:38:25.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 609.203125,
+              "right": 293.953125,
+              "bottom": 636.046875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "checkoutservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:38:25.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 653.890625,
+              "right": 293.953125,
+              "bottom": 680.734375,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "paymentservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:38:25.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 698.578125,
+              "right": 293.953125,
+              "bottom": 725.421875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "shippingservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:38:25.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 743.265625,
+              "right": 293.953125,
+              "bottom": 770.109375,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "emailservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:38:25.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 787.953125,
+              "right": 293.953125,
+              "bottom": 814.796875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          }
+        ]
+      },
+      "panels": {
+        "open": {
+          "count": 1,
+          "bounds": {
+            "x": 1005.640625,
+            "y": 342.28125,
+            "width": 412.75,
+            "height": 202.65625
+          },
+          "fields": {
+            "severity": "WARNING",
+            "target": "frontend · b0e54b3d-43cf-4710-b56d-281f4a7f4696/server",
+            "kind": "CPU 과부하",
+            "opened_at": {
+              "utc": "2026-11-26T07:38:28.175875Z",
+              "text": "2026-11-26 07:38:28"
+            },
+            "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+            "opening": "발생 기준 · CPU limit 대비 사용률 80% 이상 3회 연속 · 99.063%, 99.027%, 99.108%"
+          }
+        },
+        "recovered": {
+          "count": 42,
+          "bounds": {
+            "x": 1005.640625,
+            "y": 552.9375,
+            "width": 412.75,
+            "height": 180.90625
+          },
+          "fields": {
+            "severity": "CRITICAL",
+            "target": "paymentservice",
+            "kind": "서비스 중단",
+            "opened_at": {
+              "utc": "2026-11-26T06:08:55.070728Z",
+              "text": "2026-11-26 06:08:55"
+            },
+            "recovered_at": {
+              "utc": "2026-11-26T06:09:25.019194Z",
+              "text": "2026-11-26 06:09:25"
+            },
+            "event_id": "45208b3c-5557-43a3-aa6f-86e1efcc127b",
+            "recovery": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success"
+          }
+        }
+      },
+      "charts": {
+        "service": "frontend",
+        "phase": "ready",
+        "pressed": [
+          "frontend"
+        ],
+        "window": "07:23:29 – 07:38:29 UTC · 1분 구간 · 공백은 결측",
+        "charts": [
+          {
+            "metric": "cpu_cores",
+            "caption": "Pod CPU (cores)",
+            "current": "최근 1분　0.1454",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 21.59375,
+              "right": 364.78125
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 0.0007423084166666667,
+                "height": 1,
+                "title": "07:23:29 UTC · 0.0007423084166666667 cores"
+              },
+              {
+                "value": 0.0006234200833333334,
+                "height": 1,
+                "title": "07:24:29 UTC · 0.0006234200833333334 cores"
+              },
+              {
+                "value": 0.000797387,
+                "height": 1,
+                "title": "07:25:29 UTC · 0.000797387 cores"
+              },
+              {
+                "value": 0.0007364043333333332,
+                "height": 1,
+                "title": "07:26:29 UTC · 0.0007364043333333332 cores"
+              },
+              {
+                "value": 0.0006366974166666666,
+                "height": 1,
+                "title": "07:27:29 UTC · 0.0006366974166666666 cores"
+              },
+              {
+                "value": 0.0007092505833333333,
+                "height": 1,
+                "title": "07:28:29 UTC · 0.0007092505833333333 cores"
+              },
+              {
+                "value": 0.0006154934166666667,
+                "height": 1,
+                "title": "07:29:29 UTC · 0.0006154934166666667 cores"
+              },
+              {
+                "value": 0.0006798827500000001,
+                "height": 1,
+                "title": "07:30:29 UTC · 0.0006798827500000001 cores"
+              },
+              {
+                "value": 0.0006232240833333333,
+                "height": 1,
+                "title": "07:31:29 UTC · 0.0006232240833333333 cores"
+              },
+              {
+                "value": 0.00099286925,
+                "height": 1,
+                "title": "07:32:29 UTC · 0.00099286925 cores"
+              },
+              {
+                "value": 0.0006166021666666666,
+                "height": 1,
+                "title": "07:33:29 UTC · 0.0006166021666666666 cores"
+              },
+              {
+                "value": 0.0006188540833333334,
+                "height": 1,
+                "title": "07:34:29 UTC · 0.0006188540833333334 cores"
+              },
+              {
+                "value": 0.06837949183333333,
+                "height": 20.6875,
+                "title": "07:35:29 UTC · 0.06837949183333333 cores"
+              },
+              {
+                "value": 0.03941253366666667,
+                "height": 11.921875,
+                "title": "07:36:29 UTC · 0.03941253366666667 cores"
+              },
+              {
+                "value": 0.14536522408333333,
+                "height": 44,
+                "title": "07:37:29 UTC · 0.14536522408333333 cores"
+              }
+            ]
+          },
+          {
+            "metric": "memory_mib",
+            "caption": "메모리 working set (MiB)",
+            "current": "최근 1분　77.67",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 372.78125,
+              "right": 715.984375
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 70.50032552083333,
+                "height": 39.9375,
+                "title": "07:23:29 UTC · 70.50032552083333 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.9375,
+                "title": "07:24:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.9375,
+                "title": "07:25:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.9375,
+                "title": "07:26:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.9375,
+                "title": "07:27:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.9375,
+                "title": "07:28:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.9375,
+                "title": "07:29:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.9375,
+                "title": "07:30:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.9375,
+                "title": "07:31:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.9375,
+                "title": "07:32:29 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50846354166667,
+                "height": 39.9375,
+                "title": "07:33:29 UTC · 70.50846354166667 MiB"
+              },
+              {
+                "value": 70.51171875,
+                "height": 39.9375,
+                "title": "07:34:29 UTC · 70.51171875 MiB"
+              },
+              {
+                "value": 72.75423177083333,
+                "height": 41.203125,
+                "title": "07:35:29 UTC · 72.75423177083333 MiB"
+              },
+              {
+                "value": 75.67350260416667,
+                "height": 42.859375,
+                "title": "07:36:29 UTC · 75.67350260416667 MiB"
+              },
+              {
+                "value": 77.66829427083333,
+                "height": 44,
+                "title": "07:37:29 UTC · 77.66829427083333 MiB"
+              }
+            ]
+          },
+          {
+            "metric": "p95_ms",
+            "caption": "성공 지연 p95 (ms)",
+            "current": "최근 1분　47.59",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 723.984375,
+              "right": 1067.1875
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 15.366,
+                "height": 14.203125,
+                "title": "07:23:29 UTC · 15.366 ms"
+              },
+              {
+                "value": 11.534,
+                "height": 10.65625,
+                "title": "07:24:29 UTC · 11.534 ms"
+              },
+              {
+                "value": 12.425,
+                "height": 11.484375,
+                "title": "07:25:29 UTC · 12.425 ms"
+              },
+              {
+                "value": 10.66,
+                "height": 9.84375,
+                "title": "07:26:29 UTC · 10.66 ms"
+              },
+              {
+                "value": 38.349,
+                "height": 35.453125,
+                "title": "07:27:29 UTC · 38.349 ms"
+              },
+              {
+                "value": 10.758,
+                "height": 9.9375,
+                "title": "07:28:29 UTC · 10.758 ms"
+              },
+              {
+                "value": 11.106,
+                "height": 10.265625,
+                "title": "07:29:29 UTC · 11.106 ms"
+              },
+              {
+                "value": 7.924,
+                "height": 7.3125,
+                "title": "07:30:29 UTC · 7.924 ms"
+              },
+              {
+                "value": 11.228,
+                "height": 10.375,
+                "title": "07:31:29 UTC · 11.228 ms"
+              },
+              {
+                "value": 13.95,
+                "height": 12.890625,
+                "title": "07:32:29 UTC · 13.95 ms"
+              },
+              {
+                "value": 8.17,
+                "height": 7.546875,
+                "title": "07:33:29 UTC · 8.17 ms"
+              },
+              {
+                "value": 7.184,
+                "height": 6.640625,
+                "title": "07:34:29 UTC · 7.184 ms"
+              },
+              {
+                "value": 45.708,
+                "height": 42.25,
+                "title": "07:35:29 UTC · 45.708 ms"
+              },
+              {
+                "value": 30.7,
+                "height": 28.375,
+                "title": "07:36:29 UTC · 30.7 ms"
+              },
+              {
+                "value": 47.587,
+                "height": 44,
+                "title": "07:37:29 UTC · 47.587 ms"
+              }
+            ]
+          },
+          {
+            "metric": "timeout_count",
+            "caption": "Timeout (건)",
+            "current": "최근 1분　0",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 1075.1875,
+              "right": 1418.390625
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:23:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:24:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:25:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:26:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:27:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:28:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:29:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:30:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:31:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:32:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:33:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:34:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:35:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:36:29 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:37:29 UTC · 0 건"
+              }
+            ]
+          }
+        ],
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440
+      },
+      "frontend": {
+        "service_id": "frontend",
+        "status": "WARN",
+        "reason": "frontend-56cd46574b-fqhkg/server CPU 과부하",
+        "method": "http",
+        "port": 80,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T07:38:25.002000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [
+          {
+            "kind": "cpu",
+            "rule_version": "cpu-overload-v1",
+            "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+            "sample_id": 118218,
+            "node_id": "e5-server",
+            "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+            "container_name": "server",
+            "cpu_observed_at": "2026-11-26T07:38:26.000000Z",
+            "utilization_pct": 99.1084495,
+            "reason": "frontend-56cd46574b-fqhkg/server CPU 과부하"
+          }
+        ],
+        "sample": {
+          "service_id": "frontend",
+          "sample_id": 104833,
+          "agent_id": "e5-worker-a",
+          "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+          "seq": 107011,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T07:38:25.002000Z",
+          "received_at": "2026-11-26T07:38:25.143865Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 47.587,
+          "voted": 1
+        },
+        "p95_ms": 43.822,
+        "attempt_count": 180,
+        "success_count": 180,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate": 0
+      },
+      "event": {
+        "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+        "kind": "cpu",
+        "severity": "WARNING",
+        "target": "frontend · b0e54b3d-43cf-4710-b56d-281f4a7f4696/server",
+        "service_ids": [
+          "frontend"
+        ],
+        "opened_at": "2026-11-26T07:38:28.175875Z",
+        "recovered_at": null,
+        "rule_version": "cpu-overload-v1",
+        "opening": {
+          "summary": "발생 기준 · CPU limit 대비 사용률 80% 이상 3회 연속 · 99.063%, 99.027%, 99.108%",
+          "sample_ids": [
+            118158,
+            118188,
+            118218
+          ]
+        },
+        "recovery": null
+      },
+      "container": {
+        "sample_id": 118218,
+        "namespace": "boutique",
+        "service_id": "frontend",
+        "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+        "pod_name": "frontend-56cd46574b-fqhkg",
+        "container_name": "server",
+        "container_started_at": "2026-11-25T14:41:51.000000Z",
+        "cpu_observed_at": "2026-11-26T07:38:26.000000Z",
+        "cpu_cores": 0.198216899,
+        "cpu_limit_cores": 0.2,
+        "utilization_pct": 99.1084495,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-26T07:38:28.172000Z",
+        "received_at": "2026-11-26T07:38:28.175875Z",
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 23662,
+        "status": "WARN"
+      },
+      "cpu_event": {
+        "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+        "node_id": "e5-server",
+        "namespace": "boutique",
+        "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+        "container_name": "server",
+        "container_started_at": "2026-11-25T14:41:51.000000Z",
+        "service_id": "frontend",
+        "opened_at": "2026-11-26T07:38:28.175875Z",
+        "last_observed_at": "2026-11-26T07:38:26.000000Z",
+        "recovered_at": null,
+        "severity": "WARNING",
+        "rule_version": "cpu-overload-v1",
+        "opening_sample_ids": [
+          118158,
+          118188,
+          118218
+        ],
+        "recovery_sample_ids": [],
+        "last_sample_id": 118218,
+        "open_threshold_pct": 80,
+        "open_required": 3,
+        "recovery_threshold_pct": 70,
+        "recovery_required": 2
+      },
+      "cpu_state": {
+        "containers": [
+          {
+            "sample_id": 118222,
+            "namespace": "boutique",
+            "service_id": "adservice",
+            "pod_uid": "594fec04-cd68-410e-a8c1-fbf93189dca2",
+            "pod_name": "adservice-7547b47487-h2xjh",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T17:53:16.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:19.000000Z",
+            "cpu_cores": 0.001220468,
+            "cpu_limit_cores": 0.3,
+            "utilization_pct": 0.40682266666666667,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:38:29.271000Z",
+            "received_at": "2026-11-26T07:38:29.265593Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23664,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118217,
+            "namespace": "boutique",
+            "service_id": "cartservice",
+            "pod_uid": "5bcb1a2b-f5fe-466a-a77c-d467adebf081",
+            "pod_name": "cartservice-698479576d-k7d5d",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T19:17:08.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:24.000000Z",
+            "cpu_cores": 0.000621523,
+            "cpu_limit_cores": 0.3,
+            "utilization_pct": 0.20717433333333332,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:38:28.172000Z",
+            "received_at": "2026-11-26T07:38:28.175875Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23662,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118223,
+            "namespace": "boutique",
+            "service_id": "checkoutservice",
+            "pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+            "pod_name": "checkoutservice-79b5dc7879-5r9dd",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:53.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:26.000000Z",
+            "cpu_cores": 0.000312933,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.1564665,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:38:29.271000Z",
+            "received_at": "2026-11-26T07:38:29.265593Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23664,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118224,
+            "namespace": "boutique",
+            "service_id": "currencyservice",
+            "pod_uid": "1ce9e0cb-ba01-49ad-a910-bc403a764ecb",
+            "pod_name": "currencyservice-5d9895f889-hr7tg",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:22.000000Z",
+            "cpu_cores": 0.000668395,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.3341975,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:38:29.271000Z",
+            "received_at": "2026-11-26T07:38:29.265593Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23664,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118225,
+            "namespace": "boutique",
+            "service_id": "emailservice",
+            "pod_uid": "60a3148c-29b7-4f3a-9a80-1ffcd1a1ac7e",
+            "pod_name": "emailservice-9ccd97667-dttms",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:23.000000Z",
+            "cpu_cores": 0.001278188,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.639094,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:38:29.271000Z",
+            "received_at": "2026-11-26T07:38:29.265593Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23664,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118218,
+            "namespace": "boutique",
+            "service_id": "frontend",
+            "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+            "pod_name": "frontend-56cd46574b-fqhkg",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:26.000000Z",
+            "cpu_cores": 0.198216899,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 99.1084495,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:38:28.172000Z",
+            "received_at": "2026-11-26T07:38:28.175875Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23662,
+            "status": "WARN"
+          },
+          {
+            "sample_id": 118221,
+            "namespace": "boutique",
+            "service_id": "paymentservice",
+            "pod_uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+            "pod_name": "paymentservice-67587b995d-pz6cj",
+            "container_name": "server",
+            "container_started_at": "2026-11-26T06:09:07.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:18.000000Z",
+            "cpu_cores": 0.000527379,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.2636895,
+            "node_id": "e5-worker-b",
+            "observed_at": "2026-11-26T07:38:28.468000Z",
+            "received_at": "2026-11-26T07:38:28.472543Z",
+            "agent_id": "e5-worker-b",
+            "boot_id": "a2ca1828-0b8f-4e22-9e64-21038ceed767",
+            "seq": 2141,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118219,
+            "namespace": "boutique",
+            "service_id": "productcatalogservice",
+            "pod_uid": "abfb72b1-aa6c-4fd2-9f43-b4dd6de06838",
+            "pod_name": "productcatalogservice-6bdf7cd67-bkpvw",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:52.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:15.000000Z",
+            "cpu_cores": 0.000333545,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.1667725,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:38:28.172000Z",
+            "received_at": "2026-11-26T07:38:28.175875Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23662,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118226,
+            "namespace": "boutique",
+            "service_id": "recommendationservice",
+            "pod_uid": "d2f9691d-c63d-415e-877d-51803bb7c33c",
+            "pod_name": "recommendationservice-57d7654c9-dbb7m",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:52.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:23.000000Z",
+            "cpu_cores": 0.001394129,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.6970645,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:38:29.271000Z",
+            "received_at": "2026-11-26T07:38:29.265593Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23664,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118220,
+            "namespace": "boutique",
+            "service_id": "shippingservice",
+            "pod_uid": "10ec7b1e-8bb9-4a86-b2fb-6eb1a256f409",
+            "pod_name": "shippingservice-78df7c94c-qrljf",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:53.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:25.000000Z",
+            "cpu_cores": 0.000345984,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.172992,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:38:28.172000Z",
+            "received_at": "2026-11-26T07:38:28.175875Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23662,
+            "status": "NORMAL"
+          }
+        ],
+        "events": [
+          {
+            "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+            "node_id": "e5-server",
+            "namespace": "boutique",
+            "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "service_id": "frontend",
+            "opened_at": "2026-11-26T07:38:28.175875Z",
+            "last_observed_at": "2026-11-26T07:38:26.000000Z",
+            "recovered_at": null,
+            "severity": "WARNING",
+            "rule_version": "cpu-overload-v1",
+            "opening_sample_ids": [
+              118158,
+              118188,
+              118218
+            ],
+            "recovery_sample_ids": [],
+            "last_sample_id": 118218,
+            "open_threshold_pct": 80,
+            "open_required": 3,
+            "recovery_threshold_pct": 70,
+            "recovery_required": 2
+          }
+        ]
+      },
+      "png_sha256": "926c8119bc340919fdd56e8104b9b5a3b8f47bfa30defbc580dfb92633db2a67"
+    },
+    "recovered": {
+      "capture_started_at": "2026-11-26T07:39:00.888Z",
+      "captured_at": "2026-11-26T07:39:00.926Z",
+      "summary": {
+        "generated_at": "2026-11-26T07:39:04.663760Z",
+        "window_start": "2026-11-26T07:24:04.663760Z",
+        "window_end": "2026-11-26T07:39:04.663760Z",
+        "counts": {
+          "UP": 10,
+          "WARN": 0,
+          "DOWN": 0,
+          "UNKNOWN": 0
+        },
+        "services": [
+          {
+            "service_id": "frontend",
+            "status": "UP",
+            "reason": "Ready 1개, HTTP 점검 성공",
+            "method": "http",
+            "port": 80,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:39:00.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "frontend",
+              "sample_id": 104896,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107081,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:39:00.002000Z",
+              "received_at": "2026-11-26T07:39:00.053273Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 7.055,
+              "voted": 1
+            },
+            "p95_ms": 43.822,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "productcatalogservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 3550,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:39:00.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "productcatalogservice",
+              "sample_id": 104904,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107082,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:39:00.002000Z",
+              "received_at": "2026-11-26T07:39:00.230769Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 4.8,
+              "voted": 1
+            },
+            "p95_ms": 5.546,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "recommendationservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 8080,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:39:00.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "recommendationservice",
+              "sample_id": 104895,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107083,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:39:00.002000Z",
+              "received_at": "2026-11-26T07:39:00.048604Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 4.748,
+              "voted": 1
+            },
+            "p95_ms": 4.748,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "adservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 9555,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:39:00.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "adservice",
+              "sample_id": 104901,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107084,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:39:00.002000Z",
+              "received_at": "2026-11-26T07:39:00.129548Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 4.95,
+              "voted": 1
+            },
+            "p95_ms": 5.515,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "cartservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 7070,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:39:00.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "cartservice",
+              "sample_id": 104897,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107085,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:39:00.002000Z",
+              "received_at": "2026-11-26T07:39:00.057210Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 3.589,
+              "voted": 1
+            },
+            "p95_ms": 4.937,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "currencyservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 7000,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:39:00.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "currencyservice",
+              "sample_id": 104899,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107086,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:39:00.002000Z",
+              "received_at": "2026-11-26T07:39:00.083492Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 3.4,
+              "voted": 1
+            },
+            "p95_ms": 4.869,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "checkoutservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 5050,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:39:00.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "checkoutservice",
+              "sample_id": 104898,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107087,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:39:00.002000Z",
+              "received_at": "2026-11-26T07:39:00.067969Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.352,
+              "voted": 1
+            },
+            "p95_ms": 5.007,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "paymentservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 50051,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:39:00.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "paymentservice",
+              "sample_id": 104902,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107088,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:39:00.002000Z",
+              "received_at": "2026-11-26T07:39:00.155127Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 3.602,
+              "voted": 1
+            },
+            "p95_ms": 5.119,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "shippingservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 50051,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:39:00.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "shippingservice",
+              "sample_id": 104903,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107089,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:39:00.002000Z",
+              "received_at": "2026-11-26T07:39:00.180513Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 0.515,
+              "voted": 1
+            },
+            "p95_ms": 4.92,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "emailservice",
+            "status": "UP",
+            "reason": "Ready 1개, TCP 점검 성공",
+            "method": "tcp",
+            "port": 5000,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T07:39:00.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "emailservice",
+              "sample_id": 104900,
+              "agent_id": "e5-worker-a",
+              "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+              "seq": 107090,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T07:39:00.002000Z",
+              "received_at": "2026-11-26T07:39:00.104099Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 3.426,
+              "voted": 1
+            },
+            "p95_ms": 4.49,
+            "attempt_count": 180,
+            "success_count": 180,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          }
+        ]
+      },
+      "incidents": {
+        "generated_at": "2026-11-26T07:39:04.663801Z",
+        "open_count": 0,
+        "recovered_count": 43,
+        "open": [],
+        "recent_recovered": [
+          {
+            "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+            "kind": "cpu",
+            "severity": "WARNING",
+            "target": "frontend · b0e54b3d-43cf-4710-b56d-281f4a7f4696/server",
+            "service_ids": [
+              "frontend"
+            ],
+            "opened_at": "2026-11-26T07:38:28.175875Z",
+            "recovered_at": "2026-11-26T07:39:03.178599Z",
+            "rule_version": "cpu-overload-v1",
+            "opening": {
+              "summary": "발생 기준 · CPU limit 대비 사용률 80% 이상 3회 연속 · 99.063%, 99.027%, 99.108%",
+              "sample_ids": [
+                118158,
+                118188,
+                118218
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · CPU limit 대비 사용률 70% 미만 2회 연속 · 21.753%, 0.277%",
+              "sample_ids": [
+                118248,
+                118288
+              ]
+            }
+          },
+          {
+            "event_id": "45208b3c-5557-43a3-aa6f-86e1efcc127b",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "paymentservice",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:55.070728Z",
+            "recovered_at": "2026-11-26T06:09:25.019194Z",
+            "rule_version": "payment-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+              "sample_ids": [
+                94072,
+                94080,
+                94093
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+              "sample_ids": [
+                94142,
+                94152
+              ]
+            }
+          },
+          {
+            "event_id": "9d13fbcd-b9cb-4f7d-aa51-7b80af7de809",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:11.017662Z",
+            "recovered_at": "2026-11-26T06:09:25.007892Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout",
+              "sample_ids": [
+                21470,
+                21472,
+                21473
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 1.303 ms, 0.519 ms",
+              "sample_ids": [
+                21502,
+                21504
+              ]
+            }
+          },
+          {
+            "event_id": "52a76836-6c2d-451a-995a-db59b35953c1",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "payment-probe → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:11.028996Z",
+            "recovered_at": "2026-11-26T06:09:25.004163Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout",
+              "sample_ids": [
+                21469,
+                21471,
+                21474
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.977 ms, 2.049 ms",
+              "sample_ids": [
+                21501,
+                21503
+              ]
+            }
+          },
+          {
+            "event_id": "31c26c11-9e74-4f55-8463-672776ef8d31",
+            "kind": "node",
+            "severity": "WARNING",
+            "target": "e5-worker-b",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T06:08:10.710067Z",
+            "recovered_at": "2026-11-26T06:09:23.562393Z",
+            "rule_version": "heartbeat-v1",
+            "opening": {
+              "summary": "Suspected · 마지막 Heartbeat 수신 후 20.262초 경과 (기준 20초 이상) · 발생 시 배치 paymentservice · 마지막 수신 2026-11-26T06:07:50.448128Z",
+              "sample_ids": [
+                32207
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 서로 다른 유효 Heartbeat 2회 연속 수신 · 2026-11-26T06:09:18.550004Z, 2026-11-26T06:09:23.562393Z",
+              "sample_ids": [
+                32243,
+                32246
+              ]
+            }
+          },
+          {
+            "event_id": "ef728f00-3685-473e-8c17-5f9b3fefa55a",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:59:45.995125Z",
+            "recovered_at": "2026-11-26T05:59:55.014789Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, timeout, timeout",
+              "sample_ids": [
+                21268,
+                21270,
+                21272
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.395 ms, 1.008 ms",
+              "sample_ids": [
+                21273,
+                21275
+              ]
+            }
+          },
+          {
+            "event_id": "8902ce53-fd00-488d-b559-901c03787e8f",
+            "kind": "path",
+            "severity": "WARNING",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:49:30.352224Z",
+            "recovered_at": "2026-11-26T05:49:40.001540Z",
+            "rule_version": "path-latency-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 성공 지연 250 ms 초과 3회 연속 · 351.375 ms, 353.33 ms, 352.328 ms",
+              "sample_ids": [
+                21022,
+                21024,
+                21026
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.393 ms, 0.841 ms",
+              "sample_ids": [
+                21027,
+                21029
+              ]
+            }
+          },
+          {
+            "event_id": "b96293ea-4daf-4757-8d02-8e48878332a6",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "paymentservice",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:36:20.065342Z",
+            "recovered_at": "2026-11-26T05:36:45.009329Z",
+            "rule_version": "payment-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / timeout, Ready 0 / error, Ready 0 / error",
+              "sample_ids": [
+                90166,
+                90175,
+                90187
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+              "sample_ids": [
+                90227,
+                90235
+              ]
+            }
+          },
+          {
+            "event_id": "0c4d54db-2805-4201-b02e-6cd572c0966b",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "checkoutservice → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "checkoutservice",
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:36:19.990234Z",
+            "recovered_at": "2026-11-26T05:36:45.003364Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, error, error",
+              "sample_ids": [
+                20706,
+                20707,
+                20709
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 1.296 ms, 0.409 ms",
+              "sample_ids": [
+                20718,
+                20720
+              ]
+            }
+          },
+          {
+            "event_id": "d78fd34c-9bab-4019-9711-366432827a25",
+            "kind": "path",
+            "severity": "CRITICAL",
+            "target": "payment-probe → paymentservice:50051 (TCP)",
+            "service_ids": [
+              "paymentservice"
+            ],
+            "opened_at": "2026-11-26T05:36:19.997683Z",
+            "recovered_at": "2026-11-26T05:36:44.983671Z",
+            "rule_version": "path-failure-v1",
+            "opening": {
+              "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · timeout, error, error",
+              "sample_ids": [
+                20705,
+                20708,
+                20710
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.808 ms, 0.415 ms",
+              "sample_ids": [
+                20717,
+                20719
+              ]
+            }
+          }
+        ]
+      },
+      "trends": {
+        "service_id": "frontend",
+        "window_start": "2026-11-26T07:24:04.663699Z",
+        "window_end": "2026-11-26T07:39:04.663699Z",
+        "bucket_seconds": 60,
+        "buckets": [
+          {
+            "start": "2026-11-26T07:24:04.663699Z",
+            "end": "2026-11-26T07:25:04.663699Z",
+            "cpu_cores": 0.0007633391666666666,
+            "memory_mib": 70.50260416666667,
+            "p95_ms": 15.366,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:25:04.663699Z",
+            "end": "2026-11-26T07:26:04.663699Z",
+            "cpu_cores": 0.0007221735000000001,
+            "memory_mib": 70.50390625,
+            "p95_ms": 12.425,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:26:04.663699Z",
+            "end": "2026-11-26T07:27:04.663699Z",
+            "cpu_cores": 0.00083376975,
+            "memory_mib": 70.50390625,
+            "p95_ms": 11.748,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:27:04.663699Z",
+            "end": "2026-11-26T07:28:04.663699Z",
+            "cpu_cores": 0.0005613511666666667,
+            "memory_mib": 70.50390625,
+            "p95_ms": 9.275,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:28:04.663699Z",
+            "end": "2026-11-26T07:29:04.663699Z",
+            "cpu_cores": 0.0007614843333333334,
+            "memory_mib": 70.50390625,
+            "p95_ms": 38.349,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:29:04.663699Z",
+            "end": "2026-11-26T07:30:04.663699Z",
+            "cpu_cores": 0.0006495335833333333,
+            "memory_mib": 70.50390625,
+            "p95_ms": 9.377,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:30:04.663699Z",
+            "end": "2026-11-26T07:31:04.663699Z",
+            "cpu_cores": 0.0007164945,
+            "memory_mib": 70.50390625,
+            "p95_ms": 11.106,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:31:04.663699Z",
+            "end": "2026-11-26T07:32:04.663699Z",
+            "cpu_cores": 0.0005309496666666666,
+            "memory_mib": 70.50390625,
+            "p95_ms": 11.228,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:32:04.663699Z",
+            "end": "2026-11-26T07:33:04.663699Z",
+            "cpu_cores": 0.0011369251666666668,
+            "memory_mib": 70.50390625,
+            "p95_ms": 7.947,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:33:04.663699Z",
+            "end": "2026-11-26T07:34:04.663699Z",
+            "cpu_cores": 0.0005538755833333332,
+            "memory_mib": 70.50520833333333,
+            "p95_ms": 13.95,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:34:04.663699Z",
+            "end": "2026-11-26T07:35:04.663699Z",
+            "cpu_cores": 0.0006392231666666666,
+            "memory_mib": 70.51171875,
+            "p95_ms": 8.168,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:35:04.663699Z",
+            "end": "2026-11-26T07:36:04.663699Z",
+            "cpu_cores": 0.009777292250000002,
+            "memory_mib": 71.05143229166667,
+            "p95_ms": 39.111,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:36:04.663699Z",
+            "end": "2026-11-26T07:37:04.663699Z",
+            "cpu_cores": 0.09795689658333334,
+            "memory_mib": 75.20963541666667,
+            "p95_ms": 45.708,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:37:04.663699Z",
+            "end": "2026-11-26T07:38:04.663699Z",
+            "cpu_cores": 0.06312556308333334,
+            "memory_mib": 76.43619791666667,
+            "p95_ms": 47.059,
+            "timeout_count": 0,
+            "attempt_count": 12
+          },
+          {
+            "start": "2026-11-26T07:38:04.663699Z",
+            "end": "2026-11-26T07:39:04.663699Z",
+            "cpu_cores": 0.12885826925,
+            "memory_mib": 78.556640625,
+            "p95_ms": 47.587,
+            "timeout_count": 0,
+            "attempt_count": 12
+          }
+        ]
+      },
+      "overview": {
+        "width": 1440,
+        "height": 900,
+        "scrollY": 0,
+        "scrollWidth": 1440,
+        "updated": "요약 기준 2026-11-26 07:39:04.663 UTC",
+        "counts": [
+          {
+            "label": "UP · 정상",
+            "status": "UP",
+            "count": 10,
+            "bounds": {
+              "left": 30.59375,
+              "top": 113.25,
+              "right": 215.21875,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "WARN · 경고",
+            "status": "WARN",
+            "count": 0,
+            "bounds": {
+              "left": 243.21875,
+              "top": 113.25,
+              "right": 427.84375,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "DOWN · 중단",
+            "status": "DOWN",
+            "count": 0,
+            "bounds": {
+              "left": 455.84375,
+              "top": 113.25,
+              "right": 640.46875,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "UNKNOWN · 관측 불가",
+            "status": "UNKNOWN",
+            "count": 0,
+            "bounds": {
+              "left": 668.46875,
+              "top": 113.25,
+              "right": 853.109375,
+              "bottom": 146.84375,
+              "width": 184.640625,
+              "height": 33.59375
+            }
+          }
+        ],
+        "services": [
+          {
+            "service_id": "frontend",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:39:00.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 384.375,
+              "right": 293.953125,
+              "bottom": 411.21875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "productcatalogservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:39:00.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 429.0625,
+              "right": 293.953125,
+              "bottom": 455.90625,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "recommendationservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:39:00.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 473.75,
+              "right": 293.953125,
+              "bottom": 500.59375,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "adservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:39:00.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 518.4375,
+              "right": 293.953125,
+              "bottom": 545.28125,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "cartservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:39:00.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 563.125,
+              "right": 293.953125,
+              "bottom": 589.96875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "currencyservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:39:00.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 607.8125,
+              "right": 293.953125,
+              "bottom": 634.65625,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "checkoutservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:39:00.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 652.5,
+              "right": 293.953125,
+              "bottom": 679.34375,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "paymentservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:39:00.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 697.1875,
+              "right": 293.953125,
+              "bottom": 724.03125,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "shippingservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:39:00.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 741.875,
+              "right": 293.953125,
+              "bottom": 768.71875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "emailservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-26T07:39:00.002000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 786.5625,
+              "right": 293.953125,
+              "bottom": 813.40625,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          }
+        ]
+      },
+      "panels": {
+        "open": {
+          "count": 0,
+          "bounds": {
+            "x": 1005.640625,
+            "y": 342.28125,
+            "width": 412.75,
+            "height": 75.6875
+          },
+          "fields": null
+        },
+        "recovered": {
+          "count": 43,
+          "bounds": {
+            "x": 1005.640625,
+            "y": 425.96875,
+            "width": 412.75,
+            "height": 202.65625
+          },
+          "fields": {
+            "severity": "WARNING",
+            "target": "frontend · b0e54b3d-43cf-4710-b56d-281f4a7f4696/server",
+            "kind": "CPU 과부하",
+            "opened_at": {
+              "utc": "2026-11-26T07:38:28.175875Z",
+              "text": "2026-11-26 07:38:28"
+            },
+            "recovered_at": {
+              "utc": "2026-11-26T07:39:03.178599Z",
+              "text": "2026-11-26 07:39:03"
+            },
+            "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+            "recovery": "복구 기준 · CPU limit 대비 사용률 70% 미만 2회 연속 · 21.753%, 0.277%"
+          }
+        }
+      },
+      "charts": {
+        "service": "frontend",
+        "phase": "ready",
+        "pressed": [
+          "frontend"
+        ],
+        "window": "07:24:04 – 07:39:04 UTC · 1분 구간 · 공백은 결측",
+        "charts": [
+          {
+            "metric": "cpu_cores",
+            "caption": "Pod CPU (cores)",
+            "current": "최근 1분　0.1289",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 21.59375,
+              "right": 364.78125
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 0.0007633391666666666,
+                "height": 1,
+                "title": "07:24:04 UTC · 0.0007633391666666666 cores"
+              },
+              {
+                "value": 0.0007221735000000001,
+                "height": 1,
+                "title": "07:25:04 UTC · 0.0007221735000000001 cores"
+              },
+              {
+                "value": 0.00083376975,
+                "height": 1,
+                "title": "07:26:04 UTC · 0.00083376975 cores"
+              },
+              {
+                "value": 0.0005613511666666667,
+                "height": 1,
+                "title": "07:27:04 UTC · 0.0005613511666666667 cores"
+              },
+              {
+                "value": 0.0007614843333333334,
+                "height": 1,
+                "title": "07:28:04 UTC · 0.0007614843333333334 cores"
+              },
+              {
+                "value": 0.0006495335833333333,
+                "height": 1,
+                "title": "07:29:04 UTC · 0.0006495335833333333 cores"
+              },
+              {
+                "value": 0.0007164945,
+                "height": 1,
+                "title": "07:30:04 UTC · 0.0007164945 cores"
+              },
+              {
+                "value": 0.0005309496666666666,
+                "height": 1,
+                "title": "07:31:04 UTC · 0.0005309496666666666 cores"
+              },
+              {
+                "value": 0.0011369251666666668,
+                "height": 1,
+                "title": "07:32:04 UTC · 0.0011369251666666668 cores"
+              },
+              {
+                "value": 0.0005538755833333332,
+                "height": 1,
+                "title": "07:33:04 UTC · 0.0005538755833333332 cores"
+              },
+              {
+                "value": 0.0006392231666666666,
+                "height": 1,
+                "title": "07:34:04 UTC · 0.0006392231666666666 cores"
+              },
+              {
+                "value": 0.009777292250000002,
+                "height": 3.328125,
+                "title": "07:35:04 UTC · 0.009777292250000002 cores"
+              },
+              {
+                "value": 0.09795689658333334,
+                "height": 33.4375,
+                "title": "07:36:04 UTC · 0.09795689658333334 cores"
+              },
+              {
+                "value": 0.06312556308333334,
+                "height": 21.546875,
+                "title": "07:37:04 UTC · 0.06312556308333334 cores"
+              },
+              {
+                "value": 0.12885826925,
+                "height": 44,
+                "title": "07:38:04 UTC · 0.12885826925 cores"
+              }
+            ]
+          },
+          {
+            "metric": "memory_mib",
+            "caption": "메모리 working set (MiB)",
+            "current": "최근 1분　78.56",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 372.78125,
+              "right": 715.984375
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 70.50260416666667,
+                "height": 39.484375,
+                "title": "07:24:04 UTC · 70.50260416666667 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.484375,
+                "title": "07:25:04 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.484375,
+                "title": "07:26:04 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.484375,
+                "title": "07:27:04 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.484375,
+                "title": "07:28:04 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.484375,
+                "title": "07:29:04 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.484375,
+                "title": "07:30:04 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.484375,
+                "title": "07:31:04 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50390625,
+                "height": 39.484375,
+                "title": "07:32:04 UTC · 70.50390625 MiB"
+              },
+              {
+                "value": 70.50520833333333,
+                "height": 39.484375,
+                "title": "07:33:04 UTC · 70.50520833333333 MiB"
+              },
+              {
+                "value": 70.51171875,
+                "height": 39.484375,
+                "title": "07:34:04 UTC · 70.51171875 MiB"
+              },
+              {
+                "value": 71.05143229166667,
+                "height": 39.78125,
+                "title": "07:35:04 UTC · 71.05143229166667 MiB"
+              },
+              {
+                "value": 75.20963541666667,
+                "height": 42.125,
+                "title": "07:36:04 UTC · 75.20963541666667 MiB"
+              },
+              {
+                "value": 76.43619791666667,
+                "height": 42.796875,
+                "title": "07:37:04 UTC · 76.43619791666667 MiB"
+              },
+              {
+                "value": 78.556640625,
+                "height": 44,
+                "title": "07:38:04 UTC · 78.556640625 MiB"
+              }
+            ]
+          },
+          {
+            "metric": "p95_ms",
+            "caption": "성공 지연 p95 (ms)",
+            "current": "최근 1분　47.59",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 723.984375,
+              "right": 1067.1875
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 15.366,
+                "height": 14.203125,
+                "title": "07:24:04 UTC · 15.366 ms"
+              },
+              {
+                "value": 12.425,
+                "height": 11.484375,
+                "title": "07:25:04 UTC · 12.425 ms"
+              },
+              {
+                "value": 11.748,
+                "height": 10.859375,
+                "title": "07:26:04 UTC · 11.748 ms"
+              },
+              {
+                "value": 9.275,
+                "height": 8.5625,
+                "title": "07:27:04 UTC · 9.275 ms"
+              },
+              {
+                "value": 38.349,
+                "height": 35.453125,
+                "title": "07:28:04 UTC · 38.349 ms"
+              },
+              {
+                "value": 9.377,
+                "height": 8.65625,
+                "title": "07:29:04 UTC · 9.377 ms"
+              },
+              {
+                "value": 11.106,
+                "height": 10.265625,
+                "title": "07:30:04 UTC · 11.106 ms"
+              },
+              {
+                "value": 11.228,
+                "height": 10.375,
+                "title": "07:31:04 UTC · 11.228 ms"
+              },
+              {
+                "value": 7.947,
+                "height": 7.34375,
+                "title": "07:32:04 UTC · 7.947 ms"
+              },
+              {
+                "value": 13.95,
+                "height": 12.890625,
+                "title": "07:33:04 UTC · 13.95 ms"
+              },
+              {
+                "value": 8.168,
+                "height": 7.546875,
+                "title": "07:34:04 UTC · 8.168 ms"
+              },
+              {
+                "value": 39.111,
+                "height": 36.15625,
+                "title": "07:35:04 UTC · 39.111 ms"
+              },
+              {
+                "value": 45.708,
+                "height": 42.25,
+                "title": "07:36:04 UTC · 45.708 ms"
+              },
+              {
+                "value": 47.059,
+                "height": 43.5,
+                "title": "07:37:04 UTC · 47.059 ms"
+              },
+              {
+                "value": 47.587,
+                "height": 44,
+                "title": "07:38:04 UTC · 47.587 ms"
+              }
+            ]
+          },
+          {
+            "metric": "timeout_count",
+            "caption": "Timeout (건)",
+            "current": "최근 1분　0",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 1075.1875,
+              "right": 1418.390625
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:24:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:25:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:26:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:27:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:28:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:29:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:30:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:31:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:32:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:33:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:34:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:35:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:36:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:37:04 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "07:38:04 UTC · 0 건"
+              }
+            ]
+          }
+        ],
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440
+      },
+      "frontend": {
+        "service_id": "frontend",
+        "status": "UP",
+        "reason": "Ready 1개, HTTP 점검 성공",
+        "method": "http",
+        "port": 80,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T07:39:00.002000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "frontend",
+          "sample_id": 104896,
+          "agent_id": "e5-worker-a",
+          "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+          "seq": 107081,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T07:39:00.002000Z",
+          "received_at": "2026-11-26T07:39:00.053273Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 7.055,
+          "voted": 1
+        },
+        "p95_ms": 43.822,
+        "attempt_count": 180,
+        "success_count": 180,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate": 0
+      },
+      "event": {
+        "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+        "kind": "cpu",
+        "severity": "WARNING",
+        "target": "frontend · b0e54b3d-43cf-4710-b56d-281f4a7f4696/server",
+        "service_ids": [
+          "frontend"
+        ],
+        "opened_at": "2026-11-26T07:38:28.175875Z",
+        "recovered_at": "2026-11-26T07:39:03.178599Z",
+        "rule_version": "cpu-overload-v1",
+        "opening": {
+          "summary": "발생 기준 · CPU limit 대비 사용률 80% 이상 3회 연속 · 99.063%, 99.027%, 99.108%",
+          "sample_ids": [
+            118158,
+            118188,
+            118218
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · CPU limit 대비 사용률 70% 미만 2회 연속 · 21.753%, 0.277%",
+          "sample_ids": [
+            118248,
+            118288
+          ]
+        }
+      },
+      "container": {
+        "sample_id": 118288,
+        "namespace": "boutique",
+        "service_id": "frontend",
+        "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+        "pod_name": "frontend-56cd46574b-fqhkg",
+        "container_name": "server",
+        "container_started_at": "2026-11-25T14:41:51.000000Z",
+        "cpu_observed_at": "2026-11-26T07:38:58.000000Z",
+        "cpu_cores": 0.000553462,
+        "cpu_limit_cores": 0.2,
+        "utilization_pct": 0.276731,
+        "node_id": "e5-server",
+        "observed_at": "2026-11-26T07:39:03.176000Z",
+        "received_at": "2026-11-26T07:39:03.178599Z",
+        "agent_id": "e5-server",
+        "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+        "seq": 23676,
+        "status": "NORMAL"
+      },
+      "cpu_event": {
+        "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+        "node_id": "e5-server",
+        "namespace": "boutique",
+        "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+        "container_name": "server",
+        "container_started_at": "2026-11-25T14:41:51.000000Z",
+        "service_id": "frontend",
+        "opened_at": "2026-11-26T07:38:28.175875Z",
+        "last_observed_at": "2026-11-26T07:38:58.000000Z",
+        "recovered_at": "2026-11-26T07:39:03.178599Z",
+        "severity": "WARNING",
+        "rule_version": "cpu-overload-v1",
+        "opening_sample_ids": [
+          118158,
+          118188,
+          118218
+        ],
+        "recovery_sample_ids": [
+          118248,
+          118288
+        ],
+        "last_sample_id": 118288,
+        "open_threshold_pct": 80,
+        "open_required": 3,
+        "recovery_threshold_pct": 70,
+        "recovery_required": 2
+      },
+      "cpu_state": {
+        "containers": [
+          {
+            "sample_id": 118292,
+            "namespace": "boutique",
+            "service_id": "adservice",
+            "pod_uid": "594fec04-cd68-410e-a8c1-fbf93189dca2",
+            "pod_name": "adservice-7547b47487-h2xjh",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T17:53:16.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:52.000000Z",
+            "cpu_cores": 0.001437059,
+            "cpu_limit_cores": 0.3,
+            "utilization_pct": 0.4790196666666667,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:39:04.286000Z",
+            "received_at": "2026-11-26T07:39:04.281364Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23678,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118287,
+            "namespace": "boutique",
+            "service_id": "cartservice",
+            "pod_uid": "5bcb1a2b-f5fe-466a-a77c-d467adebf081",
+            "pod_name": "cartservice-698479576d-k7d5d",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T19:17:08.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:57.000000Z",
+            "cpu_cores": 0.00096294,
+            "cpu_limit_cores": 0.3,
+            "utilization_pct": 0.32098,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:39:03.176000Z",
+            "received_at": "2026-11-26T07:39:03.178599Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23676,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118293,
+            "namespace": "boutique",
+            "service_id": "checkoutservice",
+            "pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+            "pod_name": "checkoutservice-79b5dc7879-5r9dd",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:53.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:49.000000Z",
+            "cpu_cores": 0.000282908,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.141454,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:39:04.286000Z",
+            "received_at": "2026-11-26T07:39:04.281364Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23678,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118294,
+            "namespace": "boutique",
+            "service_id": "currencyservice",
+            "pod_uid": "1ce9e0cb-ba01-49ad-a910-bc403a764ecb",
+            "pod_name": "currencyservice-5d9895f889-hr7tg",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:52.000000Z",
+            "cpu_cores": 0.00131697,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.658485,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:39:04.286000Z",
+            "received_at": "2026-11-26T07:39:04.281364Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23678,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118295,
+            "namespace": "boutique",
+            "service_id": "emailservice",
+            "pod_uid": "60a3148c-29b7-4f3a-9a80-1ffcd1a1ac7e",
+            "pod_name": "emailservice-9ccd97667-dttms",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:48.000000Z",
+            "cpu_cores": 0.002600452,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 1.300226,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:39:04.286000Z",
+            "received_at": "2026-11-26T07:39:04.281364Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23678,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118288,
+            "namespace": "boutique",
+            "service_id": "frontend",
+            "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+            "pod_name": "frontend-56cd46574b-fqhkg",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:58.000000Z",
+            "cpu_cores": 0.000553462,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.276731,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:39:03.176000Z",
+            "received_at": "2026-11-26T07:39:03.178599Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23676,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118291,
+            "namespace": "boutique",
+            "service_id": "paymentservice",
+            "pod_uid": "b4c13309-810f-4366-a514-a3853d6aeecb",
+            "pod_name": "paymentservice-67587b995d-pz6cj",
+            "container_name": "server",
+            "container_started_at": "2026-11-26T06:09:07.000000Z",
+            "cpu_observed_at": "2026-11-26T07:39:00.000000Z",
+            "cpu_cores": 0.002016468,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 1.008234,
+            "node_id": "e5-worker-b",
+            "observed_at": "2026-11-26T07:39:03.478000Z",
+            "received_at": "2026-11-26T07:39:03.473819Z",
+            "agent_id": "e5-worker-b",
+            "boot_id": "a2ca1828-0b8f-4e22-9e64-21038ceed767",
+            "seq": 2155,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118289,
+            "namespace": "boutique",
+            "service_id": "productcatalogservice",
+            "pod_uid": "abfb72b1-aa6c-4fd2-9f43-b4dd6de06838",
+            "pod_name": "productcatalogservice-6bdf7cd67-bkpvw",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:52.000000Z",
+            "cpu_observed_at": "2026-11-26T07:39:02.000000Z",
+            "cpu_cores": 0.000330697,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.1653485,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:39:03.176000Z",
+            "received_at": "2026-11-26T07:39:03.178599Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23676,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118296,
+            "namespace": "boutique",
+            "service_id": "recommendationservice",
+            "pod_uid": "d2f9691d-c63d-415e-877d-51803bb7c33c",
+            "pod_name": "recommendationservice-57d7654c9-dbb7m",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:52.000000Z",
+            "cpu_observed_at": "2026-11-26T07:39:01.000000Z",
+            "cpu_cores": 0.002628377,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 1.3141885,
+            "node_id": "e5-worker-a",
+            "observed_at": "2026-11-26T07:39:04.286000Z",
+            "received_at": "2026-11-26T07:39:04.281364Z",
+            "agent_id": "e5-worker-a",
+            "boot_id": "69e984c9-fffa-492f-aa19-b17e207f9499",
+            "seq": 23678,
+            "status": "NORMAL"
+          },
+          {
+            "sample_id": 118290,
+            "namespace": "boutique",
+            "service_id": "shippingservice",
+            "pod_uid": "10ec7b1e-8bb9-4a86-b2fb-6eb1a256f409",
+            "pod_name": "shippingservice-78df7c94c-qrljf",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:53.000000Z",
+            "cpu_observed_at": "2026-11-26T07:38:44.000000Z",
+            "cpu_cores": 0.000443118,
+            "cpu_limit_cores": 0.2,
+            "utilization_pct": 0.221559,
+            "node_id": "e5-server",
+            "observed_at": "2026-11-26T07:39:03.176000Z",
+            "received_at": "2026-11-26T07:39:03.178599Z",
+            "agent_id": "e5-server",
+            "boot_id": "2a138e8b-9467-4ac7-bbd5-243d673d325a",
+            "seq": 23676,
+            "status": "UNKNOWN"
+          }
+        ],
+        "events": [
+          {
+            "event_id": "02a68a15-3276-4a6b-be54-3237b9314036",
+            "node_id": "e5-server",
+            "namespace": "boutique",
+            "pod_uid": "b0e54b3d-43cf-4710-b56d-281f4a7f4696",
+            "container_name": "server",
+            "container_started_at": "2026-11-25T14:41:51.000000Z",
+            "service_id": "frontend",
+            "opened_at": "2026-11-26T07:38:28.175875Z",
+            "last_observed_at": "2026-11-26T07:38:58.000000Z",
+            "recovered_at": "2026-11-26T07:39:03.178599Z",
+            "severity": "WARNING",
+            "rule_version": "cpu-overload-v1",
+            "opening_sample_ids": [
+              118158,
+              118188,
+              118218
+            ],
+            "recovery_sample_ids": [
+              118248,
+              118288
+            ],
+            "last_sample_id": 118288,
+            "open_threshold_pct": 80,
+            "open_required": 3,
+            "recovery_threshold_pct": 70,
+            "recovery_required": 2
+          }
+        ]
+      },
+      "png_sha256": "6246da40f170750d49b9eb5899589891c70bd747f87070aa66d43beb6280a178"
+    }
+  },
+  "browser": "158.0.8127.37",
+  "html_sha256": "e7aaeb5d65991fa6b294e654cbfd629b938c8883452dbdca5a37046ba851ad1a",
+  "page_loads": 1,
+  "completed_at": "2026-11-26T07:39:00.927Z"
+}

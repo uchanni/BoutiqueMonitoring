@@ -36,6 +36,20 @@ python3 -B experiments/verify_e1.py evidence/experiments/e1-live-02
 
 기존 실행 검산은 `python3 -B experiments/verify_e1.py evidence/experiments/e1-live-01`로 수행한다. 이 명령은 저장된 자료만 읽는다. 포트는 `E1_FRONTEND_PORT`, `E1_COLLECTOR_PORT`로도 정할 수 있다. 제출용 스크립트는 읽기 API를 Kubernetes 서비스 프록시로 조회하고 화면 포트포워드가 종료되면 다시 연결한다. 이번 실험의 준비 신호는 실행 01에만 적용했다.
 
+### 기본 대시보드에서 frontend CPU 과부하와 복구 확인
+
+2026-11-26 전용 3노드 Kubernetes 클러스터에서 frontend의 정적 CSS 파일에 동시 GET 8개로 부하를 주었다. 기본 대시보드에서 frontend 추이를 선택한 뒤 같은 탭의 자동 갱신으로 아래 세 장면을 촬영했다. 각 장면에서 서비스 10개와 추이 차트 4개, 현재 장애와 최근 복구 패널을 1440×900 화면에서 확인했다.
+
+| 기본 화면 | 상태별 개수 | 화면에 표시된 판정 근거 |
+|---|---|---|
+| [정상](../evidence/dashboard/cpu-overview-live-02/normal.png) | UP 10 | frontend Ready 1개, HTTP 점검 성공. 같은 시점의 CPU 상태 API는 CPU 한도 0.2코어 대비 0.357%를 기록했다. |
+| [과부하](../evidence/dashboard/cpu-overview-live-02/warn.png) | UP 9 · WARN 1 | frontend 행에 CPU 과부하. 현재 장애 카드에 한도 대비 **99.063%, 99.027%, 99.108%**로 **80% 이상 3회 연속**을 표시했다. HTTP 가용성 점검은 성공했다. |
+| [복구](../evidence/dashboard/cpu-overview-live-02/recovered.png) | UP 10 | 현재 장애 0건. 최근 복구 카드에 **21.753%, 0.277%**로 **70% 미만 2회 연속**을 표시했다. |
+
+사건 ID는 `02a68a15-3276-4a6b-be54-3237b9314036`이다. Collector는 07:38:28.176 UTC에 사건을 열고 07:39:03.179 UTC에 닫았다. 같은 Pod·컨테이너 기동의 발생 표본 118158·118188·118218과 복구 표본 118248·118288에 대해 각각 `100 × 사용 코어 / 0.2`를 계산해 카드의 수치와 대조했다. 브라우저와 부하 발생기의 공통 호스트 시계로 측정한 **부하 시작부터 WARN 화면까지는 59.67초, 부하 종료부터 복구 화면까지는 34.70초**였다. CPU 추이 그래프는 최근 15분간의 1분 단위 집계이므로 복구 직후에도 부하 구간이 보인다. [화면별 API 응답](../evidence/dashboard/cpu-overview-live-02/capture.json) · [CPU 원표본](../evidence/dashboard/cpu-overview-live-02/cpu-history.json) · [독립 검산](../evidence/dashboard/cpu-overview-live-02/independent-check.json)
+
+첫 실행에서는 75,000건 요청 상한에 약 32초 만에 도달했다. frontend가 99.10%에 도달한 다음 표본은 79.45%여서 3회 연속 조건을 충족하지 않았다. 두 번째 실행에서는 동시 요청 수를 유지하고 시간 상한을 95초, 요청 수 상한을 200,000건으로 설정했다. WARN 화면을 저장한 직후 부하를 종료했고, 벤치마크는 149,922건 완료와 실패 0건을 기록했다. 정상부터 WARN까지 결제 대조군의 서로 다른 CPU 표본 4개의 최댓값은 한도 대비 0.552%였다. 이 두 실행에서 3회 연속 조건을 충족한 주입은 1회였고 해당 CPU 사건이 한 번 열렸다. [첫 실행 종료 후 표본](../evidence/dashboard/cpu-overview-live-01/after-load-history.json) · [두 번째 실행 기록](../evidence/dashboard/cpu-overview-live-02/timeline.json) · [벤치마크](../evidence/dashboard/cpu-overview-live-02/benchmark.log)
+
 ## E2 · 결제 서비스 중단
 
 2026-11-24 UTC, 단일 노드 kind 클러스터 `kind-boutique-e2-rdvsny`, Online Boutique v0.10.7. 두 실행 모두 loadgenerator 0에서 같은 상품을 조회하고 수동으로 주문했다. 결제 복제 수를 1 → 0 → 1로 변경했다. 기대 사건은 `paymentservice`에 적용된 `payment-down-v1`의 CRITICAL 중단 1건이다. T1·T3은 배포 변경 성공 응답, T2·T4는 Collector에 저장된 사건 개방·복구 시각이다. 아래 시각은 당일 UTC이며 지연 단위는 초다. 미탐의 사건 시각·지연은 공란이다.
