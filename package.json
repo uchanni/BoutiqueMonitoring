@@ -1,0 +1,7 @@
+{
+  "name": "boutique-monitoring-experiments",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

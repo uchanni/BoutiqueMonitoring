@@ -47,35 +47,6 @@ kubectl --context "$ctx" -n monitoring logs deploy/payment-probe --tail=5
 
 Collector가 준비되면 [경로 probe 배포 안내](paths/README.md)를 따라 체크아웃 Pod와 결제 대조 Pod에 측정 컨테이너를 배치한다. `GET /api/v1/path-state`에서 두 출발지가 모두 최근 성공 표본을 보내는지 확인한다.
 
-## 주문과 상태 확인
-
-```sh
-kubectl --context "$ctx" -n boutique port-forward --address 127.0.0.1 svc/frontend 18091:80 &
-frontend_pf=$!
-kubectl --context "$ctx" -n monitoring port-forward --address 127.0.0.1 svc/collector 18092:8000 &
-collector_pf=$!
-# 두 포트가 Forwarding 상태에 들어온 뒤 실행한다.
-python3 -B deploy/normal_order.py --port 18091
-curl -fsS http://127.0.0.1:18092/api/v1/services/summary
-curl -fsS http://127.0.0.1:18092/api/v1/incidents
-curl -fsS http://127.0.0.1:18092/api/v1/services/paymentservice/trends
-curl -fsS http://127.0.0.1:18092/api/v1/payment-state
-kill "$frontend_pf" "$collector_pf"
-```
-
-주문 스크립트는 상품 페이지부터 주문 확인까지 한 세션의 쿠키를 유지하고, 주문 완료 문구와 확인번호를 함께 검사한다. 같은 포트의 `/`에서 10개 서비스의 전체 상태와 선택한 서비스의 최근 15분 추이를, `/payment`에서 결제 상태와 사건 이력을 확인한다. 결제 상태의 원본 응답은 `/api/v1/payment-state`에 있다. [실제 정상 주문](baseline/normal-order.json)과 [실제 표본·상태](baseline/)는 첫 실행에서 확보했다.
-
-다음 단계 작업이 끝나 클러스터와 로컬 PVC까지 정리하려면 이름을 확인한 뒤 `kind delete cluster --name "$cluster" --kubeconfig "$KUBECONFIG"`를 실행한다.
-
-## 첫 실행의 연결 정보와 측정 시점
-
-2026-11-24 실행에서 생성한 kind 클러스터 이름은 `boutique-e2-rdvsny`, context는 `kind-boutique-e2-rdvsny`다. 로컬에서 같은 실행을 이어갈 때는 `kubectl --kubeconfig /private/tmp/boutique-collection.rdvsNY/kubeconfig --context kind-boutique-e2-rdvsny`를 사용한다. 이 경로는 실행한 Mac의 임시 디렉터리다.
-
-- UTC 13:45:01.682에 정상 주문 확인번호를 수신했다. [주문 결과](baseline/normal-order.json)
-- UTC 13:45:00.006에 관측한 seq 12는 Ready 1, TCP 성공 0.205ms였다. 이때 Collector가 아직 배포되기 전이어서 해당 표본은 Agent 로그에 남았다. [Agent 로그 발췌](baseline/probe-observations.jsonl)
-- UTC 13:47:10.005에 관측한 seq 38은 Ready 1, TCP 성공 0.308ms였다. Agent의 전송 성공, SQLite 행의 관측·수신 시각, 같은 관측 시각의 결제 UP 응답을 대조했다. [저장 행](baseline/stored-sample.json) · [상태 응답](baseline/payment-state.json)
-- 단일 노드에 배치된 대상 10개 서비스와 Redis의 Pod 이름·UID·Ready 상태를 저장했다. [배치 원자료](baseline/pods.txt)
-
 ## 노드별 DaemonSet과 kubelet 인증
 
 위에서 준비한 kind 클러스터의 `monitoring`·`boutique` 네임스페이스와 자원 API를 제공하는 Collector를 사용한다. Agent는 독립적인 두 작업으로 5초마다 Heartbeat와 해당 노드의 자원 스냅샷을 POST한다. kubelet 조회나 스냅샷 전송이 지연돼도 Heartbeat 작업은 계속된다.
@@ -98,6 +69,44 @@ Agent는 Downward API로 받은 hostIP의 10250 포트에 연결하고 노드 DN
 Pod 목록은 현재 노드와 공식 앱 10개의 `app` 라벨로 좁힌다. Summary의 Pod와 API 메타데이터는 namespace·Pod UID로 연결한다. 노드 행의 Pod 식별 필드는 null이다. CPU는 `usageNanoCores / 10⁹` 코어, 메모리는 `workingSetBytes` 바이트다. 네트워크는 Summary가 보고하는 기본 인터페이스의 누적 RX/TX 바이트다. 각 방향의 초당 바이트는 같은 UID·시작 시각·인터페이스의 두 카운터 차이를 **kubelet network.time의 차이**로 나눈다. 첫 읽기, 역행·중복 시각, 새 UID, 감소한 방향의 카운터와 누락 필드는 해당 값을 null로 기록한다. kubelet이 같은 시각의 통계를 여러 번 반환할 수 있다. [Kubernetes v1.34 통계 필드](https://github.com/kubernetes/kubelet/blob/v0.34.0/pkg/apis/stats/v1alpha1/types.go)
 
 로그에는 요청 경로, 메시지 키, 관측 UTC 및 HTTP 상태가 남는다. 증거용으로 기동 후 처음 여섯 스냅샷에는 같은 조회에서 읽은 kubelet 필드와 실제 전송 본문도 남긴다. Collector 포트포워드가 열린 동안 `/api/v1/resources/latest`로 노드와 Pod를 확인하고, `/api/v1/resources/history?pod_uid=<UID>`로 같은 UID의 연속 표본을 조회한다. [전송·조회 계약](../docs/resource-api.md) · [실제 적용된 DaemonSet](node-agent/live/deployed-daemonset.yaml)
+
+## 주문과 상태 확인
+
+```sh
+kubectl --context "$ctx" -n boutique port-forward --address 127.0.0.1 svc/frontend 18091:80 &
+frontend_pf=$!
+kubectl --context "$ctx" -n monitoring port-forward --address 127.0.0.1 svc/collector 18092:8000 &
+collector_pf=$!
+# 두 포트가 Forwarding 상태에 들어온 뒤 실행한다.
+python3 -B deploy/normal_order.py --port 18091
+curl -fsS http://127.0.0.1:18092/api/v1/services/summary
+curl -fsS http://127.0.0.1:18092/api/v1/incidents
+curl -fsS http://127.0.0.1:18092/api/v1/services/paymentservice/trends
+curl -fsS http://127.0.0.1:18092/api/v1/payment-state
+```
+
+주문 스크립트는 상품 페이지부터 주문 확인까지 한 세션의 쿠키를 유지하고, 주문 완료 문구와 확인번호를 함께 검사한다. 같은 포트의 `/`에서 10개 서비스의 전체 상태와 선택한 서비스의 최근 15분 추이를, `/payment`에서 결제 상태와 사건 이력을 확인한다. 결제 상태의 원본 응답은 `/api/v1/payment-state`에 있다. [실제 정상 주문](baseline/normal-order.json)과 [실제 표본·상태](baseline/)는 첫 실행에서 확보했다.
+
+브라우저에서 기본 화면을 열고 서비스 10개와 최근 추이를 확인한다. 정상 상태에서 시작하는 시연이라면 UP 10개와 Agent의 최신 시각을 확인한다. 최초 수집과 시계열 집계에는 여러 수집 주기가 걸릴 수 있다. 실험 스크립트와 자동 캡처 준비물은 [검증 가이드](../experiments/README.md)에 있다.
+
+## 시연 종료
+
+브라우저 확인과 실험이 끝난 뒤 처음 사용한 셸에서 두 포트포워딩만 종료한다.
+
+```sh
+kill "$frontend_pf" "$collector_pf"
+```
+
+새로 만든 kind 클러스터와 실험용 PVC까지 정리할 때는 같은 셸에서 이름을 확인한 뒤 `kind delete cluster --name "$cluster" --kubeconfig "$KUBECONFIG"`를 실행한다.
+
+## 첫 실행의 연결 정보와 측정 시점
+
+2026-11-24 실행에서 생성한 kind 클러스터 이름은 `boutique-e2-rdvsny`, context는 `kind-boutique-e2-rdvsny`다. 로컬에서 같은 실행을 이어갈 때는 `kubectl --kubeconfig /private/tmp/boutique-collection.rdvsNY/kubeconfig --context kind-boutique-e2-rdvsny`를 사용한다. 이 경로는 실행한 Mac의 임시 디렉터리다.
+
+- UTC 13:45:01.682에 정상 주문 확인번호를 수신했다. [주문 결과](baseline/normal-order.json)
+- UTC 13:45:00.006에 관측한 seq 12는 Ready 1, TCP 성공 0.205ms였다. 이때 Collector가 아직 배포되기 전이어서 해당 표본은 Agent 로그에 남았다. [Agent 로그 발췌](baseline/probe-observations.jsonl)
+- UTC 13:47:10.005에 관측한 seq 38은 Ready 1, TCP 성공 0.308ms였다. Agent의 전송 성공, SQLite 행의 관측·수신 시각, 같은 관측 시각의 결제 UP 응답을 대조했다. [저장 행](baseline/stored-sample.json) · [상태 응답](baseline/payment-state.json)
+- 단일 노드에 배치된 대상 10개 서비스와 Redis의 Pod 이름·UID·Ready 상태를 저장했다. [배치 원자료](baseline/pods.txt)
 
 ### E1 앱 컨테이너 표본
 

@@ -1,0 +1,33 @@
+Thu Nov 26 09:03:58 UTC 2026
+deployment.apps/adservice condition met
+deployment.apps/cartservice condition met
+deployment.apps/checkoutservice condition met
+deployment.apps/currencyservice condition met
+deployment.apps/emailservice condition met
+deployment.apps/frontend condition met
+deployment.apps/paymentservice condition met
+deployment.apps/productcatalogservice condition met
+deployment.apps/recommendationservice condition met
+deployment.apps/redis-cart condition met
+deployment.apps/shippingservice condition met
+deployment "collector" successfully rolled out
+deployment "payment-probe" successfully rolled out
+daemon set "node-agent" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+NAME                                   STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION     CONTAINER-RUNTIME
+boutique-readme-6kte3v-control-plane   Ready    control-plane   4m20s   v1.34.0   172.21.0.3    <none>        Debian GNU/Linux 12 (bookworm)   6.12.76-linuxkit   containerd://2.1.3
+NAME                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+payment-collector-data   Bound    pvc-44301ac5-ffc1-44cd-b316-2252df821e3b   256Mi      RWO            standard       <unset>                 3m21s
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+adservice               1/1     1            1           3m58s
+cartservice             1/1     1            1           3m58s
+checkoutservice         1/1     1            1           3m58s
+currencyservice         1/1     1            1           3m58s
+emailservice            1/1     1            1           3m58s
+frontend                1/1     1            1           3m58s
+loadgenerator           0/0     0            0           3m58s
+paymentservice          1/1     1            1           3m58s
+productcatalogservice   1/1     1            1           3m58s
+recommendationservice   1/1     1            1           3m58s
+redis-cart              1/1     1            1           3m58s
+shippingservice         1/1     1            1           3m58s

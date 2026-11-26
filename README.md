@@ -4,11 +4,13 @@ Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 
 
 ## 실행과 확인
 
-1. [로컬 배포 가이드](deploy/README.md)를 따라 전용 kind 클러스터에 쇼핑몰, Collector, 결제 점검 Agent와 노드별 DaemonSet을 배포한다.
+1. [로컬 배포 가이드](deploy/README.md)를 따라 새 kind 클러스터에 쇼핑몰, Collector, 서비스 점검 Agent, 경로 probe와 노드별 Agent를 배포한다. 가이드의 종료 명령은 시연을 마친 뒤 실행한다.
 2. 가이드의 포트 포워딩을 실행한 뒤 `http://127.0.0.1:18092/`에서 앱 서비스 10개의 상태와 UP·WARN·DOWN·UNKNOWN 개수를 확인한다. 결제 사건 이력과 체크아웃·대조 경로의 연결 시간 및 15분 p95는 `/payment`에서 확인한다. 같은 주소의 `/resources`에서는 노드의 마지막 Heartbeat와 서비스별 Pod 사용량·추이를 확인한다. `python3 deploy/normal_order.py --port 18091`로 테스트 주문 한 건을 생성하고 확인번호를 받는다.
 3. `/resources?service=frontend`에서 frontend의 컨테이너 CPU, 한도 대비 사용률, 결제 대조값과 CPU 사건을 확인한다. E1 판정은 서로 다른 원시 CPU 관측을 기준으로 한다. 80% 이상이 3회 연속이면 경고를 열고 70% 미만이 2회 연속이면 같은 사건을 닫는다.
 4. [E2 기록지](experiments/e2-record.md)의 사전 조건과 원복 절차에 따라 실험한다. 결제 복제 수, 사용자 주문 결과, 표본의 관측 시각과 사건 판정 시각을 함께 기록한다.
 5. 노드 장애 실험에는 [E5 전용 VM 세 대](deploy/e5/README.md)를 사용한다. `/resources?node=e5-worker-b`에서 결제 워커를 선택하면 마지막 Heartbeat, 장애 직전의 Pod 배치, 같은 사건의 개방·복구 시각을 확인할 수 있다.
+
+브라우저 시연은 Node.js 20 이상에서 저장소 루트의 `npm ci`로 준비한다. 저장된 화면과 사건은 Python 3.11 이상으로 검산할 수 있다. [E1–E5 검산 명령](experiments/README.md) · [새 kind 설치 실측](evidence/experiments/readme-clean-01/README.md)
 
 ## 10개 서비스 전체 현황
 

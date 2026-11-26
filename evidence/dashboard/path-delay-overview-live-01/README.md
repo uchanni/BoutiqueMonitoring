@@ -29,8 +29,8 @@ node experiments/capture_path_delay_overview.cjs --url http://127.0.0.1:13894 --
 두 번째 터미널에서 같은 새 경로를 지정해 실험 전용 E5의 지연 주입·원복 러너를 실행한다. 이 러너는 `normal.png`를 확인하고 지연을 적용한 뒤 `delay.png`를 확인하면 원복한다.
 
 ```sh
-LIMA_HOME=/private/tmp/boutique-e5/vms python3 -B experiments/run_overview_delay.py \
-  --limactl /private/tmp/boutique-e5/lima/bin/limactl \
-  --kubeconfig /private/tmp/boutique-e5/kubeconfig \
+LIMA_HOME="$E5_STATE/vms" python3 -B experiments/run_overview_delay.py \
+  --limactl "$E5_STATE/lima/bin/limactl" \
+  --kubeconfig "$E5_STATE/kubeconfig" \
   --capture-dir evidence/dashboard/path-delay-overview-live-02
 ```

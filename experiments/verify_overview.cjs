@@ -155,7 +155,7 @@ async function live(browser, origin, out) {
   assert.deepEqual(errors, []);
   assert.equal(captured.png.readUInt32BE(16), viewport.width);
   assert.equal(captured.png.readUInt32BE(20), viewport.height);
-  const metadata = {source: 'deployed E5 cluster, browser GET', page_url: page.url(),
+  const metadata = {source: 'deployed Collector, browser GET', page_url: page.url(),
     browser: browser.version(), viewport, captured_at: captured.timestamp,
     clock_sources: {captured_at:'browser host', read_at:'browser host', generated_at:'Collector VM'},
     overview_sha256: htmlHash, png_sha256: digest(captured.png),

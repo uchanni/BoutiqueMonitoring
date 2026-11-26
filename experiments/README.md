@@ -1,4 +1,18 @@
-# E3 실험 재현
+# 실험 재현과 결과 검산
+
+저장된 E1–E5 기본 화면과 원표본은 저장소 루트에서 아래 명령으로 대조한다. Python 3.11 이상이 필요하다.
+
+```sh
+python3 -B experiments/verify_cpu_overview.py evidence/dashboard/cpu-overview-live-02
+python3 -B experiments/verify_payment_incident.py evidence/dashboard/payment-incident-live-01
+python3 -B experiments/verify_path_delay_overview.py evidence/dashboard/path-delay-overview-live-01
+python3 -B experiments/verify_path_delay_overview.py evidence/dashboard/path-failure-overview-live-01
+python3 -B experiments/verify_node_stop_overview.py evidence/dashboard/node-stop-overview-live-01
+```
+
+새 브라우저 화면을 촬영할 때는 Node.js 20 이상과 Chrome을 사용한다. 저장소 루트에서 `npm ci`로 Playwright를 설치한다. Chrome이 없는 실험 호스트에서는 `npx playwright install chrome`으로 설치할 수 있다. VM 실험의 두 터미널에는 [E5 배포 가이드](../deploy/e5/README.md)에서 생성한 같은 `E5_STATE`와 `KUBECONFIG`를 설정한다.
+
+## E3 실험 재현
 
 저장된 `e3-live-01`은 프로젝트 루트에서 아래 명령으로 검산한다. Python 3 표준 라이브러리만 필요하다. 실행에 쓰인 원시 표본과 두 Agent 로그, 사건 ID, 주문 영수증, 화면 해시와 15분 p95가 일치하는지 확인한다.
 
@@ -157,8 +171,8 @@ node experiments/capture_path_delay_overview.cjs --experiment e4 --url http://12
 두 번째 터미널은 전용 E5 환경에서만 실험을 조작한다. `normal.png`가 준비되면 해당 checkoutservice Pod가 결제 Service의 50051 포트로 보내는 TCP를 차단하고, `blocked.png`가 저장되면 원복한다.
 
 ```sh
-LIMA_HOME=/private/tmp/boutique-e5/vms python3 -B experiments/run_overview_delay.py --experiment e4 \
-  --limactl /private/tmp/boutique-e5/lima/bin/limactl --kubeconfig /private/tmp/boutique-e5/kubeconfig \
+LIMA_HOME="$E5_STATE/vms" python3 -B experiments/run_overview_delay.py --experiment e4 \
+  --limactl "$E5_STATE/lima/bin/limactl" --kubeconfig "$E5_STATE/kubeconfig" \
   --capture-dir evidence/dashboard/path-failure-overview-live-02
 ```
 
@@ -181,7 +195,7 @@ node experiments/capture_node_stop_overview.cjs --url http://127.0.0.1:13894 --o
 두 번째 터미널은 전원 담당자가 사용한다. 전용 E5의 대상 워커를 정지하고 복귀시키며 전원과 배치를 `cluster.json`에 기록한다.
 
 ```sh
-python3 -B experiments/run_node_stop_overview.py --state /private/tmp/boutique-e5 --capture-dir evidence/dashboard/node-stop-overview-live-02
+python3 -B experiments/run_node_stop_overview.py --state "$E5_STATE" --capture-dir evidence/dashboard/node-stop-overview-live-02
 ```
 
 [실측 화면·노드 사건·결제 사건·표시 결함](../evidence/dashboard/node-stop-overview-live-01/README.md)

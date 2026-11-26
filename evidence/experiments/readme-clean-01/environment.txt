@@ -1,0 +1,22 @@
+Thu Nov 26 08:58:57 UTC 2026
+Darwin arm64
+hw.memsize: 25769803776
+hw.ncpu: 10
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   926Gi   656Gi   240Gi    74%    2.7M  2.5G    0%   /System/Volumes/Data
+29.2.1 10 CPUs 8217059328 bytes
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          71        22        48.44GB   35.02GB (72%)
+Containers      21        13        1.28GB    1.271GB (99%)
+Local Volumes   5         5         3.507GB   0B (0%)
+Build Cache     293       0         17.24GB   2.141GB
+boutique-e2-rdvsny-control-plane Up 28 hours
+kind v0.30.0 go1.24.6 darwin/arm64
+boutique-e2-rdvsny
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Python 3.14.3
+v25.8.1
+Pre-create Docker VM: MemAvailable 3215152 kB, root filesystem 815 GiB available.
+Source: git archive d62349188a733f4fbdbf73b278875a275125ee3a into an empty directory.
+New cluster: boutique-readme-6kte3v; separate kubeconfig.

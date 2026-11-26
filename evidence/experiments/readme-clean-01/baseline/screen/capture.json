@@ -1,0 +1,1114 @@
+{
+  "source": "actual clean kind cluster, browser GET",
+  "page_url": "http://127.0.0.1:53454/",
+  "browser": "158.0.8127.37",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "captured_at": "2026-11-26T09:02:52.981Z",
+  "clock_sources": {
+    "captured_at": "browser host",
+    "read_at": "browser host",
+    "generated_at": "Collector in isolated kind cluster"
+  },
+  "overview_sha256": "e7aaeb5d65991fa6b294e654cbfd629b938c8883452dbdca5a37046ba851ad1a",
+  "png_sha256": "226521ca013d79a94337cdd04a4b17a58b3e39143a270d4d0ec7a3070d3add7a",
+  "first_observation": {
+    "response": {
+      "summary": {
+        "generated_at": "2026-11-26T09:02:47.886381Z",
+        "window_start": "2026-11-26T08:47:47.886381Z",
+        "window_end": "2026-11-26T09:02:47.886381Z",
+        "counts": {
+          "UP": 10,
+          "WARN": 0,
+          "DOWN": 0,
+          "UNKNOWN": 0
+        },
+        "services": [
+          {
+            "service_id": "frontend",
+            "status": "UP",
+            "reason": "Ready 1\uac1c, HTTP \uc810\uac80 \uc131\uacf5",
+            "method": "http",
+            "port": 80,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T09:02:45.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "frontend",
+              "sample_id": 240,
+              "agent_id": "boutique-readme-6kte3v-control-plane",
+              "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+              "seq": 181,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T09:02:45.002000Z",
+              "received_at": "2026-11-26T09:02:45.280904Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 20.5,
+              "voted": 1
+            },
+            "p95_ms": 96.738,
+            "attempt_count": 24,
+            "success_count": 23,
+            "error_count": 1,
+            "timeout_count": 0,
+            "error_rate": 0.041666666666666664
+          },
+          {
+            "service_id": "productcatalogservice",
+            "status": "UP",
+            "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+            "method": "tcp",
+            "port": 3550,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T09:02:45.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "productcatalogservice",
+              "sample_id": 232,
+              "agent_id": "boutique-readme-6kte3v-control-plane",
+              "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+              "seq": 182,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T09:02:45.002000Z",
+              "received_at": "2026-11-26T09:02:45.094361Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 12.992,
+              "voted": 1
+            },
+            "p95_ms": 98.854,
+            "attempt_count": 24,
+            "success_count": 19,
+            "error_count": 5,
+            "timeout_count": 0,
+            "error_rate": 0.20833333333333334
+          },
+          {
+            "service_id": "recommendationservice",
+            "status": "UP",
+            "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+            "method": "tcp",
+            "port": 8080,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T09:02:45.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "recommendationservice",
+              "sample_id": 231,
+              "agent_id": "boutique-readme-6kte3v-control-plane",
+              "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+              "seq": 183,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T09:02:45.002000Z",
+              "received_at": "2026-11-26T09:02:45.090600Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 14.565,
+              "voted": 1
+            },
+            "p95_ms": 96.761,
+            "attempt_count": 24,
+            "success_count": 18,
+            "error_count": 6,
+            "timeout_count": 0,
+            "error_rate": 0.25
+          },
+          {
+            "service_id": "adservice",
+            "status": "UP",
+            "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+            "method": "tcp",
+            "port": 9555,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T09:02:45.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "adservice",
+              "sample_id": 239,
+              "agent_id": "boutique-readme-6kte3v-control-plane",
+              "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+              "seq": 184,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T09:02:45.002000Z",
+              "received_at": "2026-11-26T09:02:45.229559Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 5.722,
+              "voted": 1
+            },
+            "p95_ms": 98.737,
+            "attempt_count": 24,
+            "success_count": 18,
+            "error_count": 5,
+            "timeout_count": 1,
+            "error_rate": 0.25
+          },
+          {
+            "service_id": "cartservice",
+            "status": "UP",
+            "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+            "method": "tcp",
+            "port": 7070,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T09:02:45.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "cartservice",
+              "sample_id": 234,
+              "agent_id": "boutique-readme-6kte3v-control-plane",
+              "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+              "seq": 185,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T09:02:45.002000Z",
+              "received_at": "2026-11-26T09:02:45.112323Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 14.582,
+              "voted": 1
+            },
+            "p95_ms": 77.26,
+            "attempt_count": 24,
+            "success_count": 24,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "currencyservice",
+            "status": "UP",
+            "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+            "method": "tcp",
+            "port": 7000,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T09:02:45.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "currencyservice",
+              "sample_id": 237,
+              "agent_id": "boutique-readme-6kte3v-control-plane",
+              "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+              "seq": 186,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T09:02:45.002000Z",
+              "received_at": "2026-11-26T09:02:45.176062Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 4.698,
+              "voted": 1
+            },
+            "p95_ms": 74.618,
+            "attempt_count": 24,
+            "success_count": 21,
+            "error_count": 1,
+            "timeout_count": 2,
+            "error_rate": 0.125
+          },
+          {
+            "service_id": "checkoutservice",
+            "status": "UP",
+            "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+            "method": "tcp",
+            "port": 5050,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T09:02:45.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "checkoutservice",
+              "sample_id": 238,
+              "agent_id": "boutique-readme-6kte3v-control-plane",
+              "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+              "seq": 187,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T09:02:45.002000Z",
+              "received_at": "2026-11-26T09:02:45.203340Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 2.124,
+              "voted": 1
+            },
+            "p95_ms": 22.293,
+            "attempt_count": 24,
+            "success_count": 24,
+            "error_count": 0,
+            "timeout_count": 0,
+            "error_rate": 0
+          },
+          {
+            "service_id": "paymentservice",
+            "status": "UP",
+            "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+            "method": "tcp",
+            "port": 50051,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T09:02:45.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "paymentservice",
+              "sample_id": 233,
+              "agent_id": "boutique-readme-6kte3v-control-plane",
+              "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+              "seq": 188,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T09:02:45.002000Z",
+              "received_at": "2026-11-26T09:02:45.101231Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 11.424,
+              "voted": 1
+            },
+            "p95_ms": 97.464,
+            "attempt_count": 24,
+            "success_count": 19,
+            "error_count": 4,
+            "timeout_count": 1,
+            "error_rate": 0.20833333333333334
+          },
+          {
+            "service_id": "shippingservice",
+            "status": "UP",
+            "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+            "method": "tcp",
+            "port": 50051,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T09:02:45.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "shippingservice",
+              "sample_id": 236,
+              "agent_id": "boutique-readme-6kte3v-control-plane",
+              "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+              "seq": 189,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T09:02:45.002000Z",
+              "received_at": "2026-11-26T09:02:45.150306Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 2.208,
+              "voted": 1
+            },
+            "p95_ms": 53.282,
+            "attempt_count": 24,
+            "success_count": 17,
+            "error_count": 5,
+            "timeout_count": 2,
+            "error_rate": 0.2916666666666667
+          },
+          {
+            "service_id": "emailservice",
+            "status": "UP",
+            "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+            "method": "tcp",
+            "port": 5000,
+            "source_id": "payment-probe",
+            "last_observed_at": "2026-11-26T09:02:45.002000Z",
+            "event_id": null,
+            "rule_version": null,
+            "warnings": [],
+            "sample": {
+              "service_id": "emailservice",
+              "sample_id": 235,
+              "agent_id": "boutique-readme-6kte3v-control-plane",
+              "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+              "seq": 190,
+              "source_id": "payment-probe",
+              "observed_at": "2026-11-26T09:02:45.002000Z",
+              "received_at": "2026-11-26T09:02:45.129400Z",
+              "ready_endpoints": 1,
+              "probe_result": "success",
+              "latency_ms": 1.777,
+              "voted": 1
+            },
+            "p95_ms": 22.4,
+            "attempt_count": 24,
+            "success_count": 20,
+            "error_count": 2,
+            "timeout_count": 2,
+            "error_rate": 0.16666666666666666
+          }
+        ]
+      },
+      "http_status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:53454/api/v1/services/summary",
+      "read_at": "2026-11-26T09:02:47.974Z"
+    },
+    "display": {
+      "width": 1440,
+      "height": 900,
+      "scrollY": 0,
+      "scrollWidth": 1440,
+      "updated": "\uc694\uc57d \uae30\uc900 2026-11-26 09:02:47.886 UTC",
+      "counts": [
+        {
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "status": "UP",
+          "count": 10,
+          "bounds": {
+            "left": 30.59375,
+            "top": 113.25,
+            "right": 215.21875,
+            "bottom": 146.84375,
+            "width": 184.625,
+            "height": 33.59375
+          }
+        },
+        {
+          "label": "WARN \u00b7 \uacbd\uace0",
+          "status": "WARN",
+          "count": 0,
+          "bounds": {
+            "left": 243.21875,
+            "top": 113.25,
+            "right": 427.84375,
+            "bottom": 146.84375,
+            "width": 184.625,
+            "height": 33.59375
+          }
+        },
+        {
+          "label": "DOWN \u00b7 \uc911\ub2e8",
+          "status": "DOWN",
+          "count": 0,
+          "bounds": {
+            "left": 455.84375,
+            "top": 113.25,
+            "right": 640.46875,
+            "bottom": 146.84375,
+            "width": 184.625,
+            "height": 33.59375
+          }
+        },
+        {
+          "label": "UNKNOWN \u00b7 \uad00\uce21 \ubd88\uac00",
+          "status": "UNKNOWN",
+          "count": 0,
+          "bounds": {
+            "left": 668.46875,
+            "top": 113.25,
+            "right": 853.109375,
+            "bottom": 146.84375,
+            "width": 184.640625,
+            "height": 33.59375
+          }
+        }
+      ],
+      "services": [
+        {
+          "service_id": "frontend",
+          "status": "UP",
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "observed_at": "2026-11-26T09:02:45.002000Z",
+          "bounds": {
+            "left": 34.59375,
+            "top": 384.375,
+            "right": 293.953125,
+            "bottom": 411.21875,
+            "width": 259.359375,
+            "height": 26.84375
+          }
+        },
+        {
+          "service_id": "productcatalogservice",
+          "status": "UP",
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "observed_at": "2026-11-26T09:02:45.002000Z",
+          "bounds": {
+            "left": 34.59375,
+            "top": 429.0625,
+            "right": 293.953125,
+            "bottom": 455.90625,
+            "width": 259.359375,
+            "height": 26.84375
+          }
+        },
+        {
+          "service_id": "recommendationservice",
+          "status": "UP",
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "observed_at": "2026-11-26T09:02:45.002000Z",
+          "bounds": {
+            "left": 34.59375,
+            "top": 473.75,
+            "right": 293.953125,
+            "bottom": 500.59375,
+            "width": 259.359375,
+            "height": 26.84375
+          }
+        },
+        {
+          "service_id": "adservice",
+          "status": "UP",
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "observed_at": "2026-11-26T09:02:45.002000Z",
+          "bounds": {
+            "left": 34.59375,
+            "top": 518.4375,
+            "right": 293.953125,
+            "bottom": 545.28125,
+            "width": 259.359375,
+            "height": 26.84375
+          }
+        },
+        {
+          "service_id": "cartservice",
+          "status": "UP",
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "observed_at": "2026-11-26T09:02:45.002000Z",
+          "bounds": {
+            "left": 34.59375,
+            "top": 563.125,
+            "right": 293.953125,
+            "bottom": 589.96875,
+            "width": 259.359375,
+            "height": 26.84375
+          }
+        },
+        {
+          "service_id": "currencyservice",
+          "status": "UP",
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "observed_at": "2026-11-26T09:02:45.002000Z",
+          "bounds": {
+            "left": 34.59375,
+            "top": 607.8125,
+            "right": 293.953125,
+            "bottom": 634.65625,
+            "width": 259.359375,
+            "height": 26.84375
+          }
+        },
+        {
+          "service_id": "checkoutservice",
+          "status": "UP",
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "observed_at": "2026-11-26T09:02:45.002000Z",
+          "bounds": {
+            "left": 34.59375,
+            "top": 652.5,
+            "right": 293.953125,
+            "bottom": 679.34375,
+            "width": 259.359375,
+            "height": 26.84375
+          }
+        },
+        {
+          "service_id": "paymentservice",
+          "status": "UP",
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "observed_at": "2026-11-26T09:02:45.002000Z",
+          "bounds": {
+            "left": 34.59375,
+            "top": 697.1875,
+            "right": 293.953125,
+            "bottom": 724.03125,
+            "width": 259.359375,
+            "height": 26.84375
+          }
+        },
+        {
+          "service_id": "shippingservice",
+          "status": "UP",
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "observed_at": "2026-11-26T09:02:45.002000Z",
+          "bounds": {
+            "left": 34.59375,
+            "top": 741.875,
+            "right": 293.953125,
+            "bottom": 768.71875,
+            "width": 259.359375,
+            "height": 26.84375
+          }
+        },
+        {
+          "service_id": "emailservice",
+          "status": "UP",
+          "label": "UP \u00b7 \uc815\uc0c1",
+          "observed_at": "2026-11-26T09:02:45.002000Z",
+          "bounds": {
+            "left": 34.59375,
+            "top": 786.5625,
+            "right": 293.953125,
+            "bottom": 813.40625,
+            "width": 259.359375,
+            "height": 26.84375
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "summary": {
+      "generated_at": "2026-11-26T09:02:52.894416Z",
+      "window_start": "2026-11-26T08:47:52.894416Z",
+      "window_end": "2026-11-26T09:02:52.894416Z",
+      "counts": {
+        "UP": 10,
+        "WARN": 0,
+        "DOWN": 0,
+        "UNKNOWN": 0
+      },
+      "services": [
+        {
+          "service_id": "frontend",
+          "status": "UP",
+          "reason": "Ready 1\uac1c, HTTP \uc810\uac80 \uc131\uacf5",
+          "method": "http",
+          "port": 80,
+          "source_id": "payment-probe",
+          "last_observed_at": "2026-11-26T09:02:50.003000Z",
+          "event_id": null,
+          "rule_version": null,
+          "warnings": [],
+          "sample": {
+            "service_id": "frontend",
+            "sample_id": 250,
+            "agent_id": "boutique-readme-6kte3v-control-plane",
+            "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+            "seq": 191,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-26T09:02:50.003000Z",
+            "received_at": "2026-11-26T09:02:50.215109Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 27.017,
+            "voted": 1
+          },
+          "p95_ms": 96.738,
+          "attempt_count": 25,
+          "success_count": 24,
+          "error_count": 1,
+          "timeout_count": 0,
+          "error_rate": 0.04
+        },
+        {
+          "service_id": "productcatalogservice",
+          "status": "UP",
+          "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+          "method": "tcp",
+          "port": 3550,
+          "source_id": "payment-probe",
+          "last_observed_at": "2026-11-26T09:02:50.003000Z",
+          "event_id": null,
+          "rule_version": null,
+          "warnings": [],
+          "sample": {
+            "service_id": "productcatalogservice",
+            "sample_id": 242,
+            "agent_id": "boutique-readme-6kte3v-control-plane",
+            "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+            "seq": 192,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-26T09:02:50.003000Z",
+            "received_at": "2026-11-26T09:02:50.185499Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.157,
+            "voted": 1
+          },
+          "p95_ms": 85.187,
+          "attempt_count": 25,
+          "success_count": 20,
+          "error_count": 5,
+          "timeout_count": 0,
+          "error_rate": 0.2
+        },
+        {
+          "service_id": "recommendationservice",
+          "status": "UP",
+          "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+          "method": "tcp",
+          "port": 8080,
+          "source_id": "payment-probe",
+          "last_observed_at": "2026-11-26T09:02:50.003000Z",
+          "event_id": null,
+          "rule_version": null,
+          "warnings": [],
+          "sample": {
+            "service_id": "recommendationservice",
+            "sample_id": 245,
+            "agent_id": "boutique-readme-6kte3v-control-plane",
+            "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+            "seq": 193,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-26T09:02:50.003000Z",
+            "received_at": "2026-11-26T09:02:50.194017Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.817,
+            "voted": 1
+          },
+          "p95_ms": 96.761,
+          "attempt_count": 25,
+          "success_count": 19,
+          "error_count": 6,
+          "timeout_count": 0,
+          "error_rate": 0.24
+        },
+        {
+          "service_id": "adservice",
+          "status": "UP",
+          "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+          "method": "tcp",
+          "port": 9555,
+          "source_id": "payment-probe",
+          "last_observed_at": "2026-11-26T09:02:50.003000Z",
+          "event_id": null,
+          "rule_version": null,
+          "warnings": [],
+          "sample": {
+            "service_id": "adservice",
+            "sample_id": 249,
+            "agent_id": "boutique-readme-6kte3v-control-plane",
+            "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+            "seq": 194,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-26T09:02:50.003000Z",
+            "received_at": "2026-11-26T09:02:50.209161Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.145,
+            "voted": 1
+          },
+          "p95_ms": 98.737,
+          "attempt_count": 25,
+          "success_count": 19,
+          "error_count": 5,
+          "timeout_count": 1,
+          "error_rate": 0.24
+        },
+        {
+          "service_id": "cartservice",
+          "status": "UP",
+          "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+          "method": "tcp",
+          "port": 7070,
+          "source_id": "payment-probe",
+          "last_observed_at": "2026-11-26T09:02:50.003000Z",
+          "event_id": null,
+          "rule_version": null,
+          "warnings": [],
+          "sample": {
+            "service_id": "cartservice",
+            "sample_id": 248,
+            "agent_id": "boutique-readme-6kte3v-control-plane",
+            "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+            "seq": 195,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-26T09:02:50.003000Z",
+            "received_at": "2026-11-26T09:02:50.205988Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.068,
+            "voted": 1
+          },
+          "p95_ms": 77.26,
+          "attempt_count": 25,
+          "success_count": 25,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate": 0
+        },
+        {
+          "service_id": "currencyservice",
+          "status": "UP",
+          "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+          "method": "tcp",
+          "port": 7000,
+          "source_id": "payment-probe",
+          "last_observed_at": "2026-11-26T09:02:50.003000Z",
+          "event_id": null,
+          "rule_version": null,
+          "warnings": [],
+          "sample": {
+            "service_id": "currencyservice",
+            "sample_id": 241,
+            "agent_id": "boutique-readme-6kte3v-control-plane",
+            "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+            "seq": 196,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-26T09:02:50.003000Z",
+            "received_at": "2026-11-26T09:02:50.183058Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 0.91,
+            "voted": 1
+          },
+          "p95_ms": 74.618,
+          "attempt_count": 25,
+          "success_count": 22,
+          "error_count": 1,
+          "timeout_count": 2,
+          "error_rate": 0.12
+        },
+        {
+          "service_id": "checkoutservice",
+          "status": "UP",
+          "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+          "method": "tcp",
+          "port": 5050,
+          "source_id": "payment-probe",
+          "last_observed_at": "2026-11-26T09:02:50.003000Z",
+          "event_id": null,
+          "rule_version": null,
+          "warnings": [],
+          "sample": {
+            "service_id": "checkoutservice",
+            "sample_id": 243,
+            "agent_id": "boutique-readme-6kte3v-control-plane",
+            "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+            "seq": 197,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-26T09:02:50.003000Z",
+            "received_at": "2026-11-26T09:02:50.189071Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.1,
+            "voted": 1
+          },
+          "p95_ms": 22.293,
+          "attempt_count": 25,
+          "success_count": 25,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate": 0
+        },
+        {
+          "service_id": "paymentservice",
+          "status": "UP",
+          "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+          "method": "tcp",
+          "port": 50051,
+          "source_id": "payment-probe",
+          "last_observed_at": "2026-11-26T09:02:50.003000Z",
+          "event_id": null,
+          "rule_version": null,
+          "warnings": [],
+          "sample": {
+            "service_id": "paymentservice",
+            "sample_id": 244,
+            "agent_id": "boutique-readme-6kte3v-control-plane",
+            "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+            "seq": 198,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-26T09:02:50.003000Z",
+            "received_at": "2026-11-26T09:02:50.191261Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 0.773,
+            "voted": 1
+          },
+          "p95_ms": 21.728,
+          "attempt_count": 25,
+          "success_count": 20,
+          "error_count": 4,
+          "timeout_count": 1,
+          "error_rate": 0.2
+        },
+        {
+          "service_id": "shippingservice",
+          "status": "UP",
+          "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+          "method": "tcp",
+          "port": 50051,
+          "source_id": "payment-probe",
+          "last_observed_at": "2026-11-26T09:02:50.003000Z",
+          "event_id": null,
+          "rule_version": null,
+          "warnings": [],
+          "sample": {
+            "service_id": "shippingservice",
+            "sample_id": 246,
+            "agent_id": "boutique-readme-6kte3v-control-plane",
+            "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+            "seq": 199,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-26T09:02:50.003000Z",
+            "received_at": "2026-11-26T09:02:50.200531Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 0.833,
+            "voted": 1
+          },
+          "p95_ms": 53.282,
+          "attempt_count": 25,
+          "success_count": 18,
+          "error_count": 5,
+          "timeout_count": 2,
+          "error_rate": 0.28
+        },
+        {
+          "service_id": "emailservice",
+          "status": "UP",
+          "reason": "Ready 1\uac1c, TCP \uc810\uac80 \uc131\uacf5",
+          "method": "tcp",
+          "port": 5000,
+          "source_id": "payment-probe",
+          "last_observed_at": "2026-11-26T09:02:50.003000Z",
+          "event_id": null,
+          "rule_version": null,
+          "warnings": [],
+          "sample": {
+            "service_id": "emailservice",
+            "sample_id": 247,
+            "agent_id": "boutique-readme-6kte3v-control-plane",
+            "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+            "seq": 200,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-26T09:02:50.003000Z",
+            "received_at": "2026-11-26T09:02:50.204403Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 0.991,
+            "voted": 1
+          },
+          "p95_ms": 22.4,
+          "attempt_count": 25,
+          "success_count": 21,
+          "error_count": 2,
+          "timeout_count": 2,
+          "error_rate": 0.16
+        }
+      ]
+    },
+    "http_status": 200,
+    "method": "GET",
+    "url": "http://127.0.0.1:53454/api/v1/services/summary",
+    "read_at": "2026-11-26T09:02:52.915Z"
+  },
+  "display": {
+    "width": 1440,
+    "height": 900,
+    "scrollY": 0,
+    "scrollWidth": 1440,
+    "updated": "\uc694\uc57d \uae30\uc900 2026-11-26 09:02:52.894 UTC",
+    "counts": [
+      {
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "status": "UP",
+        "count": 10,
+        "bounds": {
+          "left": 30.59375,
+          "top": 113.25,
+          "right": 215.21875,
+          "bottom": 146.84375,
+          "width": 184.625,
+          "height": 33.59375
+        }
+      },
+      {
+        "label": "WARN \u00b7 \uacbd\uace0",
+        "status": "WARN",
+        "count": 0,
+        "bounds": {
+          "left": 243.21875,
+          "top": 113.25,
+          "right": 427.84375,
+          "bottom": 146.84375,
+          "width": 184.625,
+          "height": 33.59375
+        }
+      },
+      {
+        "label": "DOWN \u00b7 \uc911\ub2e8",
+        "status": "DOWN",
+        "count": 0,
+        "bounds": {
+          "left": 455.84375,
+          "top": 113.25,
+          "right": 640.46875,
+          "bottom": 146.84375,
+          "width": 184.625,
+          "height": 33.59375
+        }
+      },
+      {
+        "label": "UNKNOWN \u00b7 \uad00\uce21 \ubd88\uac00",
+        "status": "UNKNOWN",
+        "count": 0,
+        "bounds": {
+          "left": 668.46875,
+          "top": 113.25,
+          "right": 853.109375,
+          "bottom": 146.84375,
+          "width": 184.640625,
+          "height": 33.59375
+        }
+      }
+    ],
+    "services": [
+      {
+        "service_id": "frontend",
+        "status": "UP",
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "observed_at": "2026-11-26T09:02:50.003000Z",
+        "bounds": {
+          "left": 34.59375,
+          "top": 384.375,
+          "right": 293.953125,
+          "bottom": 411.21875,
+          "width": 259.359375,
+          "height": 26.84375
+        }
+      },
+      {
+        "service_id": "productcatalogservice",
+        "status": "UP",
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "observed_at": "2026-11-26T09:02:50.003000Z",
+        "bounds": {
+          "left": 34.59375,
+          "top": 429.0625,
+          "right": 293.953125,
+          "bottom": 455.90625,
+          "width": 259.359375,
+          "height": 26.84375
+        }
+      },
+      {
+        "service_id": "recommendationservice",
+        "status": "UP",
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "observed_at": "2026-11-26T09:02:50.003000Z",
+        "bounds": {
+          "left": 34.59375,
+          "top": 473.75,
+          "right": 293.953125,
+          "bottom": 500.59375,
+          "width": 259.359375,
+          "height": 26.84375
+        }
+      },
+      {
+        "service_id": "adservice",
+        "status": "UP",
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "observed_at": "2026-11-26T09:02:50.003000Z",
+        "bounds": {
+          "left": 34.59375,
+          "top": 518.4375,
+          "right": 293.953125,
+          "bottom": 545.28125,
+          "width": 259.359375,
+          "height": 26.84375
+        }
+      },
+      {
+        "service_id": "cartservice",
+        "status": "UP",
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "observed_at": "2026-11-26T09:02:50.003000Z",
+        "bounds": {
+          "left": 34.59375,
+          "top": 563.125,
+          "right": 293.953125,
+          "bottom": 589.96875,
+          "width": 259.359375,
+          "height": 26.84375
+        }
+      },
+      {
+        "service_id": "currencyservice",
+        "status": "UP",
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "observed_at": "2026-11-26T09:02:50.003000Z",
+        "bounds": {
+          "left": 34.59375,
+          "top": 607.8125,
+          "right": 293.953125,
+          "bottom": 634.65625,
+          "width": 259.359375,
+          "height": 26.84375
+        }
+      },
+      {
+        "service_id": "checkoutservice",
+        "status": "UP",
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "observed_at": "2026-11-26T09:02:50.003000Z",
+        "bounds": {
+          "left": 34.59375,
+          "top": 652.5,
+          "right": 293.953125,
+          "bottom": 679.34375,
+          "width": 259.359375,
+          "height": 26.84375
+        }
+      },
+      {
+        "service_id": "paymentservice",
+        "status": "UP",
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "observed_at": "2026-11-26T09:02:50.003000Z",
+        "bounds": {
+          "left": 34.59375,
+          "top": 697.1875,
+          "right": 293.953125,
+          "bottom": 724.03125,
+          "width": 259.359375,
+          "height": 26.84375
+        }
+      },
+      {
+        "service_id": "shippingservice",
+        "status": "UP",
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "observed_at": "2026-11-26T09:02:50.003000Z",
+        "bounds": {
+          "left": 34.59375,
+          "top": 741.875,
+          "right": 293.953125,
+          "bottom": 768.71875,
+          "width": 259.359375,
+          "height": 26.84375
+        }
+      },
+      {
+        "service_id": "emailservice",
+        "status": "UP",
+        "label": "UP \u00b7 \uc815\uc0c1",
+        "observed_at": "2026-11-26T09:02:50.003000Z",
+        "bounds": {
+          "left": 34.59375,
+          "top": 786.5625,
+          "right": 293.953125,
+          "bottom": 813.40625,
+          "width": 259.359375,
+          "height": 26.84375
+        }
+      }
+    ]
+  },
+  "routes": {
+    "/payment": {
+      "http_status": 200,
+      "sha256": "8bfc9368ccd9435f6f36df79d5a9db587b096f25439d9d41ef4af7c6faec5a22"
+    },
+    "/resources": {
+      "http_status": 200,
+      "sha256": "5de58983c30e969ba7235ebdeab28f0d044b3c3030605c9b5b6d2013961f9bef"
+    }
+  },
+  "context": "kind-boutique-readme-6kte3v"
+}

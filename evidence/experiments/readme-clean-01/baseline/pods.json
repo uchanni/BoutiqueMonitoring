@@ -1,0 +1,226 @@
+[
+  {
+    "namespace": "boutique",
+    "name": "adservice-7547b47487-rd7kh",
+    "uid": "021f1fa5-78cb-47a6-8f79-f656782689d2",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "server",
+        "ready": true,
+        "restartCount": 0,
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7",
+        "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice@sha256:7b26b5ea1a6472ca62b3c20c6f6ac12dd1fbcf18ba596a2c174982bcccdfc0c8"
+      }
+    ]
+  },
+  {
+    "namespace": "boutique",
+    "name": "cartservice-698479576d-vpz5w",
+    "uid": "db9167cf-081e-413b-8ad1-1aea73489ecc",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "server",
+        "ready": true,
+        "restartCount": 0,
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7",
+        "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice@sha256:e5310c2aa45732e351c55c88051700d958dc7ed2693e66405fc6c70cf080109e"
+      }
+    ]
+  },
+  {
+    "namespace": "boutique",
+    "name": "checkoutservice-79b5dc7879-7tzjk",
+    "uid": "d32e8562-d78d-4e8e-8e0c-21bbf23126d4",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "path-probe",
+        "ready": true,
+        "restartCount": 0,
+        "image": "docker.io/library/boutique-path-agent:e3-v1",
+        "imageID": "sha256:1bdd8b9fc2e0ab8629818da0c5d850ac4e6befa8ce9d5ca99ffaf6cd26e6b2d6"
+      },
+      {
+        "name": "server",
+        "ready": true,
+        "restartCount": 0,
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7",
+        "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice@sha256:f0e72ff7b438dd2e8776fb142d5132cfa5ba02c523466f1491270c576412d33f"
+      }
+    ]
+  },
+  {
+    "namespace": "boutique",
+    "name": "currencyservice-5d9895f889-9bxtj",
+    "uid": "ca30c70c-1507-44e5-a0d3-e989912a3631",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "server",
+        "ready": true,
+        "restartCount": 0,
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7",
+        "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice@sha256:c581681bbf9abec8563e520aac3f3dbe3e7498853b6eb263193bc80c87e42f74"
+      }
+    ]
+  },
+  {
+    "namespace": "boutique",
+    "name": "emailservice-9ccd97667-pbv8m",
+    "uid": "068d884c-f738-446f-8873-aa9c6ffa8a7d",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "server",
+        "ready": true,
+        "restartCount": 0,
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7",
+        "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice@sha256:1142813191b50f7e74bd1d8957d3b272496e9648b745d2c9914752b94356eade"
+      }
+    ]
+  },
+  {
+    "namespace": "boutique",
+    "name": "frontend-56cd46574b-hphpt",
+    "uid": "af27c2d6-658f-42ea-a5fa-fecb67a21673",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "server",
+        "ready": true,
+        "restartCount": 0,
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+        "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend@sha256:e1cbd4561d3c9d27497dc0e8b1c12da194c4bf2ea82648f58bf38f073698f483"
+      }
+    ]
+  },
+  {
+    "namespace": "boutique",
+    "name": "paymentservice-7f4c7d8747-8d9nk",
+    "uid": "0ff0db16-ae13-40e4-b36b-79af3a9cf3a6",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "server",
+        "ready": true,
+        "restartCount": 0,
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7",
+        "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice@sha256:e1ff27c553f7e0c31f4a10f1950ec0ee34cd41d77dd819b1fcfa139273891602"
+      }
+    ]
+  },
+  {
+    "namespace": "boutique",
+    "name": "productcatalogservice-6bdf7cd67-fdgzh",
+    "uid": "88a5a2f6-cccf-46c4-b248-aa4b4006b9c2",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "server",
+        "ready": true,
+        "restartCount": 0,
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7",
+        "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice@sha256:ba573405e9b03ea29970185eeaf0a9de9db7400b9104695e39d4dfc0fb651cb5"
+      }
+    ]
+  },
+  {
+    "namespace": "boutique",
+    "name": "recommendationservice-57d7654c9-7nrl8",
+    "uid": "62f956d8-884c-4704-a50b-180ae44891d9",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "server",
+        "ready": true,
+        "restartCount": 0,
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7",
+        "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice@sha256:69291992f5511e9199d08c24a3ceb6470b39461933304fbdad1c7ddfc7358fd9"
+      }
+    ]
+  },
+  {
+    "namespace": "boutique",
+    "name": "redis-cart-c8ff86559-jxhzw",
+    "uid": "ca8234a4-82cd-487b-aa1d-ca442e856ded",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "redis",
+        "ready": true,
+        "restartCount": 0,
+        "image": "docker.io/library/redis:alpine",
+        "imageID": "docker.io/library/redis@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483"
+      }
+    ]
+  },
+  {
+    "namespace": "boutique",
+    "name": "shippingservice-78df7c94c-jqbbb",
+    "uid": "10598862-3b86-4cf8-9a14-e4350f06be38",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "server",
+        "ready": true,
+        "restartCount": 0,
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7",
+        "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice@sha256:3984397422ef1b45bd8a7c6736f935f4b6a41a1724ea39f9563b26733ed633e4"
+      }
+    ]
+  },
+  {
+    "namespace": "monitoring",
+    "name": "collector-659d779976-7w8tj",
+    "uid": "91784509-337c-456f-b71d-a78fd630d446",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "collector",
+        "ready": true,
+        "restartCount": 0,
+        "image": "docker.io/library/boutique-payment-collector:incidents-v2",
+        "imageID": "sha256:9358a7d32bec2fdcefede917de458999d3919e57d606ad17a37b746e245d63bc"
+      }
+    ]
+  },
+  {
+    "namespace": "monitoring",
+    "name": "node-agent-j4fqv",
+    "uid": "b40b3c46-da84-4ef9-9a2c-7749a02fdce0",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "agent",
+        "ready": true,
+        "restartCount": 0,
+        "image": "docker.io/library/boutique-node-agent:e1-v1",
+        "imageID": "sha256:9c7c2fb4512b0499e1e77ba8145791c5c0a1461ce7cad3b446d0a8954725f0f2"
+      }
+    ]
+  },
+  {
+    "namespace": "monitoring",
+    "name": "payment-probe-54b9ccf877-6bblw",
+    "uid": "baf84c77-941a-4ea1-9528-44cdb182858d",
+    "node": "boutique-readme-6kte3v-control-plane",
+    "containers": [
+      {
+        "name": "agent",
+        "ready": true,
+        "restartCount": 0,
+        "image": "docker.io/library/boutique-payment-agent:summary-v1",
+        "imageID": "sha256:f6eeec117085182a7a4f5c058b2ae5bb147f185b28eda199ba3a7a413f342b6d"
+      },
+      {
+        "name": "path-probe",
+        "ready": true,
+        "restartCount": 0,
+        "image": "docker.io/library/boutique-path-agent:e3-v1",
+        "imageID": "sha256:1bdd8b9fc2e0ab8629818da0c5d850ac4e6befa8ce9d5ca99ffaf6cd26e6b2d6"
+      }
+    ]
+  }
+]

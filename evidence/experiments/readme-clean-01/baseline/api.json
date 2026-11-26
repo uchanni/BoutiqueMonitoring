@@ -1,0 +1,970 @@
+{
+  "summary": {
+    "generated_at": "2026-11-26T09:02:41.576740Z",
+    "window_start": "2026-11-26T08:47:41.576740Z",
+    "window_end": "2026-11-26T09:02:41.576740Z",
+    "counts": {
+      "UP": 10,
+      "WARN": 0,
+      "DOWN": 0,
+      "UNKNOWN": 0
+    },
+    "services": [
+      {
+        "service_id": "frontend",
+        "status": "UP",
+        "reason": "Ready 1개, HTTP 점검 성공",
+        "method": "http",
+        "port": 80,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T09:02:40.011000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "frontend",
+          "sample_id": 221,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+          "seq": 171,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T09:02:40.011000Z",
+          "received_at": "2026-11-26T09:02:40.210508Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 6.697,
+          "voted": 1
+        },
+        "p95_ms": 96.738,
+        "attempt_count": 23,
+        "success_count": 22,
+        "error_count": 1,
+        "timeout_count": 0,
+        "error_rate": 0.043478260869565216
+      },
+      {
+        "service_id": "productcatalogservice",
+        "status": "UP",
+        "reason": "Ready 1개, TCP 점검 성공",
+        "method": "tcp",
+        "port": 3550,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T09:02:40.011000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "productcatalogservice",
+          "sample_id": 222,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+          "seq": 172,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T09:02:40.011000Z",
+          "received_at": "2026-11-26T09:02:40.213086Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 3.495,
+          "voted": 1
+        },
+        "p95_ms": 98.854,
+        "attempt_count": 23,
+        "success_count": 18,
+        "error_count": 5,
+        "timeout_count": 0,
+        "error_rate": 0.21739130434782608
+      },
+      {
+        "service_id": "recommendationservice",
+        "status": "UP",
+        "reason": "Ready 1개, TCP 점검 성공",
+        "method": "tcp",
+        "port": 8080,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T09:02:40.011000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "recommendationservice",
+          "sample_id": 223,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+          "seq": 173,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T09:02:40.011000Z",
+          "received_at": "2026-11-26T09:02:40.215538Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.689,
+          "voted": 1
+        },
+        "p95_ms": 96.761,
+        "attempt_count": 23,
+        "success_count": 17,
+        "error_count": 6,
+        "timeout_count": 0,
+        "error_rate": 0.2608695652173913
+      },
+      {
+        "service_id": "adservice",
+        "status": "UP",
+        "reason": "Ready 1개, TCP 점검 성공",
+        "method": "tcp",
+        "port": 9555,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T09:02:40.011000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "adservice",
+          "sample_id": 228,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+          "seq": 174,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T09:02:40.011000Z",
+          "received_at": "2026-11-26T09:02:40.294210Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.074,
+          "voted": 1
+        },
+        "p95_ms": 98.737,
+        "attempt_count": 23,
+        "success_count": 17,
+        "error_count": 5,
+        "timeout_count": 1,
+        "error_rate": 0.2608695652173913
+      },
+      {
+        "service_id": "cartservice",
+        "status": "UP",
+        "reason": "Ready 1개, TCP 점검 성공",
+        "method": "tcp",
+        "port": 7070,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T09:02:40.011000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "cartservice",
+          "sample_id": 225,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+          "seq": 175,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T09:02:40.011000Z",
+          "received_at": "2026-11-26T09:02:40.231102Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 3.463,
+          "voted": 1
+        },
+        "p95_ms": 77.26,
+        "attempt_count": 23,
+        "success_count": 23,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate": 0.0
+      },
+      {
+        "service_id": "currencyservice",
+        "status": "UP",
+        "reason": "Ready 1개, TCP 점검 성공",
+        "method": "tcp",
+        "port": 7000,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T09:02:40.011000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "currencyservice",
+          "sample_id": 226,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+          "seq": 176,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T09:02:40.011000Z",
+          "received_at": "2026-11-26T09:02:40.247300Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 3.586,
+          "voted": 1
+        },
+        "p95_ms": 74.618,
+        "attempt_count": 23,
+        "success_count": 20,
+        "error_count": 1,
+        "timeout_count": 2,
+        "error_rate": 0.13043478260869565
+      },
+      {
+        "service_id": "checkoutservice",
+        "status": "UP",
+        "reason": "Ready 1개, TCP 점검 성공",
+        "method": "tcp",
+        "port": 5050,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T09:02:40.011000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "checkoutservice",
+          "sample_id": 230,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+          "seq": 177,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T09:02:40.011000Z",
+          "received_at": "2026-11-26T09:02:40.346602Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 3.492,
+          "voted": 1
+        },
+        "p95_ms": 22.293,
+        "attempt_count": 23,
+        "success_count": 23,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate": 0.0
+      },
+      {
+        "service_id": "paymentservice",
+        "status": "UP",
+        "reason": "Ready 1개, TCP 점검 성공",
+        "method": "tcp",
+        "port": 50051,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T09:02:40.011000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "paymentservice",
+          "sample_id": 224,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+          "seq": 178,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T09:02:40.011000Z",
+          "received_at": "2026-11-26T09:02:40.220200Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 3.504,
+          "voted": 1
+        },
+        "p95_ms": 97.464,
+        "attempt_count": 23,
+        "success_count": 18,
+        "error_count": 4,
+        "timeout_count": 1,
+        "error_rate": 0.21739130434782608
+      },
+      {
+        "service_id": "shippingservice",
+        "status": "UP",
+        "reason": "Ready 1개, TCP 점검 성공",
+        "method": "tcp",
+        "port": 50051,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T09:02:40.011000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "shippingservice",
+          "sample_id": 227,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+          "seq": 179,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T09:02:40.011000Z",
+          "received_at": "2026-11-26T09:02:40.268205Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 3.579,
+          "voted": 1
+        },
+        "p95_ms": 53.282,
+        "attempt_count": 23,
+        "success_count": 16,
+        "error_count": 5,
+        "timeout_count": 2,
+        "error_rate": 0.30434782608695654
+      },
+      {
+        "service_id": "emailservice",
+        "status": "UP",
+        "reason": "Ready 1개, TCP 점검 성공",
+        "method": "tcp",
+        "port": 5000,
+        "source_id": "payment-probe",
+        "last_observed_at": "2026-11-26T09:02:40.011000Z",
+        "event_id": null,
+        "rule_version": null,
+        "warnings": [],
+        "sample": {
+          "service_id": "emailservice",
+          "sample_id": 229,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "242e768c-0f05-49f9-b0ee-5dc23d3d66da",
+          "seq": 180,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-26T09:02:40.011000Z",
+          "received_at": "2026-11-26T09:02:40.320300Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 3.48,
+          "voted": 1
+        },
+        "p95_ms": 55.947,
+        "attempt_count": 23,
+        "success_count": 19,
+        "error_count": 2,
+        "timeout_count": 2,
+        "error_rate": 0.17391304347826086
+      }
+    ]
+  },
+  "resources": {
+    "nodes": [
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "last_heartbeat_at": "2026-11-26T09:02:40.368226Z",
+        "status": "HEALTHY"
+      }
+    ],
+    "resources": [
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "node",
+        "namespace": null,
+        "service_id": null,
+        "pod_uid": null,
+        "pod_name": null,
+        "cpu_cores": 0.21409637,
+        "memory_bytes": 1897033728,
+        "rx_bytes": 360204492,
+        "tx_bytes": 4103083,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "adservice",
+        "pod_uid": "021f1fa5-78cb-47a6-8f79-f656782689d2",
+        "pod_name": "adservice-7547b47487-rd7kh",
+        "cpu_cores": 0.008082526,
+        "memory_bytes": 162172928,
+        "rx_bytes": 18777,
+        "tx_bytes": 15065,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "emailservice",
+        "pod_uid": "068d884c-f738-446f-8873-aa9c6ffa8a7d",
+        "pod_name": "emailservice-9ccd97667-pbv8m",
+        "cpu_cores": 0.003267013,
+        "memory_bytes": 64958464,
+        "rx_bytes": 47874,
+        "tx_bytes": 38222,
+        "rx_bytes_per_second": 473.93333333333334,
+        "tx_bytes_per_second": 380.0
+      },
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "paymentservice",
+        "pod_uid": "0ff0db16-ae13-40e4-b36b-79af3a9cf3a6",
+        "pod_name": "paymentservice-7f4c7d8747-8d9nk",
+        "cpu_cores": 0.003964363,
+        "memory_bytes": 66351104,
+        "rx_bytes": 31482,
+        "tx_bytes": 24298,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "shippingservice",
+        "pod_uid": "10598862-3b86-4cf8-9a14-e4350f06be38",
+        "pod_name": "shippingservice-78df7c94c-jqbbb",
+        "cpu_cores": 0.000834176,
+        "memory_bytes": 45101056,
+        "rx_bytes": 29507,
+        "tx_bytes": 19753,
+        "rx_bytes_per_second": 376.8,
+        "tx_bytes_per_second": 246.2
+      },
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "recommendationservice",
+        "pod_uid": "62f956d8-884c-4704-a50b-180ae44891d9",
+        "pod_name": "recommendationservice-57d7654c9-7nrl8",
+        "cpu_cores": 0.004149789,
+        "memory_bytes": 53751808,
+        "rx_bytes": 34575,
+        "tx_bytes": 27380,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "productcatalogservice",
+        "pod_uid": "88a5a2f6-cccf-46c4-b248-aa4b4006b9c2",
+        "pod_name": "productcatalogservice-6bdf7cd67-fdgzh",
+        "cpu_cores": 0.000649258,
+        "memory_bytes": 48533504,
+        "rx_bytes": 21576,
+        "tx_bytes": 14658,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "frontend",
+        "pod_uid": "af27c2d6-658f-42ea-a5fa-fecb67a21673",
+        "pod_name": "frontend-56cd46574b-hphpt",
+        "cpu_cores": 0.000814284,
+        "memory_bytes": 47644672,
+        "rx_bytes": 19989,
+        "tx_bytes": 24159,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "currencyservice",
+        "pod_uid": "ca30c70c-1507-44e5-a0d3-e989912a3631",
+        "pod_name": "currencyservice-5d9895f889-9bxtj",
+        "cpu_cores": 0.012798305,
+        "memory_bytes": 68767744,
+        "rx_bytes": 27667,
+        "tx_bytes": 21729,
+        "rx_bytes_per_second": 255.0,
+        "tx_bytes_per_second": 198.2
+      },
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "checkoutservice",
+        "pod_uid": "d32e8562-d78d-4e8e-8e0c-21bbf23126d4",
+        "pod_name": "checkoutservice-79b5dc7879-7tzjk",
+        "cpu_cores": 0.001922043,
+        "memory_bytes": 64909312,
+        "rx_bytes": 94085,
+        "tx_bytes": 73735,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      },
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "observed_at": "2026-11-26T09:02:40.415000Z",
+        "scope": "pod",
+        "namespace": "boutique",
+        "service_id": "cartservice",
+        "pod_uid": "db9167cf-081e-413b-8ad1-1aea73489ecc",
+        "pod_name": "cartservice-698479576d-vpz5w",
+        "cpu_cores": 0.009511683,
+        "memory_bytes": 103690240,
+        "rx_bytes": 27841,
+        "tx_bytes": 20825,
+        "rx_bytes_per_second": null,
+        "tx_bytes_per_second": null
+      }
+    ]
+  },
+  "paths": {
+    "paths": [
+      {
+        "source_id": "checkoutservice",
+        "destination_id": "paymentservice",
+        "port": 50051,
+        "method": "tcp_connect",
+        "status": "NORMAL",
+        "open_event_ids": {},
+        "sample_id": 42,
+        "last_observed_at": "2026-11-26T09:02:40.009000Z",
+        "result": "success",
+        "latency_ms": 0.9290000016335398,
+        "source_pod_uid": "d32e8562-d78d-4e8e-8e0c-21bbf23126d4",
+        "p95_ms": 4.184000004897825,
+        "attempt_count": 24,
+        "success_count": 18,
+        "error_count": 6,
+        "timeout_count": 0,
+        "error_rate": 0.25
+      },
+      {
+        "source_id": "payment-probe",
+        "destination_id": "paymentservice",
+        "port": 50051,
+        "method": "tcp_connect",
+        "status": "NORMAL",
+        "open_event_ids": {},
+        "sample_id": 41,
+        "last_observed_at": "2026-11-26T09:02:40.005000Z",
+        "result": "success",
+        "latency_ms": 1.2719170044874772,
+        "source_pod_uid": "baf84c77-941a-4ea1-9528-44cdb182858d",
+        "p95_ms": 56.09587499930058,
+        "attempt_count": 18,
+        "success_count": 18,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate": 0.0
+      }
+    ],
+    "events": [
+      {
+        "event_id": "9a170818-5692-4dbb-bb8a-bf019d588949",
+        "opened_at": "2026-11-26T09:00:55.025340Z",
+        "last_observed_at": "2026-11-26T09:01:20.007000Z",
+        "recovered_at": "2026-11-26T09:01:20.035569Z",
+        "last_sample_id": 9,
+        "severity": "CRITICAL",
+        "rule_version": "path-failure-v1",
+        "threshold_ms": 250.0,
+        "opening_sample_ids": [
+          1,
+          2,
+          3
+        ],
+        "recovery_sample_ids": [
+          7,
+          9
+        ],
+        "source_id": "checkoutservice",
+        "destination_id": "paymentservice",
+        "port": 50051,
+        "method": "tcp_connect"
+      }
+    ],
+    "window_start": "2026-11-26T08:47:41.583626Z",
+    "window_end": "2026-11-26T09:02:41.583626Z"
+  },
+  "nodes": {
+    "nodes": [
+      {
+        "node_id": "boutique-readme-6kte3v-control-plane",
+        "status": "HEALTHY",
+        "last_heartbeat_at": "2026-11-26T09:02:40.368226Z",
+        "recovery_count": 0,
+        "last_heartbeat": {
+          "sample_id": 24,
+          "agent_id": "boutique-readme-6kte3v-control-plane",
+          "boot_id": "968f308b-f6ae-490f-beb0-0407f04f020e",
+          "seq": 49,
+          "node_id": "boutique-readme-6kte3v-control-plane",
+          "observed_at": "2026-11-26T09:02:40.364000Z",
+          "received_at": "2026-11-26T09:02:40.368226Z",
+          "accepted": true
+        }
+      }
+    ],
+    "events": []
+  },
+  "trends": {
+    "service_id": "paymentservice",
+    "window_start": "2026-11-26T08:47:41.592868Z",
+    "window_end": "2026-11-26T09:02:41.592868Z",
+    "bucket_seconds": 60,
+    "buckets": [
+      {
+        "start": "2026-11-26T08:47:41.592868Z",
+        "end": "2026-11-26T08:48:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:48:41.592868Z",
+        "end": "2026-11-26T08:49:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:49:41.592868Z",
+        "end": "2026-11-26T08:50:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:50:41.592868Z",
+        "end": "2026-11-26T08:51:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:51:41.592868Z",
+        "end": "2026-11-26T08:52:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:52:41.592868Z",
+        "end": "2026-11-26T08:53:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:53:41.592868Z",
+        "end": "2026-11-26T08:54:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:54:41.592868Z",
+        "end": "2026-11-26T08:55:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:55:41.592868Z",
+        "end": "2026-11-26T08:56:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:56:41.592868Z",
+        "end": "2026-11-26T08:57:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:57:41.592868Z",
+        "end": "2026-11-26T08:58:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:58:41.592868Z",
+        "end": "2026-11-26T08:59:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T08:59:41.592868Z",
+        "end": "2026-11-26T09:00:41.592868Z",
+        "cpu_cores": null,
+        "memory_mib": null,
+        "p95_ms": null,
+        "timeout_count": null,
+        "attempt_count": 0
+      },
+      {
+        "start": "2026-11-26T09:00:41.592868Z",
+        "end": "2026-11-26T09:01:41.592868Z",
+        "cpu_cores": 0.016229534666666667,
+        "memory_mib": 46.62022569444444,
+        "p95_ms": 97.464,
+        "timeout_count": 1,
+        "attempt_count": 11
+      },
+      {
+        "start": "2026-11-26T09:01:41.592868Z",
+        "end": "2026-11-26T09:02:41.592868Z",
+        "cpu_cores": 0.006518046666666667,
+        "memory_mib": 62.54296875,
+        "p95_ms": 21.728,
+        "timeout_count": 0,
+        "attempt_count": 12
+      }
+    ]
+  },
+  "incidents": {
+    "generated_at": "2026-11-26T09:02:41.596879Z",
+    "open_count": 0,
+    "recovered_count": 8,
+    "open": [],
+    "recent_recovered": [
+      {
+        "event_id": "47575491-1c57-42c5-9bf0-802770173a2f",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "shippingservice",
+        "service_ids": [
+          "shippingservice"
+        ],
+        "opened_at": "2026-11-26T09:00:56.057454Z",
+        "recovered_at": "2026-11-26T09:01:30.132301Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / timeout, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            3,
+            18,
+            25
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            79,
+            83
+          ]
+        }
+      },
+      {
+        "event_id": "fc993b87-ad15-4cf8-a785-08c595aaff4b",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "adservice",
+        "service_ids": [
+          "adservice"
+        ],
+        "opened_at": "2026-11-26T09:00:56.029587Z",
+        "recovered_at": "2026-11-26T09:01:25.162120Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / timeout, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            10,
+            20,
+            23
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            63,
+            76
+          ]
+        }
+      },
+      {
+        "event_id": "5a9dfdae-0d54-4a56-8470-8074b688d940",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "recommendationservice",
+        "service_ids": [
+          "recommendationservice"
+        ],
+        "opened_at": "2026-11-26T09:00:56.207667Z",
+        "recovered_at": "2026-11-26T09:01:25.129024Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            7,
+            17,
+            30
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            65,
+            73
+          ]
+        }
+      },
+      {
+        "event_id": "cae702b9-107b-43a1-8c40-ef59ac82c288",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "paymentservice",
+        "service_ids": [
+          "paymentservice"
+        ],
+        "opened_at": "2026-11-26T09:00:56.104472Z",
+        "recovered_at": "2026-11-26T09:01:20.221345Z",
+        "rule_version": "payment-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / timeout, Ready 0 / error",
+          "sample_ids": [
+            9,
+            16,
+            27
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            56,
+            69
+          ]
+        }
+      },
+      {
+        "event_id": "a38658a6-350f-4a92-b88e-b9a1a54e8fa0",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "emailservice",
+        "service_ids": [
+          "emailservice"
+        ],
+        "opened_at": "2026-11-26T09:00:56.156546Z",
+        "recovered_at": "2026-11-26T09:01:20.146344Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / timeout, Ready 0 / timeout",
+          "sample_ids": [
+            5,
+            14,
+            29
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            52,
+            64
+          ]
+        }
+      },
+      {
+        "event_id": "81d00c49-ce9a-428a-ba94-99695da6da53",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "productcatalogservice",
+        "service_ids": [
+          "productcatalogservice"
+        ],
+        "opened_at": "2026-11-26T09:00:56.019668Z",
+        "recovered_at": "2026-11-26T09:01:20.135313Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            2,
+            11,
+            21
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            54,
+            61
+          ]
+        }
+      },
+      {
+        "event_id": "9a170818-5692-4dbb-bb8a-bf019d588949",
+        "kind": "path",
+        "severity": "CRITICAL",
+        "target": "checkoutservice → paymentservice:50051 (TCP)",
+        "service_ids": [
+          "checkoutservice",
+          "paymentservice"
+        ],
+        "opened_at": "2026-11-26T09:00:55.025340Z",
+        "recovered_at": "2026-11-26T09:01:20.035569Z",
+        "rule_version": "path-failure-v1",
+        "opening": {
+          "summary": "발생 기준 · TCP 오류 또는 Timeout 3회 연속 · error, error, error",
+          "sample_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · TCP 성공 지연 250 ms 이하 2회 연속 · 0.207 ms, 4.184 ms",
+          "sample_ids": [
+            7,
+            9
+          ]
+        }
+      },
+      {
+        "event_id": "426eb6e1-72e1-440c-a02f-b48096923c75",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "currencyservice",
+        "service_ids": [
+          "currencyservice"
+        ],
+        "opened_at": "2026-11-26T09:00:56.078412Z",
+        "recovered_at": "2026-11-26T09:01:05.111386Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / timeout, Ready 0 / timeout",
+          "sample_ids": [
+            6,
+            12,
+            26
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            36,
+            47
+          ]
+        }
+      }
+    ]
+  },
+  "observed_at_host": "2026-11-26T09:02:41.598881+00:00"
+}
