@@ -335,4 +335,5 @@ async function main() {
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }
 }
-main().catch(error => {console.error(error); process.exitCode=1;});
+module.exports = {matchPanels, sampleProof};
+if (require.main === module) main().catch(error => {console.error(error); process.exitCode=1;});

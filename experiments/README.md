@@ -112,3 +112,19 @@ node experiments/verify_incidents.cjs --synthetic
 ```sh
 node experiments/verify_incidents.cjs --url http://127.0.0.1:18092 --out evidence/dashboard/incidents-live-02
 ```
+
+## 결제 중단·복구의 실제 화면
+
+검산만 할 때는 저장된 세 PNG, 원시 표본과 사건 ID를 대조하는 다음 명령을 사용한다.
+
+```sh
+python3 experiments/verify_payment_incident.py evidence/dashboard/payment-incident-live-01
+```
+
+아래 명령은 전용 E5 환경의 결제 Deployment를 실제로 한 차례 중단하고 원복한다. 실행 전 복제 수와 Ready 1개를 확인한다. DOWN과 신규 사건을 같은 탭에서 캡처하면 즉시 복원하며, 캡처 타임아웃에도 복원과 rollout 점검을 수행한다. 같은 탭에서 UP과 동일 ID의 복구, 근거 표본 5건을 확인한다. 새 출력 디렉터리와 현재 Collector 포트를 지정한다.
+
+```sh
+node experiments/run_payment_incident.cjs --context e5-boutique --kubeconfig "$KUBECONFIG" --url http://127.0.0.1:13894 --out evidence/dashboard/payment-incident-live-02
+```
+
+새 실행의 기본값은 ‘서비스 중단만’이다. payment-incident-live-01은 전체 피드를 사용했으며 이 동작은 `--feed all`로 선택할 수 있다.

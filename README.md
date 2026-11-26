@@ -16,6 +16,8 @@ Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 
 
 **현재 장애**에서는 어떤 대상에서 언제부터 문제가 관측됐는지 본다. **최근 복구**에서는 같은 사건의 발생·복구 시각과 복구 판정에 쓰인 관측값을 확인한다. 서비스 중단만 보면 Ready 엔드포인트와 HTTP 또는 TCP 점검으로 가용성을 판정한 사건을 찾을 수 있다. 각 패널의 상세 보기에는 사건 ID, 판정 규칙과 발생·복구 표본 ID가 함께 표시된다. 복구 목록은 최근 7일 중 최신 10건을 제공한다. [실제 서비스 복구 화면](evidence/dashboard/incidents-live-01/availability.png) · [사건 조회 계약](docs/incidents-api.md)
 
+결제 서비스를 실제로 중단·복구한 시연에서는 같은 탭에서 결제가 DOWN으로 바뀌고, 같은 사건 ID가 현재 장애에서 최근 복구로 이동했다. [정상 화면](evidence/dashboard/payment-incident-live-01/normal.png) · [중단 화면](evidence/dashboard/payment-incident-live-01/down.png) · [복구 화면](evidence/dashboard/payment-incident-live-01/recovered.png) · [실험 결과](reports/experiments.md#기본-대시보드에서-결제-사건의-발생과-복구-확인)
+
 Collector에 포트 포워딩한 뒤 아래 요청을 실행하면 10개 서비스의 상태별 개수와 서비스별 판정 근거를 받는다. `UNKNOWN`은 관측이 없거나 오래됐거나 Ready 수와 점검 결과가 정상·중단을 뒷받침하지 못할 때 표시한다. frontend는 HTTP 상태를, 나머지 서비스는 TCP 포트에 새 연결을 열 수 있는지를 점검한다. 주문 완료 여부는 별도 주문으로 확인한다. [응답 필드와 원시 표본 조회](docs/service-summary-api.md)
 
 ```sh

@@ -1,0 +1,85 @@
+{
+  "source": "Collector SQLite read-only and live filtered incident feed",
+  "audit_start": "2026-11-26T05:34:52.692768Z",
+  "audit_end": "2026-11-26T05:37:05.966824Z",
+  "event_id": "b96293ea-4daf-4757-8d02-8e48878332a6",
+  "opened_at": "2026-11-26T05:36:20.065342Z",
+  "recovered_at": "2026-11-26T05:36:45.009329Z",
+  "severity": "CRITICAL",
+  "rule_version": "payment-down-v1",
+  "source_id": "payment-probe",
+  "opening": [
+    {
+      "id": 90166,
+      "slot": 359134274,
+      "observed_at": "2026-11-26T05:36:10.005000Z",
+      "received_at": "2026-11-26T05:36:11.066958Z",
+      "ready_endpoints": 0,
+      "probe_result": "timeout",
+      "latency_ms": null,
+      "seq": 92348
+    },
+    {
+      "id": 90175,
+      "slot": 359134275,
+      "observed_at": "2026-11-26T05:36:15.004000Z",
+      "received_at": "2026-11-26T05:36:15.075841Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "seq": 92358
+    },
+    {
+      "id": 90187,
+      "slot": 359134276,
+      "observed_at": "2026-11-26T05:36:20.005000Z",
+      "received_at": "2026-11-26T05:36:20.065342Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "seq": 92368
+    }
+  ],
+  "recovery": [
+    {
+      "id": 90227,
+      "slot": 359134280,
+      "observed_at": "2026-11-26T05:36:40.005000Z",
+      "received_at": "2026-11-26T05:36:40.049852Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 2.246,
+      "seq": 92408
+    },
+    {
+      "id": 90235,
+      "slot": 359134281,
+      "observed_at": "2026-11-26T05:36:45.005000Z",
+      "received_at": "2026-11-26T05:36:45.009329Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 0.972,
+      "seq": 92418
+    }
+  ],
+  "additional_events": [
+    {
+      "event_id": "0c4d54db-2805-4201-b02e-6cd572c0966b",
+      "rule_version": "path-failure-v1",
+      "path_id": 1,
+      "severity": "CRITICAL",
+      "opened_at": "2026-11-26T05:36:19.990234Z",
+      "recovered_at": "2026-11-26T05:36:45.003364Z",
+      "target": "checkoutservice → paymentservice:50051 (TCP)"
+    },
+    {
+      "event_id": "d78fd34c-9bab-4019-9711-366432827a25",
+      "rule_version": "path-failure-v1",
+      "path_id": 2,
+      "severity": "CRITICAL",
+      "opened_at": "2026-11-26T05:36:19.997683Z",
+      "recovered_at": "2026-11-26T05:36:44.983671Z",
+      "target": "payment-probe → paymentservice:50051 (TCP)"
+    }
+  ]
+}

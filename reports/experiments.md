@@ -143,6 +143,20 @@ Agent 표본 20건(seq 119–138)의 원문과 DB 행을 대조했다. 주입과
 [b-ck2]: ../evidence/experiments/e2-payment-live-02/down-checkout-control.json
 [b-ck3]: ../evidence/experiments/e2-payment-live-02/recovered-checkout-control.json
 
+### 기본 대시보드에서 결제 사건의 발생과 복구 확인
+
+2026-11-26 전용 3노드 클러스터에서 결제 복제 수를 1 → 0 → 1로 변경했다. 기본 화면을 연 1440×900 브라우저 탭에서 새로고침 없이 세 장면을 기록했다. 아래 시각은 UTC다.
+
+| 장면 | 화면 캡처 시각 | 결제와 장애 패널 |
+|---|---|---|
+| [정상](../evidence/dashboard/payment-incident-live-01/normal.png) | 05:36:04.543 | 10개 서비스 UP, 현재 장애 0건 |
+| [중단](../evidence/dashboard/payment-incident-live-01/down.png) | 05:36:24.517 | 결제 DOWN, 체크아웃 WARN, 나머지 8개 UP. 현재 장애에 결제 중단 1건과 결제로 향하는 TCP 경로 실패 2건 |
+| [복구](../evidence/dashboard/payment-incident-live-01/recovered.png) | 05:36:49.601 | 10개 서비스 UP, 현재 장애 0건. 같은 결제 사건이 최근 복구에 한 번 표시됨 |
+
+결제 사건 ID는 `b96293ea-4daf-4757-8d02-8e48878332a6`이다. 복제 수를 0으로 변경한 응답(05:36:04.661)부터 중단 판정(05:36:20.065)까지 약 15.4초, 원복 응답(05:36:24.610)부터 복구 판정(05:36:45.009)까지 약 20.4초였다. 캡처 시점은 각 판정보다 약 4.5초, 4.6초 뒤였다. 캡처 시각은 브라우저 호스트, 판정 시각은 Collector VM의 시계 기준이다.
+
+Collector의 SQLite를 읽기 전용으로 대조했다. 발생 표본 90166·90175·90187은 5초 간격으로 Ready 0개와 TCP Timeout·오류·오류를 기록했다. 복구 표본 90227·90235는 모두 Ready 1개와 TCP 성공을 기록했다. 경로 사건 2건도 각각 복구됐고 결제 Deployment는 Ready 1/1로 돌아왔다. [브라우저 응답과 배포 기록](../evidence/dashboard/payment-incident-live-01/capture.json) · [원표본 독립 대조](../evidence/dashboard/payment-incident-live-01/collector-check.json)
+
 ## E3 · 체크아웃에서 결제로 가는 TCP 연결 지연
 
 **e3-live-01 합격.** 2026-11-25 14:05 KST, 전용 단일 노드 kind에서 checkout Pod의 결제 방향에 350ms 지연을 적용했다. 지연 중 새 TCP 연결 3회는 **350.535~351.124ms**, 별도 Pod에서 같은 결제 포트로 연결한 대조 3회는 **0.262~0.344ms**였다. 결제 서비스는 세 단계에서 UP이었고, 체크아웃 경로의 경고 한 건이 같은 ID로 복구됐다. 아래 시각은 모두 당일 UTC다. [사전 판정 기준](../evidence/experiments/e3-live-01/criteria.md) · [이미지·Pod UID](../evidence/experiments/e3-live-01/deployment.json) · [독립 검산](../evidence/experiments/e3-live-01/independent-check.json)
