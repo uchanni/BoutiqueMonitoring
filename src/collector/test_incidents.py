@@ -133,7 +133,7 @@ class IncidentFeedTests(unittest.TestCase):
                 node(db, f"node-{i}", self.now - timedelta(days=1), self.now - timedelta(seconds=i))
             node(db, "open-old", cutoff - timedelta(days=10), None)
             node(db, "open-new", self.now, None)
-            # E2 keeps historical events beyond the seven-day feed window.
+            # Include rows on both sides of the read cutoff before the next maintenance pass.
             for name, when in (
                 ("pay-boundary", cutoff),
                 ("pay-expired", cutoff - timedelta(microseconds=1)),

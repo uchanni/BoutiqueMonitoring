@@ -54,6 +54,24 @@ CREATE UNIQUE INDEX IF NOT EXISTS service_vote ON service_samples(service_id,sou
 CREATE INDEX IF NOT EXISTS service_boot ON service_samples(service_id,source_id,agent_id,boot_id) WHERE voted=1;
 CREATE INDEX IF NOT EXISTS service_stats_time ON service_samples(service_id,source_id,observed_at);
 CREATE INDEX IF NOT EXISTS payment_stats_time ON samples(source_id,observed_at);
+CREATE INDEX IF NOT EXISTS payment_expiry ON samples(observed_at);
+CREATE INDEX IF NOT EXISTS payment_event_expiry ON events(recovered_at);
+-- SQLite checks every referencing foreign key for each expired sample deletion.
+CREATE INDEX IF NOT EXISTS payment_first_bad_ref ON events(first_bad_sample);
+CREATE INDEX IF NOT EXISTS payment_opening_ref ON events(opening_sample);
+CREATE INDEX IF NOT EXISTS payment_last_bad_ref ON events(last_bad_sample);
+CREATE INDEX IF NOT EXISTS payment_recovery_ref ON events(recovery_sample);
+-- Legacy samples.id is INTEGER PRIMARY KEY. Its largest row may be pruned.
+CREATE TABLE IF NOT EXISTS payment_sample_watermark (
+    singleton INTEGER PRIMARY KEY CHECK(singleton=1), last_id INTEGER NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS payment_track_sample_id AFTER INSERT ON samples
+BEGIN
+    UPDATE payment_sample_watermark SET last_id=max(last_id,NEW.id) WHERE singleton=1;
+END;
+INSERT INTO payment_sample_watermark(singleton,last_id)
+    VALUES (1,coalesce((SELECT max(id) FROM samples),0))
+    ON CONFLICT(singleton) DO UPDATE SET last_id=max(last_id,excluded.last_id);
 CREATE INDEX IF NOT EXISTS service_expiry ON service_samples(observed_at);
 CREATE TABLE IF NOT EXISTS service_events (
     event_id TEXT PRIMARY KEY, service_id TEXT NOT NULL, severity TEXT NOT NULL, rule_version TEXT NOT NULL,
@@ -76,6 +94,27 @@ FIELDS = """id AS sample_id,agent_id,boot_id,seq,source_id,observed_at,received_
 
 
 def prune(db, cutoff):
+    # All phases share the caller's write transaction. A recent closure can refer to
+    # votes older than the cutoff, including two votes not stored as E2 foreign keys.
+    db.execute("DELETE FROM events WHERE recovered_at < ?", (cutoff,))
+    db.execute(
+        """WITH protected(id) AS (
+               SELECT first_bad_sample FROM events
+               UNION ALL SELECT opening_sample FROM events
+               UNION ALL SELECT last_bad_sample FROM events
+               UNION ALL SELECT recovery_sample FROM events WHERE recovery_sample IS NOT NULL
+               UNION ALL
+               SELECT prior.id FROM events e JOIN samples anchor ON anchor.id=e.opening_sample
+                   JOIN samples prior ON prior.source_id=anchor.source_id AND prior.slot=anchor.slot-1
+                   WHERE prior.voted=1 AND prior.ready_endpoints=0 AND prior.probe_result IN ('timeout','error')
+               UNION ALL
+               SELECT prior.id FROM events e JOIN samples anchor ON anchor.id=e.recovery_sample
+                   JOIN samples prior ON prior.source_id=anchor.source_id AND prior.slot=anchor.slot-1
+                   WHERE prior.voted=1 AND prior.ready_endpoints>=1 AND prior.probe_result='success'
+           )
+           DELETE FROM samples WHERE observed_at < ? AND id NOT IN (SELECT id FROM protected)""",
+        (cutoff,),
+    )
     db.execute("DELETE FROM service_events WHERE recovered_at < ?", (cutoff,))
     db.execute("DELETE FROM service_samples WHERE observed_at < ?", (cutoff,))
 
@@ -101,7 +140,7 @@ def ingest(connect, clock, source, service_id, sample):
         age = (now - sample.observed_at).total_seconds()
         if age < -SLOT_SECONDS:
             raise HTTPException(422, "observed_at is more than one slot ahead of collector time")
-        if service_id != PAYMENT and age > RETENTION.total_seconds():
+        if age > RETENTION.total_seconds():
             return {"result": "expired"}
         slot = int(sample.observed_at.timestamp() // SLOT_SECONDS)
         # These two fixed table choices keep the historical E2 tables (and readers) payment-only.
@@ -125,8 +164,8 @@ def ingest(connect, clock, source, service_id, sample):
                     (service_id, source, sample.agent_id, sample.boot_id),
                 ).fetchone()
         received = utc_text(now)
-        # Preserve old payment IDs. The AUTOINCREMENT watermark survives 7-day pruning.
-        next_id_sql = """SELECT max(coalesce((SELECT max(id) FROM samples),0),
+        # Both high-water marks survive pruning, including when both tables become empty.
+        next_id_sql = """SELECT max((SELECT last_id FROM payment_sample_watermark WHERE singleton=1),
                             coalesce((SELECT seq FROM sqlite_sequence WHERE name='service_samples'),0)) + 1"""
         sample_id = db.execute(next_id_sql).fetchone()[0]
         service_column = "" if payment else ",service_id"

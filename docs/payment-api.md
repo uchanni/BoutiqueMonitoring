@@ -37,3 +37,7 @@
 ```
 
 `status`는 `UP`, `WARN`, `DOWN`, `UNKNOWN` 가운데 하나다. 각 사건에는 `event_id`, `severity`, `opened_at`, `recovered_at`, `reason`이 들어간다. 사건은 최근 발생 순으로 정렬한다. 열린 사건의 복구 시각은 `null`이며 복구 후 같은 ID에 UTC 시각을 채운다. 웹 화면의 마지막 갱신 시각과 표본의 마지막 관측 시각은 별도로 표시한다.
+
+## 결제 표본과 사건 보존
+
+Collector는 표본의 관측 시각과 사건의 복구 시각을 UTC로 비교한다. 7일 경계에 있는 값은 보존하고, 그보다 오래된 새 입력에는 `expired`를 반환한다. 열린 사건과 최근 7일 안에 닫힌 사건은 발생·복구 판정에 쓰인 원표본을 함께 보존한다. 이미 보존 중인 동일 표본의 재전송은 `duplicate`이며, 정리 후에도 이전 표본 ID를 재사용하지 않는다. [보존 경계와 재시작 검증](../src/collector/test_payment_retention.py)

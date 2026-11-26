@@ -349,6 +349,8 @@ class PathApiTests(unittest.TestCase):
         self.send(15, 250)
         self.send(20, 250)
         self.now += timedelta(days=7, seconds=1)
+        fresh_payment = {**payment, "seq": 2, "observed_at": utc_text(self.now)}
+        self.client.post("/api/v1/payment-samples", json=fresh_payment).raise_for_status()
         self.restart()
         self.assertEqual(self.state()["events"], [])
         self.assertEqual(self.history(), [])
@@ -356,7 +358,7 @@ class PathApiTests(unittest.TestCase):
         with closing(sqlite3.connect(self.path)) as db:
             for table in ("path_samples", "path_events", "tcp_paths"):
                 self.assertEqual(db.execute(f"SELECT count(*) FROM {table}").fetchone()[0], 0)
-            self.assertEqual(db.execute("SELECT count(*) FROM samples").fetchone()[0], 1)
+            self.assertEqual(db.execute("SELECT seq FROM samples").fetchall(), [(2,)])
 
     def test_inconsistent_latency_never_enters_window_or_votes(self):
         self.send(0, 300)
