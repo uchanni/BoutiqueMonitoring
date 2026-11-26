@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서비스 전체 현황 · Online Boutique</title>
+<style>
+  :root { color-scheme: light; font: 15px/1.45 Inter, -apple-system, BlinkMacSystemFont, "맑은 고딕", sans-serif; color: #192f35; background: #f1f5f4; }
+  * { box-sizing: border-box; }
+  body, h1, h2, h3, p, dl, dd { margin: 0; }
+  header { background: #18383b; color: white; }
+  header div, main { width: min(1330px,94%); margin: auto; }
+  header div, .intro, .section-heading, .dialog-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
+  header div { padding: 14px 0; }
+  header nav { display: flex; gap: 18px; }
+  header a { color: #d3e6e2; text-decoration: none; }
+  header a[aria-current], header a:hover { color: white; text-decoration: underline; text-underline-offset: 5px; }
+  main { padding: 22px 0 18px; }
+  h1 { font-size: clamp(27px, 3vw, 36px); line-height: 1.2; letter-spacing: -.055em; }
+  h2 { font-size: 20px; letter-spacing: -.035em; }
+  h3 { font-size: 16px; margin: 12px 0 4px; }
+  small, .muted { color: #4b635f; font-size: 13px; }
+  #updated, .num, time, .counter strong { font-variant-numeric: tabular-nums; }
+  #updated { text-align: right; color: #415957; }
+  .intro { margin-bottom: 16px; }
+  .feedback { color: #8b3623; }
+  .feedback:not(:empty) { margin: 6px 0; }
+  .counters { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+  [data-state="UP"] { --ink: #166146; --tint: #e3f3e9; }
+  [data-state="WARN"] { --ink: #84500b; --tint: #fff0d6; }
+  [data-state="DOWN"] { --ink: #9c303c; --tint: #fae5e8; }
+  [data-state="UNKNOWN"] { --ink: #425862; --tint: #e8edf0; }
+  .counter { background: white; border: 1px solid #cad8d3; border-top: 3px solid var(--ink); border-radius: 7px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 11px 16px; }
+  .counter span, .pill { color: var(--ink,#3f5054); font-weight: 650; }
+  .counter strong { font-size: 34px; line-height: 1.2; }
+  .board { margin-top: 18px; border: 1px solid #cbd8d4; border-radius: 9px; overflow: hidden; background: white; }
+  .section-heading { padding: 10px 16px; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: left; font-size: 14px; }
+  thead { background: #edf3f0; color: #344e48; font-size: 13px; }
+  th, td { padding: 7px 10px; }
+  th { font-weight: 600; }
+  tbody tr { border-top: 1px solid #dee7e3; }
+  tbody tr:hover, tbody tr:focus-within { background: #f7faf8; }
+  th:first-child, td:first-child { padding-left: 16px; }
+  th:last-child, td:last-child { padding-right: 16px; }
+  .service-name { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 14px; overflow-wrap: anywhere; }
+  .service-link, .service-link:visited { color: #124e48; text-decoration-color: #8daaa1; text-underline-offset: 3px; }
+  .service-link:hover { text-decoration-color: currentColor; }
+  .probe { display: block; font-size: 12px; color: #576c68; }
+  .pill { display: inline-block; border-radius: 4px; padding: 2px 7px; font: 650 12px/1.5 Inter,sans-serif; background: var(--tint,#edf0f1); white-space: nowrap; }
+  .reason { border: 0; padding: 0; text-align: left; color: #304946; background: transparent; font: inherit; cursor: pointer; width: 100%; }
+  .reason:hover { text-decoration: underline; }
+  .reason span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .num { text-align: right; }
+  td time { white-space: nowrap; }
+  :focus-visible { outline: 3px solid #1679a6; outline-offset: 2px; }
+  #empty { text-align: center; padding: 20px; }
+  dialog { width: min(590px,94vw); max-height: 85vh; color: #192f35; border: 1px solid #9db5ab; border-radius: 9px; padding: 20px; }
+  dialog::backdrop { background: #172b2c80; }
+  dialog h2, dialog p, dialog dd, dialog li { overflow-wrap: anywhere; }
+  dialog dl { display: grid; grid-template-columns: minmax(85px,auto) 1fr; gap: 5px 12px; margin: 10px 0; }
+  dialog dt { color: #506962; }
+  dialog button { border: 1px solid #a9bbb6; background: white; color: inherit; padding: 5px 12px; border-radius: 5px; cursor: pointer; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 920px) {
+    .counters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    table, tbody { display: block; }
+    thead, colgroup { display: none; }
+    tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 10px 14px; gap: 4px 10px; }
+    th, td, td:first-child, td:last-child { display: block; padding: 0; }
+    td:nth-child(2) { text-align: right; }
+    td:nth-child(3) { grid-column: 1/-1; margin: 3px 0; }
+    td[data-label] { text-align: left; font-size: 13px; }
+    td[data-label]::before { content: attr(data-label) " "; color: #536a65; }
+    .section-heading { align-items: flex-start; }
+    #updated { text-align: left; }
+  }
+  @media (max-width: 440px) {
+    header div { gap: 6px; } header nav { gap: 12px; }
+    .counter { padding: 8px 10px; } .counter strong { font-size: 27px; }
+    .intro { align-items: flex-start; }
+    .service-name { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<header><div><strong>Online Boutique</strong><nav aria-label="대시보드"><a href="/" aria-current="page">전체 현황</a><a href="/payment">결제 모니터</a><a href="/resources">리소스 관측</a></nav></div></header>
+<main>
+  <div class="intro"><h1>서비스 전체 현황</h1><div><p id="updated">요약 조회 중</p><small>5초마다 갱신 · UTC 기준 · — 값 없음</small></div></div>
+  <p id="feedback" class="feedback" role="status"></p>
+  <section aria-label="상태별 서비스 수" id="counts" class="counters"></section>
+  <section class="board" aria-labelledby="list-title">
+    <div class="section-heading"><h2 id="list-title">서비스별 관측</h2><p class="muted" id="window">통신 통계 · 최근 15분</p></div>
+    <table>
+      <caption class="visually-hidden">서비스 상태와 판정 근거, 마지막 관측 시각 및 최근 15분 독립 점검 통계</caption>
+      <colgroup><col style="width:18%"><col style="width:11%"><col style="width:25%"><col style="width:13%"><col style="width:11%"><col style="width:12%"><col style="width:10%"></colgroup>
+      <thead><tr><th scope="col">서비스 / 점검</th><th scope="col">상태</th><th scope="col">판정 근거</th><th scope="col">마지막 관측 (UTC)</th><th class="num" scope="col">성공 p95 (ms)</th><th class="num" scope="col">Timeout / 시도</th><th class="num" scope="col">오류율 (%)</th></tr></thead>
+      <tbody id="services"></tbody>
+    </table>
+    <p id="empty" class="muted">서비스 목록을 조회하고 있습니다.</p>
+  </section>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-heading"><h2 id="detail-title">판정 상세</h2><form method="dialog"><button>닫기</button></form></div>
+    <div id="detail-body"></div>
+  </dialog>
+</main>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const labels = {UP:'정상', WARN:'경고', DOWN:'중단', UNKNOWN:'관측 불가'};
+const statuses = Object.keys(labels);
+const number = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:3});
+const format = value => Number.isFinite(value) ? number.format(value) : '—';
+const utc = value => value ? new Date(value).toISOString().replace('T',' ').replace('Z','') : '—';
+const time = value => value ? utc(value).slice(11) : '—';
+const counts = new Map();
+const rows = new Map();
+let summary = null;
+let lastGenerated = null;
+let selected = null;
+let busy = false;
+
+function element(tag, text='', cls='') {
+  const item=document.createElement(tag);
+  item.textContent=text;
+  if (cls) item.className=cls;
+  return item;
+}
+function stateLabel(status) { return status+' · '+labels[status]; }
+function timeNode(value) {
+  const item=element('time',time(value));
+  if (value) { item.dateTime=value; item.title=utc(value)+' UTC'; }
+  return item;
+}
+for (const status of statuses) {
+  const card=element('div','','counter');
+  card.dataset.state=status;
+  const count=element('strong','—');
+  counts.set(status,count);
+  card.append(element('span',stateLabel(status)),count);
+  get('counts').append(card);
+}
+function createRow(id) {
+  const tr=element('tr');
+  tr.dataset.serviceId=id;
+  const link=element('a',id,'service-name service-link');
+  link.href='/resources?'+new URLSearchParams({service:id});
+  link.setAttribute('aria-label',id+' 리소스 보기');
+  const probe=element('span','','probe');
+  tr.insertCell().append(link,probe);
+  const badge=element('span','','pill');
+  tr.insertCell().append(badge);
+  const reason=element('button','','reason');
+  reason.append(element('span'));
+  reason.setAttribute('aria-haspopup','dialog');
+  reason.addEventListener('click',()=>{
+    selected=id;
+    renderDetail();
+    get('detail').showModal();
+  });
+  tr.insertCell().append(reason);
+  const fields=['마지막 관측 (UTC)','p95 (ms)','Timeout / 시도','오류율 (%)'].map((label,i)=>{
+    const cell=tr.insertCell();
+    cell.dataset.label=label;
+    if (i) cell.className='num';
+    return cell;
+  });
+  get('services').append(tr);
+  return {tr,probe,badge,reason,fields};
+}
+function renderRow(parts, row) {
+  const {tr,probe,badge,reason,fields}=parts;
+  if (!row) {
+    delete badge.dataset.state; delete tr.dataset.status;
+    badge.textContent='조회 실패';
+    reason.firstChild.textContent='현재 판정 조회 불가';
+    reason.disabled=true;
+    reason.removeAttribute('title');
+    reason.removeAttribute('aria-label');
+    fields.forEach(cell=>cell.textContent='—');
+    return;
+  }
+  tr.dataset.status=row.status;
+  badge.dataset.state=row.status;
+  badge.textContent=stateLabel(row.status);
+  probe.textContent=row.method.toUpperCase()+' · '+row.port;
+  reason.disabled=false;
+  reason.firstChild.textContent=row.reason;
+  reason.title=row.reason+' · 상세 보기';
+  reason.setAttribute('aria-label',row.service_id+' 판정 근거 상세 · '+row.reason);
+  fields[0].replaceChildren(timeNode(row.last_observed_at));
+  fields[1].textContent=format(row.p95_ms);
+  fields[2].textContent=format(row.timeout_count)+' / '+format(row.attempt_count);
+  fields[3].textContent=format(Number.isFinite(row.error_rate)?100*row.error_rate:null);
+}
+function renderDetail() {
+  if (!selected) return;
+  get('detail-title').textContent=selected+' · 판정 상세';
+  const body=get('detail-body');
+  body.replaceChildren();
+  const row=summary?.services.find(r=>r.service_id===selected);
+  if (!row) { body.append(element('p','현재 판정과 근거를 조회할 수 없습니다.')); return; }
+  const list=element('dl');
+  const add=(name,value)=>list.append(element('dt',name),element('dd',value ?? '—'));
+  add('상태',stateLabel(row.status)); add('판정 근거',row.reason);
+  add('점검 경로',row.source_id+' → '+row.service_id+' · '+row.method.toUpperCase()+' '+row.port);
+  add('최종 관측 (UTC)',utc(row.last_observed_at));
+  add('Ready / 점검 결과',format(row.sample?.ready_endpoints)+' / '+(row.sample?.probe_result ?? '—'));
+  add('최근 지연 (ms)',format(row.sample?.latency_ms));
+  add('15분 성공 / 오류 / Timeout',[row.success_count,row.error_count,row.timeout_count].map(format).join(' / '));
+  if (row.event_id) add('열린 사건',row.event_id+' · '+row.rule_version);
+  if (row.sample) {
+    const link=element('a','표본 '+row.sample.sample_id+' 조회','service-link');
+    link.href='/api/v1/services/'+encodeURIComponent(row.service_id)+'/samples/'+encodeURIComponent(row.sample.sample_id);
+    const field=element('dd'); field.append(link);
+    list.append(element('dt','원시 표본'),field);
+  }
+  body.append(list);
+  if (row.warnings.length) {
+    body.append(element('h3','관련 경고'));
+    const warnings=element('ul');
+    for (const w of row.warnings) warnings.append(element('li',w.reason+' · '+w.rule_version+' · 사건 '+w.event_id+' · 표본 '+w.sample_id));
+    body.append(warnings);
+  }
+}
+get('detail').addEventListener('close',()=>{selected=null;});
+function validate(data) {
+  if (!Array.isArray(data?.services) || data.services.length!==10 || new Set(data.services.map(r=>r.service_id)).size!==10 ||
+      ![data.generated_at,data.window_start,data.window_end].every(v=>typeof v==='string' && Number.isFinite(Date.parse(v)))) throw Error('잘못된 요약 응답');
+  const tally=Object.fromEntries(statuses.map(s=>[s,0]));
+  for (const r of data.services) {
+    if (!Object.hasOwn(labels,r.status) || typeof r.service_id!=='string' || typeof r.reason!=='string' ||
+        typeof r.method!=='string' || !Array.isArray(r.warnings) || (r.last_observed_at!==null && !Number.isFinite(Date.parse(r.last_observed_at)))) throw Error('잘못된 서비스 행');
+    tally[r.status]++;
+  }
+  if (statuses.some(s=>data.counts?.[s]!==tally[s])) throw Error('잘못된 상태별 개수');
+}
+function render(data) {
+  summary=data;
+  lastGenerated=data.generated_at;
+  get('updated').textContent='요약 기준 '+utc(data.generated_at)+' UTC';
+  get('window').textContent='통신 통계 · 최근 15분　'+utc(data.window_start).slice(11,19)+' – '+utc(data.window_end).slice(11,19)+' UTC';
+  get('window').title=utc(data.window_start)+' – '+utc(data.window_end)+' UTC';
+  get('feedback').textContent='';
+  for (const status of statuses) counts.get(status).textContent=data.counts[status];
+  const currentIds=new Set(data.services.map(row=>row.service_id));
+  for (const [id,parts] of rows) {
+    if (!currentIds.has(id)) {
+      parts.tr.remove();
+      rows.delete(id);
+    }
+  }
+  for (const [index,r] of data.services.entries()) {
+    if (!rows.has(r.service_id)) rows.set(r.service_id,createRow(r.service_id));
+    const parts=rows.get(r.service_id);
+    const atIndex=get('services').children[index];
+    if (parts.tr!==atIndex) get('services').insertBefore(parts.tr,atIndex ?? null);
+    renderRow(parts,r);
+  }
+  get('empty').hidden=true;
+  renderDetail();
+}
+function failed() {
+  summary=null;
+  for (const counter of counts.values()) counter.textContent='—';
+  for (const parts of rows.values()) renderRow(parts,null);
+  get('updated').textContent=lastGenerated?'마지막 성공 기준 '+utc(lastGenerated)+' UTC':'요약 수신 전';
+  get('window').textContent='통신 통계 · 현재 구간 조회 불가';
+  get('window').removeAttribute('title');
+  get('feedback').textContent='서비스 요약 조회 실패 · 5초마다 다시 조회합니다.';
+  get('empty').hidden=rows.size>0;
+  get('empty').textContent='서비스 목록을 조회할 수 없습니다.';
+  renderDetail();
+}
+async function refresh() {
+  if (busy) return;
+  busy=true;
+  try {
+    const res=await fetch('/api/v1/services/summary',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+    if (!res.ok) throw Error('HTTP '+res.status);
+    const data=await res.json();
+    validate(data); render(data);
+  } catch { failed(); }
+  finally { busy=false; }
+}
+refresh(); setInterval(refresh,5000);
+</script>
+</body>
+</html>

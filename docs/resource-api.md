@@ -17,7 +17,7 @@
 
 `GET /api/v1/resources/history`는 node_id, service_id, pod_uid, start, end로 필터링한다. 시간은 UTC, 구간은 시작 포함·끝 미포함이다. 응답의 resources 배열은 시간순이며 단위는 최신 조회와 같다. 보존 기간은 PRD에 지정한 7일이다.
 
-브라우저 진입점은 `/resources`이며 기존 결제 화면은 `/`에 유지한다. 여러 Pod가 있으면 실제 Pod의 UID와 관측 시각을 추적할 수 있어야 한다. 리소스가 관측됐다는 이유만으로 서비스의 UP을 선언하지 않는다.
+기본 화면 `/`에서 리소스 화면 `/resources`와 결제 화면 `/payment`로 이동할 수 있다. 여러 Pod가 있으면 실제 Pod의 UID와 관측 시각을 추적할 수 있어야 한다. 리소스가 관측됐다는 이유만으로 서비스의 UP을 선언하지 않는다.
 
 ## 앱 컨테이너의 CPU
 

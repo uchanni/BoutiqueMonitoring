@@ -29,8 +29,8 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 ```sh
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:summary-v1 src/agent
-docker build -t boutique-payment-collector:summary-v2 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:summary-v1 boutique-payment-collector:summary-v2 --name "$cluster"
+docker build -t boutique-payment-collector:overview-v1 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:summary-v1 boutique-payment-collector:overview-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" -n monitoring rollout status deploy/collector
@@ -61,7 +61,7 @@ curl -fsS http://127.0.0.1:18092/api/v1/payment-state
 kill "$frontend_pf" "$collector_pf"
 ```
 
-주문 스크립트는 상품 페이지부터 주문 확인까지 한 세션의 쿠키를 유지하고, 주문 완료 문구와 확인번호를 함께 검사한다. Collector 상태와 화면은 같은 포트의 `/api/v1/payment-state`와 `/`에서 확인한다. [실제 정상 주문](baseline/normal-order.json)과 [실제 표본·상태](baseline/)는 첫 실행에서 확보했다.
+주문 스크립트는 상품 페이지부터 주문 확인까지 한 세션의 쿠키를 유지하고, 주문 완료 문구와 확인번호를 함께 검사한다. 같은 포트의 `/`에서 10개 서비스의 전체 상태를, `/payment`에서 결제 상태와 사건 이력을 확인한다. 결제 상태의 원본 응답은 `/api/v1/payment-state`에 있다. [실제 정상 주문](baseline/normal-order.json)과 [실제 표본·상태](baseline/)는 첫 실행에서 확보했다.
 
 다음 단계 작업이 끝나 클러스터와 로컬 PVC까지 정리하려면 이름을 확인한 뒤 `kind delete cluster --name "$cluster" --kubeconfig "$KUBECONFIG"`를 실행한다.
 

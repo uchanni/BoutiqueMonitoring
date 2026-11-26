@@ -16,7 +16,14 @@ from src.collector.resources import resource_lifespan, resource_router
 from src.collector.services import PaymentSample
 from src.detection.payment import PAYMENT, STALE_SECONDS, classify
 
-DASHBOARD = Path(__file__).resolve().parents[1] / "dashboard" / "index.html"
+DASHBOARD = Path(__file__).resolve().parents[1] / "dashboard" / "overview.html"
+PAYMENT_DASHBOARD = DASHBOARD.with_name("index.html")
+
+
+def dashboard_page(path: Path) -> FileResponse:
+    if not path.is_file():
+        raise HTTPException(404, "dashboard file is unavailable")
+    return FileResponse(path, media_type="text/html", headers={"Cache-Control": "no-cache"})
 
 
 SCHEMA = """
@@ -102,9 +109,11 @@ def create_app(db_path=None, source_id=None, clock=utc_now) -> FastAPI:
 
     @app.get("/", include_in_schema=False)
     def dashboard():
-        if not DASHBOARD.is_file():
-            raise HTTPException(404, "dashboard file is unavailable")
-        return FileResponse(DASHBOARD, media_type="text/html", headers={"Cache-Control": "no-cache"})
+        return dashboard_page(DASHBOARD)
+
+    @app.get("/payment", include_in_schema=False)
+    def payment_dashboard():
+        return dashboard_page(PAYMENT_DASHBOARD)
 
     return app
 

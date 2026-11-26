@@ -150,3 +150,11 @@ class PaymentApiTests(unittest.TestCase):
             self.assertEqual(result.status_code, 200)
             self.assertIn("text/html", result.headers["content-type"])
             self.assertEqual(result.text, "<title>결제</title>")
+
+    def test_overview_and_payment_routes_serve_distinct_dashboards(self):
+        for route, api in (("/", "/api/v1/services/summary"), ("/payment", "/api/v1/payment-state")):
+            with self.subTest(route=route):
+                response = self.client.get(route)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(api, response.text)
+                self.assertEqual(response.headers["Cache-Control"], "no-cache")

@@ -10,8 +10,10 @@
   header { background: #18383b; color: white; }
   header div, main { width: min(1280px, 94%); margin: auto; }
   header div, .heading, .line { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
-  header div { padding: 14px 0; }
-  header a { color: white; text-underline-offset: 3px; }
+  header div { padding: 14px 0; gap: 8px 22px; }
+  header nav { display: flex; gap: 18px; }
+  header nav a { color: #d3e6e2; text-decoration: none; }
+  header nav a[aria-current], header nav a:hover { color: white; text-decoration: underline; text-underline-offset: 5px; }
   main { padding: 24px 0 48px; }
   h1 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.045em; }
   h2 { font-size: 19px; }
@@ -75,7 +77,7 @@
   @media (max-width: 850px) { .layout { grid-template-columns: 1fr; gap: 0; } #services { grid-template-columns: repeat(auto-fit,minmax(min(185px,100%),1fr)); } }
   @media (max-width: 570px) { .charts { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
 </style>
-<header><div><strong>Online Boutique</strong><nav aria-label="대시보드"><a href="/">결제 서비스 모니터</a></nav></div></header>
+<header><div><strong>Online Boutique</strong><nav aria-label="대시보드"><a href="/">전체 현황</a><a href="/payment">결제 모니터</a><a href="/resources" aria-current="page">리소스 관측</a></nav></div></header>
 <main>
   <div class="heading"><h1>리소스 관측</h1><p class="muted">5초마다 갱신 · UTC 기준 · — 결측</p></div>
   <p id="latestError" class="error" role="status"></p>

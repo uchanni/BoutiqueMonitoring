@@ -20,10 +20,10 @@ kubectl --context "$ctx" get --raw \
   /api/v1/namespaces/monitoring/services/collector/proxy/api/v1/services/summary | python3 -m json.tool
 ```
 
-이미 배포한 환경에서 노드 사건을 다시 보려면 아래 포트 포워딩을 실행한 뒤 `http://127.0.0.1:13892/resources?node=e5-worker-b`를 연다. 포트 포워딩은 Ctrl+C로 종료한다.
+아래 포트 포워딩을 실행한 뒤 `http://127.0.0.1:13894/`에서 10개 서비스의 상태를 확인한다. E5 워커 사건은 같은 주소의 `/resources?node=e5-worker-b`에서 확인한다. 포트 포워딩은 Ctrl+C로 종료한다.
 
 ```sh
-kubectl --context "$ctx" -n monitoring port-forward service/collector 13892:8000
+kubectl --context "$ctx" -n monitoring port-forward --address 127.0.0.1 service/collector 13894:8000
 ```
 
 생성한 VM은 e5-server(2 vCPU, 3 GiB), e5-worker-a(2 vCPU, 3 GiB), e5-worker-b(2 vCPU, 2 GiB)다. 작업용 Lima 홈을 분리하고, Apple Virtualization Framework의 ARM64 게스트에 Rosetta binfmt를 설정한다. 앱 이미지 반입 디렉터리 `/private/tmp/boutique-e5-master.wRkJKo`는 각 게스트에서 같은 경로로 읽기 전용 공유한다. 전용 VM 사이의 k3s 통신은 vzNAT 보조 NIC `e5net`을 사용한다.

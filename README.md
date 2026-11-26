@@ -5,12 +5,14 @@ Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 
 ## 실행과 확인
 
 1. [로컬 배포 가이드](deploy/README.md)를 따라 전용 kind 클러스터에 쇼핑몰, Collector, 결제 점검 Agent와 노드별 DaemonSet을 배포한다.
-2. 가이드의 포트 포워딩을 실행한 뒤 `http://127.0.0.1:18092/`에서 결제 상태와 사건 이력, 체크아웃 및 대조 경로의 최신 연결 시간과 15분 p95를 확인한다. 같은 주소의 `/resources`에서는 노드의 마지막 Heartbeat와 서비스별 Pod 사용량·추이를 확인한다. `python3 deploy/normal_order.py --port 18091`로 테스트 주문 한 건을 생성하고 확인번호를 받는다.
+2. 가이드의 포트 포워딩을 실행한 뒤 `http://127.0.0.1:18092/`에서 앱 서비스 10개의 상태와 UP·WARN·DOWN·UNKNOWN 개수를 확인한다. 결제 사건 이력과 체크아웃·대조 경로의 연결 시간 및 15분 p95는 `/payment`에서 확인한다. 같은 주소의 `/resources`에서는 노드의 마지막 Heartbeat와 서비스별 Pod 사용량·추이를 확인한다. `python3 deploy/normal_order.py --port 18091`로 테스트 주문 한 건을 생성하고 확인번호를 받는다.
 3. `/resources?service=frontend`에서 frontend의 컨테이너 CPU, 한도 대비 사용률, 결제 대조값과 CPU 사건을 확인한다. E1 판정은 서로 다른 원시 CPU 관측을 기준으로 한다. 80% 이상이 3회 연속이면 경고를 열고 70% 미만이 2회 연속이면 같은 사건을 닫는다.
 4. [E2 기록지](experiments/e2-record.md)의 사전 조건과 원복 절차에 따라 실험한다. 결제 복제 수, 사용자 주문 결과, 표본의 관측 시각과 사건 판정 시각을 함께 기록한다.
 5. 노드 장애 실험에는 [E5 전용 VM 세 대](deploy/e5/README.md)를 사용한다. `/resources?node=e5-worker-b`에서 결제 워커를 선택하면 마지막 Heartbeat, 장애 직전의 Pod 배치, 같은 사건의 개방·복구 시각을 확인할 수 있다.
 
-## 10개 서비스 요약 조회
+## 10개 서비스 전체 현황
+
+기본 화면은 5초마다 요약을 갱신한다. 서비스 이름을 누르면 해당 서비스의 리소스 화면으로, 판정 근거를 누르면 관측 시각과 원시 표본을 확인할 수 있는 상세 보기로 이동한다. [대시보드 시연 화면](evidence/dashboard/overview-live-01/overview.png)
 
 Collector에 포트 포워딩한 뒤 아래 요청을 실행하면 10개 서비스의 상태별 개수와 서비스별 판정 근거를 받는다. `UNKNOWN`은 관측이 없거나 오래됐거나 Ready 수와 점검 결과가 정상·중단을 뒷받침하지 못할 때 표시한다. frontend는 HTTP 상태를, 나머지 서비스는 TCP 포트에 새 연결을 열 수 있는지를 점검한다. 주문 완료 여부는 별도 주문으로 확인한다. [응답 필드와 원시 표본 조회](docs/service-summary-api.md)
 

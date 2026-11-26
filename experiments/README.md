@@ -68,3 +68,17 @@ python3 experiments/verify_e5.py evidence/experiments/e5-live-02
 python3 experiments/extend_e5.py e5-live-02 --state "$E5_STATE" --context "$E5_CONTEXT" --kubeconfig "$KUBECONFIG"
 python3 experiments/verify_e5.py evidence/experiments/e5-live-02
 ```
+
+## 기본 화면의 서비스 상태 검증
+
+프로젝트 루트에서 Chrome과 Playwright를 사용해 실행한다. 합성 모드는 실제 화면 HTML에 10개 서비스의 응답을 공급해 네 상태, 전부 UNKNOWN인 경우, HTTP 503 후 자동 재연결, 360px 너비에서의 가로 넘침을 검사한다.
+
+```sh
+node experiments/verify_overview.cjs --synthetic
+```
+
+배포한 Collector에 포트를 연결한 뒤 새 출력 디렉터리를 지정한다. 실측 모드는 1440×900 화면의 서비스 이름·상태 10쌍과 집계 4개를 페이지가 직접 받은 요약 응답과 대조한다. 갱신 시각과 서비스별 마지막 관측 시각, 스크롤 없이 읽을 수 있는 좌표를 확인한 뒤 PNG와 응답 원문·화면 좌표·해시를 담은 JSON을 함께 저장한다.
+
+```sh
+node experiments/verify_overview.cjs --url http://127.0.0.1:18092 --out evidence/dashboard/overview-live-02
+```

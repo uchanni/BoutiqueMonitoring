@@ -101,8 +101,10 @@ function capturePath(experiment) {
           try { payment=res.ok()?await res.json():null; } catch { payment=null; }
         }
       });
-      const doc=await page.goto(origin);
+      let doc=await page.goto(new URL('/payment',origin).href);
+      if ([404,405].includes(doc.status())) doc=await page.goto(origin);
       if (!doc.ok()) throw Error('Dashboard HTTP '+doc.status());
+      if (!await page.locator('#path-cards').count()) throw Error('Payment dashboard unavailable at '+page.url());
       const servedHash=sha256(await doc.body());
       for (const stage of values.stage==='all'?stages:[values.stage]) {
         const pngName=path.join(dir,stage+'.png'), jsonName=metadataFile(stage);
@@ -124,7 +126,7 @@ function capturePath(experiment) {
           const png=await page.screenshot();
           const finished=new Date().toISOString();
           if (state!==snapshot || payment!==paymentSnapshot || before!==await page.locator('main').innerText()) continue;
-          const record={run_id:values.run,stage,source:'live',url:origin,viewport,browser:browser.version(),
+          const record={run_id:values.run,stage,source:'live',url:page.url(),viewport,browser:browser.version(),
             capture_started_at:started,captured_at:finished,served_html_sha256:servedHash,sha256:sha256(png),
             ...sample,path_state:snapshot,payment_state:paymentSnapshot,payment_view:paymentView};
           fs.writeFileSync(jsonName,JSON.stringify(record,null,2)+'\n',{flag:'wx'});
