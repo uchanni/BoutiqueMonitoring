@@ -88,6 +88,48 @@
   #trend-detail table { min-width: 500px; margin-top: 8px; font-size: 13px; }
   #trend-detail table th, #trend-detail table td { padding: 4px; text-align: right; }
   #trend-detail table th:first-child, #trend-detail table td:first-child { text-align: left; }
+  .workspace { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 10px; margin-top: 10px; }
+  .workspace .board { margin-top: 0; }
+  #incidents { min-width: 0; display: grid; gap: 8px; }
+  .incident-scope { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .incident-scope label { color: #344e48; font-size: 13px; cursor: pointer; }
+  .incident-scope input { accent-color: #22634f; vertical-align: middle; }
+  .incident-panel { padding: 10px 14px; background: white; border: 1px solid #cbd8d4; border-radius: 8px; }
+  .incident-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .incident-head h2 { font-size: 18px; }
+  .incident-count { color: #475d56; font-size: 14px; }
+  .incident-more { color: #184f45; font: inherit; font-size: 13px; background: transparent; border: 0; padding: 3px 0 3px 6px; text-decoration: underline; cursor: pointer; }
+  .incident-more:disabled { color: #667573; cursor: default; text-decoration: none; }
+  .incident-entry { padding: 7px 0 0; overflow-wrap: anywhere; }
+  .incident-entry h3 { display: flex; align-items: baseline; gap: 7px; margin: 0 0 3px; font-size: 15px; }
+  .incident-entry [data-field="severity"] { flex: none; padding: 1px 5px; border-radius: 3px; background: #eef1ef; color: #41574b; font-size: 11px; }
+  .incident-entry [data-field="severity"][data-severity="CRITICAL"] { color: #96333b; background: #fae8e8; }
+  .incident-entry [data-field="severity"][data-severity="WARNING"] { color: #805112; background: #fff0d7; }
+  .incident-context { color: #334f45; font-size: 13px; margin-bottom: 3px; }
+  .incident-times, .incident-id { font-size: 12px; line-height: 1.45; color: #4b635f; }
+  .incident-times { display: flex; flex-wrap: wrap; gap: 0 12px; }
+  .incident-id { margin-top: 3px; font-family: ui-monospace, monospace; }
+  .incident-evidence { margin-top: 3px; color: #203e36; font-size: 13px; }
+  .incident-evidence b { margin-right: 5px; }
+  .incident-preview [data-field="target"], .incident-preview .incident-evidence { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .incident-preview .incident-id { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .incident-empty { margin-top: 8px; font-size: 13px; color: #526762; }
+  #incident-detail .incident-entry + .incident-entry { margin-top: 12px; padding-top: 12px; border-top: 1px solid #cad8d3; }
+  #incident-detail p { overflow-wrap: anywhere; }
+  #incidents[data-phase="failed"] .incident-empty { color: #8b3623; }
+  @media (min-width: 1260px) {
+    header div, main { width: min(1550px,97%); }
+    .workspace { grid-template-columns: minmax(0,2.36fr) minmax(0,1fr); }
+    .board th, .board td { padding-left: 6px; padding-right: 6px; }
+    .board th:first-child, .board td:first-child { padding-left: 12px; }
+    .board col:first-child { width: 21% !important; }
+    .board col:nth-child(3) { width: 22% !important; }
+    .board .service-name { font-size: 13px; }
+  }
+  @media (min-width: 740px) and (max-width: 1259px) {
+    #incidents { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .incident-scope, #incident-asof { grid-column: 1/-1; }
+  }
   @media (min-width: 921px) {
     header div { padding: 10px 0; }
     main { padding: 12px 0; }
@@ -147,6 +189,7 @@
     <p id="trend-notice" class="visually-hidden" role="status"></p>
     <div id="trend-charts" class="trend-grid"></div>
   </section>
+  <div class="workspace">
   <section class="board" aria-labelledby="list-title">
     <div class="section-heading"><h2 id="list-title">서비스별 관측</h2><p class="muted" id="window">통신 통계 · 최근 15분</p></div>
     <table>
@@ -157,6 +200,27 @@
     </table>
     <p id="empty" class="muted">서비스 목록을 조회하고 있습니다.</p>
   </section>
+  <aside id="incidents" data-phase="loading" aria-label="전체 서비스 장애 이력">
+    <div class="incident-scope"><strong>장애 이력</strong><label><input id="incident-filter" type="checkbox"> 서비스 중단만</label></div>
+    <section id="incident-open" class="incident-panel" aria-labelledby="incident-open-title">
+      <div class="incident-head"><h2 id="incident-open-title">현재 장애 <span class="incident-count">—</span></h2>
+        <button type="button" class="incident-more" aria-label="현재 장애 전체 보기" aria-haspopup="dialog" disabled>전체 보기</button></div>
+      <div class="incident-preview"><p class="incident-empty">사건 조회 중</p></div>
+    </section>
+    <section id="incident-recovered" class="incident-panel" aria-labelledby="incident-recovered-title">
+      <div class="incident-head"><h2 id="incident-recovered-title">최근 7일 복구 <span class="incident-count">—</span></h2>
+        <button type="button" class="incident-more" aria-label="최근 복구 목록 보기" aria-haspopup="dialog" disabled>목록 보기</button></div>
+      <div class="incident-preview"><p class="incident-empty">사건 조회 중</p></div>
+    </section>
+    <p id="incident-asof" class="muted"></p>
+    <span class="visually-hidden" role="status" id="incident-notice"></span>
+  </aside>
+  </div>
+  <dialog id="incident-detail" aria-labelledby="incident-detail-title">
+    <div class="dialog-heading"><h2 id="incident-detail-title">사건 이력</h2><form method="dialog"><button>닫기</button></form></div>
+    <p id="incident-detail-range" class="muted"></p>
+    <div id="incident-detail-body"></div>
+  </dialog>
   <dialog id="trend-detail" aria-labelledby="trend-detail-title">
     <div class="dialog-heading"><h2 id="trend-detail-title">구간별 값</h2><form method="dialog"><button>닫기</button></form></div>
     <div id="trend-detail-body"></div>
@@ -511,6 +575,169 @@ async function refreshTrends() {
     if (trendRequest===request) trendRequest=null;
   }
 }
+const incidentGroups = [
+  {panel:'incident-open', key:'open', count:'open_count', label:'현재 장애', empty:'현재 열린 사건이 없습니다.'},
+  {panel:'incident-recovered', key:'recent_recovered', count:'recovered_count', label:'최근 7일 복구', empty:'최근 7일에 복구된 사건이 없습니다.'},
+];
+let incidentRequest=null;
+let incidentData=null;
+let incidentGroup=null;
+const incidentScope=()=>get('incident-filter').checked?'availability':'all';
+const noIncidentData='이력 조회 실패 · 5초마다 재시도합니다.';
+
+function incidentValue(tag,field,value) {
+  const item=element(tag,value);
+  item.dataset.field=field;
+  return item;
+}
+function incidentTime(field,value,label) {
+  const line=element('span',label+' ');
+  const stamp=incidentValue('time',field,utc(value).slice(0,19));
+  stamp.dateTime=value;
+  stamp.title=value;
+  line.append(stamp);
+  return line;
+}
+function incidentEvidence(field,evidence,detail) {
+  const body=element('div');
+  const line=element('p','','incident-evidence');
+  line.append(element('b',field==='opening'?'발생 근거':'복구 근거'),
+    incidentValue('span',field,evidence?.summary?.trim() || '근거 기록 없음'));
+  body.append(line);
+  if (detail) {
+    const ids=evidence?.sample_ids ?? [];
+    const samples=element('p','근거 표본 ID　','muted');
+    samples.append(incidentValue('span',field+'_sample_ids',ids.length?ids.join(', '):'기록 없음'));
+    body.append(samples);
+  }
+  return body;
+}
+function incidentEntry(event,detail) {
+  const article=element('article','','incident-entry');
+  article.dataset.eventId=event.event_id;
+  article.dataset.kind=event.kind;
+  const heading=element('h3');
+  const severity=incidentValue('span','severity',event.severity);
+  severity.dataset.severity=event.severity;
+  heading.append(severity,incidentValue('span','target',event.target));
+  const kinds={node:'노드 관측 단절',heartbeat:'노드 관측 단절',availability:'서비스 중단',cpu:'CPU 과부하',path:'통신 경로'};
+  const context=element('p','','incident-context');
+  context.append(incidentValue('strong','kind',kinds[event.kind] ?? event.kind));
+  const node=event.kind==='node' || event.kind==='heartbeat';
+  if (node) {
+    const ids=event.service_ids, visible=detail?ids:ids.slice(0,2);
+    const missing=event.opening?.summary?.includes('대상 서비스 없음')?'대상 서비스 없음':'배치 기록 확인 불가';
+    const placement=visible.length?visible.join(', ')+(ids.length>visible.length?' 외 '+(ids.length-visible.length)+'개':''):missing;
+    context.append(' · 당시 배치 ',incidentValue('span','placement',placement));
+  }
+  const dates=element('p','','incident-times');
+  dates.append(incidentTime('opened_at',event.opened_at,'발생'));
+  if (event.recovered_at) dates.append(incidentTime('recovered_at',event.recovered_at,'복구'));
+  const id=element('p','ID ','incident-id');
+  id.append(incidentValue('span','event_id',event.event_id));
+  article.append(heading,context,dates,id);
+  if (detail) {
+    article.append(element('p','규칙 '+event.rule_version+' · '+event.kind,'muted'));
+    if (!node) article.append(element('p','관련 서비스　'+(event.service_ids.join(', ') || '기록 없음'),'muted'));
+    else article.append(element('p','당시 배치는 발생 시점의 Pod 위치입니다. 서비스별 가용성은 서비스별 관측에서 확인하세요.','muted'));
+  }
+  if (detail || !event.recovered_at) article.append(incidentEvidence('opening',event.opening,detail));
+  if (event.recovered_at) article.append(incidentEvidence('recovery',event.recovery,detail));
+  return article;
+}
+function validDate(v) { return typeof v==='string' && Number.isFinite(Date.parse(v)); }
+function checkIncidents(data,scope) {
+  if (!validDate(data?.generated_at)) throw Error('잘못된 사건 조회 시각');
+  for (const group of incidentGroups) {
+    const events=data[group.key], count=data[group.count], recovered=group.key==='recent_recovered';
+    if (!Array.isArray(events) || !Number.isInteger(count) || count<0 ||
+        events.length!==(recovered?Math.min(10,count):count)) throw Error('잘못된 사건 목록');
+    for (const e of events) {
+      if (![e.event_id,e.kind,e.severity,e.target,e.rule_version].every(v=>typeof v==='string' && v.length) ||
+          !Array.isArray(e.service_ids) || !validDate(e.opened_at) ||
+          (recovered?!validDate(e.recovered_at):e.recovered_at!==null) ||
+          (scope==='availability' && e.kind!=='availability')) throw Error('잘못된 사건 행');
+    }
+  }
+}
+function renderIncidentDetail() {
+  if (!incidentGroup) return;
+  const group=incidentGroup, data=incidentData, recovered=group.key==='recent_recovered';
+  const scope=incidentScope()==='all'?'전체':'서비스 중단';
+  get('incident-detail-title').textContent=scope+' · '+group.label;
+  const total=data?.[group.count], events=data?.[group.key];
+  const range=get('incident-detail-range'), body=get('incident-detail-body');
+  if (!events) {
+    range.textContent='';
+    body.textContent=get('incidents').dataset.phase==='failed'?noIncidentData:'사건 조회 중';
+    return;
+  }
+  range.textContent=total+'건 중 '+events.length+'건 · '+(recovered?'복구':'발생')+' 최신순 · UTC';
+  body.replaceChildren(...events.map(e=>incidentEntry(e,true)));
+  if (!events.length) body.textContent=group.empty;
+}
+function showIncidents(data,phase) {
+  const root=get('incidents');
+  const scope=incidentScope(), notice=get('incident-notice');
+  const message=phase==='failed'?noIncidentData:phase==='loading'?'사건 조회 중':
+    '현재 장애 '+data.open_count+'건, 최근 7일 복구 '+data.recovered_count+'건';
+  if (notice.textContent!==message) notice.textContent=message;
+  incidentData=data;
+  root.dataset.phase=phase;
+  root.dataset.kind=scope;
+  const asof=get('incident-asof');
+  asof.replaceChildren();
+  if (data) {
+    const stamp=incidentValue('time','generated_at',utc(data.generated_at).slice(0,19)+' UTC');
+    stamp.dateTime=data.generated_at;
+    asof.append('이력 기준 ',stamp);
+  }
+  for (const group of incidentGroups) {
+    const panel=get(group.panel), events=data?.[group.key];
+    panel.querySelector('.incident-count').textContent=data?data[group.count]+'건':'—';
+    panel.querySelector('.incident-more').disabled=!events?.length;
+    const preview=panel.querySelector('.incident-preview');
+    preview.replaceChildren(events?.length?incidentEntry(events[0],false):
+      element('p',events?group.empty:message,'incident-empty'));
+  }
+  if (get('incident-detail').open) renderIncidentDetail();
+}
+for (const group of incidentGroups) {
+  get(group.panel).querySelector('.incident-more').addEventListener('click',()=>{
+    incidentGroup=group;
+    renderIncidentDetail();
+    get('incident-detail').showModal();
+  });
+}
+get('incident-detail').addEventListener('close',()=>{incidentGroup=null;});
+async function refreshIncidents() {
+  if (incidentRequest) return;
+  const scope=incidentScope(), request=new AbortController();
+  incidentRequest=request;
+  const timeout=setTimeout(()=>request.abort(),4500);
+  try {
+    const query=scope==='availability'?'?kind=availability':'';
+    const res=await fetch('/api/v1/incidents'+query,{cache:'no-store',signal:request.signal});
+    if (!res.ok) throw Error('HTTP '+res.status);
+    const data=await res.json();
+    checkIncidents(data,scope);
+    if (incidentRequest===request) showIncidents(data,'ready');
+  } catch {
+    if (incidentRequest===request) showIncidents(null,'failed');
+  } finally {
+    clearTimeout(timeout);
+    if (incidentRequest===request) incidentRequest=null;
+  }
+}
+get('incident-filter').addEventListener('change',()=>{
+  incidentRequest?.abort();
+  incidentRequest=null;
+  showIncidents(null,'loading');
+  refreshIncidents();
+});
+showIncidents(null,'loading');
+refreshIncidents(); setInterval(refreshIncidents,5000);
+
 showTrends(null,'loading');
 refreshTrends(); setInterval(refreshTrends,5000);
 refresh(); setInterval(refresh,5000);

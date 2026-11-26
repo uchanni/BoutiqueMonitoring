@@ -29,8 +29,8 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 ```sh
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:summary-v1 src/agent
-docker build -t boutique-payment-collector:trends-v1 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:summary-v1 boutique-payment-collector:trends-v1 --name "$cluster"
+docker build -t boutique-payment-collector:incidents-v1 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:summary-v1 boutique-payment-collector:incidents-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" -n monitoring rollout status deploy/collector
@@ -57,6 +57,7 @@ collector_pf=$!
 # 두 포트가 Forwarding 상태에 들어온 뒤 실행한다.
 python3 -B deploy/normal_order.py --port 18091
 curl -fsS http://127.0.0.1:18092/api/v1/services/summary
+curl -fsS http://127.0.0.1:18092/api/v1/incidents
 curl -fsS http://127.0.0.1:18092/api/v1/services/paymentservice/trends
 curl -fsS http://127.0.0.1:18092/api/v1/payment-state
 kill "$frontend_pf" "$collector_pf"

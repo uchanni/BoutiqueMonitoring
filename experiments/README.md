@@ -98,3 +98,17 @@ node experiments/verify_service_trends.cjs --url http://127.0.0.1:18092 --out ev
 python3 experiments/verify_trend_samples.py evidence/dashboard/service-trends-live-02 --context "$E5_CONTEXT" --kubeconfig "$KUBECONFIG"
 python3 experiments/verify_trend_samples.py evidence/dashboard/service-trends-live-02
 ```
+
+## 현재 장애와 최근 복구 검증
+
+합성 브라우저는 자체 사건으로 동일 ID의 발생과 복구, 표본 ID·판정 근거, 긴 이름의 상세 보기, 빈 결과, 필터 변경 중 순서가 뒤바뀐 응답과 503 후 자동 재시도를 확인한다. 같은 화면의 요약과 추이, 1440×900 및 360px 너비도 검사한다.
+
+```sh
+node experiments/verify_incidents.cjs --synthetic
+```
+
+배포된 Collector에서는 기본 화면의 전체 사건과 ‘서비스 중단만’ 화면, 최근 서비스 중단의 발생·복구 근거 상세 화면을 각각 캡처한다. 실측 명령은 저장된 서비스 중단 복구 이력이 있는 배포를 대상으로 한다. 새 출력 디렉터리에 PNG 3장과 각 화면의 API 응답, 좌표, 복구 목록에 든 서비스 중단 사건의 원표본 조회 결과를 보관한다.
+
+```sh
+node experiments/verify_incidents.cjs --url http://127.0.0.1:18092 --out evidence/dashboard/incidents-live-02
+```

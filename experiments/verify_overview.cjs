@@ -44,6 +44,9 @@ function fixture(statuses) {
     }),
   };
 }
+function emptyIncidents() {
+  return {generated_at:new Date().toISOString(), open_count:0, recovered_count:0, open:[], recent_recovered:[]};
+}
 function trendFixture(service_id, start = Date.now() - 900000) {
   const offset = Object.keys(services).indexOf(service_id) + 1;
   const iso = index => new Date(start + 60000 * index).toISOString();
@@ -200,6 +203,8 @@ async function synthetic(browser) {
     if (request.isNavigationRequest() && pathname === '/') {
       documents++;
       await route.fulfill({contentType:'text/html; charset=UTF-8', body: html});
+    } else if (pathname === '/api/v1/incidents') {
+      await route.fulfill({json:emptyIncidents()});
     } else if (pathname === apiPath && request.method() === 'GET') {
       requests.push({at: new Date().toISOString(), status: next ? 200 : 503});
       await route.fulfill({status: next ? 200 : 503, json: next || {detail:'fixture unavailable'}});
@@ -287,5 +292,5 @@ async function checkConnected(page) {
   assert.equal(await page.locator('#feedback').innerText(), '');
 }
 
-module.exports = {browserModule, fixture, trendFixture, readView, checkView, until, htmlPath, viewport, digest};
+module.exports = {emptyIncidents, browserModule, fixture, trendFixture, readView, checkView, until, htmlPath, viewport, digest};
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });

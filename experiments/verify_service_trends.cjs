@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {parseArgs} = require('node:util');
-const {browserModule, fixture, trendFixture, readView, checkView, until, htmlPath, viewport, digest} = require('./verify_overview.cjs');
+const {emptyIncidents, browserModule, fixture, trendFixture, readView, checkView, until, htmlPath, viewport, digest} = require('./verify_overview.cjs');
 const metrics = ['cpu_cores', 'memory_mib', 'p95_ms', 'timeout_count'];
 const api = '/api/v1/services/summary';
 const endpoint = id => '/api/v1/services/' + id + '/trends';
@@ -91,6 +91,7 @@ async function synthetic(page) {
   await page.route('**/*', async route => {
     const pathname = new URL(route.request().url()).pathname;
     if (pathname === '/') return route.fulfill({contentType:'text/html; charset=UTF-8',body:html});
+    if (pathname === '/api/v1/incidents') return route.fulfill({json:emptyIncidents()});
     if (pathname === api) return route.fulfill({json:summary});
     const match = pathname.match(/^\/api\/v1\/services\/([a-z]+)\/trends$/);
     if (!match) return route.abort();
@@ -212,4 +213,5 @@ async function checkFailedCharts(page) {
   assert.ok(await page.locator('#trend-values').isDisabled());
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = {matchCharts};
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
