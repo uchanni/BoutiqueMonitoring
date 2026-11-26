@@ -128,3 +128,13 @@ node experiments/run_payment_incident.cjs --context e5-boutique --kubeconfig "$K
 ```
 
 새 실행의 기본값은 ‘서비스 중단만’이다. payment-incident-live-01은 전체 피드를 사용했으며 이 동작은 `--feed all`로 선택할 수 있다.
+
+## E3 기본 화면 시연
+
+저장된 정상·지연·복구 화면과 Collector 원표본, 결제 가용성 및 큐 원복을 오프라인에서 확인한다.
+
+```sh
+python3 -B experiments/verify_path_delay_overview.py evidence/dashboard/path-delay-overview-live-01
+```
+
+새 실험을 실행할 때는 첫 번째 터미널에서 브라우저 캡처를 시작하고 두 번째 터미널에서 같은 출력 경로를 지정해 전용 E5의 지연 주입·원복 러너를 실행한다. [두 터미널의 전체 명령과 실측 자료](../evidence/dashboard/path-delay-overview-live-01/README.md)

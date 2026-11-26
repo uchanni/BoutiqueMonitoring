@@ -1,0 +1,94 @@
+{
+  "context": "e5-boutique",
+  "node": "e5-worker-a",
+  "checkout_pod": "checkoutservice-79b5dc7879-5r9dd",
+  "pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+  "sandbox": "68755b4b263b046e0f11a6ec54457c0bc760c6f4b4d81c0a12700d7ee5b4678e",
+  "network_namespace": "/var/run/netns/cni-81060772-6eb1-1cb8-0a4d-d3650fa27940",
+  "inode": "4026532898",
+  "payment_service_ip": "10.43.175.31",
+  "port": 50051,
+  "delay_ms": 350,
+  "before": [
+    {
+      "kind": "noqueue",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {}
+    }
+  ],
+  "applied_at": "2026-11-26T05:49:15.590997Z",
+  "active": [
+    {
+      "kind": "prio",
+      "handle": "7e30:",
+      "root": true,
+      "refcnt": 3,
+      "options": {
+        "bands": 3,
+        "priomap": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "multiqueue": false
+      }
+    },
+    {
+      "kind": "netem",
+      "handle": "7e32:",
+      "parent": "7e30:3",
+      "options": {
+        "limit": 1000,
+        "delay": {
+          "delay": 0.35,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      }
+    },
+    {
+      "kind": "netem",
+      "handle": "7e31:",
+      "parent": "7e30:2",
+      "options": {
+        "limit": 1000,
+        "delay": {
+          "delay": 0.35,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      }
+    }
+  ],
+  "before_release": "qdisc prio 7e30: root refcnt 3 bands 3 priomap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n Sent 10694 bytes 106 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 7e32: parent 7e30:3 limit 1000 delay 350ms\n Sent 720 bytes 12 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 7e31: parent 7e30:2 limit 1000 delay 350ms\n Sent 222 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+  "after": [
+    {
+      "kind": "noqueue",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {}
+    }
+  ],
+  "remaining_root_filters": "",
+  "restored_at": "2026-11-26T05:49:35.031626Z"
+}

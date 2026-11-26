@@ -181,6 +181,20 @@ T1·T3은 실험 호스트에서 적용·원복을 확인한 시각이고 T2·T4
 
 클러스터 없이 저장된 증거를 검산할 수 있다. 실제 재현에는 기존 자료를 보존하도록 새 실행 ID를 사용한다. [재현 명령과 환경](../experiments/README.md)
 
+### 기본 대시보드에서 경로 지연 식별
+
+2026-11-26 전용 3노드 클러스터에서 체크아웃 Pod가 결제 Service의 TCP 50051로 보내는 패킷에 350ms 지연을 적용했다. 같은 기본 대시보드 탭에서 체크아웃을 선택하고 전체 사건을 관측했다. 아래 시각은 UTC다.
+
+| 장면 | 캡처 시각 | 화면의 서비스 상태와 사건 |
+|---|---|---|
+| [정상](../evidence/dashboard/path-delay-overview-live-01/normal.png) | 05:48:49.988 | UP 10개, 현재 장애 0건 |
+| [지연](../evidence/dashboard/path-delay-overview-live-01/delay.png) | 05:49:34.611 | 체크아웃과 결제 두 행에 WARN이 표시되고 현재 장애 1건에 `checkoutservice → paymentservice:50051 (TCP)`, 250ms 초과 기준, 세 실측값이 표시됨 |
+| [복구](../evidence/dashboard/path-delay-overview-live-01/recovered.png) | 05:49:44.450 | UP 10개, 현재 장애 0건. 최근 복구 패널에 같은 사건 ID와 연속 성공값 두 건이 표시됨 |
+
+사건 `8902ce53-fd00-488d-b559-901c03787e8f`은 표본 21022·21024·21026에서 새 TCP 연결 시간이 **351.375, 353.330, 352.328ms**로 3회 연속 250ms를 넘자 열렸다. 같은 세 주기 동안 독립 Pod에서 같은 목적지로 측정한 값은 **0.696, 0.807, 1.907ms**였다. 결제의 독립 가용성은 UP을 유지했다. 두 서비스 행의 WARN은 동일한 경로 사건을 가리킨다. 상단 p95 차트는 선택한 서비스에 대한 별도 점검 지연을 집계한다. [지연 근거 상세](../evidence/dashboard/path-delay-overview-live-01/delay-detail.png) · [원표본 대조](../evidence/dashboard/path-delay-overview-live-01/collector-check.json)
+
+큐의 적용 확인부터 사건 개방까지 약 14.76초(05:49:15.591 → 05:49:30.352), 원복 확인부터 사건 복구까지 약 4.97초(05:49:35.032 → 05:49:40.002)였다. 복구 표본 21027·21029의 연결 시간은 **0.393, 0.841ms**였다. 조작 시각은 실험 호스트에서, 판정 시각은 Collector에서 기록했다. 주입 전후의 큐는 동일한 `noqueue`였고 종료 후 루트 필터는 비어 있었다. [큐 상태와 패킷 통계](../evidence/dashboard/path-delay-overview-live-01/queue.json) · [복구 근거 상세](../evidence/dashboard/path-delay-overview-live-01/recovered-detail.png)
+
 ## E4 · 체크아웃에서 결제로 가는 TCP 연결 실패
 
 **e4-live-01 합격.** 2026-11-25 16:55~16:56 KST, 단일 노드 전용 kind에서 checkout Pod의 결제 TCP 경로에 한 번 패킷 손실을 적용했다. 주입 중 대상은 5회 모두 1초 연결 제한을 넘겼고, 별도 Pod의 payment-probe는 같은 결제 포트에 5회 모두 성공했다. 결제 서비스 상태는 세 화면에서 모두 UP이었다. 아래 시각은 당일 UTC다. [사전 기준](../evidence/experiments/e4-live-01/criteria.md) · [실행 환경](../evidence/experiments/e4-live-01/preflight.json) · [독립 검산](../evidence/experiments/e4-live-01/independent-check.json)
