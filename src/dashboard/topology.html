@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서비스 통신 토폴로지 · Online Boutique</title>
+<style>
+  :root { color-scheme: light; font: 15px/1.45 Inter, -apple-system, BlinkMacSystemFont, "맑은 고딕", sans-serif; color: #192f35; background: #f1f5f4; }
+  * { box-sizing: border-box; }
+  body, h1, h2, p, dl, dd, figure { margin: 0; }
+  header { color: white; background: #18383b; }
+  header > div, main { width: min(1480px, 96%); margin: auto; }
+  header > div, nav, .intro, .panel-head, .legend, .metrics { display: flex; align-items: center; flex-wrap: wrap; }
+  header > div, .intro, .panel-head { justify-content: space-between; gap: 8px 18px; }
+  header > div { padding: 10px 0; }
+  nav { gap: 6px 18px; }
+  nav a { color: #d3e6e2; text-decoration: none; }
+  nav a[aria-current], nav a:hover { color: white; text-decoration: underline; text-underline-offset: 5px; }
+  main { padding: 22px 0; }
+  h1 { font-size: clamp(27px,3vw,36px); letter-spacing: -.055em; line-height: 1.2; }
+  h2 { font-size: 19px; letter-spacing: -.035em; }
+  .muted, small { color: #4b635f; }
+  .intro { margin-bottom: 16px; }
+  .intro small { display: block; margin-top: 4px; }
+  #updated, .metrics, time, td { font-variant-numeric: tabular-nums; }
+  #updated { color: #415957; font-size: 13px; }
+  .metrics { background: #e7efeb; border: 1px solid #cad8d3; border-radius: 7px; padding: 12px 0; margin: 0 0 14px; }
+  .metrics div { display: flex; gap: 12px; align-items: baseline; padding: 0 18px; }
+  .metrics div + div { border-left: 1px solid #becec7; }
+  dt { color: #37564c; font-size: 14px; }
+  .metrics dd { font-size: 21px; font-weight: 650; }
+  .workspace { display: grid; grid-template-columns: minmax(0,1.68fr) minmax(365px,1fr); gap: 12px; align-items: start; }
+  .panel { min-width: 0; background: white; border: 1px solid #cbd8d4; border-radius: 8px; }
+  .panel-head { padding: 12px 15px; border-bottom: 1px solid #dee7e3; min-height: 52px; }
+  .legend { gap: 4px 12px; font-size: 12px; color: #4b635f; }
+  .legend span::before { content: ''; display: inline-block; width: 8px; height: 8px; border: 1.5px solid #869990; border-radius: 50%; margin-right: 4px; }
+  .legend .seen::before { background: #276859; border-color: #276859; }
+  #graph { display: block; width: 100%; height: auto; }
+  .service-dot { fill: white; stroke: #869990; stroke-width: 2; }
+  .seen-node .service-dot { fill: #276859; stroke: #276859; }
+  .service-label { fill: #213d35; font: 600 14px "IBM Plex Mono", ui-monospace, monospace; }
+  .edge-line { fill: none; stroke: #54857a; stroke-width: 1.7; }
+  .edge-line.dim { opacity: .18; }
+  .edge-line.active { stroke: #af5118; stroke-width: 3; }
+  .endpoint .service-dot { fill: #af5118; stroke: #af5118; }
+  .endpoint .service-label { fill: #853c10; }
+  figcaption, .source { padding: 9px 15px; color: #425c53; font-size: 13px; }
+  figcaption { border-top: 1px solid #dee7e3; overflow-wrap: anywhere; }
+  .source { padding: 12px 0; }
+  code { font-family: ui-monospace, monospace; }
+  .table-wrap { max-height: 485px; overflow: auto; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; text-align: left; }
+  thead th { position: sticky; top: 0; background: #edf3f0; color: #345249; z-index: 1; }
+  td, th { padding: 7px 10px; border-bottom: 1px solid #e0e8e3; }
+  th { font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:has([aria-pressed="true"]) { background: #fff2e5; }
+  .route { display: block; min-height: 25px; padding: 0; border: 0; background: transparent; font: inherit; color: #184f45; overflow-wrap: anywhere; cursor: pointer; text-align: left; }
+  .route:hover, .route[aria-pressed="true"] { text-decoration: underline; }
+  .num { text-align: right; }
+  time { white-space: nowrap; }
+  #edge-note, #feedback:not(:empty) { padding: 10px 14px; font-size: 14px; }
+  #feedback:not(:empty) { margin-bottom: 12px; border-radius: 5px; background: #fff1e2; color: #7a401b; }
+  :focus-visible { outline: 3px solid #177bab; outline-offset: 2px; }
+  @media (max-width: 980px) {
+    .workspace { grid-template-columns: 1fr; }
+    .table-wrap { max-height: none; }
+  }
+  @media (max-width: 600px) {
+    main { padding: 14px 0; } header > div, main { width: 94%; }
+    .metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .metrics div { display: block; padding: 0 10px; }
+    .metrics dd { font-size: 18px; } dt { font-size: 12px; }
+    td, th { padding: 6px; } .panel-head { padding: 9px 10px; }
+  }
+</style>
+</head>
+<body>
+<header><div><strong>Online Boutique</strong><nav aria-label="대시보드"><a href="/">전체 현황</a><a href="/payment">결제 모니터</a><a href="/resources">리소스 관측</a><a href="/topology" aria-current="page">통신 토폴로지</a></nav></div></header>
+<main id="topology" data-phase="loading">
+  <div class="intro"><div><h1>서비스 통신 토폴로지</h1><small>Pod에서 관측한 TCP 연결 · 5초마다 갱신</small></div><p id="updated">조회 중</p></div>
+  <p id="feedback" role="status"></p>
+  <dl class="metrics"><div><dt>서비스</dt><dd id="node-count">—</dd></div><div><dt>관측 경로</dt><dd id="edge-count">—</dd></div><div><dt>관측 구간</dt><dd id="window">—</dd></div></dl>
+  <div class="workspace">
+    <figure class="panel"><div class="panel-head"><h2>연결 방향</h2><div class="legend"><span class="seen">연결 관측</span><span>구간 내 연결 없음</span></div></div>
+      <svg id="graph" role="img" aria-labelledby="graph-title graph-desc" viewBox="0 0 940 480">
+        <title id="graph-title">서비스 간 TCP 연결 방향</title><desc id="graph-desc">출발 서비스에서 목적 서비스로 화살표를 그립니다. 경로별 값은 관측 경로 표에 있습니다.</desc>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 8" markerWidth="9" markerHeight="7" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#54857a"/></marker>
+          <marker id="active-arrow" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#af5118"/></marker>
+        </defs>
+        <g id="directions"></g><g id="services"></g>
+      </svg>
+      <figcaption id="graph-caption">화살표는 연결의 출발지에서 목적지로 향합니다.</figcaption>
+    </figure>
+    <section class="panel" aria-labelledby="paths-title">
+      <div class="panel-head"><h2 id="paths-title">관측 경로</h2><small>경로를 선택해 강조</small></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">출발 → 목적</th><th scope="col" class="num">관측 수</th><th scope="col">마지막 관측 (UTC)</th></tr></thead><tbody id="edges"></tbody></table></div>
+      <p id="edge-note" class="muted">조회 중</p>
+    </section>
+  </div>
+  <p class="source">서비스 식별에는 Kubernetes 메타데이터를 사용합니다. 방향선과 관측 수의 출처는 Pod TCP 소켓 표본(<code>pod_tcp_sockets</code>)이며 능동 probe는 제외합니다. 관측 수는 같은 연결을 여러 번 관측한 경우를 포함합니다.</p>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const narrow = matchMedia('(max-width: 600px)');
+const rows = new Map();
+let snapshot = null;
+let selected = null;
+let lastGenerated = null;
+let busy = false;
+
+function svgElement(name,attributes={}) {
+  const item=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for (const [key,value] of Object.entries(attributes)) item.setAttribute(key,value);
+  return item;
+}
+const keyOf = edge => JSON.stringify([edge.source,edge.destination]);
+const utc = stamp => new Date(stamp).toISOString().replace('T',' ').replace('Z','');
+function valid(data) {
+  if (data?.observation_source!=='pod_tcp_sockets' || typeof data.generated_at!=='string' || !Number.isFinite(Date.parse(data.generated_at)) ||
+      !Number.isInteger(data.window_seconds) || data.window_seconds<=0 || !Array.isArray(data.nodes) || !Array.isArray(data.edges)) return false;
+  const ids=new Set(data.nodes.map(node=>node.service_id));
+  if (ids.size!==data.nodes.length || [...ids].some(id=>typeof id!=='string' || !id.trim())) return false;
+  return new Set(data.edges.map(keyOf)).size===data.edges.length && data.edges.every(e=>
+    ids.has(e.source) && ids.has(e.destination) && Number.isSafeInteger(e.observations) && e.observations>0 &&
+    typeof e.last_observed_at==='string' && Number.isFinite(Date.parse(e.last_observed_at)));
+}
+function nodePositions(ids,compact) {
+  // Put labels outside the ring so edges do not cross service names.
+  const positions=new Map();
+  ids.forEach((id,i)=>{
+    if (compact) positions.set(id,{x:200,y:30+i*36,side:-1});
+    else {
+      const angle=2*Math.PI*(i+.5)/ids.length-Math.PI/2;
+      positions.set(id,{x:470+230*Math.cos(angle),y:240+190*Math.sin(angle),side:Math.cos(angle)>=0?1:-1});
+    }
+  });
+  return positions;
+}
+function pathFor(a,b,compact) {
+  if (a===b) return 'M '+(a.x+6)+' '+(a.y-4)+' c 38 -30 38 30 1 9';
+  if (compact) {
+    const reach=Math.min(146,28+Math.abs(a.y-b.y)*.31)+(a.y>b.y?10:0);
+    return 'M '+(a.x+7)+' '+a.y+' C '+(a.x+reach)+' '+a.y+' '+(b.x+reach)+' '+b.y+' '+(b.x+8)+' '+b.y;
+  }
+  const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy),nx=dx/length,ny=dy/length;
+  const bend=Math.min(36,length*.12),cx=(a.x+b.x)/2-ny*bend,cy=(a.y+b.y)/2+nx*bend;
+  return 'M '+(a.x+nx*7)+' '+(a.y+ny*7)+' Q '+cx+' '+cy+' '+(b.x-nx*8)+' '+(b.y-ny*8);
+}
+function draw() {
+  const directions=byId('directions'),services=byId('services');
+  directions.replaceChildren();services.replaceChildren();
+  if (!snapshot) return;
+  const ids=snapshot.nodes.map(n=>n.service_id).sort();
+  const compact=narrow.matches, positions=nodePositions(ids,compact);
+  byId('graph').setAttribute('viewBox',compact?'0 0 354 '+Math.max(100,ids.length*36+20):'0 0 940 480');
+  const seen=new Set();
+  let highlighted=null;
+  for (const edge of snapshot.edges) {
+    seen.add(edge.source);seen.add(edge.destination);
+    const active=keyOf(edge)===selected;
+    const line=svgElement('path',{'data-source':edge.source,'data-destination':edge.destination,
+      d:pathFor(positions.get(edge.source),positions.get(edge.destination),compact),
+      class:'edge-line'+(selected?(active?' active':' dim'):''),
+      'marker-end':active?'url(#active-arrow)':'url(#arrow)'});
+    const title=svgElement('title');
+    title.textContent=edge.source+' → '+edge.destination+' · 관측 '+edge.observations+'회';
+    line.append(title);directions.append(line);
+    if (active) highlighted={edge,line};
+  }
+  if (highlighted) directions.append(highlighted.line);
+  for (const [id,p] of positions) {
+    const endpoint=highlighted && [highlighted.edge.source,highlighted.edge.destination].includes(id);
+    const group=svgElement('g',{'data-service-id':id,class:(seen.has(id)?'seen-node ':'')+(endpoint?'endpoint':'')});
+    const label=svgElement('text',{class:'service-label',x:p.x+12*p.side,y:p.y+5,'text-anchor':p.side===1?'start':'end'});
+    label.textContent=id;
+    group.append(svgElement('circle',{class:'service-dot',cx:p.x,cy:p.y,r:6}),label);
+    services.append(group);
+  }
+  byId('graph-caption').textContent=highlighted ?
+    highlighted.edge.source+' → '+highlighted.edge.destination+' · 관측 '+highlighted.edge.observations+'회' :
+    snapshot.edges.length?'화살표는 연결의 출발지에서 목적지로 향합니다.':'이 구간에서 관측된 연결이 없습니다.';
+}
+function addRow(edge,key) {
+  const row=document.createElement('tr');
+  row.dataset.source=edge.source;row.dataset.destination=edge.destination;
+  const button=document.createElement('button');
+  button.type='button';button.className='route';button.setAttribute('aria-controls','graph');
+  button.textContent=edge.source+' → '+edge.destination;
+  button.addEventListener('click',()=>{
+    selected=selected===key?null:key;
+    updateSelection();draw();
+  });
+  row.insertCell().append(button);
+  const observations=row.insertCell();observations.className='num';
+  const stamp=document.createElement('time');row.insertCell().append(stamp);
+  return {row,button,observations,stamp};
+}
+function updateSelection() {
+  for (const [key,item] of rows) item.button.setAttribute('aria-pressed',String(key===selected));
+}
+function show(data) {
+  snapshot=data;
+  const root=byId('topology'),note=byId('edge-note');
+  const phase=data?'ready':'failed';
+  if (root.dataset.phase!==phase) byId('feedback').textContent=data?'':'토폴로지 조회 실패 · 5초마다 다시 조회합니다.';
+  root.dataset.phase=phase;
+  for (const surface of [root,byId('graph')]) {
+    if (data) surface.dataset.generatedAt=data.generated_at;
+    else delete surface.dataset.generatedAt;
+  }
+  if (data) lastGenerated=data.generated_at;
+  byId('updated').textContent=lastGenerated?(data?'조회 기준 ':'마지막 성공 기준 ')+utc(lastGenerated)+' UTC':'수신 전';
+  byId('node-count').textContent=data?data.nodes.length:'—';
+  byId('edge-count').textContent=data?data.edges.length:'—';
+  byId('window').textContent=data?data.window_seconds+'초':'—';
+  const sorted=[...(data?.edges ?? [])].sort((a,b)=>a.source.localeCompare(b.source)||a.destination.localeCompare(b.destination));
+  const keys=new Set(sorted.map(keyOf));
+  for (const [key,item] of rows) if (!keys.has(key)) { item.row.remove(); rows.delete(key); }
+  if (!keys.has(selected)) selected=null;
+  const tbody=byId('edges');
+  sorted.forEach((edge,i)=>{
+    const key=keyOf(edge);
+    if (!rows.has(key)) rows.set(key,addRow(edge,key));
+    const item=rows.get(key);
+    item.observations.textContent=edge.observations;
+    item.stamp.dateTime=edge.last_observed_at;
+    item.stamp.title=utc(edge.last_observed_at)+' UTC';
+    item.stamp.textContent=utc(edge.last_observed_at).slice(11,19);
+    if (tbody.children[i]!==item.row) tbody.insertBefore(item.row,tbody.children[i] ?? null);
+  });
+  updateSelection();draw();
+  note.hidden=Boolean(sorted.length);
+  note.textContent=data?'이 구간에서 관측된 경로가 없습니다.':'현재 관측 경로를 조회할 수 없습니다.';
+  if (!data) byId('graph-caption').textContent='현재 연결 방향을 조회할 수 없습니다.';
+}
+async function refresh() {
+  if (busy) return;
+  busy=true;
+  try {
+    const res=await fetch('/api/v1/topology',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+    if (!res.ok) throw Error('HTTP '+res.status);
+    const data=await res.json();
+    if (!valid(data)) throw Error('잘못된 토폴로지 응답');
+    show(data);
+  } catch { show(null); }
+  finally { busy=false; }
+}
+narrow.addEventListener('change',draw);
+refresh();setInterval(refresh,5000);
+</script>
+</body>
+</html>

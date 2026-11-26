@@ -38,6 +38,12 @@ curl -fsS http://127.0.0.1:18092/api/v1/services/summary | python3 -m json.tool
 
 ## 구현과 검증 자료
 
+### 보너스 L1 · 서비스 통신 토폴로지
+
+기본 화면 상단의 **통신 토폴로지**(`/topology`)를 열면 최근 5분에 통신한 앱을 출발지 → 목적지로 볼 수 있다. E5 클러스터에서 주문 전에는 서비스 10개와 경로 0개가 보였고, 정상 주문 직후에는 TCP 표본 26건이 14개 방향 경로로 표시됐다. 그중 `frontend → checkoutservice → paymentservice` 두 구간의 Pod UID와 주소를 클러스터에서 확인했다. [관측기 설치](deploy/topology/README.md) · [주문 전 화면](evidence/bonus/l1-live-01/before.png) · [주문 후 화면](evidence/bonus/l1-live-01/after.png) · [원자료와 보너스 단계별 현황](evidence/bonus/l1-live-01/README.md)
+
+### 기본 과제
+
 | 자료 | 내용 |
 |---|---|
 | [Agent](src/agent/payment_agent.py) · [Collector](src/collector/main.py) | Ready 엔드포인트 수와 TCP 점검 결과를 5초마다 수집·저장한다. |

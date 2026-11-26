@@ -14,6 +14,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from src.collector import cpu, nodes, paths, services
+from src.collector import topology
 from src.collector.common import RETENTION, Count, Identifier, UtcTimestamp, utc_text
 from src.detection.heartbeat import TIMEOUT, expire_nodes, observe_heartbeat
 
@@ -116,6 +117,7 @@ def maintain(connect, clock):
         now = clock()
         expire_nodes(db, now)
         cutoff = utc_text(now - RETENTION)
+        db.execute("DELETE FROM topology_observations WHERE observed_at < ?", (cutoff,))
         paths.prune(db, cutoff)
         services.prune(db, cutoff)
         db.execute("DELETE FROM resource_messages WHERE observed_at < ?", (cutoff,))
@@ -127,7 +129,7 @@ def maintain(connect, clock):
 @asynccontextmanager
 async def resource_lifespan(connect, clock):
     with closing(connect()) as db:
-        db.executescript(SCHEMA + cpu.SCHEMA + paths.SCHEMA + nodes.SCHEMA)
+        db.executescript(SCHEMA + cpu.SCHEMA + paths.SCHEMA + nodes.SCHEMA + topology.SCHEMA)
     maintain(connect, clock)
     stop = asyncio.Event()
 

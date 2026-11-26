@@ -1,0 +1,9 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: topology-pod-reader
+  namespace: boutique
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["list"]

@@ -1,0 +1,558 @@
+{
+  "source": "live Boutique TCP socket observations and real demo order",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "158.0.8127.37",
+  "html_sha256": "4d52a32e430f3d50d4550a2b694db6087d2963d5d7bd64a628beb0f8a8794981",
+  "receipt": {
+    "checkout_started_at": "2026-11-26T09:13:35.267630+00:00",
+    "completed_at": "2026-11-26T09:13:36.002797+00:00",
+    "product_id": "OLJCESPC7Z",
+    "quantity": 1,
+    "http_status": {
+      "/": 200,
+      "/product/OLJCESPC7Z": 200,
+      "/cart": 200,
+      "/cart/checkout": 200
+    },
+    "order_id": "a8a08fdf-e979-11f1-81d1-4656bd079bbe"
+  },
+  "scenes": {
+    "before": {
+      "map": {
+        "generated_at": "2026-11-26T09:13:32.207589Z",
+        "window_seconds": 300,
+        "observation_source": "pod_tcp_sockets",
+        "nodes": [
+          {
+            "service_id": "frontend"
+          },
+          {
+            "service_id": "productcatalogservice"
+          },
+          {
+            "service_id": "recommendationservice"
+          },
+          {
+            "service_id": "adservice"
+          },
+          {
+            "service_id": "cartservice"
+          },
+          {
+            "service_id": "currencyservice"
+          },
+          {
+            "service_id": "checkoutservice"
+          },
+          {
+            "service_id": "paymentservice"
+          },
+          {
+            "service_id": "shippingservice"
+          },
+          {
+            "service_id": "emailservice"
+          }
+        ],
+        "edges": []
+      },
+      "observations": [],
+      "png_sha256": "af63872822560ee671494c43697ab838b52728c26756faaab0f18b4b51290539"
+    },
+    "after": {
+      "map": {
+        "generated_at": "2026-11-26T09:13:37.206698Z",
+        "window_seconds": 300,
+        "observation_source": "pod_tcp_sockets",
+        "nodes": [
+          {
+            "service_id": "frontend"
+          },
+          {
+            "service_id": "productcatalogservice"
+          },
+          {
+            "service_id": "recommendationservice"
+          },
+          {
+            "service_id": "adservice"
+          },
+          {
+            "service_id": "cartservice"
+          },
+          {
+            "service_id": "currencyservice"
+          },
+          {
+            "service_id": "checkoutservice"
+          },
+          {
+            "service_id": "paymentservice"
+          },
+          {
+            "service_id": "shippingservice"
+          },
+          {
+            "service_id": "emailservice"
+          }
+        ],
+        "edges": [
+          {
+            "source": "checkoutservice",
+            "destination": "cartservice",
+            "observations": 2,
+            "last_observed_at": "2026-11-26T09:13:36.896572Z"
+          },
+          {
+            "source": "checkoutservice",
+            "destination": "currencyservice",
+            "observations": 1,
+            "last_observed_at": "2026-11-26T09:13:36.657814Z"
+          },
+          {
+            "source": "checkoutservice",
+            "destination": "emailservice",
+            "observations": 1,
+            "last_observed_at": "2026-11-26T09:13:36.897059Z"
+          },
+          {
+            "source": "checkoutservice",
+            "destination": "paymentservice",
+            "observations": 2,
+            "last_observed_at": "2026-11-26T09:13:36.905585Z"
+          },
+          {
+            "source": "checkoutservice",
+            "destination": "productcatalogservice",
+            "observations": 1,
+            "last_observed_at": "2026-11-26T09:13:36.275593Z"
+          },
+          {
+            "source": "checkoutservice",
+            "destination": "shippingservice",
+            "observations": 1,
+            "last_observed_at": "2026-11-26T09:13:35.967803Z"
+          },
+          {
+            "source": "frontend",
+            "destination": "adservice",
+            "observations": 1,
+            "last_observed_at": "2026-11-26T09:13:35.483997Z"
+          },
+          {
+            "source": "frontend",
+            "destination": "cartservice",
+            "observations": 3,
+            "last_observed_at": "2026-11-26T09:13:35.890681Z"
+          },
+          {
+            "source": "frontend",
+            "destination": "checkoutservice",
+            "observations": 1,
+            "last_observed_at": "2026-11-26T09:13:36.375667Z"
+          },
+          {
+            "source": "frontend",
+            "destination": "currencyservice",
+            "observations": 4,
+            "last_observed_at": "2026-11-26T09:13:36.657814Z"
+          },
+          {
+            "source": "frontend",
+            "destination": "productcatalogservice",
+            "observations": 3,
+            "last_observed_at": "2026-11-26T09:13:36.275593Z"
+          },
+          {
+            "source": "frontend",
+            "destination": "recommendationservice",
+            "observations": 3,
+            "last_observed_at": "2026-11-26T09:13:37.094893Z"
+          },
+          {
+            "source": "frontend",
+            "destination": "shippingservice",
+            "observations": 1,
+            "last_observed_at": "2026-11-26T09:13:35.967803Z"
+          },
+          {
+            "source": "recommendationservice",
+            "destination": "productcatalogservice",
+            "observations": 2,
+            "last_observed_at": "2026-11-26T09:13:36.275593Z"
+          }
+        ]
+      },
+      "observations": [
+        {
+          "destination": "currencyservice",
+          "destination_pod_uid": "d0ef910a-aeb5-43de-b37b-ca31c44a7f88",
+          "observed_at": "2026-11-26T09:13:32.661457Z",
+          "received_at": "2026-11-26T09:13:32.970004Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 57588,
+          "destination_ip": "10.42.1.15",
+          "destination_port": 7000,
+          "bytes_received": 208,
+          "bytes_sent": 353
+        },
+        {
+          "destination": "cartservice",
+          "destination_pod_uid": "41c5d94e-a78f-41e2-ac18-08c1f1662108",
+          "observed_at": "2026-11-26T09:13:32.889481Z",
+          "received_at": "2026-11-26T09:13:32.969498Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 45944,
+          "destination_ip": "10.42.0.20",
+          "destination_port": 7070,
+          "bytes_received": 199,
+          "bytes_sent": 55
+        },
+        {
+          "destination": "productcatalogservice",
+          "destination_pod_uid": "3e706f91-ed6a-4405-a639-1af7326a46f7",
+          "observed_at": "2026-11-26T09:13:33.269667Z",
+          "received_at": "2026-11-26T09:13:33.463332Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 42052,
+          "destination_ip": "10.42.0.22",
+          "destination_port": 3550,
+          "bytes_received": 225,
+          "bytes_sent": 1506
+        },
+        {
+          "destination": "currencyservice",
+          "destination_pod_uid": "d0ef910a-aeb5-43de-b37b-ca31c44a7f88",
+          "observed_at": "2026-11-26T09:13:34.656183Z",
+          "received_at": "2026-11-26T09:13:34.668969Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 57588,
+          "destination_ip": "10.42.1.15",
+          "destination_port": 7000,
+          "bytes_received": 1106,
+          "bytes_sent": 1288
+        },
+        {
+          "destination": "cartservice",
+          "destination_pod_uid": "41c5d94e-a78f-41e2-ac18-08c1f1662108",
+          "observed_at": "2026-11-26T09:13:34.889775Z",
+          "received_at": "2026-11-26T09:13:34.895871Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 45944,
+          "destination_ip": "10.42.0.20",
+          "destination_port": 7070,
+          "bytes_received": 328,
+          "bytes_sent": 232
+        },
+        {
+          "destination": "recommendationservice",
+          "destination_pod_uid": "48db271d-dd79-48d0-bf3d-733f5669e764",
+          "observed_at": "2026-11-26T09:13:35.095495Z",
+          "received_at": "2026-11-26T09:13:35.167422Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 47702,
+          "destination_ip": "10.42.1.17",
+          "destination_port": 8080,
+          "bytes_received": 280,
+          "bytes_sent": 302
+        },
+        {
+          "destination": "productcatalogservice",
+          "destination_pod_uid": "3e706f91-ed6a-4405-a639-1af7326a46f7",
+          "observed_at": "2026-11-26T09:13:35.269059Z",
+          "received_at": "2026-11-26T09:13:35.275133Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 42052,
+          "destination_ip": "10.42.0.22",
+          "destination_port": 3550,
+          "bytes_received": 1338,
+          "bytes_sent": 4286
+        },
+        {
+          "destination": "productcatalogservice",
+          "destination_pod_uid": "3e706f91-ed6a-4405-a639-1af7326a46f7",
+          "observed_at": "2026-11-26T09:13:35.269059Z",
+          "received_at": "2026-11-26T09:13:35.275133Z",
+          "source": "recommendationservice",
+          "source_pod_uid": "48db271d-dd79-48d0-bf3d-733f5669e764",
+          "source_ip": "10.42.1.17",
+          "source_port": 44460,
+          "destination_ip": "10.42.0.22",
+          "destination_port": 3550,
+          "bytes_received": 512,
+          "bytes_sent": 2954
+        },
+        {
+          "destination": "adservice",
+          "destination_pod_uid": "4d4d931c-fe6b-438a-857b-5d62515e353b",
+          "observed_at": "2026-11-26T09:13:35.483997Z",
+          "received_at": "2026-11-26T09:13:35.657706Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 59376,
+          "destination_ip": "10.42.1.13",
+          "destination_port": 9555,
+          "bytes_received": 288,
+          "bytes_sent": 273
+        },
+        {
+          "destination": "currencyservice",
+          "destination_pod_uid": "d0ef910a-aeb5-43de-b37b-ca31c44a7f88",
+          "observed_at": "2026-11-26T09:13:35.657416Z",
+          "received_at": "2026-11-26T09:13:35.670398Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 57588,
+          "destination_ip": "10.42.1.15",
+          "destination_port": 7000,
+          "bytes_received": 1329,
+          "bytes_sent": 1671
+        },
+        {
+          "destination": "cartservice",
+          "destination_pod_uid": "41c5d94e-a78f-41e2-ac18-08c1f1662108",
+          "observed_at": "2026-11-26T09:13:35.890681Z",
+          "received_at": "2026-11-26T09:13:35.895622Z",
+          "source": "checkoutservice",
+          "source_pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+          "source_ip": "10.42.1.14",
+          "source_port": 55040,
+          "destination_ip": "10.42.0.20",
+          "destination_port": 7070,
+          "bytes_received": 229,
+          "bytes_sent": 232
+        },
+        {
+          "destination": "cartservice",
+          "destination_pod_uid": "41c5d94e-a78f-41e2-ac18-08c1f1662108",
+          "observed_at": "2026-11-26T09:13:35.890681Z",
+          "received_at": "2026-11-26T09:13:35.895622Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 45944,
+          "destination_ip": "10.42.0.20",
+          "destination_port": 7070,
+          "bytes_received": 566,
+          "bytes_sent": 424
+        },
+        {
+          "destination": "paymentservice",
+          "destination_pod_uid": "0ec6c144-7764-4342-9c2b-bb18b94d7746",
+          "observed_at": "2026-11-26T09:13:35.902354Z",
+          "received_at": "2026-11-26T09:13:35.946736Z",
+          "source": "checkoutservice",
+          "source_pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+          "source_ip": "10.42.1.14",
+          "source_port": 49794,
+          "destination_ip": "10.42.2.9",
+          "destination_port": 50051,
+          "bytes_received": 208,
+          "bytes_sent": 18
+        },
+        {
+          "destination": "shippingservice",
+          "destination_pod_uid": "e160a040-51df-4796-8e25-7ab80faf5fea",
+          "observed_at": "2026-11-26T09:13:35.967803Z",
+          "received_at": "2026-11-26T09:13:36.055384Z",
+          "source": "checkoutservice",
+          "source_pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+          "source_ip": "10.42.1.14",
+          "source_port": 42522,
+          "destination_ip": "10.42.0.23",
+          "destination_port": 50051,
+          "bytes_received": 435,
+          "bytes_sent": 259
+        },
+        {
+          "destination": "shippingservice",
+          "destination_pod_uid": "e160a040-51df-4796-8e25-7ab80faf5fea",
+          "observed_at": "2026-11-26T09:13:35.967803Z",
+          "received_at": "2026-11-26T09:13:36.055384Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 42190,
+          "destination_ip": "10.42.0.23",
+          "destination_port": 50051,
+          "bytes_received": 232,
+          "bytes_sent": 156
+        },
+        {
+          "destination": "recommendationservice",
+          "destination_pod_uid": "48db271d-dd79-48d0-bf3d-733f5669e764",
+          "observed_at": "2026-11-26T09:13:36.094610Z",
+          "received_at": "2026-11-26T09:13:36.101542Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 47702,
+          "destination_ip": "10.42.1.17",
+          "destination_port": 8080,
+          "bytes_received": 524,
+          "bytes_sent": 601
+        },
+        {
+          "destination": "productcatalogservice",
+          "destination_pod_uid": "3e706f91-ed6a-4405-a639-1af7326a46f7",
+          "observed_at": "2026-11-26T09:13:36.275593Z",
+          "received_at": "2026-11-26T09:13:36.352822Z",
+          "source": "checkoutservice",
+          "source_pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+          "source_ip": "10.42.1.14",
+          "source_port": 37930,
+          "destination_ip": "10.42.0.22",
+          "destination_port": 3550,
+          "bytes_received": 236,
+          "bytes_sent": 303
+        },
+        {
+          "destination": "productcatalogservice",
+          "destination_pod_uid": "3e706f91-ed6a-4405-a639-1af7326a46f7",
+          "observed_at": "2026-11-26T09:13:36.275593Z",
+          "received_at": "2026-11-26T09:13:36.352822Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 42052,
+          "destination_ip": "10.42.0.22",
+          "destination_port": 3550,
+          "bytes_received": 1878,
+          "bytes_sent": 5690
+        },
+        {
+          "destination": "productcatalogservice",
+          "destination_pod_uid": "3e706f91-ed6a-4405-a639-1af7326a46f7",
+          "observed_at": "2026-11-26T09:13:36.275593Z",
+          "received_at": "2026-11-26T09:13:36.352822Z",
+          "source": "recommendationservice",
+          "source_pod_uid": "48db271d-dd79-48d0-bf3d-733f5669e764",
+          "source_ip": "10.42.1.17",
+          "source_port": 44460,
+          "destination_ip": "10.42.0.22",
+          "destination_port": 3550,
+          "bytes_received": 603,
+          "bytes_sent": 4402
+        },
+        {
+          "destination": "checkoutservice",
+          "destination_pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+          "observed_at": "2026-11-26T09:13:36.375667Z",
+          "received_at": "2026-11-26T09:13:36.557588Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 60644,
+          "destination_ip": "10.42.1.14",
+          "destination_port": 5050,
+          "bytes_received": 346,
+          "bytes_sent": 290
+        },
+        {
+          "destination": "currencyservice",
+          "destination_pod_uid": "d0ef910a-aeb5-43de-b37b-ca31c44a7f88",
+          "observed_at": "2026-11-26T09:13:36.657814Z",
+          "received_at": "2026-11-26T09:13:36.666654Z",
+          "source": "checkoutservice",
+          "source_pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+          "source_ip": "10.42.1.14",
+          "source_port": 53842,
+          "destination_ip": "10.42.1.15",
+          "destination_port": 7000,
+          "bytes_received": 298,
+          "bytes_sent": 271
+        },
+        {
+          "destination": "currencyservice",
+          "destination_pod_uid": "d0ef910a-aeb5-43de-b37b-ca31c44a7f88",
+          "observed_at": "2026-11-26T09:13:36.657814Z",
+          "received_at": "2026-11-26T09:13:36.666654Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 57588,
+          "destination_ip": "10.42.1.15",
+          "destination_port": 7000,
+          "bytes_received": 1390,
+          "bytes_sent": 1916
+        },
+        {
+          "destination": "cartservice",
+          "destination_pod_uid": "41c5d94e-a78f-41e2-ac18-08c1f1662108",
+          "observed_at": "2026-11-26T09:13:36.896572Z",
+          "received_at": "2026-11-26T09:13:36.955727Z",
+          "source": "checkoutservice",
+          "source_pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+          "source_ip": "10.42.1.14",
+          "source_port": 55040,
+          "destination_ip": "10.42.0.20",
+          "destination_port": 7070,
+          "bytes_received": 354,
+          "bytes_sent": 286
+        },
+        {
+          "destination": "emailservice",
+          "destination_pod_uid": "498dcb10-a19f-4ed6-85f6-02d8fe53d593",
+          "observed_at": "2026-11-26T09:13:36.897059Z",
+          "received_at": "2026-11-26T09:13:37.055322Z",
+          "source": "checkoutservice",
+          "source_pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+          "source_ip": "10.42.1.14",
+          "source_port": 36212,
+          "destination_ip": "10.42.0.21",
+          "destination_port": 8080,
+          "bytes_received": 389,
+          "bytes_sent": 242
+        },
+        {
+          "destination": "paymentservice",
+          "destination_pod_uid": "0ec6c144-7764-4342-9c2b-bb18b94d7746",
+          "observed_at": "2026-11-26T09:13:36.905585Z",
+          "received_at": "2026-11-26T09:13:36.940770Z",
+          "source": "checkoutservice",
+          "source_pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+          "source_ip": "10.42.1.14",
+          "source_port": 49794,
+          "destination_ip": "10.42.2.9",
+          "destination_port": 50051,
+          "bytes_received": 238,
+          "bytes_sent": 227
+        },
+        {
+          "destination": "recommendationservice",
+          "destination_pod_uid": "48db271d-dd79-48d0-bf3d-733f5669e764",
+          "observed_at": "2026-11-26T09:13:37.094893Z",
+          "received_at": "2026-11-26T09:13:37.105449Z",
+          "source": "frontend",
+          "source_pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "source_ip": "10.42.1.16",
+          "source_port": 47702,
+          "destination_ip": "10.42.1.17",
+          "destination_port": 8080,
+          "bytes_received": 524,
+          "bytes_sent": 618
+        }
+      ],
+      "png_sha256": "71bc5e940b1284606cf9f2cf8f04b655bfa3649049cc95b4ca5544b51fb997ee"
+    }
+  }
+}

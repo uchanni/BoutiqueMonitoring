@@ -1,0 +1,55 @@
+spec:
+  template:
+    spec:
+      # Only the observer needs an API token. Upstream server and path-probe do not.
+      automountServiceAccountToken: false
+      $setElementOrder/containers:
+        - name: server
+        - name: path-probe
+        - name: topology-observer
+      containers:
+        - name: topology-observer
+          image: boutique-topology-agent:l1-v1
+          imagePullPolicy: Never
+          env:
+            - name: DESTINATION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['app']
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            seccompProfile:
+              type: RuntimeDefault
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 5m
+              memory: 24Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - name: topology-api
+              mountPath: /var/run/topology
+              readOnly: true
+      volumes:
+        - name: topology-api
+          projected:
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  expirationSeconds: 3600
+              - configMap:
+                  name: kube-root-ca.crt
+                  items:
+                    - key: ca.crt
+                      path: ca.crt

@@ -1,0 +1,187 @@
+[
+  {
+    "service": "adservice",
+    "uid": "4d4d931c-fe6b-438a-857b-5d62515e353b",
+    "ip": "10.42.1.13",
+    "node": "e5-worker-a",
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7",
+        "ready": true
+      },
+      {
+        "name": "topology-observer",
+        "image": "docker.io/library/boutique-topology-agent:l1-v1",
+        "ready": true
+      }
+    ]
+  },
+  {
+    "service": "cartservice",
+    "uid": "41c5d94e-a78f-41e2-ac18-08c1f1662108",
+    "ip": "10.42.0.20",
+    "node": "e5-server",
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7",
+        "ready": true
+      },
+      {
+        "name": "topology-observer",
+        "image": "docker.io/library/boutique-topology-agent:l1-v1",
+        "ready": true
+      }
+    ]
+  },
+  {
+    "service": "checkoutservice",
+    "uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+    "ip": "10.42.1.14",
+    "node": "e5-worker-a",
+    "containers": [
+      {
+        "name": "path-probe",
+        "image": "docker.io/library/boutique-path-agent:e3-v1",
+        "ready": true
+      },
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7",
+        "ready": true
+      },
+      {
+        "name": "topology-observer",
+        "image": "docker.io/library/boutique-topology-agent:l1-v1",
+        "ready": true
+      }
+    ]
+  },
+  {
+    "service": "currencyservice",
+    "uid": "d0ef910a-aeb5-43de-b37b-ca31c44a7f88",
+    "ip": "10.42.1.15",
+    "node": "e5-worker-a",
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7",
+        "ready": true
+      },
+      {
+        "name": "topology-observer",
+        "image": "docker.io/library/boutique-topology-agent:l1-v1",
+        "ready": true
+      }
+    ]
+  },
+  {
+    "service": "emailservice",
+    "uid": "498dcb10-a19f-4ed6-85f6-02d8fe53d593",
+    "ip": "10.42.0.21",
+    "node": "e5-server",
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7",
+        "ready": true
+      },
+      {
+        "name": "topology-observer",
+        "image": "docker.io/library/boutique-topology-agent:l1-v1",
+        "ready": true
+      }
+    ]
+  },
+  {
+    "service": "frontend",
+    "uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+    "ip": "10.42.1.16",
+    "node": "e5-worker-a",
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+        "ready": true
+      },
+      {
+        "name": "topology-observer",
+        "image": "docker.io/library/boutique-topology-agent:l1-v1",
+        "ready": true
+      }
+    ]
+  },
+  {
+    "service": "paymentservice",
+    "uid": "0ec6c144-7764-4342-9c2b-bb18b94d7746",
+    "ip": "10.42.2.9",
+    "node": "e5-worker-b",
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7",
+        "ready": true
+      },
+      {
+        "name": "topology-observer",
+        "image": "docker.io/library/boutique-topology-agent:l1-v1",
+        "ready": true
+      }
+    ]
+  },
+  {
+    "service": "productcatalogservice",
+    "uid": "3e706f91-ed6a-4405-a639-1af7326a46f7",
+    "ip": "10.42.0.22",
+    "node": "e5-server",
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7",
+        "ready": true
+      },
+      {
+        "name": "topology-observer",
+        "image": "docker.io/library/boutique-topology-agent:l1-v1",
+        "ready": true
+      }
+    ]
+  },
+  {
+    "service": "recommendationservice",
+    "uid": "48db271d-dd79-48d0-bf3d-733f5669e764",
+    "ip": "10.42.1.17",
+    "node": "e5-worker-a",
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7",
+        "ready": true
+      },
+      {
+        "name": "topology-observer",
+        "image": "docker.io/library/boutique-topology-agent:l1-v1",
+        "ready": true
+      }
+    ]
+  },
+  {
+    "service": "shippingservice",
+    "uid": "e160a040-51df-4796-8e25-7ab80faf5fea",
+    "ip": "10.42.0.23",
+    "node": "e5-server",
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7",
+        "ready": true
+      },
+      {
+        "name": "topology-observer",
+        "image": "docker.io/library/boutique-topology-agent:l1-v1",
+        "ready": true
+      }
+    ]
+  }
+]
