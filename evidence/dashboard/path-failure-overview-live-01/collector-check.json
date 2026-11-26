@@ -1,0 +1,188 @@
+{
+  "source": "read-only Collector SQLite",
+  "from": "2026-11-26T05:59:14.961000Z",
+  "until": "2026-11-26T06:00:16.079103Z",
+  "event": {
+    "event_id": "ef728f00-3685-473e-8c17-5f9b3fefa55a",
+    "path_id": 1,
+    "opened_at": "2026-11-26T05:59:45.995125Z",
+    "last_observed_at": "2026-11-26T05:59:55.006000Z",
+    "recovered_at": "2026-11-26T05:59:55.014789Z",
+    "last_sample_id": 21275,
+    "severity": "CRITICAL",
+    "rule_version": "path-failure-v1",
+    "threshold_ms": 250.0,
+    "opening_sample_ids": "[21268, 21270, 21272]",
+    "recovery_sample_ids": "[21273, 21275]",
+    "source_id": "checkoutservice",
+    "destination_id": "paymentservice",
+    "port": 50051
+  },
+  "opening": {
+    "target": [
+      {
+        "source_id": "checkoutservice",
+        "destination_id": "paymentservice",
+        "sample_id": 21268,
+        "slot": 359134555,
+        "voted": 1,
+        "source_pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+        "observed_at": "2026-11-26T05:59:35.006000Z",
+        "result": "timeout",
+        "latency_ms": null
+      },
+      {
+        "source_id": "checkoutservice",
+        "destination_id": "paymentservice",
+        "sample_id": 21270,
+        "slot": 359134556,
+        "voted": 1,
+        "source_pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+        "observed_at": "2026-11-26T05:59:40.001000Z",
+        "result": "timeout",
+        "latency_ms": null
+      },
+      {
+        "source_id": "checkoutservice",
+        "destination_id": "paymentservice",
+        "sample_id": 21272,
+        "slot": 359134557,
+        "voted": 1,
+        "source_pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+        "observed_at": "2026-11-26T05:59:45.002000Z",
+        "result": "timeout",
+        "latency_ms": null
+      }
+    ],
+    "control": [
+      {
+        "sample_id": 21267,
+        "slot": 359134555,
+        "observed_at": "2026-11-26T05:59:35.005000Z",
+        "source_pod_uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+        "result": "success",
+        "latency_ms": 0.684461003402248,
+        "source_id": "payment-probe",
+        "destination_id": "paymentservice"
+      },
+      {
+        "sample_id": 21269,
+        "slot": 359134556,
+        "observed_at": "2026-11-26T05:59:40.004000Z",
+        "source_pod_uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+        "result": "success",
+        "latency_ms": 3.6623499981942587,
+        "source_id": "payment-probe",
+        "destination_id": "paymentservice"
+      },
+      {
+        "sample_id": 21271,
+        "slot": 359134557,
+        "observed_at": "2026-11-26T05:59:45.004000Z",
+        "source_pod_uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+        "result": "success",
+        "latency_ms": 1.385256000503432,
+        "source_id": "payment-probe",
+        "destination_id": "paymentservice"
+      }
+    ],
+    "payment_availability": [
+      {
+        "sample_id": 92974,
+        "source_id": "payment-probe",
+        "slot": 359134555,
+        "observed_at": "2026-11-26T05:59:35.005000Z",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 2.538
+      },
+      {
+        "sample_id": 92988,
+        "source_id": "payment-probe",
+        "slot": 359134556,
+        "observed_at": "2026-11-26T05:59:40.004000Z",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 2.745
+      },
+      {
+        "sample_id": 92994,
+        "source_id": "payment-probe",
+        "slot": 359134557,
+        "observed_at": "2026-11-26T05:59:45.004000Z",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 0.206
+      }
+    ]
+  },
+  "recovery": {
+    "target": [
+      {
+        "source_id": "checkoutservice",
+        "destination_id": "paymentservice",
+        "sample_id": 21273,
+        "slot": 359134558,
+        "voted": 1,
+        "source_pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+        "observed_at": "2026-11-26T05:59:50.002000Z",
+        "result": "success",
+        "latency_ms": 0.3948359953938052
+      },
+      {
+        "source_id": "checkoutservice",
+        "destination_id": "paymentservice",
+        "sample_id": 21275,
+        "slot": 359134559,
+        "voted": 1,
+        "source_pod_uid": "705eb0ec-94ab-4c5b-a5a3-aa2b6d02c86e",
+        "observed_at": "2026-11-26T05:59:55.006000Z",
+        "result": "success",
+        "latency_ms": 1.0077539991470985
+      }
+    ],
+    "control": [
+      {
+        "sample_id": 21274,
+        "slot": 359134558,
+        "observed_at": "2026-11-26T05:59:50.005000Z",
+        "source_pod_uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+        "result": "success",
+        "latency_ms": 0.6600449996767566,
+        "source_id": "payment-probe",
+        "destination_id": "paymentservice"
+      },
+      {
+        "sample_id": 21276,
+        "slot": 359134559,
+        "observed_at": "2026-11-26T05:59:55.005000Z",
+        "source_pod_uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+        "result": "success",
+        "latency_ms": 0.5423769980552606,
+        "source_id": "payment-probe",
+        "destination_id": "paymentservice"
+      }
+    ],
+    "payment_availability": [
+      {
+        "sample_id": 93000,
+        "source_id": "payment-probe",
+        "slot": 359134558,
+        "observed_at": "2026-11-26T05:59:50.004000Z",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 1.067
+      },
+      {
+        "sample_id": 93018,
+        "source_id": "payment-probe",
+        "slot": 359134559,
+        "observed_at": "2026-11-26T05:59:55.005000Z",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 1.649
+      }
+    ]
+  },
+  "other_events_opened": []
+}

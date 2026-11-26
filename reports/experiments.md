@@ -217,6 +217,20 @@ T1·T3은 호스트에서 적용·원복을 확인한 시각이고, T2·T4는 �
 
 FAILED 화면에서 대상의 최근 15분 오류율은 3/148(2.03%), 성공 표본 p95는 0.463ms였다. 주입 구간만 계산하면 5/5가 timeout이어서 성공 p95는 결측이다. 기존 E3 지연 사건 `75212eef-2e5f-4a8b-9cdc-ef7faa6637e8`의 개방·복구 시각 및 E1·E2 사건도 보존됐다. 한 번의 실환경 주입은 timeout 연속 사례를 검증한다. 혼합 error·timeout, 중복·누락, 오래된 표본과 두 규칙의 동시 개방은 별도 임시 DB 테스트로 확인했다. [15분 원자료](../evidence/experiments/e4-live-01/ui-window-history.json) · [이전 사건 보존](../evidence/experiments/e4-live-01/collector-upgrade.json) · [정상](../evidence/dashboard/e4-live-01/normal.png) · [실패](../evidence/dashboard/e4-live-01/failed.png) · [복구](../evidence/dashboard/e4-live-01/recovered.png) · [경계 조건 테스트](../src/collector/test_paths.py) · [재현 및 오프라인 검산](../experiments/README.md)
 
+### 기본 대시보드에서 경로 차단과 서비스 중단 구분
+
+2026-11-26 전용 3노드 클러스터에서 체크아웃 Pod의 결제 Service 방향(TCP 50051)만 차단했다. 같은 포트에 독립 Pod가 연결하는 경로를 대조군으로 두고, 기본 대시보드의 동일한 탭에서 세 장면을 캡처했다. 아래 시각은 UTC다.
+
+| 장면 | 화면 캡처 시각 | 상태와 판정 근거 |
+|---|---|---|
+| [정상](../evidence/dashboard/path-failure-overview-live-01/normal.png) | 05:59:14.961 | 서비스 10개 UP, 현재 장애 0건. 대상과 대조 경로 모두 연결 성공 |
+| [차단](../evidence/dashboard/path-failure-overview-live-01/blocked.png) | 05:59:49.524 | 체크아웃·결제 두 행이 WARN, DOWN 0개. 현재 장애에는 `checkoutservice → paymentservice:50051 (TCP)`의 CRITICAL 사건 1건과 연속 Timeout 3건이 표시됨 |
+| [복구](../evidence/dashboard/path-failure-overview-live-01/recovered.png) | 05:59:59.749 | 10개 서비스 UP, 현재 장애 0건. 같은 경로 사건이 최근 복구에 한 번 표시됨 |
+
+경로 사건 ID는 `ef728f00-3685-473e-8c17-5f9b3fefa55a`다. 5초 주기의 세 표본(21268·21270·21272)이 모두 시간 초과였던 05:59:45.995에 사건이 열렸다. 같은 세 주기에 독립 경로에서 결제 포트로 새 연결을 여는 데 걸린 시간은 **0.684, 3.662, 1.385ms**였다. 결제 가용성 점검은 세 번 모두 Ready 1개와 TCP 성공을 기록했다. 두 행의 WARN은 같은 경로를 가리키며, 가용성 사건 조회에서 신규 결제 중단은 0건이었다. 이 실행은 TCP 연결과 가용성 판정을 검증했다. [차단 근거 상세](../evidence/dashboard/path-failure-overview-live-01/blocked-detail.png) · [독립 SQLite 대조](../evidence/dashboard/path-failure-overview-live-01/collector-check.json)
+
+차단 적용 확인(05:59:32.487)부터 사건이 열릴 때까지 약 **13.51초**였다. 원래 큐와 빈 필터를 확인한 시점(05:59:49.923)부터 약 **5.09초** 뒤인 05:59:55.015에 연결 시간 **0.395ms와 1.008ms**(21273·21275)를 근거로 사건이 닫혔다. 큐 조작·캡처는 호스트 시계, 사건 판정은 Collector 시계로 기록했다. [큐 원복 기록](../evidence/dashboard/path-failure-overview-live-01/queue.json) · [복구 근거 상세](../evidence/dashboard/path-failure-overview-live-01/recovered-detail.png)
+
 ## E5 · 실제 워커 VM 중지와 주문 복구
 
 **e5-live-01 합격.** 노드는 VM 복귀 후 15.495초에 같은 사건으로 복구됐다. 첫 240초 창에서는 복구 주문 성공이 없었고, 연장 관측에서 VM 복귀 15분 9.054초 후 첫 성공 주문을 확인했다. 2026-11-25, 독립적인 Lima VM 세 대에서 `e5-worker-b` 한 대를 중지했다가 다시 기동했다. 중지 대상의 유일한 앱 Pod는 paymentservice였다. Collector와 로컬 DB 볼륨은 e5-server에서 계속 동작했다. 아래 시각은 UTC이며 VM 전원은 호스트, 사건은 Collector에서 기록했다. [사전 기준](../evidence/experiments/e5-live-01/criteria.md) · [세 VM의 식별자](../evidence/experiments/e5-live-01/vm-initial.json) · [중지 전 배치와 PV](../evidence/experiments/e5-live-01/normal-cluster.json)

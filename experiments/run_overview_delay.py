@@ -1,4 +1,4 @@
-"""Apply the E3 delay to a verified checkout Pod during the basic dashboard capture."""
+"""Run the E3 delay or E4 connection failure on the verified checkout-to-payment path."""
 import argparse
 from datetime import datetime, timezone
 import ipaddress
@@ -28,7 +28,7 @@ def wait_for_png(path, seconds, process=None):
                 if file.read() == b"IEND\xaeB\x60\x82":
                     return
         if process and process.poll() is not None:
-            raise RuntimeError("E3 queue ended before the delay screenshot")
+            raise RuntimeError("Traffic control ended before the fault screenshot")
         time.sleep(0.25)
     raise TimeoutError(path)
 
@@ -66,26 +66,40 @@ def run(args):
     before = queue()
     if len(before) != 1 or before[0]["kind"] != "noqueue" or output(tc + ["filter","show","dev","eth0","root"]):
         raise RuntimeError("Checkout interface already has traffic control configured")
+    blocked = args.experiment == "e4"
+    scene = "blocked.png" if blocked else "delay.png"
+    queue_args = [ns_name, ip, inode, args.experiment]
+    if blocked:
+        # The E4 helper rechecks this exact guest hostname before changing the Pod queue.
+        expected_host = "lima-" + node
+        if output(vm + ["hostname"]) != expected_host:
+            raise ValueError("Unexpected Lima guest for the checkout Pod")
+        queue_args.append(expected_host)
     folder = args.capture_dir
     audit = folder / "queue.json"
     wait_for_png(folder / "normal.png", 180)
-    if ((folder / "delay.png").exists() or (folder / "recovered.png").exists() or
+    if ((folder / scene).exists() or (folder / "recovered.png").exists() or
             time.time() - (folder / "normal.png").stat().st_mtime > 180):
         raise ValueError("Expected a new live normal capture")
     record = dict(context="e5-boutique", node=node, checkout_pod=name, pod_uid=uid, sandbox=box["id"],
-                  network_namespace=ns, inode=inode, payment_service_ip=ip, port=50051, delay_ms=350, before=before)
+                  network_namespace=ns, inode=inode, payment_service_ip=ip, port=50051, experiment=args.experiment, before=before)
+    if blocked:
+        record["loss_percent"] = 100
+    else:
+        record["delay_ms"] = 350
     with audit.open("x") as file:
         json.dump(record, file, indent=2)
     script = Path(__file__).with_name("e3_queue.sh").read_text()
-    with subprocess.Popen(vm + ["sh", "-c", script, "e3-queue", ns_name, ip, inode, "e3"],
+    with subprocess.Popen(vm + ["sh", "-c", script, "overview-queue", *queue_args],
                           text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
         try:
             if not select.select([process.stdout], [], [], 10)[0] or process.stdout.readline().strip() != "READY":
-                raise RuntimeError("E3 delay queue did not become ready")
+                raise RuntimeError("Fault queue did not become ready")
             record["applied_at"] = now()
-            print("350ms delay applied", record["applied_at"], flush=True)
+            print(args.experiment, "queue applied", record["applied_at"], flush=True)
             record["active"] = queue()
-            wait_for_png(folder / "delay.png", 70, process)
+            record["active_filters"] = output(tc + ["filter", "show", "dev", "eth0", "parent", "7e30:"])
+            wait_for_png(folder / scene, 70, process)
             record["before_release"] = output(tc + ["-s", "qdisc", "show", "dev", "eth0"])
         finally:
             process.stdin.close()
@@ -95,7 +109,7 @@ def run(args):
             record["restored_at"] = now()
             audit.write_text(json.dumps(record, indent=2) + "\n")
             if process.returncode or record["after"] != before or record["remaining_root_filters"]:
-                raise RuntimeError("Check E3 queue cleanup against saved before/after state")
+                raise RuntimeError("Check queue cleanup against saved before/after state")
             print("Original queue restored", record["restored_at"], flush=True)
 
 
@@ -103,6 +117,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kubeconfig", required=True)
     parser.add_argument("--limactl", required=True)
+    parser.add_argument("--experiment", choices=("e3", "e4"), default="e3")
     parser.add_argument("--capture-dir", required=True, type=Path)
     args = parser.parse_args()
     if not os.environ.get("LIMA_HOME"):

@@ -138,3 +138,28 @@ python3 -B experiments/verify_path_delay_overview.py evidence/dashboard/path-del
 ```
 
 새 실험을 실행할 때는 첫 번째 터미널에서 브라우저 캡처를 시작하고 두 번째 터미널에서 같은 출력 경로를 지정해 전용 E5의 지연 주입·원복 러너를 실행한다. [두 터미널의 전체 명령과 실측 자료](../evidence/dashboard/path-delay-overview-live-01/README.md)
+
+## E4 기본 화면 시연
+
+저장된 세 화면, 차단된 경로의 연속 실패 3회와 복구 성공 2회, 독립 대조 경로, 결제 가용성 및 큐 원복을 오프라인에서 확인한다. E3도 같은 검증기로 다시 확인할 수 있다.
+
+```sh
+python3 -B experiments/verify_path_delay_overview.py evidence/dashboard/path-failure-overview-live-01
+python3 -B experiments/verify_path_delay_overview.py evidence/dashboard/path-delay-overview-live-01
+```
+
+새 실행에서는 저장소 루트에 두 터미널을 열고 같은 새 출력 경로를 사용한다. 첫 번째 터미널은 기본 화면 한 탭에서 전체 사건 피드를 조회한다. 정상 상태를 저장한 뒤 경로 실패를 최대 15분 기다린다.
+
+```sh
+node experiments/capture_path_delay_overview.cjs --experiment e4 --url http://127.0.0.1:13894 --out evidence/dashboard/path-failure-overview-live-02
+```
+
+두 번째 터미널은 전용 E5 환경에서만 실험을 조작한다. `normal.png`가 준비되면 해당 checkoutservice Pod가 결제 Service의 50051 포트로 보내는 TCP를 차단하고, `blocked.png`가 저장되면 원복한다.
+
+```sh
+LIMA_HOME=/private/tmp/boutique-e5/vms python3 -B experiments/run_overview_delay.py --experiment e4 \
+  --limactl /private/tmp/boutique-e5/lima/bin/limactl --kubeconfig /private/tmp/boutique-e5/kubeconfig \
+  --capture-dir evidence/dashboard/path-failure-overview-live-02
+```
+
+[실측 화면·사건·원표본](../evidence/dashboard/path-failure-overview-live-01/README.md)
