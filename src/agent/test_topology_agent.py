@@ -49,6 +49,21 @@ class SocketObservations(unittest.TestCase):
         self.assertIsNone(result["10.1.0.1"])
         self.assertEqual({key for key, value in result.items() if value}, {"10.1.0.8", "fd00::8"})
 
+    def test_new_caller_only_emitted_with_data_and_unambiguous_current_ip(self):
+        from urllib.parse import parse_qs, urlsplit
+        self.assertEqual(parse_qs(urlsplit(agent.POD_LIST).query), {"fieldSelector": ["status.phase=Running"]})
+        caller = pod("seasonal-shopper", "caller-uid", SRC)
+        receiver = pod("paymentservice", UID, DEST)
+        mapping = agent.pod_map([caller, receiver])
+        self.assertEqual([], agent.observations("paymentservice", UID, {}, mapping))
+        peer, = agent.observations("paymentservice", UID, {KEY: (7, 4)}, mapping)
+        self.assertEqual(("seasonal-shopper", "caller-uid"), (peer["source"], peer["source_pod_uid"]))
+        for name in ("redis-cart", "loadgenerator", "-caller", "UPPER", "a.b", "a" * 64, ""):
+            blocked = pod(name, "other", SRC)
+            for rows in ([blocked, receiver], [caller, blocked, receiver], [blocked, caller, receiver]):
+                self.assertFalse(agent.pod_map(rows).get(SRC), name)
+        self.assertEqual(("a"*63, "uid"), agent.pod_map([pod("a"*63, "uid", SRC)])[SRC])
+
     def test_map_requires_receiver_uid_and_different_known_caller(self):
         for mapping in ({}, {DEST: ("paymentservice", UID)}, {**owners(), SRC: ("paymentservice", UID)},
                         {**owners(), DEST: ("paymentservice", "old-uid")}):

@@ -1,0 +1,13 @@
+{
+  "caller": "l3-reader-bdb47e70",
+  "context": "e5-boutique",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "loads": 1,
+  "html_sha256": "9719b98d4c5f96dfff0a65a3cc726ec630bad25418f512e29f7d7da3d39af582",
+  "browser": "158.0.8127.37",
+  "last": "2026-11-29T13:25:15.993619Z",
+  "expired_at": "2026-11-29T13:30:18.829Z"
+}

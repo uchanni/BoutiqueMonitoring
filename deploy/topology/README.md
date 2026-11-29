@@ -1,6 +1,6 @@
-# L1 수신 Pod의 TCP 연결 관측
+# L3 수신 Pod의 TCP 연결 관측
 
-`boutique-topology-agent:l1-v1`을 설치한 수신 서비스에서 출발 Pod → 수신 Pod 방향의 관계를 수집한다. 모든 10개 서비스를 관찰하려면 10곳에 설치한다. 일부 서비스에만 설치하면 해당 목적지로 들어가는 연결만 보인다.
+`boutique-topology-agent:l3-v1`을 설치한 수신 서비스에서 출발 Pod → 수신 Pod 방향의 관계를 수집한다. 모든 10개 서비스를 관찰하려면 10곳에 설치한다. 일부 서비스에만 설치하면 해당 목적지로 들어가는 연결만 보인다.
 
 ## 무엇이 표본 한 건인가
 
@@ -16,7 +16,7 @@ Sidecar는 앱과 같은 네트워크 네임스페이스에서 1초마다 `ss -H
 | checkoutservice | 5050 |
 | currencyservice | 7000 |
 
-최초 관측 또는 같은 커널 소켓 cookie·주소·포트에서 누적 바이트가 변한 경우에만 현재 `boutique`의 Running Pod 목록을 읽는다. 서비스는 v0.10.7의 10개 `app` 라벨로 한정한다. 상대 주소는 출발 서비스·UID로, local 주소는 Downward API로 받은 수신 서비스·UID로 확인한다. 종료 중인 Pod, hostNetwork, 주소 중복·누락, 동일 UID, monitoring 출발지, loadgenerator 및 Redis는 제외한다. checkout Pod의 연결 전용 path-probe는 앱과 출발 주소가 같아도 양방향 데이터 조건에서 제외된다. 관측기의 Collector 송신은 local 포트가 수신 서비스 targetPort와 다르다.
+최초 관측 또는 같은 커널 소켓 cookie·주소·포트에서 누적 바이트가 변한 경우에만 현재 `boutique`의 Running Pod 목록을 읽는다. 출발 서비스는 Pod의 `app` 라벨에서 읽는다. 소문자 영숫자와 내부 하이픈으로 구성한 1~63자의 DNS 라벨을 허용하므로 새 호출자를 등록할 필요가 없다. 상대 주소는 출발 서비스·UID로, local 주소는 Downward API로 받은 수신 서비스·UID로 확인한다. 종료 중인 Pod, hostNetwork, 주소 중복·누락, 동일 UID, monitoring 출발지, loadgenerator 및 Redis는 제외한다. checkout Pod의 연결 전용 path-probe는 앱과 출발 주소가 같아도 양방향 데이터 조건에서 제외된다. 관측기의 Collector 송신은 local 포트가 수신 서비스 targetPort와 다르다.
 
 유효한 peer가 있을 때 `POST /api/v1/topology/observations`로 보낸다. `observed_at`은 소켓을 읽은 UTC 시각이고 바이트 값은 소켓 수명 전체의 누적값이다. 관측기를 시작할 때 이미 열린 연결의 최초 표본에는 시작 전 바이트도 들어갈 수 있다. 이후 유휴 연결은 시간 창을 연장하지 않는다. 데이터에는 gRPC 연결의 제어 프레임도 들어갈 수 있다. 표본 수로 주문·RPC 횟수나 개별 호출 시각을 판정할 수 없고, 수집 주기 안에 닫힌 짧은 연결도 놓칠 수 있다. API 조회 실패 시 해당 틱을 폐기한다. Collector 전송 오류는 동일 본문·시각으로 한 번 재시도하고, 두 번 모두 실패하면 로그에 남긴다.
 
@@ -24,10 +24,10 @@ Sidecar는 앱과 같은 네트워크 네임스페이스에서 1초마다 `ss -H
 
 ## 이미지와 설치
 
-프로젝트 루트에서 실행한다. 전용 클러스터의 v0.10.7 앱이 `boutique`, L1 Collector가 `monitoring/collector:8000`에 준비되어야 한다. 스크립트의 첫 인자로 해당 클러스터의 context를 명시한다.
+프로젝트 루트에서 실행한다. 전용 클러스터의 v0.10.7 앱이 `boutique`, L3 Collector가 `monitoring/collector:8000`에 준비되어야 한다. 스크립트의 첫 인자로 해당 클러스터의 context를 명시한다.
 
 ```sh
-docker build -f src/agent/Dockerfile.topology -t boutique-topology-agent:l1-v1 src/agent
+docker build -f src/agent/Dockerfile.topology -t boutique-topology-agent:l3-v1 src/agent
 python3 -B -m unittest discover -s src/agent -p 'test_topology_agent.py' -v
 deploy/topology/smoke.sh
 ```
@@ -35,24 +35,24 @@ deploy/topology/smoke.sh
 kind에서는 클러스터를 만든 동일한 Docker context에서 이미지를 로드한다.
 
 ```sh
-kind load docker-image boutique-topology-agent:l1-v1 --name "$cluster"
+kind load docker-image boutique-topology-agent:l3-v1 --name "$cluster"
 deploy/topology/install.sh "$ctx" --all
 ```
 
 E5에서는 기존 Lima 인프라의 `LIMA_HOME`과 VM에 읽기 전용으로 공유된 호스트 경로 `E5_IMAGES`를 사용한다. ARM64로 빌드된 이미지를 모든 예약 가능 노드로 반입한다.
 
 ```sh
-docker save --platform linux/arm64 -o "$E5_IMAGES/topology-l1-arm64.tar" boutique-topology-agent:l1-v1
+docker save --platform linux/arm64 -o "$E5_IMAGES/topology-l3-arm64.tar" boutique-topology-agent:l3-v1
 for node in e5-server e5-worker-a e5-worker-b; do
   limactl shell --workdir / "$node" -- sudo k3s ctr -n k8s.io images import \
-    --platform linux/arm64 "$E5_IMAGES/topology-l1-arm64.tar"
+    --platform linux/arm64 "$E5_IMAGES/topology-l3-arm64.tar"
 done
 deploy/topology/install.sh "$ctx" --all
 ```
 
 부분 설치 예는 `deploy/topology/install.sh "$ctx" paymentservice shippingservice`다. 스크립트는 앱 Deployment의 기존 `server` 이미지, 환경변수, 노드 배치, checkout의 `path-probe`를 보존하는 strategic merge patch를 적용한다. 선택한 Deployment의 롤아웃으로 Pod UID는 바뀐다. 메모리 요청량은 sidecar당 24 MiB, CPU 요청량은 5m이다.
 
-Sidecar는 UID 65532, 읽기 전용 root filesystem, RuntimeDefault seccomp 및 모든 capability 제거로 동작한다. 선택한 앱의 기존 ServiceAccount에 `boutique` Pod의 `list`만 바인딩한다. 선택기에서 10개 앱을 필터링하며 Kubernetes RBAC의 list 허용 범위는 네임스페이스 전체다. 자동 token 마운트를 끄고 관측기에만 API용 단기 토큰과 CA를 마운트한다. 기존 앱이 별도로 자동 마운트된 API 토큰에 의존하는 사용자 정의 배포라면 패치 전 확인한다. 스크립트는 기존 Pod 교체 후 RoleBinding을 적용하므로 첫 설치의 롤아웃 중 API 조회가 일시적으로 403을 낼 수 있다.
+Sidecar는 UID 65532, 읽기 전용 root filesystem, RuntimeDefault seccomp 및 모든 capability 제거로 동작한다. 선택한 앱의 기존 ServiceAccount에 `boutique` Pod의 `list`만 바인딩한다. API는 해당 네임스페이스의 Running Pod를 반환한다. 자동 token 마운트를 끄고 관측기에만 API용 단기 토큰과 CA를 마운트한다. 기존 앱이 별도로 자동 마운트된 API 토큰에 의존하는 사용자 정의 배포라면 패치 전 확인한다. 스크립트는 기존 Pod 교체 후 RoleBinding을 적용하므로 첫 설치의 롤아웃 중 API 조회가 일시적으로 403을 낼 수 있다.
 
 ```sh
 kubectl --context "$ctx" -n boutique logs deploy/paymentservice -c topology-observer --tail=20

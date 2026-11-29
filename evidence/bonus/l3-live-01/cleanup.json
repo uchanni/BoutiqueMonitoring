@@ -1,0 +1,6 @@
+{
+  "recorded_at": "2026-11-29T13:31:40.999766+00:00",
+  "command": "kubectl --kubeconfig /private/tmp/boutique-e5/kubeconfig --context e5-boutique -n boutique get pod,svc -l app=l3-reader-bdb47e70 -o name",
+  "exit_code": 0,
+  "stdout": ""
+}

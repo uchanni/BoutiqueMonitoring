@@ -40,8 +40,14 @@ PodUID = Annotated[str, Field(min_length=1, max_length=128)]
 Address = IPv4Address | IPv6Address
 
 
+# Running/namespace/hostNetwork and IP ownership come from the observer's Pod
+# snapshot; the collector validates the identities available on the existing wire.
+AppLabel = Annotated[str, Field(min_length=1, max_length=63, pattern=r"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")]
+EXCLUDED_SOURCES = {"redis-cart", "loadgenerator"}
+
+
 class Peer(BaseModel):
-    source: str
+    source: AppLabel
     source_pod_uid: PodUID
     source_ip: Address
     source_port: Port
@@ -127,10 +133,16 @@ def topology_router(connect, clock, payment_source):
     def ingest(batch: Observation):
         now = clock()
         dest = batch.destination
-        if dest not in SERVICES or any(p.source not in SERVICES or
+        if dest not in SERVICES or any(p.source in EXCLUDED_SOURCES or
                 p.destination_port != LISTEN_PORTS[dest] or p.source_pod_uid == batch.destination_pod_uid
                 for p in batch.peers):
             raise HTTPException(422, "Expected app Pod peers and the destination container port")
+        owners = {}
+        for peer in batch.peers:
+            for ip, owner in ((peer.source_ip, (peer.source, peer.source_pod_uid)),
+                              (peer.destination_ip, (dest, batch.destination_pod_uid))):
+                if owners.setdefault(ip, owner) != owner:
+                    raise HTTPException(422, "Multiple Pod identities for one observed address")
         if batch.observed_at > now + timedelta(seconds=5):
             raise HTTPException(422, "Observation is in the future")
         if batch.observed_at < now - RETENTION:
@@ -188,8 +200,9 @@ def topology_router(connect, clock, payment_source):
                 else:
                     edge["visibility_reason"] = "recent_recovery" if quality["status"] == "NORMAL" else "active_incident"
             payment = payment_availability(db, payment_source, end)
+        dynamic = sorted({edge["source"] for edge in edges if edge["observations"]} - SERVICES.keys())
         return {"generated_at": window[1], "window_seconds": int(WINDOW.total_seconds()),
-                "observation_source": SOURCE, "nodes": [{"service_id": s} for s in SERVICES],
+                "observation_source": SOURCE, "nodes": [{"service_id": s} for s in (*SERVICES, *dynamic)],
                 "edges": edges, "payment_availability": payment}
 
     @router.get("/observations")

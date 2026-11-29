@@ -136,7 +136,7 @@
       <p id="edge-note" class="muted">조회 중</p>
     </section>
   </div>
-  <p class="source">화살표는 앱 Pod의 실제 TCP 소켓에서 확인한 통신 방향입니다. 5분 표본은 소켓 관측 횟수입니다. 경로 품질은 체크아웃 Pod에서 결제 포트로 새 TCP 연결을 시도해 측정합니다.</p>
+  <p class="source">화살표는 앱 Pod의 실제 TCP 소켓에서 확인한 통신 방향입니다. 기본 10개 외 서비스는 최근 5분간 관측된 앱 연결이 있을 때 표시됩니다. 5분 표본은 소켓 관측 횟수입니다. 경로 품질은 체크아웃 Pod에서 결제 포트로 새 TCP 연결을 시도해 측정합니다.</p>
 </main>
 <script>
 'use strict';
@@ -171,19 +171,31 @@ function valid(data) {
 function nodePositions(ids,compact) {
   // Put labels outside the ring so edges do not cross service names.
   const positions=new Map();
+  const columns=!compact && (ids.length>10 || ids.some(id=>id.length>21));
   if (ids.includes('checkoutservice') && ids.includes('paymentservice')) {
     ids=ids.filter(id=>id!=='checkoutservice' && id!=='paymentservice');
-    if (compact) ids.push('checkoutservice','paymentservice');
+    if (columns) ids.unshift('checkoutservice','paymentservice');
+    else if (compact) ids.push('checkoutservice','paymentservice');
     else ids.splice(Math.floor(ids.length/2),0,'paymentservice','checkoutservice');
   }
-  ids.forEach((id,i)=>{
-    if (compact) positions.set(id,{x:200,y:30+i*36,side:-1});
-    else {
-      const angle=2*Math.PI*(i+.5)/ids.length-Math.PI/2;
-      positions.set(id,{x:470+230*Math.cos(angle),y:240+190*Math.sin(angle),side:Math.cos(angle)>=0?1:-1});
+  if (compact || columns) {
+    const step=compact?1:2;
+    let top=12;
+    for (let i=0;i<ids.length;i+=step) {
+      const pair=ids.slice(i,i+step);
+      const lines=pair.map(id=>id.match(/.{1,21}/g));
+      const height=Math.max(36,18*Math.max(...lines.map(text=>text.length))+14);
+      pair.forEach((id,j)=>positions.set(id,{x:compact?200:j===0?240:700,
+        side:j===0?-1:1,y:top+height/2,lines:lines[j]}));
+      top+=height;
     }
+    return {positions,height:Math.max(100,top+(compact?40:20))};
+  }
+  ids.forEach((id,i)=>{
+    const angle=2*Math.PI*(i+.5)/ids.length-Math.PI/2;
+    positions.set(id,{x:470+230*Math.cos(angle),y:240+190*Math.sin(angle),side:Math.cos(angle)>=0?1:-1});
   });
-  return positions;
+  return {positions,height:480};
 }
 function pathFor(a,b,compact) {
   if (a===b) return 'M '+(a.x+6)+' '+(a.y-4)+' c 38 -30 38 30 1 9';
@@ -206,7 +218,7 @@ function labelQuality(edge,line,compact) {
   const width=Math.ceil(text.getComputedTextLength())+20;
   const point=line.getPointAtLength(line.getTotalLength()/2);
   const x=compact ? Math.min(354-width/2-3,point.x+24) : point.x;
-  const y=compact ? Math.max(100,snapshot.nodes.length*36+20) : point.y+12;
+  const y=compact ? byId('graph').viewBox.baseVal.height-32 : point.y+12;
   label.setAttribute('transform','translate('+x+','+y+')');
   const rect=label.querySelector('rect');
   rect.setAttribute('width',width); rect.setAttribute('x',-width/2);
@@ -219,8 +231,8 @@ function draw() {
   byId('quality-label').setAttribute('hidden','');
   if (!snapshot) return;
   const ids=snapshot.nodes.map(n=>n.service_id).sort();
-  const compact=narrow.matches, positions=nodePositions(ids,compact);
-  byId('graph').setAttribute('viewBox',compact?'0 0 354 '+Math.max(100,ids.length*36+52):'0 0 940 480');
+  const compact=narrow.matches, {positions,height}=nodePositions(ids,compact);
+  byId('graph').setAttribute('viewBox','0 0 '+(compact?354:940)+' '+height);
   const seen=new Set();
   let highlighted=null;
   for (const edge of snapshot.edges) {
@@ -242,7 +254,14 @@ function draw() {
     const endpoint=highlighted && [highlighted.edge.source,highlighted.edge.destination].includes(id);
     const group=svgElement('g',{'data-service-id':id,class:(seen.has(id)?'seen-node ':'')+(endpoint?'endpoint':'')});
     const label=svgElement('text',{class:'service-label',x:p.x+12*p.side,y:p.y+5,'text-anchor':p.side===1?'start':'end'});
-    label.textContent=id;
+    if (p.lines?.length>1) {
+      label.setAttribute('aria-label',id);
+      p.lines.forEach((line,i)=>{
+        const span=svgElement('tspan',{x:p.x+12*p.side,dy:i===0?-8*(p.lines.length-1):16});
+        span.textContent=line;
+        label.append(span);
+      });
+    } else label.textContent=id;
     group.append(svgElement('circle',{class:'service-dot',cx:p.x,cy:p.y,r:6}),label);
     services.append(group);
   }

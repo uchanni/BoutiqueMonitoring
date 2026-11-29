@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-29T13:24:47.698596+00:00",
+  "workloads": [
+    {
+      "namespace": "monitoring",
+      "pod": "collector-854bf44459-knlhb",
+      "uid": "ef9ad02f-0c66-423c-a981-9caa56434412",
+      "container": "collector",
+      "image": "docker.io/library/boutique-payment-collector:topology-l3-v1",
+      "image_id": "sha256:5a6b6715355fdb2004d9ef947361cc137bef9dacb59578a7d2271ad8297be8d7",
+      "source_sha256": {
+        "src/dashboard/topology.html": "9719b98d4c5f96dfff0a65a3cc726ec630bad25418f512e29f7d7da3d39af582",
+        "src/collector/topology.py": "7d927b44cd729be2cc1012aa1ebd4e061fa291056ccb82b242b57e5f3eff8e7a"
+      }
+    },
+    {
+      "namespace": "boutique",
+      "pod": "frontend-5786977f87-9rjxw",
+      "uid": "21bf83e9-eddc-4c52-bb83-a8abaec36553",
+      "container": "topology-observer",
+      "image": "docker.io/library/boutique-topology-agent:l3-v1",
+      "image_id": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+      "source_sha256": {
+        "src/agent/topology_agent.py": "1bf50b7c237123f68b4038ae0145d510c362bdf6bd7e3d6f6ec037251bf5b3ac"
+      }
+    }
+  ]
+}

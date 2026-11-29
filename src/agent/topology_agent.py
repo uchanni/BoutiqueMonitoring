@@ -5,6 +5,7 @@ import json
 import logging
 import os
 from pathlib import Path
+import re
 import ssl
 import subprocess
 import time
@@ -16,9 +17,10 @@ from service_catalog import SERVICES
 
 TARGET_PORTS = {name: port for name, (_, port) in SERVICES.items()}
 TARGET_PORTS.update(frontend=8080, emailservice=8080)
+APP_LABEL = re.compile(r"[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?")
+EXCLUDED_APPS = {"redis-cart", "loadgenerator"}
 CREDENTIALS = Path("/var/run/topology")
 POD_LIST = "https://kubernetes.default.svc/api/v1/namespaces/boutique/pods?" + urlencode({
-    "labelSelector": f"app in ({','.join(SERVICES)})",
     "fieldSelector": "status.phase=Running",
 })
 COLLECTOR = "http://collector.monitoring.svc:8000/api/v1/topology/observations"
@@ -75,11 +77,13 @@ def pod_map(items):
     for pod in items:
         meta, status = pod["metadata"], pod["status"]
         name = meta.get("labels", {}).get("app")
-        if (meta.get("namespace") != "boutique" or name not in SERVICES or
-                meta.get("deletionTimestamp") or not meta.get("uid") or
-                status.get("phase") != "Running" or pod.get("spec", {}).get("hostNetwork")):
+        if meta.get("namespace") != "boutique" or status.get("phase") != "Running":
             continue
-        owner = (name, meta["uid"])
+        eligible = (isinstance(name, str) and APP_LABEL.fullmatch(name) and
+                    name not in EXCLUDED_APPS and meta.get("uid") and
+                    not meta.get("deletionTimestamp") and not pod.get("spec", {}).get("hostNetwork"))
+        # Reserve even an ineligible Pod's IP to prevent ambiguous attribution.
+        owner = (name, meta["uid"]) if eligible else None
         addresses = status.get("podIPs") or [{"ip": status.get("podIP")}]
         for entry in addresses:
             if entry.get("ip"):

@@ -30,8 +30,8 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:summary-v1 src/agent
 docker build -t boutique-product-probe:product-v1 -f src/agent/Dockerfile.product src/agent
-docker build -t boutique-payment-collector:product-v1 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:summary-v1 boutique-product-probe:product-v1 boutique-payment-collector:product-v1 --name "$cluster"
+docker build -t boutique-payment-collector:topology-l3-v1 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:summary-v1 boutique-product-probe:product-v1 boutique-payment-collector:topology-l3-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" apply -f deploy/product-probe.yaml
@@ -130,3 +130,7 @@ python3 -B deploy/node-agent/verify-capture.py
 ```
 
 검산은 관측 UTC와 Pod UID로 조회 행을 찾아 전송 필드를 대조하고, kubelet 원시 시각·카운터로 방향별 속도를 다시 계산한다. 재생성·카운터 리셋·통계 조회 오류·재전송은 단위 테스트로 검증했다. 이번 단일 노드 실측은 다중 VM E5 검증과 별개다.
+
+## 토폴로지 자동 발견 시연
+
+기본 배포를 마치고 [토폴로지 관측기 설치 가이드](topology/README.md)에 따라 수신 서비스에 L3 sidecar를 설치한다. 새 호출자 → frontend 관계를 시연할 때는 frontend에 설치하면 된다. `/topology`를 열면 기존 앱 10개와 최근 300초 동안 양방향 TCP 데이터가 관측된 호출 관계를 볼 수 있다. [서비스 식별과 창 경계](../docs/architecture.md#l3-서비스-식별과-방향선-만료)

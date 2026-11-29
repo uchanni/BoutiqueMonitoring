@@ -43,7 +43,7 @@ class TopologyTests(unittest.TestCase):
         self.assertEqual(self.client.get(self.url).json()["edges"], [])
 
     def test_catalog_ports_and_payload_evidence(self):
-        for change in ({"source": "payment-probe"}, {"bytes_received": 0}, {"bytes_sent": 0},
+        for change in ({"source": "redis-cart"}, {"bytes_received": 0}, {"bytes_sent": 0},
                        {"destination_port": 4000}, {"source_ip": "not-an-address"}):
             self.assertEqual(self.post(peers=[self.peer | change]).status_code, 422)
         self.assertEqual(self.post(destination="redis-cart").status_code, 422)
@@ -155,3 +155,34 @@ class TopologyTests(unittest.TestCase):
         self.assertEqual(self.graph()["payment_availability"]["status"],"UP")
         self.assertEqual(self.graph(first["generated_at"]), first)
         self.assertEqual(self.graph(failed["generated_at"]), failed)
+
+    def test_dynamic_caller_follows_visible_observations_only(self):
+        start = self.now
+        fixed = self.graph()["nodes"]
+        caller = self.peer | {"source": "l3-cart-reader", "source_pod_uid": "reader-1"}
+        self.now += timedelta(seconds=10)
+        def report():
+            return self.post(observed_at=start.isoformat(), peers=[caller]).json()["inserted"]
+        self.assertEqual(report(), 1)
+        self.assertEqual(report(), 0)
+        self.assertEqual(self.graph(start.isoformat())["nodes"], fixed)
+        visible = self.graph()
+        self.assertEqual(visible["nodes"], fixed + [{"service_id": "l3-cart-reader"}])
+        edge, = visible["edges"]
+        self.assertEqual((edge["source"], edge["destination"], edge["observations"], edge["quality"]),
+                         ("l3-cart-reader", "paymentservice", 1, None))
+        summary = self.client.get("/api/v1/services/summary").json()
+        self.assertEqual(sum(summary["counts"].values()), 10)
+        self.now = start + timedelta(seconds=300, microseconds=-1)
+        self.assertEqual(self.graph()["nodes"], visible["nodes"])
+        self.now += timedelta(microseconds=1)
+        self.assertEqual((self.graph()["nodes"], self.graph()["edges"]), (fixed, []))
+        self.assertEqual(self.graph(visible["generated_at"]), visible)
+
+    def test_dynamic_source_validation(self):
+        for name in ("redis-cart", "loadgenerator", "UPPER", "-bad", "bad-", "a.b", "a"*64):
+            with self.subTest(name=name):
+                self.assertEqual(self.post(peers=[self.peer | {"source": name}]).status_code, 422)
+        self.assertEqual(self.post(peers=[self.peer, self.peer | {"source_pod_uid":"new-uid"}]).status_code, 422)
+        self.assertEqual(self.graph()["edges"], [])
+        self.assertEqual(self.post(peers=[self.peer | {"source":"1"+"a"*62}]).json()["inserted"], 1)
