@@ -1,0 +1,1131 @@
+{
+  "type": "synthetic_clock",
+  "posts": [
+    {
+      "label": "ordinary",
+      "request": {
+        "service_id": "cartservice",
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 1,
+        "observed_at": "2026-11-30T00:00:00+00:00",
+        "source_id": "payment-probe",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 1.25
+      },
+      "response": {
+        "result": "evaluated"
+      },
+      "original": {
+        "service_id": "cartservice",
+        "sample_id": 1,
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 1,
+        "source_id": "payment-probe",
+        "observed_at": "2026-11-30T00:00:00.000000Z",
+        "received_at": "2026-11-30T00:00:00.000000Z",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 1.25,
+        "voted": 1
+      }
+    },
+    {
+      "label": "first",
+      "request": {
+        "service_id": "cartservice",
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 2,
+        "observed_at": "2026-11-30T00:00:05+00:00",
+        "source_id": "payment-probe",
+        "ready_endpoints": 0,
+        "probe_result": "error",
+        "latency_ms": null
+      },
+      "response": {
+        "result": "evaluated"
+      },
+      "original": {
+        "service_id": "cartservice",
+        "sample_id": 2,
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 2,
+        "source_id": "payment-probe",
+        "observed_at": "2026-11-30T00:00:05.000000Z",
+        "received_at": "2026-11-30T00:00:05.000000Z",
+        "ready_endpoints": 0,
+        "probe_result": "error",
+        "latency_ms": null,
+        "voted": 1
+      }
+    },
+    {
+      "label": "middle",
+      "request": {
+        "service_id": "cartservice",
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 3,
+        "observed_at": "2026-11-30T00:00:10+00:00",
+        "source_id": "payment-probe",
+        "ready_endpoints": 0,
+        "probe_result": "timeout",
+        "latency_ms": null
+      },
+      "response": {
+        "result": "evaluated"
+      },
+      "original": {
+        "service_id": "cartservice",
+        "sample_id": 3,
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 3,
+        "source_id": "payment-probe",
+        "observed_at": "2026-11-30T00:00:10.000000Z",
+        "received_at": "2026-11-30T00:00:10.000000Z",
+        "ready_endpoints": 0,
+        "probe_result": "timeout",
+        "latency_ms": null,
+        "voted": 1
+      }
+    },
+    {
+      "label": "other_service_same_slot",
+      "request": {
+        "service_id": "shippingservice",
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 4,
+        "observed_at": "2026-11-30T00:00:10+00:00",
+        "source_id": "payment-probe",
+        "ready_endpoints": 0,
+        "probe_result": "timeout",
+        "latency_ms": null
+      },
+      "response": {
+        "result": "evaluated"
+      },
+      "original": {
+        "service_id": "shippingservice",
+        "sample_id": 4,
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 4,
+        "source_id": "payment-probe",
+        "observed_at": "2026-11-30T00:00:10.000000Z",
+        "received_at": "2026-11-30T00:00:10.000000Z",
+        "ready_endpoints": 0,
+        "probe_result": "timeout",
+        "latency_ms": null,
+        "voted": 1
+      }
+    },
+    {
+      "label": "third",
+      "request": {
+        "service_id": "cartservice",
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 5,
+        "observed_at": "2026-11-30T00:00:15+00:00",
+        "source_id": "payment-probe",
+        "ready_endpoints": 0,
+        "probe_result": "error",
+        "latency_ms": null
+      },
+      "response": {
+        "result": "evaluated"
+      },
+      "original": {
+        "service_id": "cartservice",
+        "sample_id": 5,
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 5,
+        "source_id": "payment-probe",
+        "observed_at": "2026-11-30T00:00:15.000000Z",
+        "received_at": "2026-11-30T00:00:15.000000Z",
+        "ready_endpoints": 0,
+        "probe_result": "error",
+        "latency_ms": null,
+        "voted": 1
+      }
+    },
+    {
+      "label": "first_good",
+      "request": {
+        "service_id": "cartservice",
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 6,
+        "observed_at": "2026-12-07T00:00:20+00:00",
+        "source_id": "payment-probe",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 1.25
+      },
+      "response": {
+        "result": "evaluated"
+      },
+      "original": {
+        "service_id": "cartservice",
+        "sample_id": 6,
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 6,
+        "source_id": "payment-probe",
+        "observed_at": "2026-12-07T00:00:20.000000Z",
+        "received_at": "2026-12-07T00:00:20.000000Z",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 1.25,
+        "voted": 1
+      }
+    },
+    {
+      "label": "second_good",
+      "request": {
+        "service_id": "cartservice",
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 7,
+        "observed_at": "2026-12-07T00:00:25+00:00",
+        "source_id": "payment-probe",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 1.25
+      },
+      "response": {
+        "result": "evaluated"
+      },
+      "original": {
+        "service_id": "cartservice",
+        "sample_id": 7,
+        "agent_id": "retention-agent",
+        "boot_id": "retention-boot",
+        "seq": 7,
+        "source_id": "payment-probe",
+        "observed_at": "2026-12-07T00:00:25.000000Z",
+        "received_at": "2026-12-07T00:00:25.000000Z",
+        "ready_endpoints": 1,
+        "probe_result": "success",
+        "latency_ms": 1.25,
+        "voted": 1
+      }
+    }
+  ],
+  "stages": {
+    "opened": {
+      "clock": "2026-11-30T00:00:15+00:00",
+      "incidents": {
+        "generated_at": "2026-11-30T00:00:15.000000Z",
+        "open_count": 1,
+        "recovered_count": 0,
+        "open": [
+          {
+            "event_id": "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "cartservice",
+            "service_ids": [
+              "cartservice"
+            ],
+            "opened_at": "2026-11-30T00:00:15.000000Z",
+            "recovered_at": null,
+            "rule_version": "service-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / timeout, Ready 0 / error",
+              "sample_ids": [
+                2,
+                3,
+                5
+              ]
+            },
+            "recovery": null
+          }
+        ],
+        "recent_recovered": []
+      },
+      "sample_endpoints": {
+        "ordinary": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 1,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 1,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:00.000000Z",
+            "received_at": "2026-11-30T00:00:00.000000Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.25,
+            "voted": 1
+          }
+        },
+        "first": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 2,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 2,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:05.000000Z",
+            "received_at": "2026-11-30T00:00:05.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "middle": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 3,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 3,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:10.000000Z",
+            "received_at": "2026-11-30T00:00:10.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "timeout",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "other_service_same_slot": {
+          "http": 200,
+          "body": {
+            "service_id": "shippingservice",
+            "sample_id": 4,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 4,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:10.000000Z",
+            "received_at": "2026-11-30T00:00:10.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "timeout",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "third": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 5,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 5,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:15.000000Z",
+            "received_at": "2026-11-30T00:00:15.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        }
+      },
+      "sqlite_sample_ids": [
+        [
+          "cartservice",
+          1
+        ],
+        [
+          "cartservice",
+          2
+        ],
+        [
+          "cartservice",
+          3
+        ],
+        [
+          "shippingservice",
+          4
+        ],
+        [
+          "cartservice",
+          5
+        ]
+      ],
+      "sqlite_events": [
+        [
+          "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+          null
+        ]
+      ]
+    },
+    "open_after_periodic_maintenance": {
+      "clock": "2026-12-07T00:00:20+00:00",
+      "incidents": {
+        "generated_at": "2026-12-07T00:00:20.000000Z",
+        "open_count": 1,
+        "recovered_count": 0,
+        "open": [
+          {
+            "event_id": "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "cartservice",
+            "service_ids": [
+              "cartservice"
+            ],
+            "opened_at": "2026-11-30T00:00:15.000000Z",
+            "recovered_at": null,
+            "rule_version": "service-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / timeout, Ready 0 / error",
+              "sample_ids": [
+                2,
+                3,
+                5
+              ]
+            },
+            "recovery": null
+          }
+        ],
+        "recent_recovered": []
+      },
+      "sample_endpoints": {
+        "ordinary": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "first": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 2,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 2,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:05.000000Z",
+            "received_at": "2026-11-30T00:00:05.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "middle": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 3,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 3,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:10.000000Z",
+            "received_at": "2026-11-30T00:00:10.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "timeout",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "other_service_same_slot": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "third": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 5,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 5,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:15.000000Z",
+            "received_at": "2026-11-30T00:00:15.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        }
+      },
+      "sqlite_sample_ids": [
+        [
+          "cartservice",
+          2
+        ],
+        [
+          "cartservice",
+          3
+        ],
+        [
+          "cartservice",
+          5
+        ]
+      ],
+      "sqlite_events": [
+        [
+          "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+          null
+        ]
+      ]
+    },
+    "open_after_restart": {
+      "clock": "2026-12-07T00:00:20+00:00",
+      "incidents": {
+        "generated_at": "2026-12-07T00:00:20.000000Z",
+        "open_count": 1,
+        "recovered_count": 0,
+        "open": [
+          {
+            "event_id": "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "cartservice",
+            "service_ids": [
+              "cartservice"
+            ],
+            "opened_at": "2026-11-30T00:00:15.000000Z",
+            "recovered_at": null,
+            "rule_version": "service-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / timeout, Ready 0 / error",
+              "sample_ids": [
+                2,
+                3,
+                5
+              ]
+            },
+            "recovery": null
+          }
+        ],
+        "recent_recovered": []
+      },
+      "sample_endpoints": {
+        "ordinary": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "first": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 2,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 2,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:05.000000Z",
+            "received_at": "2026-11-30T00:00:05.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "middle": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 3,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 3,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:10.000000Z",
+            "received_at": "2026-11-30T00:00:10.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "timeout",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "other_service_same_slot": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "third": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 5,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 5,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:15.000000Z",
+            "received_at": "2026-11-30T00:00:15.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        }
+      },
+      "sqlite_sample_ids": [
+        [
+          "cartservice",
+          2
+        ],
+        [
+          "cartservice",
+          3
+        ],
+        [
+          "cartservice",
+          5
+        ]
+      ],
+      "sqlite_events": [
+        [
+          "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+          null
+        ]
+      ]
+    },
+    "one_good_vote": {
+      "clock": "2026-12-07T00:00:20+00:00",
+      "incidents": {
+        "generated_at": "2026-12-07T00:00:20.000000Z",
+        "open_count": 1,
+        "recovered_count": 0,
+        "open": [
+          {
+            "event_id": "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "cartservice",
+            "service_ids": [
+              "cartservice"
+            ],
+            "opened_at": "2026-11-30T00:00:15.000000Z",
+            "recovered_at": null,
+            "rule_version": "service-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / timeout, Ready 0 / error",
+              "sample_ids": [
+                2,
+                3,
+                5
+              ]
+            },
+            "recovery": null
+          }
+        ],
+        "recent_recovered": []
+      },
+      "sample_endpoints": {
+        "ordinary": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "first": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 2,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 2,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:05.000000Z",
+            "received_at": "2026-11-30T00:00:05.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "middle": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 3,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 3,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:10.000000Z",
+            "received_at": "2026-11-30T00:00:10.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "timeout",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "other_service_same_slot": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "third": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 5,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 5,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:15.000000Z",
+            "received_at": "2026-11-30T00:00:15.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "first_good": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 6,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 6,
+            "source_id": "payment-probe",
+            "observed_at": "2026-12-07T00:00:20.000000Z",
+            "received_at": "2026-12-07T00:00:20.000000Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.25,
+            "voted": 1
+          }
+        }
+      },
+      "sqlite_sample_ids": [
+        [
+          "cartservice",
+          2
+        ],
+        [
+          "cartservice",
+          3
+        ],
+        [
+          "cartservice",
+          5
+        ],
+        [
+          "cartservice",
+          6
+        ]
+      ],
+      "sqlite_events": [
+        [
+          "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+          null
+        ]
+      ]
+    },
+    "closed": {
+      "clock": "2026-12-07T00:00:25+00:00",
+      "incidents": {
+        "generated_at": "2026-12-07T00:00:25.000000Z",
+        "open_count": 0,
+        "recovered_count": 1,
+        "open": [],
+        "recent_recovered": [
+          {
+            "event_id": "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "cartservice",
+            "service_ids": [
+              "cartservice"
+            ],
+            "opened_at": "2026-11-30T00:00:15.000000Z",
+            "recovered_at": "2026-12-07T00:00:25.000000Z",
+            "rule_version": "service-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / timeout, Ready 0 / error",
+              "sample_ids": [
+                2,
+                3,
+                5
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+              "sample_ids": [
+                6,
+                7
+              ]
+            }
+          }
+        ]
+      },
+      "sample_endpoints": {
+        "ordinary": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "first": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 2,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 2,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:05.000000Z",
+            "received_at": "2026-11-30T00:00:05.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "middle": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 3,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 3,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:10.000000Z",
+            "received_at": "2026-11-30T00:00:10.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "timeout",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "other_service_same_slot": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "third": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 5,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 5,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:15.000000Z",
+            "received_at": "2026-11-30T00:00:15.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "first_good": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 6,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 6,
+            "source_id": "payment-probe",
+            "observed_at": "2026-12-07T00:00:20.000000Z",
+            "received_at": "2026-12-07T00:00:20.000000Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.25,
+            "voted": 1
+          }
+        },
+        "second_good": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 7,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 7,
+            "source_id": "payment-probe",
+            "observed_at": "2026-12-07T00:00:25.000000Z",
+            "received_at": "2026-12-07T00:00:25.000000Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.25,
+            "voted": 1
+          }
+        }
+      },
+      "sqlite_sample_ids": [
+        [
+          "cartservice",
+          2
+        ],
+        [
+          "cartservice",
+          3
+        ],
+        [
+          "cartservice",
+          5
+        ],
+        [
+          "cartservice",
+          6
+        ],
+        [
+          "cartservice",
+          7
+        ]
+      ],
+      "sqlite_events": [
+        [
+          "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+          "2026-12-07T00:00:25.000000Z"
+        ]
+      ]
+    },
+    "closed_exactly_seven_days": {
+      "clock": "2026-12-14T00:00:25+00:00",
+      "incidents": {
+        "generated_at": "2026-12-14T00:00:25.000000Z",
+        "open_count": 0,
+        "recovered_count": 1,
+        "open": [],
+        "recent_recovered": [
+          {
+            "event_id": "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+            "kind": "availability",
+            "severity": "CRITICAL",
+            "target": "cartservice",
+            "service_ids": [
+              "cartservice"
+            ],
+            "opened_at": "2026-11-30T00:00:15.000000Z",
+            "recovered_at": "2026-12-07T00:00:25.000000Z",
+            "rule_version": "service-down-v1",
+            "opening": {
+              "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / timeout, Ready 0 / error",
+              "sample_ids": [
+                2,
+                3,
+                5
+              ]
+            },
+            "recovery": {
+              "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+              "sample_ids": [
+                6,
+                7
+              ]
+            }
+          }
+        ]
+      },
+      "sample_endpoints": {
+        "ordinary": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "first": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 2,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 2,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:05.000000Z",
+            "received_at": "2026-11-30T00:00:05.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "middle": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 3,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 3,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:10.000000Z",
+            "received_at": "2026-11-30T00:00:10.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "timeout",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "other_service_same_slot": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "third": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 5,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 5,
+            "source_id": "payment-probe",
+            "observed_at": "2026-11-30T00:00:15.000000Z",
+            "received_at": "2026-11-30T00:00:15.000000Z",
+            "ready_endpoints": 0,
+            "probe_result": "error",
+            "latency_ms": null,
+            "voted": 1
+          }
+        },
+        "first_good": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 6,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 6,
+            "source_id": "payment-probe",
+            "observed_at": "2026-12-07T00:00:20.000000Z",
+            "received_at": "2026-12-07T00:00:20.000000Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.25,
+            "voted": 1
+          }
+        },
+        "second_good": {
+          "http": 200,
+          "body": {
+            "service_id": "cartservice",
+            "sample_id": 7,
+            "agent_id": "retention-agent",
+            "boot_id": "retention-boot",
+            "seq": 7,
+            "source_id": "payment-probe",
+            "observed_at": "2026-12-07T00:00:25.000000Z",
+            "received_at": "2026-12-07T00:00:25.000000Z",
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "latency_ms": 1.25,
+            "voted": 1
+          }
+        }
+      },
+      "sqlite_sample_ids": [
+        [
+          "cartservice",
+          2
+        ],
+        [
+          "cartservice",
+          3
+        ],
+        [
+          "cartservice",
+          5
+        ],
+        [
+          "cartservice",
+          6
+        ],
+        [
+          "cartservice",
+          7
+        ]
+      ],
+      "sqlite_events": [
+        [
+          "738c3cb4-27ff-4f33-909b-8a2d1a497faa",
+          "2026-12-07T00:00:25.000000Z"
+        ]
+      ]
+    },
+    "closed_seven_days_plus_one_microsecond": {
+      "clock": "2026-12-14T00:00:25.000001+00:00",
+      "incidents": {
+        "generated_at": "2026-12-14T00:00:25.000001Z",
+        "open_count": 0,
+        "recovered_count": 0,
+        "open": [],
+        "recent_recovered": []
+      },
+      "sample_endpoints": {
+        "ordinary": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "first": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "middle": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "other_service_same_slot": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "third": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "first_good": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        },
+        "second_good": {
+          "http": 404,
+          "body": {
+            "detail": "service sample not found"
+          }
+        }
+      },
+      "sqlite_sample_ids": [],
+      "sqlite_events": []
+    }
+  },
+  "verified": true,
+  "event_id": "738c3cb4-27ff-4f33-909b-8a2d1a497faa"
+}

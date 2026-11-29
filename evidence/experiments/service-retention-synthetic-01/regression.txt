@@ -1,0 +1,10 @@
+test_all_nine_long_incidents_then_recovery_expiry (src.collector.test_service_retention.ServiceRetentionTests.test_all_nine_long_incidents_then_recovery_expiry) ... ok
+test_partial_legacy_evidence_and_missing_surrogate_ids (src.collector.test_service_retention.ServiceRetentionTests.test_partial_legacy_evidence_and_missing_surrogate_ids) ... ok
+test_migrate_empty_and_restart_preserves_global_id_high_water (src.collector.test_payment_retention.PaymentRetentionTests.test_migrate_empty_and_restart_preserves_global_id_high_water) ... ok
+test_observation_cutoff_and_expired_retries (src.collector.test_payment_retention.PaymentRetentionTests.test_observation_cutoff_and_expired_retries) ... ok
+test_open_and_retained_event_keeps_all_five_witnesses_across_restart (src.collector.test_payment_retention.PaymentRetentionTests.test_open_and_retained_event_keeps_all_five_witnesses_across_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.456s
+
+OK

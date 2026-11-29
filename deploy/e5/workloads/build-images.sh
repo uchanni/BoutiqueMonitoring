@@ -19,6 +19,6 @@ docker build --platform linux/arm64 -t boutique-payment-agent:summary-v1 src/age
 docker build --platform linux/arm64 -t boutique-product-probe:product-v1 -f src/agent/Dockerfile.product src/agent
 docker build --platform linux/arm64 -t boutique-node-agent:cpu-lifecycle-v1 -f src/agent/Dockerfile.node src/agent
 docker build --platform linux/arm64 -t boutique-path-agent:l2-multi-v1 -f src/agent/Dockerfile.path src/agent
-docker build --platform linux/arm64 -t boutique-payment-collector:cpu-lifecycle-v1 -f deploy/collector/Dockerfile .
+docker build --platform linux/arm64 -t boutique-payment-collector:service-retention-v1 -f deploy/collector/Dockerfile .
 docker save -o "$E5_IMAGES/monitor-arm64.tar" boutique-payment-agent:summary-v1 boutique-node-agent:cpu-lifecycle-v1 \
-    boutique-product-probe:product-v1 boutique-path-agent:l2-multi-v1 boutique-payment-collector:cpu-lifecycle-v1
+    boutique-product-probe:product-v1 boutique-path-agent:l2-multi-v1 boutique-payment-collector:service-retention-v1

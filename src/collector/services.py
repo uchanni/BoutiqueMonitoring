@@ -95,29 +95,35 @@ FIELDS = """id AS sample_id,agent_id,boot_id,seq,source_id,observed_at,received_
 
 
 def prune(db, cutoff):
-    # All phases share the caller's write transaction. A recent closure can refer to
-    # votes older than the cutoff, including two votes not stored as E2 foreign keys.
-    db.execute("DELETE FROM events WHERE recovered_at < ?", (cutoff,))
-    db.execute(
-        """WITH protected(id) AS (
-               SELECT first_bad_sample FROM events
-               UNION ALL SELECT opening_sample FROM events
-               UNION ALL SELECT last_bad_sample FROM events
-               UNION ALL SELECT recovery_sample FROM events WHERE recovery_sample IS NOT NULL
-               UNION ALL
-               SELECT prior.id FROM events e JOIN samples anchor ON anchor.id=e.opening_sample
-                   JOIN samples prior ON prior.source_id=anchor.source_id AND prior.slot=anchor.slot-1
-                   WHERE prior.voted=1 AND prior.ready_endpoints=0 AND prior.probe_result IN ('timeout','error')
-               UNION ALL
-               SELECT prior.id FROM events e JOIN samples anchor ON anchor.id=e.recovery_sample
-                   JOIN samples prior ON prior.source_id=anchor.source_id AND prior.slot=anchor.slot-1
-                   WHERE prior.voted=1 AND prior.ready_endpoints>=1 AND prior.probe_result='success'
-           )
-           DELETE FROM samples WHERE observed_at < ? AND id NOT IN (SELECT id FROM protected)""",
-        (cutoff,),
-    )
-    db.execute("DELETE FROM service_events WHERE recovered_at < ?", (cutoff,))
-    db.execute("DELETE FROM service_samples WHERE observed_at < ?", (cutoff,))
+    # The caller holds a single write transaction. Both schemas store four
+    # explicit references. Two additional witnesses occupy the preceding voted
+    # slot of the opening and recovery anchors respectively.
+    for events, samples in (("events", "samples"), ("service_events", "service_samples")):
+        stream = ""
+        if samples == "service_samples":
+            stream = """AND anchor.service_id=e.service_id AND prior.service_id=e.service_id
+                        AND prior.agent_id=anchor.agent_id AND prior.boot_id=anchor.boot_id"""
+        db.execute(f"DELETE FROM {events} WHERE recovered_at < ?", (cutoff,))
+        db.execute(
+            f"""WITH protected(id) AS (
+                   SELECT first_bad_sample FROM {events}
+                   UNION ALL SELECT opening_sample FROM {events}
+                   UNION ALL SELECT last_bad_sample FROM {events}
+                   UNION ALL SELECT recovery_sample FROM {events} WHERE recovery_sample IS NOT NULL
+                   UNION ALL
+                   SELECT prior.id FROM {events} e JOIN {samples} anchor ON anchor.id=e.opening_sample
+                       JOIN {samples} prior ON prior.source_id=anchor.source_id AND prior.slot=anchor.slot-1
+                       WHERE prior.voted=1 AND prior.ready_endpoints=0 AND prior.probe_result IN ('timeout','error')
+                       {stream}
+                   UNION ALL
+                   SELECT prior.id FROM {events} e JOIN {samples} anchor ON anchor.id=e.recovery_sample
+                       JOIN {samples} prior ON prior.source_id=anchor.source_id AND prior.slot=anchor.slot-1
+                       WHERE prior.voted=1 AND prior.ready_endpoints>=1 AND prior.probe_result='success'
+                       {stream}
+               )
+               DELETE FROM {samples} WHERE observed_at < ? AND id NOT IN (SELECT id FROM protected)""",
+            (cutoff,),
+        )
 
 
 def ingest(connect, clock, source, service_id, sample):

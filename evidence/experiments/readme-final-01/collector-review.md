@@ -22,7 +22,7 @@
 
 검토 커밋의 임시 복사본에서 Collector 65개, Agent 35개, 독립 계약·분석 19개로 **119개 테스트가 통과**했다. 저장된 E1·E3·E4·E5 실험 검산, E2 결제 사건 화면 검산, 최종 장바구니 복구 검산도 통과했다. 필수 제출물의 저장소 내부 링크 점검 결과는 별도 기록에 있다. [실험 검산 절차](../../../experiments/README.md) · [링크 검사 결과](submission-links.json)
 
-다음 명령은 저장소 루트에서 Collector 테스트 의존성이 설치된 Python으로 실행한다. 마지막 명령은 새 임시 DB에서 1·2번을 확인하고 결과를 표준 출력으로 내보낸다. 실행마다 사건 UUID는 달라진다. [재현 스크립트](reproduce_collector_review.py)
+아래 반례는 수정 전 기록이다. CPU 사건의 후속 결과는 [Pod 교체 실측](../cpu-pod-replacement-live-01/README.md)에, 서비스 원표본 보존 결과는 [7일 경계 재현](../service-retention-synthetic-01/README.md)에 있다. 다음 명령은 이 점검과 재현 스크립트가 함께 보존된 커밋 `4f73cf9`의 저장소 루트에서 Collector 테스트 의존성이 설치된 Python으로 실행한다. 마지막 명령은 새 임시 DB에서 1·2번을 확인하고 결과를 표준 출력으로 내보낸다. 실행마다 사건 UUID는 달라진다. [재현 스크립트](reproduce_collector_review.py)
 
 ```sh
 python -B -m unittest discover -s src/collector -q

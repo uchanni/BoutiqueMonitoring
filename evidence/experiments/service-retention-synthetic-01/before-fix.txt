@@ -1,0 +1,4 @@
+git archive 5fd2e4b src
+python -B -m experiments.verify_service_retention
+exit code 1
+AssertionError: open_after_periodic_maintenance: SQLite rows [], expected ['first', 'middle', 'third']

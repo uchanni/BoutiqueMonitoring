@@ -1,0 +1,811 @@
+{
+  "seed_release": "5fd2e4b",
+  "source": "synthetic API samples; legacy clock set eight days before current Collector startup",
+  "services": {
+    "frontend": {
+      "event_id": "104b22cf-e2fc-491e-b13c-2dc2bf7d0291",
+      "opened_at": "2026-11-21T18:38:03.000000Z",
+      "opening_ids": [
+        1,
+        10,
+        19
+      ],
+      "opening_rows": [
+        {
+          "service_id": "frontend",
+          "sample_id": 1,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 0,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:53.000000Z",
+          "received_at": "2026-11-21T18:37:53.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "frontend",
+          "sample_id": 10,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 10,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:58.000000Z",
+          "received_at": "2026-11-21T18:37:58.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "error",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "frontend",
+          "sample_id": 19,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 20,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:38:03.000000Z",
+          "received_at": "2026-11-21T18:38:03.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        }
+      ],
+      "recovered_at": "2026-11-29T18:38:40.055848Z",
+      "recovery_ids": [
+        28,
+        37
+      ],
+      "recovery_rows": [
+        {
+          "service_id": "frontend",
+          "sample_id": 28,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 0,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:35.045666Z",
+          "received_at": "2026-11-29T18:38:40.046884Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.25,
+          "voted": 1
+        },
+        {
+          "service_id": "frontend",
+          "sample_id": 37,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 10,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:40.045666Z",
+          "received_at": "2026-11-29T18:38:40.055848Z",
+          "ready_endpoints": 2,
+          "probe_result": "success",
+          "latency_ms": 2.5,
+          "voted": 1
+        }
+      ]
+    },
+    "cartservice": {
+      "event_id": "23be0bec-f3e1-44fd-8b5d-d3b3d1b05cad",
+      "opened_at": "2026-11-21T18:38:03.000000Z",
+      "opening_ids": [
+        5,
+        14,
+        23
+      ],
+      "opening_rows": [
+        {
+          "service_id": "cartservice",
+          "sample_id": 5,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 4,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:53.000000Z",
+          "received_at": "2026-11-21T18:37:53.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "cartservice",
+          "sample_id": 14,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 14,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:58.000000Z",
+          "received_at": "2026-11-21T18:37:58.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "error",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "cartservice",
+          "sample_id": 23,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 24,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:38:03.000000Z",
+          "received_at": "2026-11-21T18:38:03.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        }
+      ],
+      "recovered_at": "2026-11-29T18:38:40.056846Z",
+      "recovery_ids": [
+        29,
+        38
+      ],
+      "recovery_rows": [
+        {
+          "service_id": "cartservice",
+          "sample_id": 29,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 1,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:35.045666Z",
+          "received_at": "2026-11-29T18:38:40.047926Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.25,
+          "voted": 1
+        },
+        {
+          "service_id": "cartservice",
+          "sample_id": 38,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 11,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:40.045666Z",
+          "received_at": "2026-11-29T18:38:40.056846Z",
+          "ready_endpoints": 2,
+          "probe_result": "success",
+          "latency_ms": 2.5,
+          "voted": 1
+        }
+      ]
+    },
+    "currencyservice": {
+      "event_id": "3393fc1d-06f6-483d-9918-18a67cbe9f31",
+      "opened_at": "2026-11-21T18:38:03.000000Z",
+      "opening_ids": [
+        6,
+        15,
+        24
+      ],
+      "opening_rows": [
+        {
+          "service_id": "currencyservice",
+          "sample_id": 6,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 5,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:53.000000Z",
+          "received_at": "2026-11-21T18:37:53.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "currencyservice",
+          "sample_id": 15,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 15,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:58.000000Z",
+          "received_at": "2026-11-21T18:37:58.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "error",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "currencyservice",
+          "sample_id": 24,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 25,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:38:03.000000Z",
+          "received_at": "2026-11-21T18:38:03.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        }
+      ],
+      "recovered_at": "2026-11-29T18:38:40.057777Z",
+      "recovery_ids": [
+        30,
+        39
+      ],
+      "recovery_rows": [
+        {
+          "service_id": "currencyservice",
+          "sample_id": 30,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 2,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:35.045666Z",
+          "received_at": "2026-11-29T18:38:40.048937Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.25,
+          "voted": 1
+        },
+        {
+          "service_id": "currencyservice",
+          "sample_id": 39,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 12,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:40.045666Z",
+          "received_at": "2026-11-29T18:38:40.057777Z",
+          "ready_endpoints": 2,
+          "probe_result": "success",
+          "latency_ms": 2.5,
+          "voted": 1
+        }
+      ]
+    },
+    "emailservice": {
+      "event_id": "7cd7f2b0-2505-402f-a344-f13176ca98b2",
+      "opened_at": "2026-11-21T18:38:03.000000Z",
+      "opening_ids": [
+        9,
+        18,
+        27
+      ],
+      "opening_rows": [
+        {
+          "service_id": "emailservice",
+          "sample_id": 9,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 8,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:53.000000Z",
+          "received_at": "2026-11-21T18:37:53.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "emailservice",
+          "sample_id": 18,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 18,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:58.000000Z",
+          "received_at": "2026-11-21T18:37:58.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "error",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "emailservice",
+          "sample_id": 27,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 28,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:38:03.000000Z",
+          "received_at": "2026-11-21T18:38:03.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        }
+      ],
+      "recovered_at": "2026-11-29T18:38:40.058675Z",
+      "recovery_ids": [
+        31,
+        40
+      ],
+      "recovery_rows": [
+        {
+          "service_id": "emailservice",
+          "sample_id": 31,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 3,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:35.045666Z",
+          "received_at": "2026-11-29T18:38:40.049909Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.25,
+          "voted": 1
+        },
+        {
+          "service_id": "emailservice",
+          "sample_id": 40,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 13,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:40.045666Z",
+          "received_at": "2026-11-29T18:38:40.058675Z",
+          "ready_endpoints": 2,
+          "probe_result": "success",
+          "latency_ms": 2.5,
+          "voted": 1
+        }
+      ]
+    },
+    "recommendationservice": {
+      "event_id": "8183e6f9-d540-469b-80d3-e849149c93c9",
+      "opened_at": "2026-11-21T18:38:03.000000Z",
+      "opening_ids": [
+        3,
+        12,
+        21
+      ],
+      "opening_rows": [
+        {
+          "service_id": "recommendationservice",
+          "sample_id": 3,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 2,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:53.000000Z",
+          "received_at": "2026-11-21T18:37:53.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "recommendationservice",
+          "sample_id": 12,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 12,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:58.000000Z",
+          "received_at": "2026-11-21T18:37:58.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "error",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "recommendationservice",
+          "sample_id": 21,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 22,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:38:03.000000Z",
+          "received_at": "2026-11-21T18:38:03.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        }
+      ],
+      "recovered_at": "2026-11-29T18:38:40.059610Z",
+      "recovery_ids": [
+        32,
+        41
+      ],
+      "recovery_rows": [
+        {
+          "service_id": "recommendationservice",
+          "sample_id": 32,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 4,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:35.045666Z",
+          "received_at": "2026-11-29T18:38:40.050946Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.25,
+          "voted": 1
+        },
+        {
+          "service_id": "recommendationservice",
+          "sample_id": 41,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 14,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:40.045666Z",
+          "received_at": "2026-11-29T18:38:40.059610Z",
+          "ready_endpoints": 2,
+          "probe_result": "success",
+          "latency_ms": 2.5,
+          "voted": 1
+        }
+      ]
+    },
+    "productcatalogservice": {
+      "event_id": "af96bb3c-adfd-4fd1-9771-bd3bb0e89b5f",
+      "opened_at": "2026-11-21T18:38:03.000000Z",
+      "opening_ids": [
+        2,
+        11,
+        20
+      ],
+      "opening_rows": [
+        {
+          "service_id": "productcatalogservice",
+          "sample_id": 2,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 1,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:53.000000Z",
+          "received_at": "2026-11-21T18:37:53.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "productcatalogservice",
+          "sample_id": 11,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 11,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:58.000000Z",
+          "received_at": "2026-11-21T18:37:58.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "error",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "productcatalogservice",
+          "sample_id": 20,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 21,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:38:03.000000Z",
+          "received_at": "2026-11-21T18:38:03.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        }
+      ],
+      "recovered_at": "2026-11-29T18:38:40.060506Z",
+      "recovery_ids": [
+        33,
+        42
+      ],
+      "recovery_rows": [
+        {
+          "service_id": "productcatalogservice",
+          "sample_id": 33,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 5,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:35.045666Z",
+          "received_at": "2026-11-29T18:38:40.051960Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.25,
+          "voted": 1
+        },
+        {
+          "service_id": "productcatalogservice",
+          "sample_id": 42,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 15,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:40.045666Z",
+          "received_at": "2026-11-29T18:38:40.060506Z",
+          "ready_endpoints": 2,
+          "probe_result": "success",
+          "latency_ms": 2.5,
+          "voted": 1
+        }
+      ]
+    },
+    "adservice": {
+      "event_id": "b0defc9a-3797-42c5-809d-8d83e0da6852",
+      "opened_at": "2026-11-21T18:38:03.000000Z",
+      "opening_ids": [
+        4,
+        13,
+        22
+      ],
+      "opening_rows": [
+        {
+          "service_id": "adservice",
+          "sample_id": 4,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 3,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:53.000000Z",
+          "received_at": "2026-11-21T18:37:53.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "adservice",
+          "sample_id": 13,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 13,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:58.000000Z",
+          "received_at": "2026-11-21T18:37:58.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "error",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "adservice",
+          "sample_id": 22,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 23,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:38:03.000000Z",
+          "received_at": "2026-11-21T18:38:03.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        }
+      ],
+      "recovered_at": "2026-11-29T18:38:40.061506Z",
+      "recovery_ids": [
+        34,
+        43
+      ],
+      "recovery_rows": [
+        {
+          "service_id": "adservice",
+          "sample_id": 34,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 6,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:35.045666Z",
+          "received_at": "2026-11-29T18:38:40.052919Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.25,
+          "voted": 1
+        },
+        {
+          "service_id": "adservice",
+          "sample_id": 43,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 16,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:40.045666Z",
+          "received_at": "2026-11-29T18:38:40.061506Z",
+          "ready_endpoints": 2,
+          "probe_result": "success",
+          "latency_ms": 2.5,
+          "voted": 1
+        }
+      ]
+    },
+    "checkoutservice": {
+      "event_id": "d81625b4-0f04-4c8f-8d23-9703f518bc29",
+      "opened_at": "2026-11-21T18:38:03.000000Z",
+      "opening_ids": [
+        7,
+        16,
+        25
+      ],
+      "opening_rows": [
+        {
+          "service_id": "checkoutservice",
+          "sample_id": 7,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 6,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:53.000000Z",
+          "received_at": "2026-11-21T18:37:53.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "checkoutservice",
+          "sample_id": 16,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 16,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:58.000000Z",
+          "received_at": "2026-11-21T18:37:58.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "error",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "checkoutservice",
+          "sample_id": 25,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 26,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:38:03.000000Z",
+          "received_at": "2026-11-21T18:38:03.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        }
+      ],
+      "recovered_at": "2026-11-29T18:38:40.062505Z",
+      "recovery_ids": [
+        35,
+        44
+      ],
+      "recovery_rows": [
+        {
+          "service_id": "checkoutservice",
+          "sample_id": 35,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 7,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:35.045666Z",
+          "received_at": "2026-11-29T18:38:40.053907Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.25,
+          "voted": 1
+        },
+        {
+          "service_id": "checkoutservice",
+          "sample_id": 44,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 17,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:40.045666Z",
+          "received_at": "2026-11-29T18:38:40.062505Z",
+          "ready_endpoints": 2,
+          "probe_result": "success",
+          "latency_ms": 2.5,
+          "voted": 1
+        }
+      ]
+    },
+    "shippingservice": {
+      "event_id": "f8f2e2a9-875f-4749-bec8-a616d7f05c63",
+      "opened_at": "2026-11-21T18:38:03.000000Z",
+      "opening_ids": [
+        8,
+        17,
+        26
+      ],
+      "opening_rows": [
+        {
+          "service_id": "shippingservice",
+          "sample_id": 8,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 7,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:53.000000Z",
+          "received_at": "2026-11-21T18:37:53.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "shippingservice",
+          "sample_id": 17,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 17,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:37:58.000000Z",
+          "received_at": "2026-11-21T18:37:58.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "error",
+          "latency_ms": null,
+          "voted": 1
+        },
+        {
+          "service_id": "shippingservice",
+          "sample_id": 26,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "before",
+          "seq": 27,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-21T18:38:03.000000Z",
+          "received_at": "2026-11-21T18:38:03.000000Z",
+          "ready_endpoints": 0,
+          "probe_result": "timeout",
+          "latency_ms": null,
+          "voted": 1
+        }
+      ],
+      "recovered_at": "2026-11-29T18:38:40.063414Z",
+      "recovery_ids": [
+        36,
+        45
+      ],
+      "recovery_rows": [
+        {
+          "service_id": "shippingservice",
+          "sample_id": 36,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 8,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:35.045666Z",
+          "received_at": "2026-11-29T18:38:40.054914Z",
+          "ready_endpoints": 1,
+          "probe_result": "success",
+          "latency_ms": 1.25,
+          "voted": 1
+        },
+        {
+          "service_id": "shippingservice",
+          "sample_id": 45,
+          "agent_id": "retention-upgrade-probe",
+          "boot_id": "after",
+          "seq": 18,
+          "source_id": "payment-probe",
+          "observed_at": "2026-11-29T18:38:40.045666Z",
+          "received_at": "2026-11-29T18:38:40.063414Z",
+          "ready_endpoints": 2,
+          "probe_result": "success",
+          "latency_ms": 2.5,
+          "voted": 1
+        }
+      ]
+    }
+  },
+  "old_release_control": {
+    "open_events": 9,
+    "unavailable_opening_rows": 27
+  },
+  "verification": {
+    "after_upgrade_open_events": 9,
+    "opening_rows_equal_to_original": 27,
+    "after_recovery_same_ids": 9,
+    "recovery_rows": 18,
+    "after_process_restart_resolved_samples": 45,
+    "transport": "Uvicorn HTTP over loopback",
+    "verified_at": "2026-11-29T18:38:40.686932+00:00"
+  }
+}
