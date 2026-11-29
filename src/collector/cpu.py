@@ -10,6 +10,7 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
+from src.collector import cpu_inventory
 from src.collector.common import (
     Identifier,
     NativeTimestamp,
@@ -90,7 +91,7 @@ def save_cpu(db, message, message_id, previous_snapshot, advanced, now):
                             row.container_name, row.container_started_at,
                             row.cpu_observed_at,
                             row.cpu_cores, row.cpu_limit_cores, pct))
-        if advanced:
+        if advanced and not db.execute("SELECT 1 FROM cpu_replacements WHERE old_uid=? LIMIT 1", (row.pod_uid,)).fetchone():
             evaluate_cpu(db, message, message_id, previous_snapshot, row, saved.lastrowid, pct, now, node_status)
 
 
@@ -106,6 +107,7 @@ def current_containers(db, now, measurement_max_age=FRESHNESS):
                     OR n.agent_id!=m.agent_id OR n.last_heartbeat_at<=? OR m.observed_at<=? OR rtrim(s.cpu_observed_at,'Z')<=rtrim(?,'Z') THEN 'UNKNOWN'
                     ELSE s.status END AS status FROM resource_nodes n
                     JOIN resource_messages m ON m.id=n.latest_snapshot JOIN cpu_samples s ON s.message_id=m.id
+                    WHERE NOT EXISTS (SELECT 1 FROM cpu_replacements WHERE old_uid=s.pod_uid)
                     ORDER BY s.namespace,s.service_id,s.pod_uid,s.container_name""", (heartbeat_cutoff, cutoff, native_utc(cutoff))).fetchall()
 
 
@@ -118,6 +120,8 @@ def cpu_router(connect, clock, retention: timedelta):
             db.execute("BEGIN")
             rows = current_containers(db, clock())
             events = [dict(r) for r in db.execute("SELECT * FROM cpu_events ORDER BY opened_at DESC,rowid DESC")]
+            for event in events:
+                event.update(cpu_inventory.closure(db,event))
         for event in events:
             for field in ("opening_sample_ids","recovery_sample_ids"):
                 event[field] = json.loads(event[field])
@@ -138,10 +142,18 @@ def cpu_router(connect, clock, retention: timedelta):
         if service_id is not None:
             clauses.append("s.service_id=?")
             params.append(service_id)
-        with closing(connect()) as db:
+        with closing(connect()) as db, db:
+            db.execute("BEGIN")
             rows = db.execute(f"""SELECT {READ_FIELDS},s.voted FROM cpu_samples s JOIN resource_messages m
                                   ON m.id=s.message_id WHERE {' AND '.join(clauses)}
                                   ORDER BY m.observed_at,m.id,s.sample_id""", params).fetchall()
-        return {"samples": [dict(r) for r in rows]}
+            replacements = []
+            for event in db.execute("""SELECT e.* FROM cpu_events e JOIN cpu_replacements r USING(event_id)
+                    WHERE recovered_at>=? AND (? IS NULL OR recovered_at<?) AND (? IS NULL OR service_id=?)
+                    ORDER BY recovered_at,event_id""",
+                    (params[0],utc_text(end) if end else None,utc_text(end) if end else None,service_id,service_id)):
+                replacements.append({k:event[k] for k in ("event_id","service_id","pod_uid","recovered_at")} |
+                                    cpu_inventory.closure(db,event))
+        return {"samples": [dict(r) for r in rows], "replacements":replacements}
 
     return router

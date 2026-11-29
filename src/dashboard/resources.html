@@ -383,13 +383,20 @@ function renderCpu() {
   el('cpuEvents').replaceChildren(...events.map(e => {
     const item = line('div',''); item.className='cpu-event';
     Object.assign(item.dataset,{eventId:e.event_id,recovered:Boolean(e.recovered_at)});
-    item.append(line('strong',e.recovered_at ? '복구' : '열림'),line('span',e.severity),
+    const replaced=e.recovered_at && [e.closure_reason,e.recovery?.closure_reason,e.recovery?.reason,e.recovery?.code].includes('pod_replaced');
+    if (replaced) item.dataset.closureReason='pod_replaced';
+    item.append(line('strong',replaced?'Pod 교체로 종료':e.recovered_at?'복구':'열림'),line('span',e.severity),
       line('span',e.container_name),line('span',e.event_id),line('small','발생 '+utc(e.opened_at)),
-      line('small',e.recovered_at ? '복구 '+utc(e.recovered_at) : '최종 근거 '+utc(e.last_observed_at)));
+      line('small',e.recovered_at ? (replaced?'종료 ':'복구 ')+utc(e.recovered_at) : '최종 근거 '+utc(e.last_observed_at)));
+    if (replaced) {
+      const proof=e.recovery?.summary ?? e.closure_summary;
+      item.append(line('small','대상 Pod UID '+e.pod_uid));
+      if (proof) item.append(line('small','종료 근거 '+proof));
+    }
     if (e.container_started_at && !rows.some(c=>c.container_name===e.container_name && c.container_started_at===e.container_started_at))
       item.append(line('small','컨테이너 기동 '+utc(e.container_started_at)));
     if (e.opening_sample_ids?.length) {
-      const recovered = e.recovery_sample_ids?.length ? ' · 복구 표본 '+e.recovery_sample_ids.join(', ') : '';
+      const recovered = e.recovery_sample_ids?.length ? (replaced?' · 종료 표본 ':' · 복구 표본 ')+e.recovery_sample_ids.join(', ') : '';
       item.append(line('small','발생 표본 '+e.opening_sample_ids.join(', ')+recovered));
     }
     return item;

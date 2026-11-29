@@ -92,7 +92,7 @@ class DeliveryTest(unittest.IsolatedAsyncioTestCase):
         real_periodic = agent.periodic
         with patch.object(agent, "periodic", lambda action: real_periodic(action, 0.02)), \
              patch.object(agent, "read_summary", side_effect=read_worker), \
-             patch.object(agent, "read_pods", return_value=[]), \
+             patch.object(agent, "read_pods", return_value=([], {})), \
              patch.object(agent, "publish", side_effect=deliver), self.assertLogs():
             job = asyncio.create_task(agent.run("worker", "127.0.0.1", 0))
             try:

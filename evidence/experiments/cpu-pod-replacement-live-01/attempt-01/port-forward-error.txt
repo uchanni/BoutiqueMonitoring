@@ -1,0 +1,2 @@
+E1130 03:22:57.010745   51281 portforward.go:424] "Unhandled Error" err="an error occurred forwarding 13894 -> 8000: error forwarding port 8000 to pod 22fd0dbaf7b9b7d668e63bd3d6d71589220aa374c9787226e2e20b5593161d32, uid : failed to execute portforward in network namespace \"/var/run/netns/cni-bd0b3be8-b774-778a-ce9a-b322ab6a92d8\": writeto tcp4 127.0.0.1:41910->127.0.0.1:8000: read tcp4 127.0.0.1:41910->127.0.0.1:8000: read: connection reset by peer"
+error: lost connection to pod

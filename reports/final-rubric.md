@@ -1,6 +1,6 @@
 # 과제 2 최종 제출 증빙 감사
 
-**판정** · 커밋 `776b447`에는 §6 기본 6개 항목과 §10 E1–E5의 실환경 증빙이 있다. §8 L1과 L3는 실제 주문·호출로 재검산했고, L2는 체크아웃에서 결제·배송으로 향하는 **두 경로**에서 실증했다. 전체 관측 경로에 대한 품질 측정, Pod 교체 시 CPU 사건 종료, 장기간 열린 사건의 원표본 보존에는 아래 범위 제한이 있다. 표의 점수는 과제 원문의 배점이며 실제 부여 점수는 평가자가 결정한다.
+**판정** · 커밋 `776b447`에는 §6 기본 6개 항목과 §10 E1–E5의 실환경 증빙이 있다. §8 L1과 L3는 실제 주문·호출로 재검산했고, L2는 체크아웃에서 결제·배송으로 향하는 **두 경로**에서 실증했다. 후속 실험에서 과부하 중인 frontend Pod를 교체해 같은 CPU 사건이 종료 이력으로 옮겨지는 것도 확인했다. 전체 관측 경로의 품질 측정과 장기간 열린 사건의 원표본 보존 범위는 아래 표에 적었다. 표의 점수는 과제 원문의 배점이며 실제 부여 점수는 평가자가 결정한다.
 
 기준 원문은 `assignment2.pdf` 2쪽 §6, 3쪽 §§8·10·11이다. SHA-256은 `4caabfcb95ffef713a2d5aff6f9a1b78c02107f80ee059b55e55b736b4bfd746`이다. 2026-11-30 KST에 원문의 요구사항과 저장된 증거를 독립 대조했다. 아래 사건 시각은 UTC다. 실행 당시 버전과 촬영 시점은 각 원자료를 따른다.
 
@@ -11,7 +11,7 @@
 | Agent와 메트릭 | 25 | 단일 노드의 10개 Pod UID, 이력 66행, kubelet 직접 일치 22건. 네트워크 속도 132개 중 수치 38개·결측 94개를 재계산했다. E5에서 서로 다른 세 노드의 Heartbeat와 배치를 확인했다. 초기 설치 시 404로 저장되지 않은 6회 전송도 기록돼 있다. [자원 검증](resources.md) · [다중 노드 원자료](../evidence/experiments/resources-multinode-01/observations.json) |
 | Collector와 데이터 관리 | 20 | 원본 POST, 시각·노드·서비스·Pod UID별 이력, 서버 재기동 전후의 객체 보존과 중복 억제를 확인했다. 식별키는 Agent·boot·seq다. 결제 외 서비스 사건이 열린 채 7일 보존 경계를 지나면 근거 표본이 먼저 삭제되는 반례가 있다. [API 계약](../docs/resource-api.md) · [저장·보존 반례](../evidence/experiments/readme-final-01/collector-review.md) |
 | 서비스 상태·통신 성능 | 20 | 10개 서비스의 지정 관측원 상태·표본을 두 스냅샷에서 대조했다. E4에서는 체크아웃만 Timeout 5/5이고 독립 경로는 성공 5/5였다. HTTP/TCP 가용성, 새 TCP 연결의 p95·오류율과 실제 상품·주문 성공은 각각 별도 관측이다. [10서비스 원자료](../evidence/experiments/service-summary-live-01/README.md) · [배송·결제 두 경로](../evidence/bonus/l2-multiroute-live-01/README.md) |
-| 장애 탐지 | 25 | 다섯 유형에서 판정 규칙·근거 표본·중복 억제·같은 사건 복구를 확인했다. CPU 실측은 같은 Pod UID에서의 복구다. 열린 상태로 Pod가 교체되면 기존 UID 사건이 남는 반례가 있다. [실험 결과](experiments.md) · [경계 조건 재현](../evidence/experiments/readme-final-01/collector-review.md) |
+| 장애 탐지 | 25 | 다섯 유형에서 판정 규칙·근거 표본·중복 억제·같은 사건 복구를 확인했다. E1의 같은 Pod CPU 정상 복구와 후속 실험의 Pod 교체 종료를 별도로 확인했다. 교체된 UID의 사건은 현재 목록에서 빠졌고 동일 ID와 종료 사유·시각이 최근 이력에 남았다. [E1 실험](experiments.md) · [교체 전후 실측](../evidence/experiments/cpu-pod-replacement-live-01/README.md) |
 | 기본 한 화면 | 10 | 1440×900에서 서비스 10개, 4상태 집계·추이·열린 사건·최근 복구를 확인했다. E5 실측 당시 노드 경고는 상세 목록에서 보였고 UNKNOWN 배지가 겹쳤다. 수정본은 같은 네 장면의 저장 응답 재생에서 배지와 근거 간격 12.94px, 두 사건 패널 표시를 확인했다. [기본 화면](../evidence/dashboard/overview-live-01/overview.png) · [실제 노드 사건](../evidence/dashboard/node-stop-overview-live-01/) · [수정 후 재생](../evidence/dashboard/e5-overview-layout-replay-01/README.md) |
 | 기능 검증·결과 분석 | 25 | 아래 표에 각 실험의 대조, 주입·탐지·원복·복구와 미탐을 분리했다. 장기 관측 두 번은 cartservice 보완 전이며, 256Mi 배포 후 확보한 구간은 실제 주문 12분 25/25, 자원·독립 점검 15분이다. [기존 30분](../evidence/experiments/normal-30m-live-01/README.md) · [상품 카드 30분](../evidence/experiments/product-30m-live-01/README.md) · [보완 후 결과](../evidence/experiments/cart-recovery-live-01/README.md) |
 
@@ -54,4 +54,7 @@ T1은 주입 확인, T2는 최초 사건 개방, T3는 해제 확인, T4는 동�
 | 자원·서비스·장기 관측 | `verify_resource_capture`(고정 입력), `verify_service_summary`(최초·final), `verify_trend_samples`, `analyze_normal_window.py --verify`, `verify_product_window.py --verify`, `verify_cart_recovery` 모두 종료 0. 추가로 `deploy/node-agent/verify-capture.py`에서 12개 수신 POST, 저장 66행 일치 |
 | 화면 재생·합성 | `verify_overview.cjs`, `verify_service_trends.cjs`, `verify_incidents.cjs`의 `--synthetic` 통과. `replay_e5_overview_layout.cjs --out <새 경로>`로 E5 저장 응답 네 장면 재생 통과. 이 검사는 새 실환경 장애 횟수에 포함하지 않았다. |
 
-임시 SQLite를 사용한 E2 수용 시험은 고유 표본 31개·합성 중단 2회·복구 1회로 통과했다. Agent 35개, Collector 65개, 독립 계약·분석 19개로 단위·통합 테스트 119개가 통과했다. 새 임시 DB에서 [중앙 저장 반례 재현기](../evidence/experiments/readme-final-01/reproduce_collector_review.py)도 실행해 CPU 사건 잔존과 장기 가용성 근거 소실을 확인했다.
+임시 SQLite를 사용한 E2 수용 시험은 고유 표본 31개·합성 중단 2회·복구 1회로 통과했다. Agent 35개, Collector 65개, 독립 계약·분석 19개로 단위·통합 테스트 119개가 통과했다. 당시 커밋의 새 임시 DB에서 [중앙 저장 반례 재현기](../evidence/experiments/readme-final-01/reproduce_collector_review.py)도 실행해 CPU 사건 잔존과 장기 가용성 근거 소실을 확인했다.
+
+
+**CPU 사건 후속 검증** · 단일 노드 kind의 frontend가 CPU 한도 대비 99.099%, 99.326%, 99.515%를 기록해 18:24:42.914 UTC에 사건 `a47582d7-e27f-458d-b7e5-472fdab23bf8`이 열렸다. 새 Pod가 Ready가 되고 이전 UID가 사라진 뒤 18:25:02.916 UTC에 같은 사건이 `pod_replaced`로 종료됐다. 화면에 현재 장애 0건과 두 UID가 표시됐다. 다른 노드로의 교체, 기존 DB 업그레이드, 오래된 표본 재전송은 합성 입력으로 대조했다. 수정 후 Agent 36개, Collector 68개, 독립 계약·분석 19개 테스트가 통과했다. [실험과 대조군](../evidence/experiments/cpu-pod-replacement-live-01/README.md) · [종료 화면](../evidence/experiments/cpu-pod-replacement-live-01/screen/recovered.png)

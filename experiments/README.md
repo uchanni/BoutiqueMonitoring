@@ -12,6 +12,21 @@ python3 -B experiments/verify_node_stop_overview.py evidence/dashboard/node-stop
 
 새 브라우저 화면을 촬영할 때는 Node.js 20 이상과 Chrome을 사용한다. 저장소 루트에서 `npm ci`로 Playwright를 설치한다. Chrome이 없는 실험 호스트에서는 `npx playwright install chrome`으로 설치할 수 있다. VM 실험의 두 터미널에는 [E5 배포 가이드](../deploy/e5/README.md)에서 생성한 같은 `E5_STATE`와 `KUBECONFIG`를 설정한다.
 
+## frontend CPU 경고 중 Pod 교체
+
+저장한 정상·경고·교체 종료 화면과 CPU 표본, Pod 목록을 대조하려면 다음 명령을 실행한다.
+
+```sh
+python3 -B experiments/verify_cpu_replacement.py evidence/experiments/cpu-pod-replacement-live-01
+```
+
+새 실험은 [단일 노드 배포 절차](../deploy/README.md)의 클러스터 이름을 `boutique-cpu-lifecycle`로 지정하고 앱, Collector, 가용성·상품 probe, 노드 Agent까지 배포한다. Chrome과 Playwright, ApacheBench(`ab`)가 필요하다. 아래 두 명령은 같은 kubeconfig를 사용하는 별도 터미널에서 실행한다. 실행기는 원래 frontend Pod에 부하를 보내고 경고 화면을 확보하면 그 Deployment를 한 번 rolling restart한다. `--out`에는 새 디렉터리를 지정한다.
+
+```sh
+kubectl --context kind-boutique-cpu-lifecycle -n monitoring port-forward --address 127.0.0.1 svc/collector 13894:8000
+python3 -B experiments/run_cpu_replacement.py --kubeconfig "$KUBECONFIG" --out /tmp/cpu-replacement-run
+```
+
 ## 장애 주입 없는 30분 상품 조회
 
 [실측 보고서와 원자료](../evidence/experiments/normal-30m-live-01/README.md)는 아래 명령으로 오프라인에서 검산한다. 첫 명령은 Collector 표본과 같은 시점의 상품·요약 API를, 두 번째 명령은 실제 브라우저의 API 응답·화면·PNG를 대조한다.

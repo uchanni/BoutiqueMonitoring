@@ -8,6 +8,7 @@ from typing import Literal
 from fastapi import APIRouter
 
 from src.agent.service_catalog import SERVICES
+from src.collector import cpu_inventory
 from src.collector.common import RETENTION, utc_text
 from src.collector.nodes import decode_event
 from src.detection.cpu import OPEN_PCT, RECOVER_PCT
@@ -199,7 +200,11 @@ def describe(db, key):
                 services = [event["service_id"]]
             opening = rule_phase(db, event, kind, False)
             recovery = rule_phase(db, event, kind, True) if event["recovered_at"] else None
+    closure = cpu_inventory.closure(db,event) if kind == "cpu" else {}
+    if closure.get("closure_reason") == "pod_replaced":
+        recovery = {"summary": closure["closure_summary"], "sample_ids": []}
     return {
+        **closure,
         "event_id": event_id,
         "kind": kind,
         "severity": event["severity"],

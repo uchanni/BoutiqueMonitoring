@@ -1,0 +1,102 @@
+{
+  "context": "kind-boutique-cpu-lifecycle",
+  "old": {
+    "name": "frontend-56cd46574b-nfkkt",
+    "uid": "d13ac7d7-816c-4673-ae20-ade8864eca8f",
+    "deleting": null,
+    "created_at": "2026-11-29T18:18:26Z",
+    "node": "boutique-cpu-lifecycle-control-plane",
+    "ready": true,
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+        "resources": {
+          "limits": {
+            "cpu": "200m",
+            "memory": "128Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "64Mi"
+          }
+        }
+      }
+    ]
+  },
+  "deployment_uid": "e25ce78b-458f-4cfc-bc6b-f905ef97344b",
+  "before_strategy": {
+    "rollingUpdate": {
+      "maxSurge": "25%",
+      "maxUnavailable": "25%"
+    },
+    "type": "RollingUpdate"
+  },
+  "concurrency": 8,
+  "request_limit": 200000,
+  "duration_limit_s": 95,
+  "collector_start": "2026-11-29T18:23:42.104508Z",
+  "baseline_at": "2026-11-29T18:23:42.108576Z",
+  "load_started_at": "2026-11-29T18:23:43.891077Z",
+  "event_id": "a47582d7-e27f-458d-b7e5-472fdab23bf8",
+  "restart_requested_at": "2026-11-29T18:24:44.838349Z",
+  "restart_acknowledged_at": "2026-11-29T18:24:44.905656Z",
+  "new": {
+    "name": "frontend-7657959bbb-gv62j",
+    "uid": "d2274743-38bb-406e-85ae-6a97f6e95765",
+    "deleting": null,
+    "created_at": "2026-11-29T18:24:44Z",
+    "node": "boutique-cpu-lifecycle-control-plane",
+    "ready": true,
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+        "resources": {
+          "limits": {
+            "cpu": "200m",
+            "memory": "128Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "64Mi"
+          }
+        }
+      }
+    ]
+  },
+  "replacement_confirmed_at": "2026-11-29T18:24:58.718808Z",
+  "load_ended_by_check_at": "2026-11-29T18:24:58.718927Z",
+  "benchmark_exit_code": 54,
+  "rollout": {
+    "at": "2026-11-29T18:25:03.837210Z",
+    "exit_code": 0,
+    "output": "deployment \"frontend\" successfully rolled out"
+  },
+  "final_pods": [
+    {
+      "name": "frontend-7657959bbb-gv62j",
+      "uid": "d2274743-38bb-406e-85ae-6a97f6e95765",
+      "deleting": null,
+      "created_at": "2026-11-29T18:24:44Z",
+      "node": "boutique-cpu-lifecycle-control-plane",
+      "ready": true,
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+          "resources": {
+            "limits": {
+              "cpu": "200m",
+              "memory": "128Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "64Mi"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

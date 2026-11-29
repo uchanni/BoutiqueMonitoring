@@ -76,7 +76,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: agent
-          image: boutique-node-agent:e1-v1
+          image: boutique-node-agent:cpu-lifecycle-v1
           imagePullPolicy: Never
           env:
             - name: NODE_ID

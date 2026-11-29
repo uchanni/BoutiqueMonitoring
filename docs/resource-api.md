@@ -27,3 +27,5 @@ E1을 지원하는 Agent는 스냅샷 최상위에 `container_cpu` 배열을 함
 
 - `GET /api/v1/cpu-state`에서 현재 컨테이너별 사용률과 CPU 판정, CPU 사건 이력을 확인한다. NORMAL은 CPU 규칙의 상태다. 결제의 가용성은 결제 API에 표시한다.
 - `GET /api/v1/cpu-history`에서 `service_id`, `start`, `end`로 실험 구간의 표본을 조회한다. 컨테이너의 원시 측정값, CPU 한도, Agent 표본 식별자와 관측·수신 시각을 사용해 화면에 표시된 수치를 다시 계산할 수 있다.
+
+Pod가 교체된 CPU 사건은 `cpu-state.events`에 이전 UID와 원래 사건 ID로 남는다. `GET /api/v1/cpu-history?service_id=frontend`의 `replacements`에는 조회 기간에 **종료된** 교체 사건과 당시 전체 Pod 목록의 근거가 담긴다. 같은 요청의 `samples`는 측정 시각 기준이다. [수집 필드와 판정 조건](cpu-inventory.md) · [사건 API](incidents-api.md)

@@ -20,7 +20,7 @@ const isTarget = r => r.namespace === 'boutique' && r.service_id === service && 
 const sameContainer = (a, b) => a.pod_uid === b.pod_uid && a.container_started_at === b.container_started_at;
 const isCpuIncident = e => e.kind === 'cpu' && e.rule_version === rule && e.service_ids.includes(service);
 
-function stageEvidence(stage, summary, incidents, cpu, scenes) {
+function stageEvidence(stage, summary, incidents, cpu, scenes, replacement) {
   const frontend = summary.services.find(r => r.service_id === service);
   const active = stage === 'warn';
   assert.equal(frontend.status, active ? 'WARN' : 'UP');
@@ -38,6 +38,16 @@ function stageEvidence(stage, summary, incidents, cpu, scenes) {
   assert.ok(cpuEvent && cpuEvent.rule_version === rule && cpuEvent.opened_at === event.opened_at && cpuEvent.recovered_at === event.recovered_at);
   assert.ok(!scenes.normal.prior_ids.includes(event.event_id));
   assert.ok(Date.parse(event.opened_at) >= Date.parse(scenes.normal.incidents.generated_at));
+  if (replacement && stage === 'recovered') {
+    const prior = scenes.warn.cpu_event;
+    assert.equal(cpuEvent.event_id, prior.event_id);
+    assert.equal(cpuEvent.closure_reason, 'pod_replaced');
+    assert.ok(!containers.some(c => c.pod_uid === prior.pod_uid));
+    const container = containers.find(c => c.pod_uid !== prior.pod_uid && c.status === 'NORMAL');
+    assert.ok(container && event.recovery && /교체/.test(event.recovery.summary));
+    assert.ok(!incidents.open.some(e => e.event_id === event.event_id));
+    return {frontend,event,container,cpu_event:cpuEvent};
+  }
   const container = containers.find(c => sameContainer(c, cpuEvent));
   assert.ok(container && scenes.normal.cpu_state.containers.some(c => isTarget(c) && sameContainer(c, container)));
   assert.equal(container.status, active ? 'WARN' : 'NORMAL');
@@ -60,7 +70,7 @@ function stageEvidence(stage, summary, incidents, cpu, scenes) {
 }
 
 async function main() {
-  const {values} = parseArgs({options:{url:{type:'string'}, out:{type:'string'}, 'timeout-s':{type:'string',default:'600'}}});
+  const {values} = parseArgs({options:{url:{type:'string'}, out:{type:'string'}, replacement:{type:'boolean'}, 'timeout-s':{type:'string',default:'600'}}});
   const timeout = Number(values['timeout-s']) * 1000;
   assert.ok(values.url && values.out && Number.isFinite(timeout) && timeout > 0,
     'use --url COLLECTOR_URL --out NEW_DIRECTORY [--timeout-s 600]');
@@ -108,7 +118,7 @@ async function main() {
       const response = await page.request.get(new URL('/api/v1/cpu-state',origin).href,{timeout:4500});
       assert.equal(response.status(),200);
       const cpu = await response.json();
-      const evidence = stageEvidence(stage,summary,incidents,cpu,record.scenes);
+      const evidence = stageEvidence(stage,summary,incidents,cpu,record.scenes,values.replacement);
       const overview = await readView(page);
       checkView(summary,overview,true);
       const panels = await matchPanels(page,incidents,'',true);

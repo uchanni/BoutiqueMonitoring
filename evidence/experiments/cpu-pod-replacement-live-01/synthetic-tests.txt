@@ -1,0 +1,17 @@
+/private/tmp/boutique-product-backend-env/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_evidence_and_history_after_migration_and_restart (src.collector.test_cpu_replacement.ReplacementTests.test_evidence_and_history_after_migration_and_restart) ... ok
+test_inventory_ambiguity_lateness_and_sender_disconnect (src.collector.test_cpu_replacement.ReplacementTests.test_inventory_ambiguity_lateness_and_sender_disconnect) ... ok
+test_standard_cpu_recovery (src.collector.test_cpu_replacement.ReplacementTests.test_standard_cpu_recovery) ... ok
+test_boot_instance_and_uid_do_not_bridge_or_recover_old_instance (src.collector.test_cpu.CpuApiTests.test_boot_instance_and_uid_do_not_bridge_or_recover_old_instance) ... ok
+test_boundary_native_cache_restart_controls_and_recovery_evidence (src.collector.test_cpu.CpuApiTests.test_boundary_native_cache_restart_controls_and_recovery_evidence) ... ok
+test_distinct_native_nanoseconds_and_clock_anomaly (src.collector.test_cpu.CpuApiTests.test_distinct_native_nanoseconds_and_clock_anomaly) ... ok
+test_late_observations_stale_nodes_and_null_limit_do_not_vote (src.collector.test_cpu.CpuApiTests.test_late_observations_stale_nodes_and_null_limit_do_not_vote) ... ok
+test_missing_inputs_and_skipped_snapshot_interrupt (src.collector.test_cpu.CpuApiTests.test_missing_inputs_and_skipped_snapshot_interrupt) ... ok
+test_pre_e1_db_upgrade_and_retransmission (src.collector.test_cpu.CpuApiTests.test_pre_e1_db_upgrade_and_retransmission) ... ok
+test_six_digit_live_cpu_db_can_retry_and_close_its_open_event (src.collector.test_cpu.CpuApiTests.test_six_digit_live_cpu_db_can_retry_and_close_its_open_event) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.679s
+
+OK

@@ -1,0 +1,29 @@
+{
+  "event_id": "a47582d7-e27f-458d-b7e5-472fdab23bf8",
+  "node_id": "boutique-cpu-lifecycle-control-plane",
+  "namespace": "boutique",
+  "pod_uid": "d13ac7d7-816c-4673-ae20-ade8864eca8f",
+  "container_name": "server",
+  "container_started_at": "2026-11-29T18:19:22.000000Z",
+  "service_id": "frontend",
+  "opened_at": "2026-11-29T18:24:42.913525Z",
+  "last_observed_at": "2026-11-29T18:24:40.000000Z",
+  "recovered_at": null,
+  "severity": "WARNING",
+  "rule_version": "cpu-overload-v1",
+  "opening_sample_ids": [
+    426,
+    456,
+    486
+  ],
+  "recovery_sample_ids": [],
+  "last_sample_id": 486,
+  "closure_summary": null,
+  "closure_reason": null,
+  "replacement_pod_uid": null,
+  "closure_evidence": null,
+  "open_threshold_pct": 80,
+  "open_required": 3,
+  "recovery_threshold_pct": 70,
+  "recovery_required": 2
+}

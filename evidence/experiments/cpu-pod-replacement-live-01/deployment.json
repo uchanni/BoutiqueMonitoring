@@ -1,0 +1,23 @@
+{
+  "collector": {
+    "pod_uid": "2af59dd5-7fcc-413e-aecf-2af98277d458",
+    "image_id": "sha256:891775302c870e37814545eb469ace76caeb26b65bf25c840eaca2ab5a872079",
+    "image": "docker.io/library/boutique-payment-collector:cpu-lifecycle-v1",
+    "sha256": {
+      "src/collector/cpu.py": "c856c75065ebeb829541dcbda5b116d6912f29e6eceb8af50c1532d8eb628556",
+      "src/collector/cpu_inventory.py": "e43759bfedff883760f3077ebbfee9ac102eaa0f73353905c691afe93b01d0c1",
+      "src/collector/resources.py": "477fa3196f71de57b86bb230e72ca8500a4af98bf8137693a0e088a4a53f4075",
+      "src/collector/incidents.py": "cb8677dc3dac35ea9f9c95ea4545f59cd62941992c5d830ab32555161e08514a",
+      "src/dashboard/overview.html": "a40b87df15d038d6e5116c58de18e6bbb7d9e990c4db776af0dd91cd14fcf8d3",
+      "src/dashboard/resources.html": "de80f0b69051b6d5505930169e3803a15841b7e0e73cb47876c40f3f7c1c310f"
+    }
+  },
+  "node-agent": {
+    "pod_uid": "99ade921-5b02-4e62-8a5e-5ebe246ab6de",
+    "image_id": "sha256:234e5cdbe3fa99be98042298960aabda8cc32461ce5049cc607a84b1adb2b17f",
+    "image": "docker.io/library/boutique-node-agent:cpu-lifecycle-v1",
+    "sha256": {
+      "src/agent/node_agent.py": "72788d493bdd61af515b42f9ee82404c8efa1dd38463abb65f5ae080351605c0"
+    }
+  }
+}

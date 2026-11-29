@@ -1,0 +1,11 @@
+[
+  {
+    "agent_id": "boutique-cpu-lifecycle-control-plane",
+    "boot_id": "9e0b917e-1298-4112-8cf9-341bb840695d",
+    "seq": 106,
+    "node_id": "boutique-cpu-lifecycle-control-plane",
+    "observed_at": "2026-11-29T18:25:02.913+00:00",
+    "path": "resource-snapshots",
+    "http_status": 200
+  }
+]

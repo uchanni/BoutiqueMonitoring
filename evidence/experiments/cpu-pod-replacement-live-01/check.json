@@ -1,0 +1,19 @@
+{
+  "verified": true,
+  "event_id": "a47582d7-e27f-458d-b7e5-472fdab23bf8",
+  "opened_at": "2026-11-29T18:24:42.913525Z",
+  "closed_at": "2026-11-29T18:25:02.916273Z",
+  "old_pod_uid": "d13ac7d7-816c-4673-ae20-ade8864eca8f",
+  "replacement_pod_uid": "d2274743-38bb-406e-85ae-6a97f6e95765",
+  "opening_percent": [
+    99.0992745,
+    99.3259515,
+    99.5150655
+  ],
+  "closure_reason": "pod_replaced",
+  "resource_version": "1537",
+  "message_id": 106,
+  "inventory_observed_at": "2026-11-29T18:25:02.864000Z",
+  "agent_seq": 106,
+  "normal_cpu_recovery_witnesses": 0
+}

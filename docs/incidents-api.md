@@ -24,6 +24,8 @@
 | `path` · `path-latency-v1`, `path-failure-v1` | 출발지 → 목적지와 TCP 포트, 카탈로그에 속한 양 끝 서비스 | 지연은 성공 지연 250 ms 초과 3회, 실패는 오류 또는 Timeout 3회. 두 규칙 모두 임계값 이하 성공 2회로 복구한다. 화면에 각 원표본의 지연(ms) 또는 실패 결과를 표시한다. 목적지가 같아도 두 규칙의 사건 ID는 별개다. |
 | `node` · `heartbeat-v1` | 노드 이름, 장애 발생 시 동결한 배치에서 확인된 `boutique` 서비스 목록 | 마지막 유효 Heartbeat 수신 뒤 20초 이상 지나면 Suspected다. 실제 경과 초와 마지막 수신을 표시한다. 복구 근거는 새 유효 Heartbeat 2회의 수신 시각이다. |
 
+CPU 사건에서 `closure_reason`은 열린 동안 `null`이다. 같은 컨테이너에서 정상 표본 2회로 복구하면 `cpu_recovered`, 이전 Pod의 교체가 확인되면 `pod_replaced`다. 두 경우 모두 같은 `event_id`의 `recovered_at`에 Collector가 종료를 판정한 UTC 시각을 기록한다. 교체 시 화면은 이를 **종료 시각**으로 표시한다. `recovery.sample_ids`는 빈 배열이며, `closure_evidence`에 이전·새 Pod UID, 전체 Pod 목록의 관측 시각과 Kubernetes resourceVersion, 수집 Agent의 표본 식별자가 들어 있다. [Pod 교체 근거](cpu-inventory.md)
+
 원표본 ID는 사건 종류별 저장소에서 찾는다. 가용성은 `GET /api/v1/services/{service_id}/samples/{sample_id}`에서, CPU와 경로는 각각 `cpu-history`, `path-history`에서 확인한다. 노드 Heartbeat의 당시 수신값은 `node-state`의 사건에도 동결되어 있다. [가용성](service-summary-api.md) · [CPU](resource-api.md) · [경로](path-api.md) · [노드](node-api.md)
 
 기존 가용성 사건에는 첫 실패·발생·최종 복구 표본 ID가 직접 저장되어 있다. 중간 실패와 첫 복구 표본은 같은 서비스·출발지의 해당 5초 슬롯에서 판정에 채택된 원표본을 조회해 연결한다. 새 아홉 서비스에는 기존 규칙과 같은 기동 조건도 적용한다. 사건에 ID만 남고 원자료가 사라졌다면 저장된 ID를 보존하고 확인 가능한 측정 수와 결측을 표시한다. 확인할 ID가 없으면 배열은 비어 있다. 과거 노드 사건에 배치 근거가 없으면 `service_ids=[]`와 ‘발생 시 배치 기록 결측’이 함께 반환된다. 배치가 확인됐고 대상 Pod가 없었다면 ‘대상 서비스 없음’이다.

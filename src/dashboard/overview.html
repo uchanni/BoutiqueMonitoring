@@ -247,8 +247,8 @@
       <div class="incident-preview"><p class="incident-empty">사건 조회 중</p></div>
     </section>
     <section id="incident-recovered" class="incident-panel" aria-labelledby="incident-recovered-title">
-      <div class="incident-head"><h2 id="incident-recovered-title">최근 7일 복구 <span class="incident-count">—</span></h2>
-        <button type="button" class="incident-more" aria-label="최근 복구 목록 보기" aria-haspopup="dialog" disabled>목록 보기</button></div>
+      <div class="incident-head"><h2 id="incident-recovered-title">최근 7일 복구·종료 <span class="incident-count">—</span></h2>
+        <button type="button" class="incident-more" aria-label="최근 복구·종료 목록 보기" aria-haspopup="dialog" disabled>목록 보기</button></div>
       <div class="incident-preview"><p class="incident-empty">사건 조회 중</p></div>
     </section>
     <p id="incident-asof" class="muted"></p>
@@ -643,7 +643,7 @@ async function refreshTrends() {
 }
 const incidentGroups = [
   {panel:'incident-open', key:'open', count:'open_count', label:'현재 장애', empty:'현재 열린 사건이 없습니다.'},
-  {panel:'incident-recovered', key:'recent_recovered', count:'recovered_count', label:'최근 7일 복구', empty:'최근 7일에 복구된 사건이 없습니다.'},
+  {panel:'incident-recovered', key:'recent_recovered', count:'recovered_count', label:'최근 7일 복구·종료', empty:'최근 7일에 복구되거나 종료된 사건이 없습니다.'},
 ];
 const incidentRequests=new Map();
 let incidentData=null;
@@ -664,10 +664,10 @@ function incidentTime(field,value,label) {
   line.append(stamp);
   return line;
 }
-function incidentEvidence(field,evidence,detail) {
+function incidentEvidence(field,evidence,detail,replaced=false) {
   const body=element('div');
   const line=element('p','','incident-evidence');
-  line.append(element('b',field==='opening'?'발생 근거':'복구 근거'),
+  line.append(element('b',field==='opening'?'발생 근거':replaced?'종료 근거':'복구 근거'),
     incidentValue('span',field,evidence?.summary?.trim() || '근거 기록 없음'));
   body.append(line);
   if (detail) {
@@ -689,6 +689,12 @@ function incidentEntry(event,detail) {
   const kinds={node:'노드 관측 단절',heartbeat:'노드 관측 단절',availability:'서비스 중단',cpu:'CPU 과부하',path:'통신 경로'};
   const context=element('p','','incident-context');
   context.append(incidentValue('strong','kind',kinds[event.kind] ?? event.kind));
+  const replaced=event.kind==='cpu' && event.recovered_at &&
+    [event.closure_reason,event.recovery?.closure_reason,event.recovery?.reason,event.recovery?.code].includes('pod_replaced');
+  if (replaced) {
+    article.dataset.closureReason='pod_replaced';
+    context.append(' · ',incidentValue('strong','closure_reason','Pod 교체로 종료'));
+  }
   const node=event.kind==='node' || event.kind==='heartbeat';
   if (node) {
     const ids=event.service_ids, visible=detail?ids:ids.slice(0,2);
@@ -698,7 +704,7 @@ function incidentEntry(event,detail) {
   }
   const dates=element('p','','incident-times');
   dates.append(incidentTime('opened_at',event.opened_at,'발생'));
-  if (event.recovered_at) dates.append(incidentTime('recovered_at',event.recovered_at,'복구'));
+  if (event.recovered_at) dates.append(incidentTime('recovered_at',event.recovered_at,replaced?'종료':'복구'));
   const id=element('p','ID ','incident-id');
   id.append(incidentValue('span','event_id',event.event_id));
   article.append(heading,context,dates,id);
@@ -708,7 +714,7 @@ function incidentEntry(event,detail) {
     else article.append(element('p','당시 배치는 발생 시점의 Pod 위치입니다. 서비스별 가용성은 서비스별 관측에서 확인하세요.','muted'));
   }
   if (detail || !event.recovered_at) article.append(incidentEvidence('opening',event.opening,detail));
-  if (event.recovered_at) article.append(incidentEvidence('recovery',event.recovery,detail));
+  if (event.recovered_at) article.append(incidentEvidence('recovery',event.recovery,detail,replaced));
   return article;
 }
 function nodeAlert(event) {
@@ -785,7 +791,7 @@ function renderIncidentDetail() {
     body.textContent=get('incidents').dataset.phase==='failed'?noIncidentData:'사건 조회 중';
     return;
   }
-  range.textContent=total+'건 중 '+events.length+'건 · '+(recovered?'복구':'발생')+' 최신순 · UTC';
+  range.textContent=total+'건 중 '+events.length+'건 · '+(recovered?'종료':'발생')+' 최신순 · UTC';
   body.replaceChildren(...events.map(e=>incidentEntry(e,true)));
   if (!events.length) body.textContent=group.empty;
 }
@@ -793,7 +799,7 @@ function showIncidents(data,phase) {
   const root=get('incidents');
   const scope=incidentScope(), notice=get('incident-notice');
   const message=phase==='failed'?noIncidentData:phase==='loading'?'사건 조회 중':
-    '현재 장애 '+data.open_count+'건, 최근 7일 복구 '+data.recovered_count+'건';
+    '현재 장애 '+data.open_count+'건, 최근 7일 복구·종료 '+data.recovered_count+'건';
   if (notice.textContent!==message) notice.textContent=message;
   incidentData=data;
   root.dataset.phase=phase;

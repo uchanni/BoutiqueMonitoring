@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-11-29T18:25:03.960369Z",
+  "open_count": 0,
+  "recovered_count": 2,
+  "open": [],
+  "recent_recovered": [
+    {
+      "closure_summary": "Pod 교체로 종료 · d13ac7d7-816c-4673-ae20-ade8864eca8f → d2274743-38bb-406e-85ae-6a97f6e95765",
+      "closure_reason": "pod_replaced",
+      "replacement_pod_uid": "d2274743-38bb-406e-85ae-6a97f6e95765",
+      "closure_evidence": {
+        "old_pod_uid": "d13ac7d7-816c-4673-ae20-ade8864eca8f",
+        "replacement_pod_uid": "d2274743-38bb-406e-85ae-6a97f6e95765",
+        "replacement_node_id": "boutique-cpu-lifecycle-control-plane",
+        "replacement_pod_name": "frontend-7657959bbb-gv62j",
+        "inventory_observed_at": "2026-11-29T18:25:02.864000Z",
+        "namespace": "boutique",
+        "resource_version": "1537",
+        "inventory_pod_uids": [
+          "01b0ee8d-6b58-4641-a4d6-93ddea9281bd",
+          "2930e926-dce0-4f92-92db-b9445f506b24",
+          "295f2a5b-87c2-483a-9683-26a346c9b6a6",
+          "44e82e44-35e3-46ff-a5c1-542f9f46fb1b",
+          "81050521-9215-48b5-8711-5e775c1e2d60",
+          "a51ee308-009a-4f08-aec3-04810e0eb64d",
+          "bcd2cd1c-efd3-4fee-a47e-5f19a989723f",
+          "d2274743-38bb-406e-85ae-6a97f6e95765",
+          "d4cdf8f3-d429-4937-9889-616205fceb8b",
+          "eb8ba873-b3f3-46a6-8660-a8e924c8cfbf",
+          "f491398a-d4b0-4da6-956a-752eb614af8b"
+        ],
+        "replacement_pod": {
+          "pod_uid": "d2274743-38bb-406e-85ae-6a97f6e95765",
+          "pod_name": "frontend-7657959bbb-gv62j",
+          "service_id": "frontend",
+          "node_id": "boutique-cpu-lifecycle-control-plane",
+          "phase": "Running",
+          "terminating": false,
+          "container_names": [
+            "server"
+          ],
+          "created_at": "2026-11-29T18:24:44Z"
+        },
+        "received_at": "2026-11-29T18:25:02.916273Z",
+        "message_id": 106,
+        "agent_id": "boutique-cpu-lifecycle-control-plane",
+        "boot_id": "9e0b917e-1298-4112-8cf9-341bb840695d",
+        "seq": 106,
+        "observer_node_id": "boutique-cpu-lifecycle-control-plane",
+        "replacement_created_at": "2026-11-29T18:24:44.000000Z"
+      },
+      "event_id": "a47582d7-e27f-458d-b7e5-472fdab23bf8",
+      "kind": "cpu",
+      "severity": "WARNING",
+      "target": "frontend · d13ac7d7-816c-4673-ae20-ade8864eca8f/server",
+      "service_ids": [
+        "frontend"
+      ],
+      "opened_at": "2026-11-29T18:24:42.913525Z",
+      "recovered_at": "2026-11-29T18:25:02.916273Z",
+      "rule_version": "cpu-overload-v1",
+      "opening": {
+        "summary": "발생 기준 · CPU limit 대비 사용률 80% 이상 3회 연속 · 99.099%, 99.326%, 99.515%",
+        "sample_ids": [
+          426,
+          456,
+          486
+        ]
+      },
+      "recovery": {
+        "summary": "Pod 교체로 종료 · d13ac7d7-816c-4673-ae20-ade8864eca8f → d2274743-38bb-406e-85ae-6a97f6e95765",
+        "sample_ids": []
+      }
+    },
+    {
+      "closure_summary": null,
+      "closure_reason": "cpu_recovered",
+      "replacement_pod_uid": null,
+      "closure_evidence": null,
+      "event_id": "d5f89718-0cb3-482e-afe8-df41f566b05a",
+      "kind": "cpu",
+      "severity": "WARNING",
+      "target": "frontend · d13ac7d7-816c-4673-ae20-ade8864eca8f/server",
+      "service_ids": [
+        "frontend"
+      ],
+      "opened_at": "2026-11-29T18:22:52.878793Z",
+      "recovered_at": "2026-11-29T18:23:22.897409Z",
+      "rule_version": "cpu-overload-v1",
+      "opening": {
+        "summary": "발생 기준 · CPU limit 대비 사용률 80% 이상 3회 연속 · 99.366%, 99.176%, 99.04%",
+        "sample_ids": [
+          226,
+          246,
+          266
+        ]
+      },
+      "recovery": {
+        "summary": "복구 기준 · CPU limit 대비 사용률 70% 미만 2회 연속 · 64.248%, 0.894%",
+        "sample_ids": [
+          296,
+          326
+        ]
+      }
+    }
+  ]
+}

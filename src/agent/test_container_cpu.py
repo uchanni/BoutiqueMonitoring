@@ -72,6 +72,28 @@ class ContainerCpuTests(unittest.TestCase):
         self.assertNotEqual(next_row["container_started_at"], first["container_started_at"])
         self.assertIsNone(next_row["cpu_observed_at"])
 
+    def test_namespace_inventory_includes_unmeasured_remote_and_pending_pods(self):
+        new, pending, old = (workload(uid, "frontend") for uid in ("new", "pending", "old"))
+        new["spec"]["nodeName"] = "worker-b"
+        new["status"] = {"phase": "Running"}
+        new["metadata"]["creationTimestamp"] = "2026-11-29T23:59:00Z"
+        old["metadata"]["creationTimestamp"] = "malformed"
+        pending["spec"].pop("nodeName")
+        old["metadata"]["deletionTimestamp"] = "2026-11-30T00:00:00Z"
+        items = [new, pending, old, workload("redis", "redis-cart")]
+        data = {"kind": "PodList", "metadata": {"resourceVersion": "123"}, "items": items}
+        rows = agent.inventory(data, "2026-11-30T00:00:00Z")["pods"]
+        self.assertEqual([r["pod_uid"] for r in rows], ["new", "pending", "old", "redis"])
+        self.assertEqual([r["created_at"] for r in rows], ["2026-11-29T23:59:00Z", None, None, None])
+        self.assertEqual(rows[0]["node_id"], "worker-b")
+        self.assertEqual(rows[0]["container_names"], ["sidecar", "server"])
+        self.assertTrue(rows[2]["terminating"])
+        self.assertIsNone(rows[3]["service_id"])
+        self.assertEqual([r["pod_uid"] for r in snapshot(items, [])["container_cpu"]], ["old"])
+        for metadata in ({}, {"resourceVersion": "1", "continue": "next"}, {"resourceVersion": "1", "remainingItemCount": 1}):
+            with self.assertRaises(ValueError):
+                agent.inventory(dict(data, metadata=metadata), "2026-11-30T00:00:00Z")
+
     def test_limit_units_and_unusable_values(self):
         for value, cores in [("200m", 0.2), ("350m", 0.35), ("1", 1.0), ("0.5", 0.5), ("2e-1", 0.2),
                              ("250000u", 0.25), ("125000000n", 0.125), (None, None), ("0", None),
@@ -89,13 +111,17 @@ class WireContractTests(unittest.IsolatedAsyncioTestCase):
             emitted[path] = json.loads(payload)
             return 200
         summary = {"node": {"nodeName": "worker"}, "pods": [measurement("frontend-uid")]}
+        pods = [workload("frontend-uid", "frontend")]
+        listing = agent.inventory({"kind": "PodList", "items": pods, "metadata": {"resourceVersion": "100"}},
+                                  "2026-11-30T00:00:00Z")
         with patch.object(agent, "periodic", one_cycle), patch.object(agent, "read_summary", return_value=summary), \
-             patch.object(agent, "read_pods", return_value=[workload("frontend-uid", "frontend")]), \
+             patch.object(agent, "read_pods", return_value=(pods, listing)), \
              patch.object(agent, "send", side_effect=receive), patch("builtins.print"):
             await agent.run("worker", "127.0.0.1", 0)
         heartbeat, snapshot_post = emitted["heartbeats"], emitted["resource-snapshots"]
         self.assertEqual(set(heartbeat), {"agent_id", "boot_id", "seq", "node_id", "observed_at"})
-        self.assertEqual(set(snapshot_post), set(heartbeat) | {"resources", "container_cpu"})
+        self.assertEqual(set(snapshot_post), set(heartbeat) | {"resources", "container_cpu", "pod_inventory"})
+        self.assertEqual(snapshot_post["pod_inventory"], listing)
         self.assertEqual(snapshot_post["container_cpu"][0]["cpu_cores"], 0.16)
         self.assertEqual(snapshot_post["resources"][1]["cpu_cores"], 0.9)
         self.assertEqual(heartbeat["boot_id"], snapshot_post["boot_id"])

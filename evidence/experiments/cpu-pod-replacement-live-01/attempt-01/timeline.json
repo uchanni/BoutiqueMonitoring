@@ -1,0 +1,43 @@
+{
+  "context": "kind-boutique-cpu-lifecycle",
+  "old": {
+    "name": "frontend-56cd46574b-nfkkt",
+    "uid": "d13ac7d7-816c-4673-ae20-ade8864eca8f",
+    "deleting": null,
+    "created_at": "2026-11-29T18:18:26Z",
+    "node": "boutique-cpu-lifecycle-control-plane",
+    "ready": true,
+    "containers": [
+      {
+        "name": "server",
+        "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+        "resources": {
+          "limits": {
+            "cpu": "200m",
+            "memory": "128Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "64Mi"
+          }
+        }
+      }
+    ]
+  },
+  "deployment_uid": "e25ce78b-458f-4cfc-bc6b-f905ef97344b",
+  "before_strategy": {
+    "rollingUpdate": {
+      "maxSurge": "25%",
+      "maxUnavailable": "25%"
+    },
+    "type": "RollingUpdate"
+  },
+  "concurrency": 8,
+  "request_limit": 200000,
+  "duration_limit_s": 95,
+  "collector_start": "2026-11-29T18:21:24.784608Z",
+  "baseline_at": "2026-11-29T18:21:24.789931Z",
+  "load_started_at": "2026-11-29T18:21:26.819909Z",
+  "load_ended_by_check_at": "2026-11-29T18:23:01.962813Z",
+  "benchmark_exit_code": 1
+}

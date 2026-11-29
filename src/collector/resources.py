@@ -13,7 +13,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from src.collector import cpu, nodes, paths, product, services
+from src.collector import cpu, cpu_inventory, nodes, paths, product, services
 from src.collector import topology
 from src.collector.common import RETENTION, Count, Identifier, UtcTimestamp, utc_text
 from src.detection.heartbeat import TIMEOUT, expire_nodes, observe_heartbeat
@@ -57,6 +57,8 @@ class Resource(BaseModel):
 class Snapshot(Heartbeat):
     resources: list[Resource]
     container_cpu: list[cpu.ContainerCPU] = Field(default_factory=list)
+
+    pod_inventory: cpu_inventory.Inventory | None = None
 
     @model_validator(mode="after")
     def unique_targets(self):
@@ -130,7 +132,7 @@ def maintain(connect, clock):
 @asynccontextmanager
 async def resource_lifespan(connect, clock):
     with closing(connect()) as db:
-        db.executescript(SCHEMA + cpu.SCHEMA + paths.SCHEMA + nodes.SCHEMA + topology.SCHEMA + product.SCHEMA)
+        db.executescript(SCHEMA + cpu.SCHEMA + cpu_inventory.SCHEMA + paths.SCHEMA + nodes.SCHEMA + topology.SCHEMA + product.SCHEMA)
     maintain(connect, clock)
     stop = asyncio.Event()
 
@@ -195,6 +197,8 @@ def resource_router(connect, clock):
         key = (message.agent_id, message.boot_id, message.seq)
         # Empty extension (implicit or explicit) has the exact pre-E1 snapshot digest.
         exclude = {"container_cpu"} if kind == "snapshot" and not message.container_cpu else None
+        if kind == "snapshot" and message.pod_inventory is None:
+            exclude = (exclude or set()) | {"pod_inventory"}
         digest = hashlib.sha256(message.model_dump_json(exclude=exclude).encode()).digest()
         with closing(connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
@@ -226,6 +230,8 @@ def resource_router(connect, clock):
                 db.execute("INSERT INTO heartbeat_observations(message_id,accepted) VALUES (?,0)", (stored.lastrowid,))
             if kind == "snapshot" and message.container_cpu:
                 cpu.save_cpu(db, message, stored.lastrowid, previous[0] if previous else None, advanced, now)
+            if kind == "snapshot" and advanced and message.pod_inventory:
+                cpu_inventory.reconcile(db, message, stored.lastrowid, now)
         return {"result": "evaluated" if advanced else "stored"}
 
     @router.post("/api/v1/heartbeats")

@@ -1,0 +1,93 @@
+{
+  "resource_version": "1537",
+  "pods": [
+    {
+      "uid": "a51ee308-009a-4f08-aec3-04810e0eb64d",
+      "name": "adservice-7547b47487-q5rgj",
+      "app": "adservice",
+      "created_at": "2026-11-29T18:18:26Z",
+      "phase": "Running",
+      "deleting": null
+    },
+    {
+      "uid": "bcd2cd1c-efd3-4fee-a47e-5f19a989723f",
+      "name": "cartservice-698479576d-mqp64",
+      "app": "cartservice",
+      "created_at": "2026-11-29T18:18:26Z",
+      "phase": "Running",
+      "deleting": null
+    },
+    {
+      "uid": "f491398a-d4b0-4da6-956a-752eb614af8b",
+      "name": "checkoutservice-b79f777f5-78t47",
+      "app": "checkoutservice",
+      "created_at": "2026-11-29T18:18:26Z",
+      "phase": "Running",
+      "deleting": null
+    },
+    {
+      "uid": "81050521-9215-48b5-8711-5e775c1e2d60",
+      "name": "currencyservice-5d9895f889-dx8l8",
+      "app": "currencyservice",
+      "created_at": "2026-11-29T18:18:26Z",
+      "phase": "Running",
+      "deleting": null
+    },
+    {
+      "uid": "2930e926-dce0-4f92-92db-b9445f506b24",
+      "name": "emailservice-9ccd97667-vrxr5",
+      "app": "emailservice",
+      "created_at": "2026-11-29T18:18:26Z",
+      "phase": "Running",
+      "deleting": null
+    },
+    {
+      "uid": "d2274743-38bb-406e-85ae-6a97f6e95765",
+      "name": "frontend-7657959bbb-gv62j",
+      "app": "frontend",
+      "created_at": "2026-11-29T18:24:44Z",
+      "phase": "Running",
+      "deleting": null
+    },
+    {
+      "uid": "295f2a5b-87c2-483a-9683-26a346c9b6a6",
+      "name": "paymentservice-7f4c7d8747-7hn5j",
+      "app": "paymentservice",
+      "created_at": "2026-11-29T18:18:27Z",
+      "phase": "Running",
+      "deleting": null
+    },
+    {
+      "uid": "01b0ee8d-6b58-4641-a4d6-93ddea9281bd",
+      "name": "productcatalogservice-6bdf7cd67-mdtf4",
+      "app": "productcatalogservice",
+      "created_at": "2026-11-29T18:18:27Z",
+      "phase": "Running",
+      "deleting": null
+    },
+    {
+      "uid": "d4cdf8f3-d429-4937-9889-616205fceb8b",
+      "name": "recommendationservice-57d7654c9-4bvsf",
+      "app": "recommendationservice",
+      "created_at": "2026-11-29T18:18:27Z",
+      "phase": "Running",
+      "deleting": null
+    },
+    {
+      "uid": "44e82e44-35e3-46ff-a5c1-542f9f46fb1b",
+      "name": "redis-cart-c8ff86559-n4bft",
+      "app": "redis-cart",
+      "created_at": "2026-11-29T18:18:27Z",
+      "phase": "Running",
+      "deleting": null
+    },
+    {
+      "uid": "eb8ba873-b3f3-46a6-8660-a8e924c8cfbf",
+      "name": "shippingservice-78df7c94c-g6rqs",
+      "app": "shippingservice",
+      "created_at": "2026-11-29T18:18:27Z",
+      "phase": "Running",
+      "deleting": null
+    }
+  ]
+}

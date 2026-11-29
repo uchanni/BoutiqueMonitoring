@@ -16,7 +16,6 @@ import socket
 import ssl
 import time
 from urllib.error import HTTPError
-from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
@@ -49,17 +48,39 @@ def read_summary(node, ip):
                 return json.load(response)
 
 
-def read_pods(node):
+def inventory(data, observed_at):
+    metadata = data["metadata"]
+    version = metadata.get("resourceVersion")
+    if (data.get("kind") != "PodList" or not isinstance(version, str) or not version
+            or metadata.get("continue") or metadata.get("remainingItemCount", 0)
+            or not isinstance(data.get("items"), list)):
+        raise ValueError("expected complete versioned boutique PodList")
+    rows = []
+    seen = set()
+    for pod in data["items"]:
+        meta, spec = pod["metadata"], pod["spec"]
+        uid, name = meta["uid"], meta["name"]
+        if meta["namespace"] != "boutique" or not uid or not name or uid in seen:
+            raise ValueError("invalid or duplicate inventory identity")
+        seen.add(uid)
+        app = meta.get("labels", {}).get("app")
+        rows.append({"pod_uid": uid, "pod_name": name, "service_id": app if app in APPS else None,
+                     "created_at": kubelet_time(meta.get("creationTimestamp")),
+                     "node_id": spec.get("nodeName"), "phase": pod.get("status", {}).get("phase", "Unknown"),
+                     "terminating": meta.get("deletionTimestamp") is not None,
+                     "container_names": [c["name"] for c in spec["containers"]]})
+    return {"namespace": "boutique", "resource_version": version, "observed_at": observed_at,
+            "pods": rows}
+
+
+def read_pods():
     context = ssl.create_default_context(cafile=str(SA / "ca.crt"))
-    query = urlencode({"fieldSelector": "spec.nodeName=" + node,
-                       "labelSelector": "app in (" + ",".join(sorted(APPS)) + ")"})
-    request = Request("https://kubernetes.default.svc/api/v1/namespaces/boutique/pods?" + query,
+    request = Request("https://kubernetes.default.svc/api/v1/namespaces/boutique/pods",
                       headers=token_headers())
+    observed_at = utc_now()
     with urlopen(request, context=context, timeout=3) as response:
         data = json.load(response)
-    if data["kind"] != "PodList":
-        raise ValueError("expected PodList")
-    return data["items"]
+    return data["items"], inventory(data, observed_at)
 
 
 def natural(value):
@@ -137,7 +158,7 @@ def snapshot_records(node, summary, pods, previous):
     for pod in pods:
         meta = pod["metadata"]
         app = meta.get("labels", {}).get("app")
-        if (meta["namespace"] == "boutique" and pod["spec"]["nodeName"] == node and app in APPS
+        if (meta["namespace"] == "boutique" and pod["spec"].get("nodeName") == node and app in APPS
                 and pod.get("status", {}).get("phase") not in ("Succeeded", "Failed")):
             uid = meta["uid"]
             stats = by_uid.get(uid, {})
@@ -239,11 +260,11 @@ async def run(node, ip, evidence_cycles):
 
     async def snapshot():
         nonlocal previous, evidence_cycles
-        summary, pods = await asyncio.gather(asyncio.to_thread(read_summary, node, ip),
-                                             asyncio.to_thread(read_pods, node))
+        summary, (pods, pod_inventory) = await asyncio.gather(asyncio.to_thread(read_summary, node, ip),
+                                             asyncio.to_thread(read_pods))
         body, raw, previous = snapshot_records(node, summary, pods, previous)
         sample = message()
-        sample.update(body)
+        sample.update(body, pod_inventory=pod_inventory)
         await publish("resource-snapshots", sample, raw if evidence_cycles > 0 else None)
         evidence_cycles = max(0, evidence_cycles - 1)
 
