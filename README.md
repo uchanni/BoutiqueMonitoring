@@ -48,9 +48,9 @@ curl -fsS http://127.0.0.1:18092/api/v1/services/summary | python3 -m json.tool
 
 기본 화면 상단의 **통신 토폴로지**(`/topology`)를 열면 최근 5분에 통신한 앱을 출발지 → 목적지로 볼 수 있다. E5 클러스터에서 주문 전에는 서비스 10개와 경로 0개가 보였고, 정상 주문 직후에는 TCP 표본 26건이 14개 방향 경로로 표시됐다. 그중 `frontend → checkoutservice → paymentservice` 두 구간의 Pod UID와 주소를 클러스터에서 확인했다. [관측기 설치](deploy/topology/README.md) · [주문 전 화면](evidence/bonus/l1-live-01/before.png) · [주문 후 화면](evidence/bonus/l1-live-01/after.png) · [연결 원자료](evidence/bonus/l1-live-01/README.md)
 
-### 보너스 L2 · 화살표에서 결제 경로 품질 확인
+### 보너스 L2 · 체크아웃의 결제·배송 경로 품질 비교
 
-체크아웃 → 결제 화살표는 정상일 때 녹색 실선, 지연일 때 주황 실선, 연결 실패 시 빨간 점선으로 표시된다. 화살표 옆에서 상태와 수치를 확인하고, 우측 패널에서 최근 5분의 성공 TCP 연결 지연 p95와 Timeout 건수·시도 수를 읽는다. 화면 상단에는 독립 점검으로 판정한 결제 서비스 상태가 함께 표시된다. 능동 점검을 배치한 경로는 체크아웃 → 결제 한 곳이다. [정상·지연·차단·복구 화면과 재현 방법](evidence/bonus/l2-live-01/README.md) · [수집·판정 원리](docs/architecture.md#서비스-통신-그래프)
+체크아웃 → 결제와 체크아웃 → 배송의 현재 상태, 최근 5분간 새 TCP 연결의 성공 지연 p95, Timeout/전체 시도를 같은 화면에서 확인한다. 각 방향선은 정상·지연·실패를 색·선 모양·라벨로 표시한다. 결제 서비스 자체의 가용성은 상단에 따로 표시한다. [배송 지연·차단 및 정상 결제 경로 동시 비교](evidence/bonus/l2-multiroute-live-01/README.md) · [기존 결제 지연·차단 증빙](evidence/bonus/l2-live-01/README.md) · [수집·판정 원리](docs/architecture.md#서비스-통신-그래프)
 
 ### 보너스 L3 · 실제 호출자의 자동 발견과 5분 만료
 

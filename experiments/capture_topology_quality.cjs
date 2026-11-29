@@ -52,7 +52,7 @@ function verifyStage(scene, experiment, stage, activeEvent) {
   }
   for (const e of map.edges) {
     assert.equal(e.observations,counts.get(e.source+'/'+e.destination) ?? 0);
-    if (e !== edge) assert.equal(e.quality,null);
+    if (e !== edge && !(e.source === source && e.destination === 'shippingservice')) assert.equal(e.quality,null);
   }
   if (stage === 'normal') assert.ok(edge.observations > 0, 'need a live data-bearing socket for the baseline');
   if (!edge.observations) assert.ok(['active_incident','recent_recovery'].includes(edge.visibility_reason));
@@ -60,7 +60,7 @@ function verifyStage(scene, experiment, stage, activeEvent) {
   assert.ok(q && pathMatches(q, source));
   assert.equal(q.source, 'active_tcp_probe');
   assert.equal(q.status, expected);
-  const rows = raw.path_samples;
+  const rows = raw.path_samples.filter(r => pathMatches(r, source));
   for (const r of rows) {
     assert.ok(pathMatches(r,source));
     assert.ok(r.observed_at > start && r.observed_at <= end && r.received_at <= end);

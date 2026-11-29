@@ -30,8 +30,8 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:summary-v1 src/agent
 docker build -t boutique-product-probe:product-v1 -f src/agent/Dockerfile.product src/agent
-docker build -t boutique-payment-collector:topology-l3-v1 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:summary-v1 boutique-product-probe:product-v1 boutique-payment-collector:topology-l3-v1 --name "$cluster"
+docker build -t boutique-payment-collector:multiroute-v1 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:summary-v1 boutique-product-probe:product-v1 boutique-payment-collector:multiroute-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" apply -f deploy/product-probe.yaml

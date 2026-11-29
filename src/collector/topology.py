@@ -16,7 +16,7 @@ from src.detection.payment import PAYMENT, STALE_SECONDS, classify
 WINDOW = timedelta(minutes=5)
 SOURCE = "pod_tcp_sockets"
 CHECKOUT = "checkoutservice"
-PROBE_PATH = (CHECKOUT, PAYMENT, 50051, "tcp_connect")
+QUALITY_DESTINATIONS = (PAYMENT, "shippingservice")
 # The observer sees the listening container port, after Kubernetes Service translation.
 LISTEN_PORTS = {service: port for service, (_, port) in SERVICES.items()}
 LISTEN_PORTS.update(frontend=8080, emailservice=8080)
@@ -65,17 +65,16 @@ class Observation(BaseModel):
 
 
 def checkout_samples(db, window):
-    """Return the measured source/target only. The independent control probe is a different route."""
+    """Both measured checkout routes, excluding the independent control probe."""
     return db.execute(
         f"""SELECT {PATH_FIELDS},{SAMPLE_FIELDS},s.path_id FROM tcp_paths p JOIN path_samples s USING(path_id)
-            WHERE p.source_id=? AND p.destination_id=? AND p.port=? AND p.method=?
+            WHERE p.source_id=? AND p.destination_id IN (?,?) AND p.port=50051 AND p.method='tcp_connect'
               AND s.observed_at>? AND s.observed_at<=? AND s.received_at<=?
-            ORDER BY s.observed_at,s.sample_id""", (*PROBE_PATH, *window)
+            ORDER BY s.observed_at,s.sample_id""", (CHECKOUT, *QUALITY_DESTINATIONS, *window)
     ).fetchall()
 
 
-def checkout_quality(db, window, end):
-    samples = checkout_samples(db, window)
+def checkout_quality(db, window, end, samples):
     if not samples:
         return None
     latest = next((row for row in reversed(samples) if row["voted"]), samples[-1])
@@ -177,28 +176,31 @@ def topology_router(connect, clock, payment_source):
                    FROM topology_observations""" + where + " GROUP BY source,destination ORDER BY source,destination",
                 window
             )]
-            quality = checkout_quality(db, window, end)
-            checkout_edge = next((edge for edge in edges if (edge["source"], edge["destination"]) == PROBE_PATH[:2]), None)
-            # Keep an already observed route visible through a sustained fault. A probe alone cannot create an edge.
-            retain_known_route = quality and (quality["status"] in ("WARN", "FAILED") or
-                                              (quality["status"] == "NORMAL" and quality["recent_recovery"]))
-            if checkout_edge is None and retain_known_route:
-                witness = db.execute(
-                    """SELECT observed_at FROM topology_observations WHERE source=? AND destination=?
-                        AND observed_at>=? AND observed_at<=? AND received_at<=? ORDER BY observed_at DESC LIMIT 1""",
-                    (CHECKOUT, PAYMENT, utc_text(end - RETENTION), *window[1:])
-                ).fetchone()
-                if witness:
-                    checkout_edge = dict(source=CHECKOUT, destination=PAYMENT, observations=0,
-                                         last_observed_at=witness["observed_at"])
-                    edges.append(checkout_edge)
-                    edges.sort(key=lambda e: (e["source"], e["destination"]))
+            edge_map = {(e["source"], e["destination"]): e for e in edges}
             for edge in edges:
-                edge["quality"] = quality if edge is checkout_edge else None
-                if edge["observations"]:
-                    edge["visibility_reason"] = "observed"
-                else:
-                    edge["visibility_reason"] = "recent_recovery" if quality["status"] == "NORMAL" else "active_incident"
+                edge.update(quality=None, visibility_reason="observed")
+            samples = checkout_samples(db, window)
+            for destination in QUALITY_DESTINATIONS:
+                quality = checkout_quality(db, window, end, [s for s in samples if s["destination_id"] == destination])
+                edge = edge_map.get((CHECKOUT, destination))
+                if edge is not None:
+                    edge["quality"] = quality
+                elif quality:
+                    reason = None
+                    if quality["status"] in ("WARN", "FAILED"):
+                        reason = "active_incident"
+                    elif quality["status"] == "NORMAL" and quality["recent_recovery"]:
+                        reason = "recent_recovery"
+                    if reason:
+                        witness = db.execute(
+                            """SELECT max(observed_at) FROM topology_observations WHERE source=? AND destination=?
+                               AND observed_at>=? AND observed_at<=? AND received_at<=?""",
+                            (CHECKOUT, destination, utc_text(end - RETENTION), *window[1:]),
+                        ).fetchone()[0]
+                        if witness:
+                            edges.append(dict(source=CHECKOUT, destination=destination, observations=0,
+                                              last_observed_at=witness, quality=quality, visibility_reason=reason))
+            edges.sort(key=lambda e: (e["source"], e["destination"]))
             payment = payment_availability(db, payment_source, end)
         dynamic = sorted({edge["source"] for edge in edges if edge["observations"]} - SERVICES.keys())
         return {"generated_at": window[1], "window_seconds": int(WINDOW.total_seconds()),

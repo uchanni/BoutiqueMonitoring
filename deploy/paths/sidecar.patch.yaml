@@ -8,7 +8,7 @@ spec:
         - name: path-probe
       containers:
         - name: path-probe
-          image: boutique-path-agent:e3-v1
+          image: boutique-path-agent:l2-multi-v1
           imagePullPolicy: Never
           env:
             - name: SOURCE_ID

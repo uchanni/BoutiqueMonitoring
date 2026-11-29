@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-29T13:40:30.309162+00:00",
+  "workloads": [
+    {
+      "namespace": "monitoring",
+      "pod": "collector-76f8568988-pwfrf",
+      "uid": "b580f84f-8ef6-4615-a516-f1475ccea9f8",
+      "container": "collector",
+      "image": "docker.io/library/boutique-payment-collector:multiroute-v1",
+      "image_id": "sha256:19361dfb593efc644719c98b35dcd024297f4a6400be42a69eb8de33f71691f2",
+      "sha256": {
+        "src/collector/topology.py": "225a14d9d18c84fdb278c69813c80d725d45985039fa9b7d7da22c6bade398b2",
+        "src/dashboard/topology.html": "47f02fae131fc5e1511d58b72aaad3ac7c1d1512fbceb0ec34e273e5aeccd5b3"
+      }
+    },
+    {
+      "namespace": "boutique",
+      "pod": "checkoutservice-674cc6b887-stdpq",
+      "uid": "2bc03aad-8ac4-49a8-9b81-a5814c15498c",
+      "container": "path-probe",
+      "image": "docker.io/library/boutique-path-agent:l2-multi-v1",
+      "image_id": "sha256:104c90a4f5624dbe6477c039dcad782e224d0f688c67f68ea2f64909ae670645",
+      "sha256": {
+        "src/agent/path_agent.py": "9acc8f58e5ebd941c0f0bb07a0b166bad3f37f9b91f1755c6334a5facff639d3"
+      }
+    }
+  ]
+}

@@ -19,10 +19,19 @@ class PathAgentTests(unittest.IsolatedAsyncioTestCase):
                 "port", "method", "observed_at", "result", "latency_ms"}
         boots = set()
         for source, uid in [("checkoutservice", "checkout-uid"), ("payment-probe", "independent-uid")]:
-            responses = [io.BytesIO(), io.BytesIO()]
+            destinations = (["paymentservice", "shippingservice"] if source == "checkoutservice"
+                            else ["paymentservice"])
+            started = []
+            async def attempt(*, host, port, deadline):
+                started.append((host, port, deadline))
+                await asyncio.sleep(0)
+                if source == "checkoutservice":
+                    self.assertEqual(len(started) % 2, 0, "both probes must start concurrently")
+                return ("timeout", None) if host.startswith("shipping") else ("success", 250.0001)
             with patch.object(path_agent, "observation_slots", two_slots), \
-                 patch.object(path_agent, "probe", AsyncMock(side_effect=[("success", 250.0001), ("timeout", None)])), \
-                 patch.object(payment_agent, "urlopen", side_effect=responses) as posts, patch("builtins.print"):
+                 patch.object(path_agent, "probe", attempt), \
+                 patch.object(payment_agent, "urlopen", side_effect=lambda *a, **kw: io.BytesIO()) as posts, \
+                 patch("builtins.print"):
                 await path_agent.run(source, uid)
             payloads = []
             for call in posts.call_args_list:
@@ -32,11 +41,19 @@ class PathAgentTests(unittest.IsolatedAsyncioTestCase):
                 body = json.loads(req.data)
                 self.assertEqual(set(body), keys)
                 self.assertEqual((body["source_id"], body["source_pod_uid"]), (source, uid))
-                self.assertEqual((body["destination_id"], body["port"], body["method"]),
-                                 ("paymentservice", 50051, "tcp_connect"))
+                self.assertEqual((body["port"], body["method"]), (50051, "tcp_connect"))
                 payloads.append(body)
-            self.assertEqual([p["seq"] for p in payloads], [1, 3])
-            self.assertEqual([(p["result"], p["latency_ms"]) for p in payloads], [("success", 250.0001), ("timeout", None)])
+            payloads.sort(key=lambda p: p["seq"])
+            self.assertEqual([p["destination_id"] for p in payloads], destinations * 2)
+            self.assertEqual([p["seq"] for p in payloads], [1, 2, 5, 6] if len(destinations) == 2 else [1, 3])
+            for p, (host, port, _) in zip(payloads, started):
+                self.assertEqual((host, port), (p["destination_id"] + ".boutique.svc", p["port"]))
+                expected = ("timeout", None) if p["destination_id"] == "shippingservice" else ("success", 250.0001)
+                self.assertEqual((p["result"], p["latency_ms"]), expected)
+            if len(destinations) == 2:
+                for i in (0, 2):
+                    self.assertEqual(payloads[i]["observed_at"], payloads[i+1]["observed_at"])
+                    self.assertEqual(started[i][2], started[i+1][2])
             self.assertEqual(len({p["boot_id"] for p in payloads}), 1)
             boots.add(payloads[0]["boot_id"])
         self.assertEqual(len(boots), 2)

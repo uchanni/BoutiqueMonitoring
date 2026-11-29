@@ -186,3 +186,38 @@ class TopologyTests(unittest.TestCase):
         self.assertEqual(self.post(peers=[self.peer, self.peer | {"source_pod_uid":"new-uid"}]).status_code, 422)
         self.assertEqual(self.graph()["edges"], [])
         self.assertEqual(self.post(peers=[self.peer | {"source":"1"+"a"*62}]).json()["inserted"], 1)
+
+    def test_shipping_quality_and_retention_are_independent_of_payment(self):
+        self.post().raise_for_status()
+        ship = "shippingservice"
+        for i in range(3):
+            self.send_path(2*i, latency=2)
+            self.send_path(2*i+1, result="timeout", destination_id=ship)
+            self.send_path(i, latency=900, source="payment-probe")
+            self.now += timedelta(seconds=5)
+        # Shipping failure alone cannot create an unobserved edge.
+        paid, = self.graph()["edges"]
+        self.assertEqual(paid["quality"]["status"], "NORMAL")
+        self.post(destination=ship, destination_pod_uid="ship-uid",
+                  peers=[self.peer | {"destination_ip":"10.42.1.9"}]).raise_for_status()
+        snapshot = self.graph()
+        raw = self.client.get(self.raw, params={"end":snapshot["generated_at"]}).json()["path_samples"]
+        self.assertEqual({r["source_id"] for r in raw}, {"checkoutservice"})
+        self.assertEqual(len(raw),6)
+        payment, shipping = [e["quality"] for e in snapshot["edges"]]
+        for q in (payment,shipping):
+            self.assertEqual(q["sample_ids"], [r["sample_id"] for r in raw if r["destination_id"]==q["destination_id"]])
+        self.assertEqual((payment["p95_ms"],payment["timeout_count"],payment["open_event_ids"]), (2,0,{}))
+        self.assertEqual((shipping["status"],shipping["p95_ms"],shipping["timeout_count"]), ("FAILED",None,3))
+        event = shipping["open_event_ids"]["path-failure-v1"]
+        self.now += timedelta(minutes=5)
+        self.send_path(7,result="error",destination_id=ship)
+        retained, = self.graph()["edges"]
+        self.assertEqual((retained["destination"],retained["visibility_reason"]), (ship,"active_incident"))
+        for seq in (8,9):
+            self.now += timedelta(seconds=5)
+            self.send_path(seq,latency=3,destination_id=ship)
+        recovered, = self.graph()["edges"]
+        self.assertEqual(recovered["quality"]["recent_recovery"]["event_id"], event)
+        self.assertEqual(recovered["visibility_reason"],"recent_recovery")
+        self.assertEqual(self.graph(snapshot["generated_at"]),snapshot)

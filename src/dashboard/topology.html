@@ -43,24 +43,24 @@
   [data-status="NORMAL"] { --tone: #146953; --tint: #e5f4eb; }
   [data-status="WARN"] { --tone: #a54c03; --tint: #fff0dd; }
   [data-status="FAILED"] { --tone: #ac2c36; --tint: #ffebed; }
-  #quality-detail, #quality-label, #directions .instrumented { color: var(--tone, #526361); }
+  .quality-card, .quality-label, #directions .instrumented { color: var(--tone, #526361); }
   #directions .instrumented { stroke: currentColor; stroke-width: 3.2; }
   #directions .instrumented[data-status="FAILED"] { stroke-width: 4; stroke-dasharray: 9 5; }
   #directions .instrumented[data-status="WARN"] { stroke-width: 4; }
   #directions .instrumented[data-status="UNKNOWN"] { stroke-dasharray: 2 4; }
-  #quality-label rect { fill: var(--tint, #f0f3f1); stroke: currentColor; }
-  #quality-label text { fill: currentColor; font-size: 14px; font-weight: 700; }
-  #quality-label[hidden], [hidden] { display: none; }
-  #quality-detail { padding: 13px 15px; border-bottom: 1px solid #d8e4de; }
+  .quality-label rect { fill: var(--tint, #f0f3f1); stroke: currentColor; }
+  .quality-label text { fill: currentColor; font-size: 14px; font-weight: 700; }
+  .quality-label[hidden], [hidden] { display: none; }
+  .quality-card { padding: 13px 15px; border-bottom: 1px solid #d8e4de; }
   .detail-head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .detail-head strong { overflow-wrap:anywhere; }
   .chip { display:inline-block; border-radius:4px; background:var(--tint, #edf1ef); color:var(--tone, #465b54); padding:2px 7px; font-size:13px; font-weight:700; white-space:nowrap; }
   .readings { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:9px 0 5px; }
-  .readings dt, #quality-when, #app-observation { font-size:12px; color:#456158; }
+  .readings dt, [id$="quality-when"], [id$="app-observation"] { font-size:12px; color:#456158; }
   .readings dd { font-size:21px; font-weight:650; color:#1f3933; font-variant-numeric:tabular-nums; }
-  #quality-evidence { display:block; font-size:12px; color:#374a43; overflow-wrap:anywhere; }
-  #quality-evidence a { color:inherit; }
-  #quality-detail p { margin-top:3px; }
+  [id$="quality-evidence"] { display:block; font-size:12px; color:#374a43; overflow-wrap:anywhere; }
+  [id$="quality-evidence"] a { color:inherit; }
+  .quality-card p { margin-top:3px; }
   #payment-state[data-status="UP"] { color:#146953; }
   #payment-state[data-status="DOWN"] { color:#ac2c36; }
   #payment-state { color:#526361; }
@@ -76,7 +76,7 @@
   figcaption { border-top: 1px solid #dee7e3; overflow-wrap: anywhere; }
   .source { padding: 12px 0; }
   code { font-family: ui-monospace, monospace; }
-  .table-wrap { max-height: 365px; overflow: auto; }
+  .table-wrap { max-height: 240px; overflow: auto; }
   table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; text-align: left; }
   thead th { position: sticky; top: 0; background: #edf3f0; color: #345249; z-index: 1; }
   td, th { padding: 7px 10px; border-bottom: 1px solid #e0e8e3; }
@@ -120,23 +120,28 @@
           <marker id="arrow" viewBox="0 0 10 8" markerWidth="9" markerHeight="7" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#80948e"/></marker>
           <marker id="quality-arrow" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="context-stroke"/></marker>
         </defs>
-        <g id="directions"></g><g id="services"></g><g id="quality-label" hidden><path fill="none" stroke="currentColor"/><rect rx="5" height="26"/><text text-anchor="middle" y="18"></text></g>
+        <g id="directions"></g><g id="services"></g><g id="quality-label" class="quality-label" hidden><path fill="none" stroke="currentColor"/><rect rx="5" height="26"/><text text-anchor="middle" y="18"></text></g><g id="shipping-quality-label" class="quality-label" hidden><path fill="none" stroke="currentColor"/><rect rx="5" height="26"/><text text-anchor="middle" y="18"></text></g>
       </svg>
       <figcaption id="graph-caption">화살표는 연결의 출발지에서 목적지로 향합니다.</figcaption>
     </figure>
     <section class="panel" aria-labelledby="paths-title">
       <div class="panel-head"><h2 id="paths-title">경로 품질</h2><small>체크아웃 Pod의 능동 TCP 점검</small></div>
-      <div id="quality-detail">
-        <div class="detail-head"><strong>checkoutservice → paymentservice</strong><span class="chip" id="quality-state">조회 중</span></div>
+      <div id="quality-detail" class="quality-card" data-source="checkoutservice" data-destination="paymentservice">
+        <div class="detail-head"><strong>checkoutservice → paymentservice:50051</strong><span class="chip" id="quality-state">조회 중</span></div>
         <dl class="readings"><div><dt>연결 지연 p95 · 최근 5분</dt><dd id="quality-p95">—</dd></div><div><dt>Timeout / 전체 시도 · 최근 5분</dt><dd id="quality-timeouts">—</dd></div></dl>
         <p id="quality-when"></p><p id="quality-evidence"></p><p id="app-observation"></p>
+      </div>
+      <div id="shipping-quality-detail" class="quality-card" data-source="checkoutservice" data-destination="shippingservice">
+        <div class="detail-head"><strong>checkoutservice → shippingservice:50051</strong><span class="chip" id="shipping-quality-state">조회 중</span></div>
+        <dl class="readings"><div><dt>연결 지연 p95 · 최근 5분</dt><dd id="shipping-quality-p95">—</dd></div><div><dt>Timeout / 전체 시도 · 최근 5분</dt><dd id="shipping-quality-timeouts">—</dd></div></dl>
+        <p id="shipping-quality-when"></p><p id="shipping-quality-evidence"></p><p id="shipping-app-observation"></p>
       </div>
       <div class="panel-head"><h2>표시 경로</h2><small>경로를 선택해 강조</small></div>
       <div class="table-wrap"><table><thead><tr><th scope="col">출발 → 목적</th><th scope="col" class="num">5분 표본</th><th scope="col">앱 관측 UTC</th></tr></thead><tbody id="edges"></tbody></table></div>
       <p id="edge-note" class="muted">조회 중</p>
     </section>
   </div>
-  <p class="source">화살표는 앱 Pod의 실제 TCP 소켓에서 확인한 통신 방향입니다. 기본 10개 외 서비스는 최근 5분간 관측된 앱 연결이 있을 때 표시됩니다. 5분 표본은 소켓 관측 횟수입니다. 경로 품질은 체크아웃 Pod에서 결제 포트로 새 TCP 연결을 시도해 측정합니다.</p>
+  <p class="source">화살표는 앱 Pod의 실제 TCP 소켓에서 확인한 통신 방향입니다. 기본 10개 외 서비스는 최근 5분간 관측된 앱 연결이 있을 때 표시됩니다. 5분 표본은 소켓 관측 횟수입니다. 경로 품질은 체크아웃 Pod에서 결제·배송 서비스의 50051 포트로 새 TCP 연결을 시도해 각각 측정합니다.</p>
 </main>
 <script>
 'use strict';
@@ -153,7 +158,7 @@ function svgElement(name,attributes={}) {
   for (const [key,value] of Object.entries(attributes)) item.setAttribute(key,value);
   return item;
 }
-const checkoutPath = edge => edge.source==='checkoutservice' && edge.destination==='paymentservice';
+const checkoutPath = edge => edge.source==='checkoutservice' && ['paymentservice','shippingservice'].includes(edge.destination);
 const qualityNames={NORMAL:'정상', WARN:'지연', FAILED:'실패', UNKNOWN:'판정 보류', UNMEASURED:'미측정'};
 const qualityOf = edge => edge?.quality?.status ?? 'UNMEASURED';
 const formatLatency = value => Number.isFinite(value) ? new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2}).format(value)+' ms' : '—';
@@ -207,18 +212,20 @@ function pathFor(a,b,compact) {
   const bend=Math.min(36,length*.12),cx=(a.x+b.x)/2-ny*bend,cy=(a.y+b.y)/2+nx*bend;
   return 'M '+(a.x+nx*7)+' '+(a.y+ny*7)+' Q '+cx+' '+cy+' '+(b.x-nx*8)+' '+(b.y-ny*8);
 }
-function labelQuality(edge,line,compact) {
+function labelQuality(edge,line,compact,dual) {
   const quality=edge.quality,status=qualityOf(edge);
-  const label=byId('quality-label'),text=label.querySelector('text');
+  const shipping=edge.destination==='shippingservice';
+  const label=byId(shipping?'shipping-quality-label':'quality-label'),text=label.querySelector('text');
   label.removeAttribute('hidden');
   Object.assign(label.dataset,{source:edge.source,destination:edge.destination,status});
   const metric=status==='FAILED' ? 'Timeout '+quality.timeout_count+'/'+quality.attempt_count :
     quality && Number.isFinite(quality.p95_ms) ? 'p95 '+formatLatency(quality.p95_ms) : '';
-  text.textContent=qualityNames[status]+(metric?' · '+metric:'');
+  text.textContent=(dual?(shipping?'배송 · ':'결제 · '):'')+qualityNames[status]+(metric?' · '+metric:'');
   const width=Math.ceil(text.getComputedTextLength())+20;
   const point=line.getPointAtLength(line.getTotalLength()/2);
-  const x=compact ? Math.min(354-width/2-3,point.x+24) : point.x;
-  const y=compact ? byId('graph').viewBox.baseVal.height-32 : point.y+12;
+  const box=byId('graph').viewBox.baseVal;
+  const x=dual ? box.width*(shipping ? 0.75 : 0.25) : compact ? Math.min(354-width/2-3,point.x+24) : point.x;
+  const y=dual ? box.height-32 : compact ? byId('graph').viewBox.baseVal.height-32 : point.y+12;
   label.setAttribute('transform','translate('+x+','+y+')');
   const rect=label.querySelector('rect');
   rect.setAttribute('width',width); rect.setAttribute('x',-width/2);
@@ -228,16 +235,17 @@ function labelQuality(edge,line,compact) {
 function draw() {
   const directions=byId('directions'),services=byId('services');
   directions.replaceChildren();services.replaceChildren();
-  byId('quality-label').setAttribute('hidden','');
+  for (const label of document.querySelectorAll('.quality-label')) label.setAttribute('hidden','');
   if (!snapshot) return;
   const ids=snapshot.nodes.map(n=>n.service_id).sort();
   const compact=narrow.matches, {positions,height}=nodePositions(ids,compact);
-  byId('graph').setAttribute('viewBox','0 0 '+(compact?354:940)+' '+height);
+  const dual=snapshot.edges.filter(edge=>checkoutPath(edge) && edge.quality).length===2;
+  byId('graph').setAttribute('viewBox','0 0 '+(compact?354:940)+' '+(height+(dual?34:0)));
   const seen=new Set();
   let highlighted=null;
   for (const edge of snapshot.edges) {
     if (edge.observations>0) { seen.add(edge.source);seen.add(edge.destination); }
-    const measured=checkoutPath(edge);
+    const measured=checkoutPath(edge) && Boolean(edge.quality);
     const active=keyOf(edge)===selected;
     const line=svgElement('path',{'data-source':edge.source,'data-destination':edge.destination,
       d:pathFor(positions.get(edge.source),positions.get(edge.destination),compact),
@@ -246,7 +254,7 @@ function draw() {
     const title=svgElement('title');
     title.textContent=edge.source+' → '+edge.destination+' · 관측 '+edge.observations+'회';
     line.append(title);directions.append(line);
-    if (measured) labelQuality(edge,line,compact);
+    if (measured) labelQuality(edge,line,compact,dual);
     if (active) highlighted={edge,line};
   }
   if (highlighted) directions.append(highlighted.line);
@@ -289,22 +297,28 @@ function addRow(edge,key) {
 function updateSelection() {
   for (const [key,item] of rows) item.button.setAttribute('aria-pressed',String(key===selected));
 }
-function showQuality(data) {
-  const edge=data?.edges.find(checkoutPath),quality=edge?.quality,status=qualityOf(edge);
-  byId('quality-detail').dataset.status=status;
-  byId('quality-state').textContent=data?qualityNames[status]:'조회 실패';
-  byId('quality-p95').textContent=formatLatency(quality?.p95_ms);
-  byId('quality-timeouts').textContent=quality?quality.timeout_count+' / '+quality.attempt_count:'—';
+function showPathQuality(data,destination,prefix) {
+  const edge=data?.edges.find(e=>e.source==='checkoutservice' && e.destination===destination);
+  const quality=edge?.quality,status=qualityOf(edge);
+  const field=id=>byId(prefix+id);
+  field('quality-detail').dataset.status=status;
+  field('quality-state').textContent=data?qualityNames[status]:'조회 실패';
+  field('quality-p95').textContent=formatLatency(quality?.p95_ms);
+  field('quality-timeouts').textContent=quality?quality.timeout_count+' / '+quality.attempt_count:'—';
   const stamp=quality?.last_observed_at;
-  byId('quality-when').textContent=stamp?'마지막 점검 '+utc(stamp).slice(11,19)+' UTC · 표본 #'+quality.latest_sample_id:'';
+  field('quality-when').textContent=stamp?'마지막 점검 '+utc(stamp).slice(11,19)+' UTC · 표본 #'+quality.latest_sample_id:'';
   const events=quality?.open_event_ids ?? {};
   const rule=status==='FAILED'?'path-failure-v1':status==='WARN'?'path-latency-v1':null;
   const witness=rule && events[rule] ? (status==='FAILED'?'Timeout 또는 연결 오류 3회 연속':'연결 지연 250 ms 초과 3회 연속')+' · 사건 '+events[rule] : '';
   const recovery=quality?.recent_recovery;
-  byId('quality-evidence').textContent=witness || (status==='UNKNOWN'?'현재 상태를 판정할 유효한 최근 점검이 부족합니다.':
+  field('quality-evidence').textContent=witness || (status==='UNKNOWN'?'현재 상태를 판정할 유효한 최근 점검이 부족합니다.':
     recovery && status==='NORMAL'?'복구 '+utc(recovery.recovered_at).slice(11,19)+' UTC · 사건 '+recovery.event_id:'');
-  byId('app-observation').textContent=!data?'':!edge?'관측 구간에 표시할 앱 경로가 없습니다.':
+  field('app-observation').textContent=!data?'':!edge?'관측 구간에 표시할 앱 경로가 없습니다.':
     edge.observations===0?'최근 5분 앱 소켓 0건 · '+(edge.visibility_reason==='recent_recovery'?'최근 경로 복구':'경로 장애')+'로 유지 · 마지막 앱 관측 '+utc(edge.last_observed_at)+' UTC':'';
+}
+function showQuality(data) {
+  showPathQuality(data,'paymentservice','');
+  showPathQuality(data,'shippingservice','shipping-');
   const payment=data?.payment_availability;
   const state=byId('payment-state');
   state.dataset.status=payment?.status ?? 'UNKNOWN';

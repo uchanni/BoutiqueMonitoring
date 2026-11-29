@@ -1,0 +1,397 @@
+[
+  {
+    "timestamp": "2026-11-29T13:35:00.408944052Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:05.358923549Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:10.052594333Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:15.022624894Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:20.042694116Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:25.154145075Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:30.335904314Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:35.030501702Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:40.069534514Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:45.022539776Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:50.023329771Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:35:55.027876867Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:00.025630753Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:05.026504277Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:10.015721688Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:15.02944053Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:20.024809802Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:25.013960576Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:30.031619305Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:35.024346343Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:40.021873032Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:45.021253186Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:50.032703283Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:36:55.045024673Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:00.046913875Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:05.017332933Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:10.024522286Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:15.039518345Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:20.049959029Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:25.024177211Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:30.143307694Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:35.01886976Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:40.036215443Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:45.031705169Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:50.026863014Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:37:55.124751808Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:00.057233289Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:05.039203387Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:10.04002489Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:15.028037213Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:20.041376539Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:25.017229788Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:30.328848807Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:35.014826846Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:40.208624013Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:45.041686249Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:50.030021387Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:38:55.051587845Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:00.0528296Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:05.026771469Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:10.053571874Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:15.03104601Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:20.037422667Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:25.053392967Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:30.04259113Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:35.032093615Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:40.049615548Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:45.028658174Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:50.105845344Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:39:55.038347762Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:00.224218363Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:05.040893557Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:07.631633159Z",
+    "http.req.path": "/",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:10.164463231Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:15.123421741Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:18.105703191Z",
+    "http.req.path": "/",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:20.042773973Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:25.037215497Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:25.165711145Z",
+    "http.req.path": "/",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:30.071114648Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:32.843682518Z",
+    "http.req.path": "/",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:35.045087618Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:40.154589919Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:45.044650088Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:50.058003304Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:55.032468081Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:40:55.033477754Z",
+    "http.req.path": "/",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:42:50.037436787Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  },
+  {
+    "timestamp": "2026-11-29T13:42:55.130691592Z",
+    "http.req.path": "/product/OLJCESPC7Z",
+    "error": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\""
+  }
+]

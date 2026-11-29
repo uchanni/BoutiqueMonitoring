@@ -18,7 +18,7 @@ docker save -o "$E5_IMAGES/redis-arm64.tar" redis:alpine
 docker build --platform linux/arm64 -t boutique-payment-agent:summary-v1 src/agent
 docker build --platform linux/arm64 -t boutique-product-probe:product-v1 -f src/agent/Dockerfile.product src/agent
 docker build --platform linux/arm64 -t boutique-node-agent:e1-v1 -f src/agent/Dockerfile.node src/agent
-docker build --platform linux/arm64 -t boutique-path-agent:e3-v1 -f src/agent/Dockerfile.path src/agent
-docker build --platform linux/arm64 -t boutique-payment-collector:topology-l3-v1 -f deploy/collector/Dockerfile .
+docker build --platform linux/arm64 -t boutique-path-agent:l2-multi-v1 -f src/agent/Dockerfile.path src/agent
+docker build --platform linux/arm64 -t boutique-payment-collector:multiroute-v1 -f deploy/collector/Dockerfile .
 docker save -o "$E5_IMAGES/monitor-arm64.tar" boutique-payment-agent:summary-v1 boutique-node-agent:e1-v1 \
-    boutique-product-probe:product-v1 boutique-path-agent:e3-v1 boutique-payment-collector:topology-l3-v1
+    boutique-product-probe:product-v1 boutique-path-agent:l2-multi-v1 boutique-payment-collector:multiroute-v1

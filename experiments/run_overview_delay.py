@@ -1,4 +1,4 @@
-"""Run the E3 delay or E4 connection failure on the verified checkout-to-payment path."""
+"""Apply a bounded fault to a verified checkout path in the E5 cluster."""
 import argparse
 from datetime import datetime, timezone
 import ipaddress
@@ -42,10 +42,11 @@ def run(args):
     node = pod["spec"]["nodeName"]
     if node not in ("e5-server", "e5-worker-a", "e5-worker-b") or pod["spec"].get("hostNetwork"):
         raise ValueError("Expected a checkout Pod on the dedicated E5 cluster network")
-    svc = json.loads(output(kube + ["get", "svc", "paymentservice", "-o", "json"]))
-    if svc["spec"]["selector"].get("app") != "paymentservice" or not any(
+    destination = args.destination
+    svc = json.loads(output(kube + ["get", "svc", destination, "-o", "json"]))
+    if svc["spec"]["selector"].get("app") != destination or not any(
             p["protocol"] == "TCP" and p["port"] == 50051 for p in svc["spec"]["ports"]):
-        raise ValueError("Payment Service address or port changed")
+        raise ValueError("Destination Service selector or port changed")
     ip = str(ipaddress.IPv4Address(svc["spec"]["clusterIP"]))
     vm = [args.limactl, "shell", "--workdir", "/", node, "--", "sudo", "-n"]
     boxes = json.loads(output(vm + ["k3s", "crictl", "pods", "--namespace", "boutique", "--name", name, "-o", "json"]))
@@ -76,13 +77,17 @@ def run(args):
             raise ValueError("Unexpected Lima guest for the checkout Pod")
         queue_args.append(expected_host)
     folder = args.capture_dir
-    audit = folder / "queue.json"
-    wait_for_png(folder / "normal.png", 180)
+    multiroute = destination == "shippingservice"
+    audit = folder / (f"queue-{args.experiment}.json" if multiroute else "queue.json")
+    ready = folder / ("delay-recovered.png" if multiroute and blocked else "normal.png")
+    wait_for_png(ready, 180)
     if ((folder / scene).exists() or (folder / "recovered.png").exists() or
-            time.time() - (folder / "normal.png").stat().st_mtime > 180):
+            time.time() - ready.stat().st_mtime > 180):
         raise ValueError("Expected a new live normal capture")
     record = dict(context="e5-boutique", node=node, checkout_pod=name, pod_uid=uid, sandbox=box["id"],
-                  network_namespace=ns, inode=inode, payment_service_ip=ip, port=50051, experiment=args.experiment, before=before)
+                  network_namespace=ns, inode=inode, destination_id=destination, destination_service_ip=ip, port=50051, experiment=args.experiment, before=before)
+    if destination == "paymentservice":
+        record["payment_service_ip"] = ip
     if blocked:
         record["loss_percent"] = 100
     else:
@@ -118,6 +123,7 @@ if __name__ == "__main__":
     parser.add_argument("--kubeconfig", required=True)
     parser.add_argument("--limactl", required=True)
     parser.add_argument("--experiment", choices=("e3", "e4"), default="e3")
+    parser.add_argument("--destination", choices=("paymentservice", "shippingservice"), default="paymentservice")
     parser.add_argument("--capture-dir", required=True, type=Path)
     args = parser.parse_args()
     if not os.environ.get("LIMA_HOME"):
