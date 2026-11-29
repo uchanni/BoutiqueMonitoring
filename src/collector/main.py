@@ -13,6 +13,7 @@ from src.collector import services
 from src.collector.common import RETENTION
 from src.collector.incidents import incident_router
 from src.collector.paths import path_router
+from src.collector.product import product_router
 from src.collector.resources import resource_lifespan, resource_router
 from src.collector.topology import topology_router
 from src.collector.services import PaymentSample
@@ -74,6 +75,7 @@ def create_app(db_path=None, source_id=None, clock=utc_now) -> FastAPI:
     app = FastAPI(title="E2 Payment Collector", lifespan=lifespan)
 
     app.include_router(topology_router(connect, clock, source))
+    app.include_router(product_router(connect, clock))
     app.include_router(incident_router(connect, clock))
     app.include_router(resource_router(connect, clock))
     app.include_router(path_router(connect, clock, RETENTION))

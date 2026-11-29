@@ -90,7 +90,15 @@
   #trend-detail table th:first-child, #trend-detail table td:first-child { text-align: left; }
   .workspace { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 10px; margin-top: 10px; }
   .workspace .board { margin-top: 0; }
-  #node-alerts { margin-top: 8px; min-width: 0; padding: 6px 13px; background: #fff; border: 1px solid #cbd8d4; border-radius: 7px; }
+  .overview-signals { display: grid; align-content: center; gap: 4px; margin-top: 8px; min-width: 0; }
+  #node-alerts, #product-check { min-width: 0; padding: 4px 12px; background: #fff; border: 1px solid #cbd8d4; border-radius: 7px; }
+  #product-check { border-left: 4px solid var(--ink,#697a78); }
+  .product-head { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; }
+  .product-head h2 { font-size: 16px; }
+  #product-window { margin-inline-start: auto; color: #405953; font-size: 13px; }
+  #product-window[data-failures="true"] { color: #8d3429; font-weight: 650; }
+  #product-check details { color: #405953; font-size: 12px; overflow-wrap: anywhere; }
+  #product-check summary { cursor: pointer; }
   #node-alerts[data-active="true"] { border-left: 4px solid #a25c11; background: #fff9ec; }
   #node-alerts h2 { font-size: 16px; }
   #node-alerts h3 { font-size: 14px; margin: 4px 0 0; }
@@ -131,7 +139,7 @@
     .overview-head .counter { padding-inline: 8px; gap: 4px; }
     .overview-head .counter span { word-break: keep-all; }
     .overview-head .intro, .overview-head #feedback, .overview-head .counters { grid-column: 1; }
-    #node-alerts { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+    .overview-signals { grid-column: 2; grid-row: 1 / 4; margin: 0; }
     #node-alert-list article { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: baseline; column-gap: 8px; }
     #node-alert-list .node-id { grid-column: 1/-1; }
     .workspace { grid-template-columns: minmax(0,2.36fr) minmax(0,1fr); }
@@ -195,10 +203,19 @@
   <div class="intro"><h1>서비스 전체 현황</h1><div><p id="updated">요약 조회 중</p><small>5초마다 갱신 · UTC 기준 · — 값 없음</small></div></div>
   <p id="feedback" class="feedback" role="status"></p>
   <section aria-label="상태별 서비스 수" id="counts" class="counters"></section>
+  <div class="overview-signals">
+  <section id="product-check" aria-labelledby="product-title">
+    <div class="product-head"><h2 id="product-title">상품 상세 조회</h2><span class="pill" id="product-status" role="status">조회 중</span><span id="product-window">최근 5분 실패 —</span></div>
+    <details><summary><span id="product-http">HTTP —</span> · <span id="product-body">상품 ID 미확인</span> · 완료 <time id="product-finished">—</time></summary>
+      <p>frontend 상품 페이지 GET · <code id="product-path">—</code></p>
+      <p>표본 <span id="product-sample">—</span> · 마지막 실패 <time id="product-last-failure">—</time></p>
+    </details>
+  </section>
   <section id="node-alerts" aria-labelledby="node-alert-title" data-phase="loading">
     <div class="incident-head"><h2 id="node-alert-title">노드 Heartbeat</h2><small id="node-alert-status" role="status">사건 조회 중</small></div>
     <div id="node-alert-list"></div>
   </section>
+  </div>
   </div>
   <section id="trends" aria-labelledby="trend-title">
     <div class="trend-head">
@@ -396,6 +413,31 @@ function validate(data) {
   }
   if (statuses.some(s=>data.counts?.[s]!==tally[s])) throw Error('잘못된 상태별 개수');
 }
+function renderProduct(check, unavailable='표본 없음') {
+  const status=check?.status ?? 'UNKNOWN';
+  const state={SUCCESS:'UP', FAILURE:'DOWN'}[status] ?? 'UNKNOWN';
+  const resultLabels={http_error:'HTTP 오류', invalid_body:'본문 불일치', timeout:'시간 초과', transport_error:'연결 오류'};
+  get('product-check').dataset.state=state;
+  const badge=get('product-status');
+  badge.dataset.status=status;
+  badge.dataset.reason=check?.reason ?? 'no_sample';
+  badge.textContent=status==='SUCCESS' ? '성공' : status==='FAILURE' ? '실패 · '+(resultLabels[check.result] ?? '오류')
+    : check?.reason==='stale' ? '관측 지연 · 마지막 표본' : unavailable;
+  get('product-http').textContent='HTTP '+(check?.http_status ?? '—');
+  get('product-body').textContent=check?.body_verified===true ? '상품 ID 확인' : '상품 ID 미확인';
+  get('product-path').textContent=check?.path ?? '—';
+  get('product-sample').textContent=check?.sample_id ?? '—';
+  for (const [id,stamp] of [['product-finished',check?.finished_at],['product-last-failure',check?.window?.last_failure_at]]) {
+    const stampElement=get(id);
+    stampElement.textContent=stamp ? time(stamp)+' UTC' : '—';
+    stampElement.dateTime=stamp ?? '';
+    stampElement.title=stamp ? utc(stamp)+' UTC' : '';
+  }
+  const windowElement=get('product-window');
+  const window=check?.window;
+  windowElement.dataset.failures=String(window?.failures>0);
+  windowElement.textContent=window ? '최근 5분 실패 '+window.failures+' / '+window.attempts+'회' : '최근 5분 실패 —';
+}
 function render(data) {
   summary=data;
   lastGenerated=data.generated_at;
@@ -403,6 +445,7 @@ function render(data) {
   get('window').textContent='통신 통계 · 최근 15분　'+utc(data.window_start).slice(11,19)+' – '+utc(data.window_end).slice(11,19)+' UTC';
   get('window').title=utc(data.window_start)+' – '+utc(data.window_end)+' UTC';
   get('feedback').textContent='';
+  renderProduct(data.product_check);
   for (const status of statuses) counts.get(status).textContent=data.counts[status];
   const currentIds=new Set(data.services.map(row=>row.service_id));
   for (const [id,parts] of rows) {
@@ -424,6 +467,7 @@ function render(data) {
 }
 function failed() {
   summary=null;
+  renderProduct(null,'요약 조회 불가');
   for (const counter of counts.values()) counter.textContent='—';
   for (const parts of rows.values()) renderRow(parts,null);
   get('updated').textContent=lastGenerated?'마지막 성공 기준 '+utc(lastGenerated)+' UTC':'요약 수신 전';

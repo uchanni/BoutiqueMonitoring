@@ -11,6 +11,7 @@ from src.agent.service_catalog import SERVICES
 from src.collector.common import RETENTION, Count, Identifier, UtcTimestamp, utc_text
 from src.collector.cpu import current_containers
 from src.collector.paths import WINDOW, path_status, probe_stats
+from src.collector.product import product_state
 from src.collector.trends import service_trends
 from src.detection.payment import (
     PAYMENT,
@@ -328,12 +329,14 @@ def service_router(connect, clock, source):
                         **stats,
                     )
                 )
+            product = product_state(db, now)
         return {
             "generated_at": generated,
             "window_start": start,
             "window_end": generated,
             "counts": counts,
             "services": services,
+            "product_check": product,
         }
 
     @router.get("/api/v1/services/{service_id}/trends")

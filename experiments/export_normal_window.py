@@ -6,7 +6,7 @@ STDOUT contains compact JSON. All time fields use UTC.
 
 import argparse
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -117,12 +117,22 @@ def export(path, source, start, end):
         if end > exported:
             raise ValueError("Measurement window is still open on the Collector clock")
         lo, hi = utc(start), utc(end)
-        return {
+        result = {
             "schema_version": 1, "start": lo, "end": hi, "exported_at": utc(exported),
             "followup_seconds": (exported - end).total_seconds(), "availability_source_id": source,
             "availability": availability(db, source, lo, hi), "heartbeats": heartbeats(db, lo, hi),
             "resources": resource_coverage(db, lo, hi), "incidents": incidents(db, lo, hi),
         }
+        if db.execute("SELECT 1 FROM sqlite_schema WHERE name='product_samples'").fetchone():
+            lower = utc(start - timedelta(minutes=5))
+            rows = db.execute("""SELECT * FROM product_samples WHERE finished_at>=? AND finished_at<=?
+                                 ORDER BY observed_at,sample_id""", (lower, hi))
+            result["product_samples"] = [dict(row) for row in rows]
+            anchor = db.execute("""SELECT * FROM product_samples WHERE finished_at<? AND received_at<=?
+                                   ORDER BY observed_at DESC,sample_id DESC LIMIT 1""", (lower, lo)).fetchone()
+            if anchor:
+                result["product_samples"].insert(0, dict(anchor))
+        return result
 
 
 if __name__ == "__main__":

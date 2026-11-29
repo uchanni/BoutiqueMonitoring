@@ -29,12 +29,15 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 ```sh
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:summary-v1 src/agent
-docker build -t boutique-payment-collector:topology-l2-v1 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:summary-v1 boutique-payment-collector:topology-l2-v1 --name "$cluster"
+docker build -t boutique-product-probe:product-v1 -f src/agent/Dockerfile.product src/agent
+docker build -t boutique-payment-collector:product-v1 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:summary-v1 boutique-product-probe:product-v1 boutique-payment-collector:product-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
+kubectl --context "$ctx" apply -f deploy/product-probe.yaml
 kubectl --context "$ctx" -n monitoring rollout status deploy/collector
 kubectl --context "$ctx" -n monitoring rollout status deploy/payment-probe
+kubectl --context "$ctx" -n monitoring rollout status deploy/product-probe
 kubectl --context "$ctx" -n monitoring get pvc
 kubectl --context "$ctx" -n monitoring logs deploy/payment-probe --tail=5
 ```
@@ -42,6 +45,8 @@ kubectl --context "$ctx" -n monitoring logs deploy/payment-probe --tail=5
 독립 probe는 `monitoring/payment-probe`에서 동작한다. 5초마다 `boutique`의 EndpointSlice 목록을 읽어 서비스별 Ready 수를 구하고, frontend에는 Service 포트 80으로 HTTP GET `/_healthz`를, 내부 서비스 9개에는 각 Service 포트로 TCP 연결을 시도한다. 예를 들어 emailservice는 probe에서 포트 5000으로 접속하고 Kubernetes가 컨테이너 포트 8080으로 전달한다. 같은 Pod가 여러 Slice에 나타나면 한 번만 센다. 목록 조회에 실패한 경우 Ready 수는 null이다.
 
 결제 표본은 기존 `POST /api/v1/payment-samples`에, 나머지 9개 서비스 표본은 `POST /api/v1/service-samples`에 보낸다. Collector는 PVC의 SQLite에 관측 시각·수신 시각과 표본 키를 기록한다. 노드·Pod 자원과 Heartbeat는 아래의 DaemonSet이 전송한다. [10개 서비스 요약 API](../docs/service-summary-api.md)
+
+독립된 `monitoring/product-probe`는 5초 주기로 frontend의 상품 페이지 `GET /product/OLJCESPC7Z`를 요청한다. 같은 상품의 숨은 폼 필드와 HTTP 200 응답을 함께 확인하고 상태 코드·성공 여부·소요 시간·관측 시각을 Collector에 보낸다. 이 요청은 상품 상세 화면을 실제로 구성하므로 내부 앱 호출과 소량의 트래픽이 발생한다. 실패한 GET은 한 주기에 한 번만 실행한다.
 
 ## E3·E4 경로 측정
 

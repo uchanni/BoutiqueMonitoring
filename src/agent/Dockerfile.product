@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY payment_agent.py product_agent.py src/agent/
+USER 65532:65532
+CMD ["python", "-B", "-u", "-m", "src.agent.product_agent"]

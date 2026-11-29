@@ -72,6 +72,8 @@ def read(url, product):
             if set(rows) != set(SERVICES):
                 raise ValueError('unexpected service inventory')
             result.update(generated_at=data['generated_at'], counts=data['counts'], services=rows)
+            if 'product_check' in data:
+                result['product_check'] = data['product_check']
     except Exception as exc:
         result['error'] = f'{type(exc).__name__}: {exc}'
     result.update(finished_at=utc(), duration_ms=round((time.monotonic()-begin)*1000, 3))

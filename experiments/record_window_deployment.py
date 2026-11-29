@@ -33,10 +33,13 @@ def workload_pods(kube, namespace):
 
 def environment(kube):
     files = ['src/dashboard/overview.html','src/collector/main.py','src/collector/services.py','src/collector/topology.py']
+    files.extend(['src/collector/product.py','src/collector/resources.py'])
+    probe_files = ['src/agent/product_agent.py','src/agent/payment_agent.py']
     remote = get(kube,'-n','monitoring','exec','deployment/collector','--','sha256sum',*files)
+    remote += get(kube,'-n','monitoring','exec','deployment/product-probe','--','sha256sum',*probe_files)
     digests = {f:dict(live=h,repository=sha256(Path(f).read_bytes()).hexdigest()) for h,f in
                (line.split() for line in remote.splitlines())}
-    if set(digests) != set(files) or any(v['live'] != v['repository'] for v in digests.values()):
+    if set(digests) != set(files + probe_files) or any(v['live'] != v['repository'] for v in digests.values()):
         raise ValueError('Deployed source differs from checkout')
     nodes = json.loads(get(kube,'get','nodes','-o','json'))['items']
     services = json.loads(get(kube,'-n','boutique','get','svc','-o','json'))['items']

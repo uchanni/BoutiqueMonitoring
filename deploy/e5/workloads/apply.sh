@@ -21,11 +21,13 @@ k -n monitoring create configmap node-agent-serving-ca --from-file="$E5_KUBELET_
     --dry-run=client -o yaml | k apply -f -
 k apply -k deploy/e5/workloads
 k apply -f deploy/node-agent/agent.yaml
+k apply -f deploy/product-probe.yaml
 k -n monitoring patch deploy/payment-probe --type=strategic --patch-file deploy/paths/sidecar.patch.yaml
 k -n boutique patch deploy/checkoutservice --type=strategic --patch-file deploy/paths/sidecar.patch.yaml
 
 k -n monitoring rollout status deployment/collector --timeout=5m
 k -n monitoring rollout status deployment/payment-probe --timeout=5m
+k -n monitoring rollout status deployment/product-probe --timeout=5m
 k -n monitoring rollout status daemonset/node-agent --timeout=5m
 k -n boutique wait deployment -l 'app!=loadgenerator' --for=condition=Available --timeout=10m
 k -n boutique get pods -o wide
