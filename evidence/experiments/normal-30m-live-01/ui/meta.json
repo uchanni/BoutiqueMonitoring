@@ -1,0 +1,104 @@
+{
+  "url": "http://127.0.0.1:13894/",
+  "browser": "158.0.8127.37",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "start": "2026-11-29T11:52:40.000000Z",
+  "end": "2026-11-29T12:22:40.000000Z",
+  "browser_started_at": "2026-11-29T11:52:17.165Z",
+  "matched": 360,
+  "mismatches": 0,
+  "failures": 0,
+  "screenshots": [
+    {
+      "file": "first.png",
+      "generated_at": "2026-11-29T11:52:42.322059Z",
+      "sha256": "3b59e70f1e4a9699d6c2bdbdf4bd96f0d6209a9a6490e8c012603e7b0709e3a5"
+    },
+    {
+      "file": "after-product-failure.png",
+      "generated_at": "2026-11-29T11:53:02.327260Z",
+      "sha256": "0d1817ad9c36eccd5828aa5e6049a56a800332e0775e6f00842df65646d3766c"
+    },
+    {
+      "file": "change-001.png",
+      "generated_at": "2026-11-29T11:53:07.322533Z",
+      "sha256": "799d54dd76184a47c4e15a0ae163dc9fcbc19732267b21682720845b7b96791c"
+    },
+    {
+      "file": "change-002.png",
+      "generated_at": "2026-11-29T11:53:17.321046Z",
+      "sha256": "4d80d0697ce274a08f585aaeb9d89ca79f9d4114fea992f09d30315b45d214d6"
+    },
+    {
+      "file": "change-003.png",
+      "generated_at": "2026-11-29T11:53:47.326393Z",
+      "sha256": "c51bce6183b803a0dba97eaef96b3c0048e9ee97473438a8fb57fa953eb7397f"
+    },
+    {
+      "file": "change-004.png",
+      "generated_at": "2026-11-29T11:56:27.327490Z",
+      "sha256": "9f056184d524b642eef93d3b067e2168c501f3063fb6209e6ca2896708848497"
+    },
+    {
+      "file": "change-005.png",
+      "generated_at": "2026-11-29T11:56:37.329233Z",
+      "sha256": "9c43612ecf42540be188f4c0db709d49ef0dd968adac41cc72eedb08312e9379"
+    },
+    {
+      "file": "change-006.png",
+      "generated_at": "2026-11-29T11:57:17.336167Z",
+      "sha256": "46e6249230e9b9fa63860ddf9927e1a2025e20a601e028a331cb8b82020bfdeb"
+    },
+    {
+      "file": "change-007.png",
+      "generated_at": "2026-11-29T11:59:47.340004Z",
+      "sha256": "a1650ee99726cf8fdf0c97d4c3467ae84931f45ccf7cbc8e44b243dc5cbe2d0b"
+    },
+    {
+      "file": "change-008.png",
+      "generated_at": "2026-11-29T11:59:57.342956Z",
+      "sha256": "a4b4b8fb4b5c79880c0120910380b503048e26a0388442bc81e2f1976bf81853"
+    },
+    {
+      "file": "change-009.png",
+      "generated_at": "2026-11-29T12:01:07.338810Z",
+      "sha256": "a6f621e9c6ff18647b8a6f0dd3a377bac19d3577bb22bb4c60c75590f82d7f17"
+    },
+    {
+      "file": "change-010.png",
+      "generated_at": "2026-11-29T12:03:32.345234Z",
+      "sha256": "a61ec5432527b0c9b14fd6faff73a584c0743a76aaa288d875e287634d73efd0"
+    },
+    {
+      "file": "change-011.png",
+      "generated_at": "2026-11-29T12:03:47.366109Z",
+      "sha256": "844335d27f88be08cd13f49baabe90628833d32a40459f2102d01b23af7c28f3"
+    },
+    {
+      "file": "change-012.png",
+      "generated_at": "2026-11-29T12:05:42.353374Z",
+      "sha256": "278f96bf0dfa2883a4de0e15a81f2da29676c45a11d04d57e4df3d4f03757c2a"
+    },
+    {
+      "file": "last.png",
+      "generated_at": "2026-11-29T12:22:37.383822Z",
+      "sha256": "efd30aaa3c9b9502647142ebac8d948128249ef0225565eb233a876020aec3cd"
+    }
+  ],
+  "page_errors": [],
+  "html_sha256": "c592f54637c261b710a28d410841c945979e43e874bd2a159fc37e0cd4888f5b",
+  "product_failure_screen": {
+    "tick": 2,
+    "finished_at": "2026-11-29T11:53:00.049455Z",
+    "http_status": 500,
+    "summary_generated_at": "2026-11-29T11:53:00.119068Z",
+    "browser_received_at": "2026-11-29T11:53:02.394Z",
+    "browser_response_lag_ms": 2345
+  },
+  "first_generated_at": "2026-11-29T11:52:42.322059Z",
+  "last_generated_at": "2026-11-29T12:22:37.383822Z",
+  "browser_finished_at": "2026-11-29T12:22:42.006Z"
+}

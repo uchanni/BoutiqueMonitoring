@@ -36,6 +36,8 @@ curl -fsS http://127.0.0.1:18092/api/v1/services/summary | python3 -m json.tool
 
 전용 VM 세 대에서 10개 서비스의 표본 20건을 Agent 전송 로그·상세 API와 대조하고, 같은 시점의 15분 집계를 원자료로 재계산했다. [실측 결과와 검산 방법](evidence/experiments/service-summary-live-01/README.md)
 
+최종 배포본에서 장애를 주입하지 않고 30분간 상품을 조회했다. 서비스 10개의 표본 3,600건과 노드 Heartbeat 1,080건을 수신했고, 실제 상품 요청 180건 중 HTTP 500은 54건이었다. 이 중 11건에서 기본 화면은 서비스 10개를 모두 UP으로 표시했다. [30분 실측·화면·원자료](evidence/experiments/normal-30m-live-01/README.md)
+
 ## 구현과 검증 자료
 
 ### 보너스 L1 · 서비스 통신 토폴로지

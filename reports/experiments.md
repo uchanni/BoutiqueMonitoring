@@ -290,3 +290,7 @@ FAILED 화면에서 대상의 최근 15분 오류율은 3/148(2.03%), 성공 표
 **기본 화면 수정 후 재검증.** 같은 E5 실행에서 보관한 서비스 요약·결제 추이·사건 응답을 정상, 노드 중지, 결제 중단, 복구 순서로 새 화면에 재생했다. 노드 중지 장면에서는 최신 TCP 경로 사건이 열려 있는 동안에도 `e5-worker-b`의 SUSPECTED와 마지막 Heartbeat 수신 후 20.262초가 지났다는 근거가 보였다. 같은 화면에서 결제 행은 UNKNOWN과 ‘Ready 수와 점검 결과로 가용성 확인 불가’를 표시했다. 뒤이어 결제가 DOWN이 됐을 때도 노드 사건 ID는 유지됐고, 복구 장면에서는 열린 노드 단절 0건과 결제 UP을 확인했다. [노드 중지](../evidence/dashboard/e5-overview-layout-replay-01/stopped.png) · [결제 중단](../evidence/dashboard/e5-overview-layout-replay-01/payment-impact.png) · [복구](../evidence/dashboard/e5-overview-layout-replay-01/recovered.png)
 
 1440×900, 브라우저 배율 100%에서 결제 UNKNOWN 배지 오른쪽 끝과 판정 근거 첫 글자 사이의 가로 거리를 측정했다. 기존 화면에서는 25.94px가 겹쳤고 수정 후에는 12.94px의 간격이 생겼다. 한 번 연 기본 화면에서 클릭과 스크롤 없이 네 장면의 서비스 10행, 추이 차트 4개, 현재 장애·최근 복구 카드를 확인했다. [재생 검증과 4개 화면](../evidence/dashboard/e5-overview-layout-replay-01/README.md) · [브라우저 측정값](../evidence/dashboard/e5-overview-layout-replay-01/replay.json)
+
+## 최종 배포본에서 장애 주입 없는 30분 관측
+
+상품 조회 180회 중 54회가 HTTP 500이었고 11회는 모든 서비스가 UP인 시각과 겹쳤다. 10개 서비스의 가용성 슬롯 누락은 0/3,600, 세 노드의 최대 Heartbeat 수신 공백은 6.159초였다. 상품 요청과 장바구니 컨테이너 재시작, 판정 시각을 같은 창에서 대조했다. [결과표·그래프·원자료](../evidence/experiments/normal-30m-live-01/README.md)

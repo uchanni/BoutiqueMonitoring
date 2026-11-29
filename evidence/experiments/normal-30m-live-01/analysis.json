@@ -1,0 +1,1726 @@
+{
+  "start": "2026-11-29T11:52:40.000000Z",
+  "end": "2026-11-29T12:22:40.000000Z",
+  "duration_s": 1800.0,
+  "services": {
+    "adservice": {
+      "expected_slots": 360,
+      "observed_slots": 360,
+      "stored_samples": 360,
+      "missing_slots": 0,
+      "missing_percent": 0.0,
+      "missing_slot_starts": [],
+      "extra_samples_in_same_slot": 0,
+      "duplicate_message_keys": 0,
+      "duplicate_votes": 0,
+      "slots_without_vote": 0,
+      "samples_received_at_or_after_end": 0,
+      "probe_result_counts": {
+        "success": 360
+      },
+      "unready_or_unknown": 0,
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 60.294,
+        "median": 211.266,
+        "p95": 936.035,
+        "max": 1230.919
+      },
+      "valid_sample_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.001000Z",
+        "following_boundary_sample": "2026-11-29T12:22:40.007000Z",
+        "max_silence_within_window_s": 5.027,
+        "max_age_within_window_s": 5.027,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 15,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "cartservice": {
+      "expected_slots": 360,
+      "observed_slots": 360,
+      "stored_samples": 360,
+      "missing_slots": 0,
+      "missing_percent": 0.0,
+      "missing_slot_starts": [],
+      "extra_samples_in_same_slot": 0,
+      "duplicate_message_keys": 0,
+      "duplicate_votes": 0,
+      "slots_without_vote": 0,
+      "samples_received_at_or_after_end": 0,
+      "probe_result_counts": {
+        "success": 281,
+        "error": 79
+      },
+      "unready_or_unknown": 78,
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 57.681,
+        "median": 221.336,
+        "p95": 906.65,
+        "max": 1210.703
+      },
+      "valid_sample_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.001000Z",
+        "following_boundary_sample": "2026-11-29T12:22:40.007000Z",
+        "max_silence_within_window_s": 5.027,
+        "max_age_within_window_s": 5.027,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 15,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "checkoutservice": {
+      "expected_slots": 360,
+      "observed_slots": 360,
+      "stored_samples": 360,
+      "missing_slots": 0,
+      "missing_percent": 0.0,
+      "missing_slot_starts": [],
+      "extra_samples_in_same_slot": 0,
+      "duplicate_message_keys": 0,
+      "duplicate_votes": 0,
+      "slots_without_vote": 0,
+      "samples_received_at_or_after_end": 0,
+      "probe_result_counts": {
+        "success": 360
+      },
+      "unready_or_unknown": 0,
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 56.562,
+        "median": 238.275,
+        "p95": 1004.39,
+        "max": 2289.92
+      },
+      "valid_sample_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.001000Z",
+        "following_boundary_sample": "2026-11-29T12:22:40.007000Z",
+        "max_silence_within_window_s": 5.027,
+        "max_age_within_window_s": 5.027,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 15,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "currencyservice": {
+      "expected_slots": 360,
+      "observed_slots": 360,
+      "stored_samples": 360,
+      "missing_slots": 0,
+      "missing_percent": 0.0,
+      "missing_slot_starts": [],
+      "extra_samples_in_same_slot": 0,
+      "duplicate_message_keys": 0,
+      "duplicate_votes": 0,
+      "slots_without_vote": 0,
+      "samples_received_at_or_after_end": 0,
+      "probe_result_counts": {
+        "success": 360
+      },
+      "unready_or_unknown": 0,
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 52.082,
+        "median": 237.454,
+        "p95": 956.722,
+        "max": 1302.246
+      },
+      "valid_sample_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.001000Z",
+        "following_boundary_sample": "2026-11-29T12:22:40.007000Z",
+        "max_silence_within_window_s": 5.027,
+        "max_age_within_window_s": 5.027,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 15,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "emailservice": {
+      "expected_slots": 360,
+      "observed_slots": 360,
+      "stored_samples": 360,
+      "missing_slots": 0,
+      "missing_percent": 0.0,
+      "missing_slot_starts": [],
+      "extra_samples_in_same_slot": 0,
+      "duplicate_message_keys": 0,
+      "duplicate_votes": 0,
+      "slots_without_vote": 0,
+      "samples_received_at_or_after_end": 0,
+      "probe_result_counts": {
+        "success": 360
+      },
+      "unready_or_unknown": 0,
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 56.662,
+        "median": 240.924,
+        "p95": 930.877,
+        "max": 1219.155
+      },
+      "valid_sample_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.001000Z",
+        "following_boundary_sample": "2026-11-29T12:22:40.007000Z",
+        "max_silence_within_window_s": 5.027,
+        "max_age_within_window_s": 5.027,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 15,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "frontend": {
+      "expected_slots": 360,
+      "observed_slots": 360,
+      "stored_samples": 360,
+      "missing_slots": 0,
+      "missing_percent": 0.0,
+      "missing_slot_starts": [],
+      "extra_samples_in_same_slot": 0,
+      "duplicate_message_keys": 0,
+      "duplicate_votes": 0,
+      "slots_without_vote": 0,
+      "samples_received_at_or_after_end": 0,
+      "probe_result_counts": {
+        "success": 360
+      },
+      "unready_or_unknown": 0,
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 54.506,
+        "median": 204.731,
+        "p95": 919.372,
+        "max": 1287.614
+      },
+      "valid_sample_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.001000Z",
+        "following_boundary_sample": "2026-11-29T12:22:40.007000Z",
+        "max_silence_within_window_s": 5.027,
+        "max_age_within_window_s": 5.027,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 15,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "paymentservice": {
+      "expected_slots": 360,
+      "observed_slots": 360,
+      "stored_samples": 360,
+      "missing_slots": 0,
+      "missing_percent": 0.0,
+      "missing_slot_starts": [],
+      "extra_samples_in_same_slot": 0,
+      "duplicate_message_keys": 0,
+      "duplicate_votes": 0,
+      "slots_without_vote": 0,
+      "samples_received_at_or_after_end": 0,
+      "probe_result_counts": {
+        "success": 360
+      },
+      "unready_or_unknown": 0,
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 70.114,
+        "median": 218.258,
+        "p95": 856.659,
+        "max": 1293.534
+      },
+      "valid_sample_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.001000Z",
+        "following_boundary_sample": "2026-11-29T12:22:40.007000Z",
+        "max_silence_within_window_s": 5.027,
+        "max_age_within_window_s": 5.027,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 15,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "productcatalogservice": {
+      "expected_slots": 360,
+      "observed_slots": 360,
+      "stored_samples": 360,
+      "missing_slots": 0,
+      "missing_percent": 0.0,
+      "missing_slot_starts": [],
+      "extra_samples_in_same_slot": 0,
+      "duplicate_message_keys": 0,
+      "duplicate_votes": 0,
+      "slots_without_vote": 0,
+      "samples_received_at_or_after_end": 0,
+      "probe_result_counts": {
+        "success": 360
+      },
+      "unready_or_unknown": 0,
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 61.892,
+        "median": 202.249,
+        "p95": 812.644,
+        "max": 1203.312
+      },
+      "valid_sample_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.001000Z",
+        "following_boundary_sample": "2026-11-29T12:22:40.007000Z",
+        "max_silence_within_window_s": 5.027,
+        "max_age_within_window_s": 5.027,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 15,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "recommendationservice": {
+      "expected_slots": 360,
+      "observed_slots": 360,
+      "stored_samples": 360,
+      "missing_slots": 0,
+      "missing_percent": 0.0,
+      "missing_slot_starts": [],
+      "extra_samples_in_same_slot": 0,
+      "duplicate_message_keys": 0,
+      "duplicate_votes": 0,
+      "slots_without_vote": 0,
+      "samples_received_at_or_after_end": 0,
+      "probe_result_counts": {
+        "success": 360
+      },
+      "unready_or_unknown": 0,
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 54.533,
+        "median": 213.84,
+        "p95": 919.752,
+        "max": 1163.219
+      },
+      "valid_sample_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.001000Z",
+        "following_boundary_sample": "2026-11-29T12:22:40.007000Z",
+        "max_silence_within_window_s": 5.027,
+        "max_age_within_window_s": 5.027,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 15,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "shippingservice": {
+      "expected_slots": 360,
+      "observed_slots": 360,
+      "stored_samples": 360,
+      "missing_slots": 0,
+      "missing_percent": 0.0,
+      "missing_slot_starts": [],
+      "extra_samples_in_same_slot": 0,
+      "duplicate_message_keys": 0,
+      "duplicate_votes": 0,
+      "slots_without_vote": 0,
+      "samples_received_at_or_after_end": 0,
+      "probe_result_counts": {
+        "success": 360
+      },
+      "unready_or_unknown": 0,
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 60.962,
+        "median": 243.333,
+        "p95": 910.593,
+        "max": 2202.612
+      },
+      "valid_sample_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.001000Z",
+        "following_boundary_sample": "2026-11-29T12:22:40.007000Z",
+        "max_silence_within_window_s": 5.027,
+        "max_age_within_window_s": 5.027,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 15,
+        "gaps_reaching_threshold": []
+      }
+    }
+  },
+  "nodes": {
+    "e5-server": {
+      "nominal_heartbeats": 360,
+      "received": 360,
+      "accepted": 360,
+      "not_accepted": 0,
+      "duplicate_message_keys": 0,
+      "boot_ids": [
+        "2a138e8b-9467-4ac7-bbd5-243d673d325a"
+      ],
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 1.34,
+        "median": 2.83,
+        "p95": 6.443,
+        "max": 108.67
+      },
+      "accepted_receive_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:37.643303Z",
+        "following_boundary_sample": "2026-11-29T12:22:42.648371Z",
+        "max_silence_within_window_s": 5.08,
+        "max_age_within_window_s": 5.08,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 20,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "e5-worker-a": {
+      "nominal_heartbeats": 360,
+      "received": 360,
+      "accepted": 360,
+      "not_accepted": 0,
+      "duplicate_message_keys": 0,
+      "boot_ids": [
+        "69e984c9-fffa-492f-aa19-b17e207f9499"
+      ],
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 40.671,
+        "median": 75.332,
+        "p95": 95.105,
+        "max": 1197.683
+      },
+      "accepted_receive_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:35.985483Z",
+        "following_boundary_sample": "2026-11-29T12:22:41.037587Z",
+        "max_silence_within_window_s": 6.159,
+        "max_age_within_window_s": 6.159,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 20,
+        "gaps_reaching_threshold": []
+      }
+    },
+    "e5-worker-b": {
+      "nominal_heartbeats": 360,
+      "received": 360,
+      "accepted": 360,
+      "not_accepted": 0,
+      "duplicate_message_keys": 0,
+      "boot_ids": [
+        "a2ca1828-0b8f-4e22-9e64-21038ceed767"
+      ],
+      "observed_to_received_ms": {
+        "n": 360,
+        "min": 27.848,
+        "median": 66.082,
+        "p95": 142.18,
+        "max": 265.17
+      },
+      "accepted_receive_gaps": {
+        "previous_boundary_sample": "2026-11-29T11:52:38.151540Z",
+        "following_boundary_sample": "2026-11-29T12:22:43.198853Z",
+        "max_silence_within_window_s": 5.196,
+        "max_age_within_window_s": 5.196,
+        "left_boundary_age_unknown": false,
+        "threshold_s": 20,
+        "gaps_reaching_threshold": []
+      }
+    }
+  },
+  "resources": {
+    "nodes": {
+      "e5-server": {
+        "nominal_snapshots": 360,
+        "snapshots": 360,
+        "max_silence_within_window_s": 5.105,
+        "observed_to_received_ms": {
+          "n": 360,
+          "min": 1.215,
+          "median": 2.216,
+          "p95": 3.251,
+          "max": 38.732
+        },
+        "node_metric_rows": 360,
+        "null_fields": {
+          "cpu_cores": 0,
+          "memory_bytes": 0,
+          "rx_bytes": 0,
+          "tx_bytes": 0,
+          "rx_bytes_per_second": 181,
+          "tx_bytes_per_second": 181
+        }
+      },
+      "e5-worker-a": {
+        "nominal_snapshots": 360,
+        "snapshots": 360,
+        "max_silence_within_window_s": 5.16,
+        "observed_to_received_ms": {
+          "n": 360,
+          "min": 40.506,
+          "median": 71.979,
+          "p95": 92.478,
+          "max": 1175.357
+        },
+        "node_metric_rows": 360,
+        "null_fields": {
+          "cpu_cores": 0,
+          "memory_bytes": 0,
+          "rx_bytes": 0,
+          "tx_bytes": 0,
+          "rx_bytes_per_second": 180,
+          "tx_bytes_per_second": 180
+        }
+      },
+      "e5-worker-b": {
+        "nominal_snapshots": 360,
+        "snapshots": 360,
+        "max_silence_within_window_s": 5.267,
+        "observed_to_received_ms": {
+          "n": 360,
+          "min": 26.522,
+          "median": 60.58,
+          "p95": 86.428,
+          "max": 149.422
+        },
+        "node_metric_rows": 360,
+        "null_fields": {
+          "cpu_cores": 0,
+          "memory_bytes": 0,
+          "rx_bytes": 0,
+          "tx_bytes": 0,
+          "rx_bytes_per_second": 180,
+          "tx_bytes_per_second": 180
+        }
+      }
+    },
+    "services": {
+      "adservice": [
+        {
+          "pod_uid": "4d4d931c-fe6b-438a-857b-5d62515e353b",
+          "node_id": "e5-worker-a",
+          "rows": 360,
+          "placement_basis": "inventory_before_and_after",
+          "eligible_node_snapshots": 360,
+          "absent_within_observed_placement": 0,
+          "absent_snapshot_ids": [],
+          "first_observed_at": "2026-11-29T11:52:41.028000Z",
+          "last_observed_at": "2026-11-29T12:22:36.043000Z",
+          "max_gap_between_rows_s": 5.16,
+          "null_fields": {
+            "cpu_cores": 0,
+            "memory_bytes": 0,
+            "rx_bytes": 0,
+            "tx_bytes": 0,
+            "rx_bytes_per_second": 242,
+            "tx_bytes_per_second": 242
+          }
+        }
+      ],
+      "cartservice": [
+        {
+          "pod_uid": "41c5d94e-a78f-41e2-ac18-08c1f1662108",
+          "node_id": "e5-server",
+          "rows": 360,
+          "placement_basis": "inventory_before_and_after",
+          "eligible_node_snapshots": 360,
+          "absent_within_observed_placement": 0,
+          "absent_snapshot_ids": [],
+          "first_observed_at": "2026-11-29T11:52:42.736000Z",
+          "last_observed_at": "2026-11-29T12:22:37.734000Z",
+          "max_gap_between_rows_s": 5.105,
+          "null_fields": {
+            "cpu_cores": 0,
+            "memory_bytes": 0,
+            "rx_bytes": 0,
+            "tx_bytes": 0,
+            "rx_bytes_per_second": 245,
+            "tx_bytes_per_second": 245
+          }
+        }
+      ],
+      "checkoutservice": [
+        {
+          "pod_uid": "aada8547-f15d-4acf-8cc4-321ef85ce1d0",
+          "node_id": "e5-worker-a",
+          "rows": 360,
+          "placement_basis": "inventory_before_and_after",
+          "eligible_node_snapshots": 360,
+          "absent_within_observed_placement": 0,
+          "absent_snapshot_ids": [],
+          "first_observed_at": "2026-11-29T11:52:41.028000Z",
+          "last_observed_at": "2026-11-29T12:22:36.043000Z",
+          "max_gap_between_rows_s": 5.16,
+          "null_fields": {
+            "cpu_cores": 0,
+            "memory_bytes": 0,
+            "rx_bytes": 0,
+            "tx_bytes": 0,
+            "rx_bytes_per_second": 241,
+            "tx_bytes_per_second": 241
+          }
+        }
+      ],
+      "currencyservice": [
+        {
+          "pod_uid": "d0ef910a-aeb5-43de-b37b-ca31c44a7f88",
+          "node_id": "e5-worker-a",
+          "rows": 360,
+          "placement_basis": "inventory_before_and_after",
+          "eligible_node_snapshots": 360,
+          "absent_within_observed_placement": 0,
+          "absent_snapshot_ids": [],
+          "first_observed_at": "2026-11-29T11:52:41.028000Z",
+          "last_observed_at": "2026-11-29T12:22:36.043000Z",
+          "max_gap_between_rows_s": 5.16,
+          "null_fields": {
+            "cpu_cores": 0,
+            "memory_bytes": 0,
+            "rx_bytes": 0,
+            "tx_bytes": 0,
+            "rx_bytes_per_second": 240,
+            "tx_bytes_per_second": 240
+          }
+        }
+      ],
+      "emailservice": [
+        {
+          "pod_uid": "498dcb10-a19f-4ed6-85f6-02d8fe53d593",
+          "node_id": "e5-server",
+          "rows": 360,
+          "placement_basis": "inventory_before_and_after",
+          "eligible_node_snapshots": 360,
+          "absent_within_observed_placement": 0,
+          "absent_snapshot_ids": [],
+          "first_observed_at": "2026-11-29T11:52:42.736000Z",
+          "last_observed_at": "2026-11-29T12:22:37.734000Z",
+          "max_gap_between_rows_s": 5.105,
+          "null_fields": {
+            "cpu_cores": 0,
+            "memory_bytes": 0,
+            "rx_bytes": 0,
+            "tx_bytes": 0,
+            "rx_bytes_per_second": 240,
+            "tx_bytes_per_second": 240
+          }
+        }
+      ],
+      "frontend": [
+        {
+          "pod_uid": "86850487-65bb-456d-b73e-bf6b7bce3a97",
+          "node_id": "e5-worker-a",
+          "rows": 360,
+          "placement_basis": "inventory_before_and_after",
+          "eligible_node_snapshots": 360,
+          "absent_within_observed_placement": 0,
+          "absent_snapshot_ids": [],
+          "first_observed_at": "2026-11-29T11:52:41.028000Z",
+          "last_observed_at": "2026-11-29T12:22:36.043000Z",
+          "max_gap_between_rows_s": 5.16,
+          "null_fields": {
+            "cpu_cores": 0,
+            "memory_bytes": 0,
+            "rx_bytes": 0,
+            "tx_bytes": 0,
+            "rx_bytes_per_second": 237,
+            "tx_bytes_per_second": 237
+          }
+        }
+      ],
+      "paymentservice": [
+        {
+          "pod_uid": "0ec6c144-7764-4342-9c2b-bb18b94d7746",
+          "node_id": "e5-worker-b",
+          "rows": 360,
+          "placement_basis": "inventory_before_and_after",
+          "eligible_node_snapshots": 360,
+          "absent_within_observed_placement": 0,
+          "absent_snapshot_ids": [],
+          "first_observed_at": "2026-11-29T11:52:43.129000Z",
+          "last_observed_at": "2026-11-29T12:22:38.137000Z",
+          "max_gap_between_rows_s": 5.267,
+          "null_fields": {
+            "cpu_cores": 0,
+            "memory_bytes": 0,
+            "rx_bytes": 0,
+            "tx_bytes": 0,
+            "rx_bytes_per_second": 238,
+            "tx_bytes_per_second": 238
+          }
+        }
+      ],
+      "productcatalogservice": [
+        {
+          "pod_uid": "3e706f91-ed6a-4405-a639-1af7326a46f7",
+          "node_id": "e5-server",
+          "rows": 360,
+          "placement_basis": "inventory_before_and_after",
+          "eligible_node_snapshots": 360,
+          "absent_within_observed_placement": 0,
+          "absent_snapshot_ids": [],
+          "first_observed_at": "2026-11-29T11:52:42.736000Z",
+          "last_observed_at": "2026-11-29T12:22:37.734000Z",
+          "max_gap_between_rows_s": 5.105,
+          "null_fields": {
+            "cpu_cores": 0,
+            "memory_bytes": 0,
+            "rx_bytes": 0,
+            "tx_bytes": 0,
+            "rx_bytes_per_second": 240,
+            "tx_bytes_per_second": 240
+          }
+        }
+      ],
+      "recommendationservice": [
+        {
+          "pod_uid": "48db271d-dd79-48d0-bf3d-733f5669e764",
+          "node_id": "e5-worker-a",
+          "rows": 360,
+          "placement_basis": "inventory_before_and_after",
+          "eligible_node_snapshots": 360,
+          "absent_within_observed_placement": 0,
+          "absent_snapshot_ids": [],
+          "first_observed_at": "2026-11-29T11:52:41.028000Z",
+          "last_observed_at": "2026-11-29T12:22:36.043000Z",
+          "max_gap_between_rows_s": 5.16,
+          "null_fields": {
+            "cpu_cores": 0,
+            "memory_bytes": 0,
+            "rx_bytes": 0,
+            "tx_bytes": 0,
+            "rx_bytes_per_second": 239,
+            "tx_bytes_per_second": 239
+          }
+        }
+      ],
+      "shippingservice": [
+        {
+          "pod_uid": "e160a040-51df-4796-8e25-7ab80faf5fea",
+          "node_id": "e5-server",
+          "rows": 360,
+          "placement_basis": "inventory_before_and_after",
+          "eligible_node_snapshots": 360,
+          "absent_within_observed_placement": 0,
+          "absent_snapshot_ids": [],
+          "first_observed_at": "2026-11-29T11:52:42.736000Z",
+          "last_observed_at": "2026-11-29T12:22:37.734000Z",
+          "max_gap_between_rows_s": 5.105,
+          "null_fields": {
+            "cpu_cores": 0,
+            "memory_bytes": 0,
+            "rx_bytes": 0,
+            "tx_bytes": 0,
+            "rx_bytes_per_second": 244,
+            "tx_bytes_per_second": 244
+          }
+        }
+      ]
+    }
+  },
+  "requests_and_dashboard": {
+    "scheduled": 180,
+    "records": 180,
+    "requests": 180,
+    "missing_request_ticks": [],
+    "http_statuses": {
+      "200": 126,
+      "500": 54
+    },
+    "outcomes": {
+      "success": 126,
+      "http_error": 54
+    },
+    "duration_ms": {
+      "n": 180,
+      "min": 7.906,
+      "median": 50.86,
+      "p95": 232.187,
+      "max": 4672.228
+    },
+    "duration_ms_by_outcome": {
+      "success": {
+        "n": 126,
+        "min": 21.61,
+        "median": 58.779,
+        "p95": 1428.752,
+        "max": 4672.228
+      },
+      "http_error": {
+        "n": 54,
+        "min": 7.906,
+        "median": 26.894,
+        "p95": 110.058,
+        "max": 237.788
+      }
+    },
+    "comparable_pairs": 180,
+    "excluded": {},
+    "pairing_threshold_s": 10,
+    "summary_offset_from_product_interval_ms": {
+      "n": 180,
+      "min": 0,
+      "median": 101.319,
+      "p95": 172.572,
+      "max": 194.673
+    },
+    "paired_request_start_difference_ms": {
+      "n": 180,
+      "min": 0.097,
+      "median": 0.563,
+      "p95": 3.446,
+      "max": 9.499
+    },
+    "by_service": {
+      "adservice": [
+        {
+          "product": "http_error",
+          "dashboard": "UP",
+          "ticks": 54
+        },
+        {
+          "product": "success",
+          "dashboard": "UP",
+          "ticks": 126
+        }
+      ],
+      "cartservice": [
+        {
+          "product": "http_error",
+          "dashboard": "DOWN",
+          "ticks": 37
+        },
+        {
+          "product": "http_error",
+          "dashboard": "UNKNOWN",
+          "ticks": 6
+        },
+        {
+          "product": "http_error",
+          "dashboard": "UP",
+          "ticks": 11
+        },
+        {
+          "product": "success",
+          "dashboard": "UP",
+          "ticks": 126
+        }
+      ],
+      "checkoutservice": [
+        {
+          "product": "http_error",
+          "dashboard": "UP",
+          "ticks": 54
+        },
+        {
+          "product": "success",
+          "dashboard": "UP",
+          "ticks": 126
+        }
+      ],
+      "currencyservice": [
+        {
+          "product": "http_error",
+          "dashboard": "UP",
+          "ticks": 54
+        },
+        {
+          "product": "success",
+          "dashboard": "UP",
+          "ticks": 126
+        }
+      ],
+      "emailservice": [
+        {
+          "product": "http_error",
+          "dashboard": "UP",
+          "ticks": 54
+        },
+        {
+          "product": "success",
+          "dashboard": "UP",
+          "ticks": 126
+        }
+      ],
+      "frontend": [
+        {
+          "product": "http_error",
+          "dashboard": "UP",
+          "ticks": 54
+        },
+        {
+          "product": "success",
+          "dashboard": "UP",
+          "ticks": 126
+        }
+      ],
+      "paymentservice": [
+        {
+          "product": "http_error",
+          "dashboard": "UP",
+          "ticks": 54
+        },
+        {
+          "product": "success",
+          "dashboard": "UP",
+          "ticks": 126
+        }
+      ],
+      "productcatalogservice": [
+        {
+          "product": "http_error",
+          "dashboard": "UP",
+          "ticks": 54
+        },
+        {
+          "product": "success",
+          "dashboard": "UP",
+          "ticks": 126
+        }
+      ],
+      "recommendationservice": [
+        {
+          "product": "http_error",
+          "dashboard": "UP",
+          "ticks": 54
+        },
+        {
+          "product": "success",
+          "dashboard": "UP",
+          "ticks": 126
+        }
+      ],
+      "shippingservice": [
+        {
+          "product": "http_error",
+          "dashboard": "UP",
+          "ticks": 54
+        },
+        {
+          "product": "success",
+          "dashboard": "UP",
+          "ticks": 126
+        }
+      ]
+    },
+    "all_services": [
+      {
+        "product": "http_error",
+        "dashboard": "all_UP",
+        "ticks": 11
+      },
+      {
+        "product": "http_error",
+        "dashboard": "some_non_UP",
+        "ticks": 43
+      },
+      {
+        "product": "success",
+        "dashboard": "all_UP",
+        "ticks": 126
+      }
+    ],
+    "explicit_cart_error_by_cart_status": {
+      "UP": 11,
+      "UNKNOWN": 6,
+      "DOWN": 37
+    },
+    "dashboard_states": {
+      "adservice": {
+        "UP": 180
+      },
+      "cartservice": {
+        "UP": 137,
+        "UNKNOWN": 6,
+        "DOWN": 37
+      },
+      "checkoutservice": {
+        "UP": 180
+      },
+      "currencyservice": {
+        "UP": 180
+      },
+      "emailservice": {
+        "UP": 180
+      },
+      "frontend": {
+        "UP": 180
+      },
+      "paymentservice": {
+        "UP": 180
+      },
+      "productcatalogservice": {
+        "UP": 180
+      },
+      "recommendationservice": {
+        "UP": 180
+      },
+      "shippingservice": {
+        "UP": 180
+      }
+    },
+    "dashboard_sample_age_s": {
+      "adservice": {
+        "n": 180,
+        "min": 0.117,
+        "median": 5.146,
+        "p95": 5.211,
+        "max": 5.244
+      },
+      "cartservice": {
+        "n": 180,
+        "min": 0.112,
+        "median": 5.147,
+        "p95": 5.209,
+        "max": 5.244
+      },
+      "checkoutservice": {
+        "n": 180,
+        "min": 0.112,
+        "median": 5.147,
+        "p95": 5.213,
+        "max": 5.244
+      },
+      "currencyservice": {
+        "n": 180,
+        "min": 0.112,
+        "median": 5.146,
+        "p95": 5.21,
+        "max": 5.244
+      },
+      "emailservice": {
+        "n": 180,
+        "min": 0.117,
+        "median": 5.144,
+        "p95": 5.214,
+        "max": 5.244
+      },
+      "frontend": {
+        "n": 180,
+        "min": 0.112,
+        "median": 5.141,
+        "p95": 5.206,
+        "max": 5.244
+      },
+      "paymentservice": {
+        "n": 180,
+        "min": 0.117,
+        "median": 5.143,
+        "p95": 5.214,
+        "max": 5.244
+      },
+      "productcatalogservice": {
+        "n": 180,
+        "min": 0.117,
+        "median": 5.142,
+        "p95": 5.213,
+        "max": 5.244
+      },
+      "recommendationservice": {
+        "n": 180,
+        "min": 0.112,
+        "median": 5.143,
+        "p95": 5.21,
+        "max": 5.244
+      },
+      "shippingservice": {
+        "n": 180,
+        "min": 0.112,
+        "median": 5.147,
+        "p95": 5.211,
+        "max": 5.244
+      }
+    },
+    "invalid_up_evidence": [],
+    "references_checked": 1800,
+    "references_outside_export": 0,
+    "exceptions": [
+      {
+        "tick": 2,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = error reading from server: EOF\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T11:53:00.000000Z",
+        "summary_at": "2026-11-29T11:53:00.119068Z"
+      },
+      {
+        "tick": 3,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "UNKNOWN"
+        },
+        "scheduled_at": "2026-11-29T11:53:10.000000Z",
+        "summary_at": "2026-11-29T11:53:10.165869Z"
+      },
+      {
+        "tick": 4,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T11:53:20.000000Z",
+        "summary_at": "2026-11-29T11:53:20.126925Z"
+      },
+      {
+        "tick": 5,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T11:53:30.000000Z",
+        "summary_at": "2026-11-29T11:53:30.182526Z"
+      },
+      {
+        "tick": 6,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T11:53:40.000000Z",
+        "summary_at": "2026-11-29T11:53:40.127799Z"
+      },
+      {
+        "tick": 7,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T11:53:50.000000Z",
+        "summary_at": "2026-11-29T11:53:50.148396Z"
+      },
+      {
+        "tick": 23,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "UNKNOWN"
+        },
+        "scheduled_at": "2026-11-29T11:56:30.000000Z",
+        "summary_at": "2026-11-29T11:56:30.125690Z"
+      },
+      {
+        "tick": 24,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T11:56:40.000000Z",
+        "summary_at": "2026-11-29T11:56:40.126469Z"
+      },
+      {
+        "tick": 25,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T11:56:50.000000Z",
+        "summary_at": "2026-11-29T11:56:50.128295Z"
+      },
+      {
+        "tick": 26,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T11:57:00.000000Z",
+        "summary_at": "2026-11-29T11:57:00.128960Z"
+      },
+      {
+        "tick": 27,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T11:57:10.000000Z",
+        "summary_at": "2026-11-29T11:57:10.136584Z"
+      },
+      {
+        "tick": 43,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "UNKNOWN"
+        },
+        "scheduled_at": "2026-11-29T11:59:50.000000Z",
+        "summary_at": "2026-11-29T11:59:50.144519Z"
+      },
+      {
+        "tick": 44,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:00:00.000000Z",
+        "summary_at": "2026-11-29T12:00:00.142163Z"
+      },
+      {
+        "tick": 45,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:00:10.000000Z",
+        "summary_at": "2026-11-29T12:00:10.163475Z"
+      },
+      {
+        "tick": 46,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:00:20.000000Z",
+        "summary_at": "2026-11-29T12:00:20.138803Z"
+      },
+      {
+        "tick": 47,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:00:30.000000Z",
+        "summary_at": "2026-11-29T12:00:30.139672Z"
+      },
+      {
+        "tick": 48,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:00:40.000000Z",
+        "summary_at": "2026-11-29T12:00:40.139559Z"
+      },
+      {
+        "tick": 49,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:00:50.000000Z",
+        "summary_at": "2026-11-29T12:00:50.139790Z"
+      },
+      {
+        "tick": 50,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:01:00.000000Z",
+        "summary_at": "2026-11-29T12:01:00.143683Z"
+      },
+      {
+        "tick": 65,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T12:03:30.000000Z",
+        "summary_at": "2026-11-29T12:03:30.148464Z"
+      },
+      {
+        "tick": 66,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "UNKNOWN"
+        },
+        "scheduled_at": "2026-11-29T12:03:40.000000Z",
+        "summary_at": "2026-11-29T12:03:40.145966Z"
+      },
+      {
+        "tick": 67,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:03:50.000000Z",
+        "summary_at": "2026-11-29T12:03:50.151571Z"
+      },
+      {
+        "tick": 68,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:04:00.000000Z",
+        "summary_at": "2026-11-29T12:04:00.152377Z"
+      },
+      {
+        "tick": 69,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:04:10.000000Z",
+        "summary_at": "2026-11-29T12:04:10.140707Z"
+      },
+      {
+        "tick": 70,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:04:20.000000Z",
+        "summary_at": "2026-11-29T12:04:20.153353Z"
+      },
+      {
+        "tick": 71,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:04:30.000000Z",
+        "summary_at": "2026-11-29T12:04:30.154052Z"
+      },
+      {
+        "tick": 72,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:04:40.000000Z",
+        "summary_at": "2026-11-29T12:04:40.150818Z"
+      },
+      {
+        "tick": 73,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:04:50.000000Z",
+        "summary_at": "2026-11-29T12:04:50.164758Z"
+      },
+      {
+        "tick": 74,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:05:00.000000Z",
+        "summary_at": "2026-11-29T12:05:00.175507Z"
+      },
+      {
+        "tick": 75,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:05:10.000000Z",
+        "summary_at": "2026-11-29T12:05:10.153798Z"
+      },
+      {
+        "tick": 76,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:05:20.000000Z",
+        "summary_at": "2026-11-29T12:05:20.149715Z"
+      },
+      {
+        "tick": 77,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:05:30.000000Z",
+        "summary_at": "2026-11-29T12:05:30.149063Z"
+      },
+      {
+        "tick": 78,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:05:40.000000Z",
+        "summary_at": "2026-11-29T12:05:40.173371Z"
+      },
+      {
+        "tick": 79,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T12:05:50.000000Z",
+        "summary_at": "2026-11-29T12:05:50.150265Z"
+      },
+      {
+        "tick": 80,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T12:06:00.000000Z",
+        "summary_at": "2026-11-29T12:06:00.149452Z"
+      },
+      {
+        "tick": 81,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T12:06:10.000000Z",
+        "summary_at": "2026-11-29T12:06:10.156792Z"
+      },
+      {
+        "tick": 82,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T12:06:20.000000Z",
+        "summary_at": "2026-11-29T12:06:20.159156Z"
+      },
+      {
+        "tick": 83,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T12:06:30.000000Z",
+        "summary_at": "2026-11-29T12:06:30.157886Z"
+      },
+      {
+        "tick": 131,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "UNKNOWN"
+        },
+        "scheduled_at": "2026-11-29T12:14:30.000000Z",
+        "summary_at": "2026-11-29T12:14:30.179232Z"
+      },
+      {
+        "tick": 132,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:14:40.000000Z",
+        "summary_at": "2026-11-29T12:14:40.173121Z"
+      },
+      {
+        "tick": 133,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:14:50.000000Z",
+        "summary_at": "2026-11-29T12:14:50.182245Z"
+      },
+      {
+        "tick": 134,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:15:00.000000Z",
+        "summary_at": "2026-11-29T12:15:00.183779Z"
+      },
+      {
+        "tick": 135,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:15:10.000000Z",
+        "summary_at": "2026-11-29T12:15:10.177858Z"
+      },
+      {
+        "tick": 136,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:15:20.000000Z",
+        "summary_at": "2026-11-29T12:15:20.170614Z"
+      },
+      {
+        "tick": 137,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:15:30.000000Z",
+        "summary_at": "2026-11-29T12:15:30.173125Z"
+      },
+      {
+        "tick": 138,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:15:40.000000Z",
+        "summary_at": "2026-11-29T12:15:40.178982Z"
+      },
+      {
+        "tick": 139,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T12:15:50.000000Z",
+        "summary_at": "2026-11-29T12:15:50.179681Z"
+      },
+      {
+        "tick": 140,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T12:16:00.000000Z",
+        "summary_at": "2026-11-29T12:16:00.175934Z"
+      },
+      {
+        "tick": 141,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {},
+        "scheduled_at": "2026-11-29T12:16:10.000000Z",
+        "summary_at": "2026-11-29T12:16:10.178341Z"
+      },
+      {
+        "tick": 160,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "UNKNOWN"
+        },
+        "scheduled_at": "2026-11-29T12:19:20.000000Z",
+        "summary_at": "2026-11-29T12:19:20.215167Z"
+      },
+      {
+        "tick": 161,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:19:30.000000Z",
+        "summary_at": "2026-11-29T12:19:30.213493Z"
+      },
+      {
+        "tick": 162,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:19:40.000000Z",
+        "summary_at": "2026-11-29T12:19:40.216833Z"
+      },
+      {
+        "tick": 163,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:19:50.000000Z",
+        "summary_at": "2026-11-29T12:19:50.219082Z"
+      },
+      {
+        "tick": 164,
+        "product": "http_error",
+        "http_status": 500,
+        "frontend": "UP",
+        "productcatalogservice": "UP",
+        "error_excerpt": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.43.217.231:7070: connect: connection refused\"\ncould not retrieve cart",
+        "non_up": {
+          "cartservice": "DOWN"
+        },
+        "scheduled_at": "2026-11-29T12:20:00.000000Z",
+        "summary_at": "2026-11-29T12:20:00.215776Z"
+      }
+    ]
+  },
+  "incidents": {
+    "carried_in": [],
+    "opened": [
+      "bfc32aad-5fb9-494f-85bd-1906e176e8a1",
+      "4841afba-e082-4171-b223-627020c5e636",
+      "ede53a50-fa57-4abf-82a0-bedf72fe425e",
+      "e98e759a-c607-41b5-b009-ce588c985c97",
+      "5824f5f9-6f65-40a8-b125-8a52449c24e4",
+      "7bb4653b-e4e3-45e8-a985-ace783f0070c"
+    ],
+    "recovered": [
+      "bfc32aad-5fb9-494f-85bd-1906e176e8a1",
+      "4841afba-e082-4171-b223-627020c5e636",
+      "ede53a50-fa57-4abf-82a0-bedf72fe425e",
+      "e98e759a-c607-41b5-b009-ce588c985c97",
+      "5824f5f9-6f65-40a8-b125-8a52449c24e4",
+      "7bb4653b-e4e3-45e8-a985-ace783f0070c"
+    ],
+    "still_open_at_end": []
+  }
+}

@@ -12,6 +12,39 @@ python3 -B experiments/verify_node_stop_overview.py evidence/dashboard/node-stop
 
 새 브라우저 화면을 촬영할 때는 Node.js 20 이상과 Chrome을 사용한다. 저장소 루트에서 `npm ci`로 Playwright를 설치한다. Chrome이 없는 실험 호스트에서는 `npx playwright install chrome`으로 설치할 수 있다. VM 실험의 두 터미널에는 [E5 배포 가이드](../deploy/e5/README.md)에서 생성한 같은 `E5_STATE`와 `KUBECONFIG`를 설정한다.
 
+## 장애 주입 없는 30분 상품 조회
+
+[실측 보고서와 원자료](../evidence/experiments/normal-30m-live-01/README.md)는 아래 명령으로 오프라인에서 검산한다. 첫 명령은 Collector 표본과 같은 시점의 상품·요약 API를, 두 번째 명령은 실제 브라우저의 API 응답·화면·PNG를 대조한다.
+
+```sh
+run=evidence/experiments/normal-30m-live-01
+python3 -B experiments/analyze_normal_window.py "$run" --verify
+node experiments/capture_normal_overview.cjs --verify "$run/ui"
+```
+
+새 실행에는 전용 E5의 frontend(13911→80)와 Collector(13894→8000)에 루프백 포트포워딩을 연다. 두 셸에 같은 새 출력 디렉터리 `run`과 E5 kubeconfig `KUBECONFIG`를 지정한다. 첫 셸에서 다음을 실행한다.
+
+```sh
+python3 -B experiments/record_window_deployment.py before "$run" --kubeconfig "$KUBECONFIG"
+python3 -B experiments/run_normal_window.py --out "$run" --frontend http://127.0.0.1:13911 --collector http://127.0.0.1:13894
+```
+
+첫 셸이 UTC 시작·종료 시각을 출력하면 두 번째 셸에서 즉시 브라우저와 Kubernetes 관측을 시작한다.
+
+```sh
+start=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["start"])' "$run/window.json")
+end=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["end"])' "$run/window.json")
+python3 -B experiments/record_window_deployment.py observe "$run" --kubeconfig "$KUBECONFIG" &
+node experiments/capture_normal_overview.cjs --url http://127.0.0.1:13894 --start "$start" --end "$end" --out "$run/ui"
+python3 -B experiments/record_window_deployment.py after "$run" --kubeconfig "$KUBECONFIG"
+sleep 35
+kubectl --kubeconfig "$KUBECONFIG" --context e5-boutique -n monitoring exec -i deployment/collector \
+  -- python -B - "$start" "$end" < experiments/export_normal_window.py > "$run/collector.json"
+python3 -B experiments/analyze_normal_window.py "$run" > "$run/analysis.json"
+```
+
+35초는 종료 경계 바로 다음 표본과 뒤늦은 전송을 읽기 위한 대기다. 그래프는 Matplotlib를 설치한 Python으로 `python3 experiments/plot_normal_window.py "$run"`을 실행해 다시 그릴 수 있다.
+
 ## E3 실험 재현
 
 저장된 `e3-live-01`은 프로젝트 루트에서 아래 명령으로 검산한다. Python 3 표준 라이브러리만 필요하다. 실행에 쓰인 원시 표본과 두 Agent 로그, 사건 ID, 주문 영수증, 화면 해시와 15분 p95가 일치하는지 확인한다.
