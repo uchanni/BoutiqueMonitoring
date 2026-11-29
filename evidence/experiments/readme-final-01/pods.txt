@@ -1,0 +1,12 @@
+NAME                                     READY   STATUS    RESTARTS   AGE     IP            NODE                               NOMINATED NODE   READINESS GATES
+adservice-6c4b6895bd-cjk7h               2/2     Running   0          65s     10.244.0.23   boutique-e2-yixfbc-control-plane   <none>           <none>
+cartservice-864cd5f4cc-vhfq5             2/2     Running   0          65s     10.244.0.24   boutique-e2-yixfbc-control-plane   <none>           <none>
+checkoutservice-dd455bc97-4t4x5          3/3     Running   0          65s     10.244.0.25   boutique-e2-yixfbc-control-plane   <none>           <none>
+currencyservice-6bbc6579b8-rqfz6         2/2     Running   0          65s     10.244.0.26   boutique-e2-yixfbc-control-plane   <none>           <none>
+emailservice-9dd8ccbdd-rjn8q             2/2     Running   0          65s     10.244.0.27   boutique-e2-yixfbc-control-plane   <none>           <none>
+frontend-5786977f87-gmzmt                2/2     Running   0          65s     10.244.0.28   boutique-e2-yixfbc-control-plane   <none>           <none>
+paymentservice-6b994dbb9b-hkmsf          2/2     Running   0          64s     10.244.0.29   boutique-e2-yixfbc-control-plane   <none>           <none>
+productcatalogservice-549c5dbcc4-rxzx4   2/2     Running   0          64s     10.244.0.31   boutique-e2-yixfbc-control-plane   <none>           <none>
+recommendationservice-674f86d55d-744hz   2/2     Running   0          64s     10.244.0.30   boutique-e2-yixfbc-control-plane   <none>           <none>
+redis-cart-c8ff86559-9n4f7               1/1     Running   0          3m27s   10.244.0.14   boutique-e2-yixfbc-control-plane   <none>           <none>
+shippingservice-55f4f67b54-2czpf         2/2     Running   0          64s     10.244.0.32   boutique-e2-yixfbc-control-plane   <none>           <none>

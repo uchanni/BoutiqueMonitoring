@@ -1,0 +1,15 @@
+{
+  "cluster": "boutique-e2-yixfbc",
+  "context": "kind-boutique-e2-yixfbc",
+  "ctx": "kind-boutique-e2-yixfbc",
+  "kubeconfig": "/private/tmp/boutique-final.yIxFBC/kubeconfig",
+  "source": "/private/tmp/boutique-final.yIxFBC/src",
+  "commit": "776b447ab9788e5a2143de9a1b1ff5df2cae1676",
+  "frontend_port": 18091,
+  "collector_port": 18092,
+  "port": 18092,
+  "collector_url": "http://127.0.0.1:18092",
+  "frontend_url": "http://127.0.0.1:18091",
+  "frontend_pf_pid": 49202,
+  "collector_pf_pid": 49203
+}

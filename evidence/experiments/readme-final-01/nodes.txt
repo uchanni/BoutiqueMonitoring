@@ -1,0 +1,2 @@
+NAME                               STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION     CONTAINER-RUNTIME
+boutique-e2-yixfbc-control-plane   Ready    control-plane   3m51s   v1.34.0   172.21.0.3    <none>        Debian GNU/Linux 12 (bookworm)   6.12.76-linuxkit   containerd://2.1.3

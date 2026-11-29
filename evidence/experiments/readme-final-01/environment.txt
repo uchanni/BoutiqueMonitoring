@@ -1,0 +1,7 @@
+Sun Nov 29 17:58:26 UTC 2026
+kind v0.30.0 go1.24.6 darwin/arm64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Docker host linux/arm64 29.2.1
+CPUs=10 RAM_bytes=8217059328
+ae3c20181c051048e6a5cae51fa530681affa4043ba60ae95d4f39e1262f2744  deploy/boutique/upstream-v0.10.7.yaml

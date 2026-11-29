@@ -1,0 +1,62 @@
+{
+  "commit": "776b447ab9788e5a2143de9a1b1ff5df2cae1676",
+  "checked_at": "2026-11-29T18:01:17.848850+00:00",
+  "checks": [
+    {
+      "namespace": "monitoring",
+      "deployment": "collector",
+      "container": "collector",
+      "path": "src/collector/main.py",
+      "live_sha256": "416bf795bfd4151c711dc87b7713f9cdf63ba0d07b36c8066955c35f23cab405",
+      "checkout_sha256": "416bf795bfd4151c711dc87b7713f9cdf63ba0d07b36c8066955c35f23cab405"
+    },
+    {
+      "namespace": "monitoring",
+      "deployment": "collector",
+      "container": "collector",
+      "path": "src/collector/topology.py",
+      "live_sha256": "225a14d9d18c84fdb278c69813c80d725d45985039fa9b7d7da22c6bade398b2",
+      "checkout_sha256": "225a14d9d18c84fdb278c69813c80d725d45985039fa9b7d7da22c6bade398b2"
+    },
+    {
+      "namespace": "monitoring",
+      "deployment": "collector",
+      "container": "collector",
+      "path": "src/collector/product.py",
+      "live_sha256": "600d2ea69246f70ce58d9a6256abf6c2839b3fe68575f9ad91a976e9029139ab",
+      "checkout_sha256": "600d2ea69246f70ce58d9a6256abf6c2839b3fe68575f9ad91a976e9029139ab"
+    },
+    {
+      "namespace": "monitoring",
+      "deployment": "collector",
+      "container": "collector",
+      "path": "src/dashboard/overview.html",
+      "live_sha256": "e9fd4d83b9e3c41fdadda3ef4bd66492b4107d3f608b4fa34717724c0b1cddd6",
+      "checkout_sha256": "e9fd4d83b9e3c41fdadda3ef4bd66492b4107d3f608b4fa34717724c0b1cddd6"
+    },
+    {
+      "namespace": "monitoring",
+      "deployment": "collector",
+      "container": "collector",
+      "path": "src/dashboard/topology.html",
+      "live_sha256": "47f02fae131fc5e1511d58b72aaad3ac7c1d1512fbceb0ec34e273e5aeccd5b3",
+      "checkout_sha256": "47f02fae131fc5e1511d58b72aaad3ac7c1d1512fbceb0ec34e273e5aeccd5b3"
+    },
+    {
+      "namespace": "boutique",
+      "deployment": "checkoutservice",
+      "container": "path-probe",
+      "path": "src/agent/path_agent.py",
+      "live_sha256": "9acc8f58e5ebd941c0f0bb07a0b166bad3f37f9b91f1755c6334a5facff639d3",
+      "checkout_sha256": "9acc8f58e5ebd941c0f0bb07a0b166bad3f37f9b91f1755c6334a5facff639d3"
+    },
+    {
+      "namespace": "boutique",
+      "deployment": "frontend",
+      "container": "topology-observer",
+      "path": "src/agent/topology_agent.py",
+      "live_sha256": "1bf50b7c237123f68b4038ae0145d510c362bdf6bd7e3d6f6ec037251bf5b3ac",
+      "checkout_sha256": "1bf50b7c237123f68b4038ae0145d510c362bdf6bd7e3d6f6ec037251bf5b3ac"
+    }
+  ]
+}

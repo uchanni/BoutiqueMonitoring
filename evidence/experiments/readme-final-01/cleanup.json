@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-29T18:02:08.948141+00:00",
+  "created_for_test": "boutique-e2-yixfbc",
+  "kind_before": [
+    "boutique-e2-rdvsny",
+    "boutique-e2-yixfbc"
+  ],
+  "kind_after": [
+    "boutique-e2-rdvsny"
+  ],
+  "ports_closed": {
+    "18091": true,
+    "18092": true
+  }
+}

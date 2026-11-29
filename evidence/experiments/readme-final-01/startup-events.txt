@@ -1,0 +1,69 @@
+LAST SEEN   TYPE      REASON              OBJECT                                       MESSAGE
+60s         Normal    Scheduled           pod/checkoutservice-b79f777f5-f762r          Successfully assigned boutique/checkoutservice-b79f777f5-f762r to boutique-e2-yixfbc-control-plane
+60s         Normal    Scheduled           pod/adservice-7547b47487-w5csh               Successfully assigned boutique/adservice-7547b47487-w5csh to boutique-e2-yixfbc-control-plane
+60s         Normal    ScalingReplicaSet   deployment/frontend                          Scaled up replica set frontend-56cd46574b from 0 to 1
+60s         Normal    Scheduled           pod/frontend-56cd46574b-z8znr                Successfully assigned boutique/frontend-56cd46574b-z8znr to boutique-e2-yixfbc-control-plane
+60s         Normal    ScalingReplicaSet   deployment/emailservice                      Scaled up replica set emailservice-9ccd97667 from 0 to 1
+60s         Normal    SuccessfulCreate    replicaset/emailservice-9ccd97667            Created pod: emailservice-9ccd97667-9jx9b
+60s         Normal    Scheduled           pod/emailservice-9ccd97667-9jx9b             Successfully assigned boutique/emailservice-9ccd97667-9jx9b to boutique-e2-yixfbc-control-plane
+60s         Normal    SuccessfulCreate    replicaset/adservice-7547b47487              Created pod: adservice-7547b47487-w5csh
+60s         Normal    ScalingReplicaSet   deployment/adservice                         Scaled up replica set adservice-7547b47487 from 0 to 1
+60s         Normal    Scheduled           pod/cartservice-698479576d-cxvtp             Successfully assigned boutique/cartservice-698479576d-cxvtp to boutique-e2-yixfbc-control-plane
+60s         Normal    ScalingReplicaSet   deployment/currencyservice                   Scaled up replica set currencyservice-5d9895f889 from 0 to 1
+60s         Normal    SuccessfulCreate    replicaset/currencyservice-5d9895f889        Created pod: currencyservice-5d9895f889-zwhs9
+60s         Normal    Scheduled           pod/currencyservice-5d9895f889-zwhs9         Successfully assigned boutique/currencyservice-5d9895f889-zwhs9 to boutique-e2-yixfbc-control-plane
+60s         Normal    ScalingReplicaSet   deployment/checkoutservice                   Scaled up replica set checkoutservice-b79f777f5 from 0 to 1
+60s         Normal    SuccessfulCreate    replicaset/checkoutservice-b79f777f5         Created pod: checkoutservice-b79f777f5-f762r
+60s         Normal    SuccessfulCreate    replicaset/cartservice-698479576d            Created pod: cartservice-698479576d-cxvtp
+60s         Normal    ScalingReplicaSet   deployment/cartservice                       Scaled up replica set cartservice-698479576d from 0 to 1
+59s         Normal    ScalingReplicaSet   deployment/paymentservice                    Scaled up replica set paymentservice-7f4c7d8747 from 0 to 1
+59s         Normal    Pulling             pod/productcatalogservice-6bdf7cd67-2kw82    Pulling image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7"
+59s         Normal    Scheduled           pod/paymentservice-7f4c7d8747-tcdqf          Successfully assigned boutique/paymentservice-7f4c7d8747-tcdqf to boutique-e2-yixfbc-control-plane
+59s         Normal    Pulling             pod/frontend-56cd46574b-z8znr                Pulling image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7"
+59s         Normal    Pulling             pod/checkoutservice-b79f777f5-f762r          Pulling image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7"
+59s         Normal    Pulling             pod/paymentservice-7f4c7d8747-tcdqf          Pulling image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7"
+59s         Normal    SuccessfulCreate    replicaset/paymentservice-7f4c7d8747         Created pod: paymentservice-7f4c7d8747-tcdqf
+59s         Normal    Pulling             pod/adservice-7547b47487-w5csh               Pulling image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7"
+59s         Normal    Pulling             pod/currencyservice-5d9895f889-zwhs9         Pulling image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7"
+59s         Normal    Pulling             pod/redis-cart-c8ff86559-9n4f7               Pulling image "redis:alpine"
+59s         Normal    Scheduled           pod/redis-cart-c8ff86559-9n4f7               Successfully assigned boutique/redis-cart-c8ff86559-9n4f7 to boutique-e2-yixfbc-control-plane
+59s         Normal    Scheduled           pod/productcatalogservice-6bdf7cd67-2kw82    Successfully assigned boutique/productcatalogservice-6bdf7cd67-2kw82 to boutique-e2-yixfbc-control-plane
+59s         Normal    SuccessfulCreate    replicaset/recommendationservice-57d7654c9   Created pod: recommendationservice-57d7654c9-nrlz6
+59s         Normal    Pulling             pod/recommendationservice-57d7654c9-nrlz6    Pulling image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7"
+59s         Normal    Pulling             pod/cartservice-698479576d-cxvtp             Pulling image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7"
+59s         Normal    Scheduled           pod/recommendationservice-57d7654c9-nrlz6    Successfully assigned boutique/recommendationservice-57d7654c9-nrlz6 to boutique-e2-yixfbc-control-plane
+59s         Normal    Pulling             pod/emailservice-9ccd97667-9jx9b             Pulling image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7"
+59s         Normal    ScalingReplicaSet   deployment/productcatalogservice             Scaled up replica set productcatalogservice-6bdf7cd67 from 0 to 1
+59s         Normal    SuccessfulCreate    replicaset/productcatalogservice-6bdf7cd67   Created pod: productcatalogservice-6bdf7cd67-2kw82
+60s         Normal    SuccessfulCreate    replicaset/frontend-56cd46574b               Created pod: frontend-56cd46574b-z8znr
+59s         Normal    ScalingReplicaSet   deployment/recommendationservice             Scaled up replica set recommendationservice-57d7654c9 from 0 to 1
+59s         Normal    SuccessfulCreate    replicaset/redis-cart-c8ff86559              Created pod: redis-cart-c8ff86559-9n4f7
+59s         Normal    ScalingReplicaSet   deployment/redis-cart                        Scaled up replica set redis-cart-c8ff86559 from 0 to 1
+58s         Normal    Scheduled           pod/shippingservice-78df7c94c-dd89s          Successfully assigned boutique/shippingservice-78df7c94c-dd89s to boutique-e2-yixfbc-control-plane
+58s         Normal    Pulling             pod/shippingservice-78df7c94c-dd89s          Pulling image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7"
+58s         Normal    SuccessfulCreate    replicaset/shippingservice-78df7c94c         Created pod: shippingservice-78df7c94c-dd89s
+59s         Normal    ScalingReplicaSet   deployment/shippingservice                   Scaled up replica set shippingservice-78df7c94c from 0 to 1
+46s         Normal    Created             pod/adservice-7547b47487-w5csh               Created container: server
+46s         Normal    Pulled              pod/adservice-7547b47487-w5csh               Successfully pulled image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7" in 13.181s (13.181s including waiting). Image size: 109886572 bytes.
+46s         Normal    Started             pod/adservice-7547b47487-w5csh               Started container server
+37s         Normal    Created             pod/cartservice-698479576d-cxvtp             Created container: server
+37s         Normal    Pulled              pod/cartservice-698479576d-cxvtp             Successfully pulled image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7" in 9.57s (22.746s including waiting). Image size: 17877810 bytes.
+36s         Normal    Started             pod/cartservice-698479576d-cxvtp             Started container server
+29s         Normal    Pulled              pod/checkoutservice-b79f777f5-f762r          Successfully pulled image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7" in 7.751s (30.484s including waiting). Image size: 7844068 bytes.
+29s         Normal    Created             pod/checkoutservice-b79f777f5-f762r          Created container: server
+29s         Normal    Started             pod/checkoutservice-b79f777f5-f762r          Started container server
+18s         Warning   Unhealthy           pod/cartservice-698479576d-cxvtp             Liveness probe failed: timeout: health rpc did not complete within 1s
+17s         Normal    Pulled              pod/currencyservice-5d9895f889-zwhs9         Successfully pulled image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" in 11.388s (41.792s including waiting). Image size: 50756989 bytes.
+17s         Normal    Created             pod/currencyservice-5d9895f889-zwhs9         Created container: server
+17s         Normal    Started             pod/currencyservice-5d9895f889-zwhs9         Started container server
+14s         Warning   Unhealthy           pod/currencyservice-5d9895f889-zwhs9         Readiness probe failed: timeout: failed to connect service "10.244.0.8:7000" within 1s: context deadline exceeded
+13s         Warning   Unhealthy           pod/adservice-7547b47487-w5csh               Liveness probe failed: timeout: failed to connect service "10.244.0.6:9555" within 1s: context deadline exceeded
+13s         Warning   Unhealthy           pod/adservice-7547b47487-w5csh               Readiness probe failed: timeout: failed to connect service "10.244.0.6:9555" within 1s: context deadline exceeded
+8s          Normal    Pulled              pod/emailservice-9ccd97667-9jx9b             Successfully pulled image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" in 9.152s (50.899s including waiting). Image size: 40748054 bytes.
+8s          Normal    Created             pod/emailservice-9ccd97667-9jx9b             Created container: server
+8s          Normal    Started             pod/emailservice-9ccd97667-9jx9b             Started container server
+5s          Warning   Unhealthy           pod/emailservice-9ccd97667-9jx9b             Readiness probe failed: timeout: failed to connect service "10.244.0.9:8080" within 1s: context deadline exceeded
+3s          Warning   Unhealthy           pod/emailservice-9ccd97667-9jx9b             Liveness probe failed: timeout: failed to connect service "10.244.0.9:8080" within 1s: context deadline exceeded
+2s          Normal    Started             pod/frontend-56cd46574b-z8znr                Started container server
+2s          Normal    Pulled              pod/frontend-56cd46574b-z8znr                Successfully pulled image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" in 5.979s (56.873s including waiting). Image size: 12733339 bytes.
+2s          Normal    Created             pod/frontend-56cd46574b-z8znr                Created container: server

@@ -1,0 +1,11 @@
+NAME                                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE    VOLUMEMODE
+persistentvolumeclaim/payment-collector-data   Bound    pvc-4f3353ad-d77a-429d-9130-903c9cf34162   256Mi      RWO            standard       <unset>                 110s   Filesystem
+
+NAME                                 READY   STATUS    RESTARTS   AGE    IP            NODE                               NOMINATED NODE   READINESS GATES
+pod/collector-fc86d4fbb-4t5w6        1/1     Running   0          110s   10.244.0.19   boutique-e2-yixfbc-control-plane   <none>           <none>
+pod/node-agent-kbbdc                 1/1     Running   0          68s    10.244.0.22   boutique-e2-yixfbc-control-plane   <none>           <none>
+pod/payment-probe-d85ff78cf-65qpx    2/2     Running   0          71s    10.244.0.21   boutique-e2-yixfbc-control-plane   <none>           <none>
+pod/product-probe-74bd5d8f79-sksxt   1/1     Running   0          110s   10.244.0.16   boutique-e2-yixfbc-control-plane   <none>           <none>
+
+NAME                        DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE   CONTAINERS   IMAGES                      SELECTOR
+daemonset.apps/node-agent   1         1         1       1            1           kubernetes.io/os=linux   68s   agent        boutique-node-agent:e1-v1   app=node-agent
