@@ -1,0 +1,984 @@
+{
+  "origin": "http://127.0.0.1:13896/api/v1",
+  "feed": {
+    "generated_at": "2026-11-29T18:45:29.621374Z",
+    "open_count": 0,
+    "recovered_count": 29,
+    "open": [],
+    "recent_recovered": [
+      {
+        "event_id": "7235e9d4-d788-46dd-927a-b5f84455c091",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "cartservice",
+        "service_ids": [
+          "cartservice"
+        ],
+        "opened_at": "2026-11-29T13:55:30.132612Z",
+        "recovered_at": "2026-11-29T13:58:40.225668Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            366822,
+            366835,
+            366841
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            367207,
+            367218
+          ]
+        }
+      },
+      {
+        "event_id": "b37082f9-52b8-4e6e-8695-780ee8c1a985",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "cartservice",
+        "service_ids": [
+          "cartservice"
+        ],
+        "opened_at": "2026-11-29T13:43:05.302317Z",
+        "recovered_at": "2026-11-29T13:48:40.197053Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            365335,
+            365340,
+            365355
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            366016,
+            366021
+          ]
+        }
+      },
+      {
+        "event_id": "2b1ec3ff-693b-4748-bd46-4561ccb85f67",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "cartservice",
+        "service_ids": [
+          "cartservice"
+        ],
+        "opened_at": "2026-11-29T13:34:25.161937Z",
+        "recovered_at": "2026-11-29T13:40:00.495228Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            364291,
+            364304,
+            364315
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            364974,
+            364986
+          ]
+        }
+      },
+      {
+        "event_id": "5dc29df4-ab46-4ce7-97f9-0e4943bd0078",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "cartservice",
+        "service_ids": [
+          "cartservice"
+        ],
+        "opened_at": "2026-11-29T13:25:00.113108Z",
+        "recovered_at": "2026-11-29T13:30:35.215876Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            363166,
+            363171,
+            363183
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            363840,
+            363856
+          ]
+        }
+      },
+      {
+        "event_id": "9cb33967-14dd-44c9-b40a-06b9fc33d30e",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "cartservice",
+        "service_ids": [
+          "cartservice"
+        ],
+        "opened_at": "2026-11-29T13:15:25.205688Z",
+        "recovered_at": "2026-11-29T13:20:45.040774Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            362018,
+            362027,
+            362030
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            362666,
+            362672
+          ]
+        }
+      },
+      {
+        "event_id": "3907c6b2-72b3-495f-9f93-dd48a0dab5bf",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "cartservice",
+        "service_ids": [
+          "cartservice"
+        ],
+        "opened_at": "2026-11-29T13:07:25.233248Z",
+        "recovered_at": "2026-11-29T13:12:55.234865Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            361051,
+            361066,
+            361077
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            361723,
+            361739
+          ]
+        }
+      },
+      {
+        "event_id": "aa31e80a-e35a-4d9b-af96-e018ebcd196a",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "cartservice",
+        "service_ids": [
+          "cartservice"
+        ],
+        "opened_at": "2026-11-29T13:00:45.281753Z",
+        "recovered_at": "2026-11-29T13:03:55.246422Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            360255,
+            360267,
+            360279
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            360647,
+            360657
+          ]
+        }
+      },
+      {
+        "event_id": "03577836-65d3-4593-b3fe-2416477af402",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "cartservice",
+        "service_ids": [
+          "cartservice"
+        ],
+        "opened_at": "2026-11-29T12:55:45.159950Z",
+        "recovered_at": "2026-11-29T12:57:40.134919Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            359656,
+            359663,
+            359674
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            359894,
+            359906
+          ]
+        }
+      },
+      {
+        "event_id": "6fdc8efc-94d3-49fa-8f51-e7d200ca15d3",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "cartservice",
+        "service_ids": [
+          "cartservice"
+        ],
+        "opened_at": "2026-11-29T12:52:35.119367Z",
+        "recovered_at": "2026-11-29T12:53:35.452326Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            359272,
+            359280,
+            359292
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            359402,
+            359419
+          ]
+        }
+      },
+      {
+        "event_id": "a71e4ed8-f0e9-4c38-be3e-b300f9d429f5",
+        "kind": "availability",
+        "severity": "CRITICAL",
+        "target": "cartservice",
+        "service_ids": [
+          "cartservice"
+        ],
+        "opened_at": "2026-11-29T12:49:25.118077Z",
+        "recovered_at": "2026-11-29T12:50:10.159328Z",
+        "rule_version": "service-down-v1",
+        "opening": {
+          "summary": "중단 기준 · 5초 주기 3회 연속 Ready 0개 및 TCP 오류 또는 Timeout · 출발지 payment-probe · Ready 0 / error, Ready 0 / error, Ready 0 / error",
+          "sample_ids": [
+            358899,
+            358906,
+            358918
+          ]
+        },
+        "recovery": {
+          "summary": "복구 기준 · 5초 주기 2회 연속 Ready ≥1개 및 TCP 성공 · 출발지 payment-probe · Ready 1 / success, Ready 1 / success",
+          "sample_ids": [
+            358996,
+            359005
+          ]
+        }
+      }
+    ]
+  },
+  "samples": {
+    "services/cartservice/samples/366822": {
+      "service_id": "cartservice",
+      "sample_id": 366822,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 670645,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:55:20.006000Z",
+      "received_at": "2026-11-29T13:55:20.149371Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/366835": {
+      "service_id": "cartservice",
+      "sample_id": 366835,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 670655,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:55:25.005000Z",
+      "received_at": "2026-11-29T13:55:25.150940Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/366841": {
+      "service_id": "cartservice",
+      "sample_id": 366841,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 670665,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:55:30.006000Z",
+      "received_at": "2026-11-29T13:55:30.132612Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/367207": {
+      "service_id": "cartservice",
+      "sample_id": 367207,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 671035,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:58:35.008000Z",
+      "received_at": "2026-11-29T13:58:35.115863Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 72.427,
+      "voted": 1
+    },
+    "services/cartservice/samples/367218": {
+      "service_id": "cartservice",
+      "sample_id": 367218,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 671045,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:58:40.003000Z",
+      "received_at": "2026-11-29T13:58:40.225668Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 1.257,
+      "voted": 1
+    },
+    "services/cartservice/samples/365335": {
+      "service_id": "cartservice",
+      "sample_id": 365335,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 669155,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:42:55.028000Z",
+      "received_at": "2026-11-29T13:42:55.379597Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/365340": {
+      "service_id": "cartservice",
+      "sample_id": 365340,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 669165,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:43:00.006000Z",
+      "received_at": "2026-11-29T13:43:00.136295Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/365355": {
+      "service_id": "cartservice",
+      "sample_id": 365355,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 669175,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:43:05.012000Z",
+      "received_at": "2026-11-29T13:43:05.302317Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/366016": {
+      "service_id": "cartservice",
+      "sample_id": 366016,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 669835,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:48:35.006000Z",
+      "received_at": "2026-11-29T13:48:35.295738Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 12.127,
+      "voted": 1
+    },
+    "services/cartservice/samples/366021": {
+      "service_id": "cartservice",
+      "sample_id": 366021,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 669845,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:48:40.007000Z",
+      "received_at": "2026-11-29T13:48:40.197053Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 2.71,
+      "voted": 1
+    },
+    "services/cartservice/samples/364291": {
+      "service_id": "cartservice",
+      "sample_id": 364291,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 668115,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:34:15.005000Z",
+      "received_at": "2026-11-29T13:34:15.128750Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/364304": {
+      "service_id": "cartservice",
+      "sample_id": 364304,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 668125,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:34:20.011000Z",
+      "received_at": "2026-11-29T13:34:20.416955Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/364315": {
+      "service_id": "cartservice",
+      "sample_id": 364315,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 668135,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:34:25.021000Z",
+      "received_at": "2026-11-29T13:34:25.161937Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/364974": {
+      "service_id": "cartservice",
+      "sample_id": 364974,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 668795,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:39:55.010000Z",
+      "received_at": "2026-11-29T13:39:55.268544Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 7.209,
+      "voted": 1
+    },
+    "services/cartservice/samples/364986": {
+      "service_id": "cartservice",
+      "sample_id": 364986,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 668805,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:40:00.003000Z",
+      "received_at": "2026-11-29T13:40:00.495228Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 15.071,
+      "voted": 1
+    },
+    "services/cartservice/samples/363166": {
+      "service_id": "cartservice",
+      "sample_id": 363166,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 666985,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:24:50.007000Z",
+      "received_at": "2026-11-29T13:24:50.348583Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/363171": {
+      "service_id": "cartservice",
+      "sample_id": 363171,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 666995,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:24:55.013000Z",
+      "received_at": "2026-11-29T13:24:55.132253Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/363183": {
+      "service_id": "cartservice",
+      "sample_id": 363183,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 667005,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:25:00.011000Z",
+      "received_at": "2026-11-29T13:25:00.113108Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/363840": {
+      "service_id": "cartservice",
+      "sample_id": 363840,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 667665,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:30:30.011000Z",
+      "received_at": "2026-11-29T13:30:30.124329Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 62.239,
+      "voted": 1
+    },
+    "services/cartservice/samples/363856": {
+      "service_id": "cartservice",
+      "sample_id": 363856,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 667675,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:30:35.007000Z",
+      "received_at": "2026-11-29T13:30:35.215876Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 15.171,
+      "voted": 1
+    },
+    "services/cartservice/samples/362018": {
+      "service_id": "cartservice",
+      "sample_id": 362018,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 665835,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:15:15.006000Z",
+      "received_at": "2026-11-29T13:15:15.210676Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/362027": {
+      "service_id": "cartservice",
+      "sample_id": 362027,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 665845,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:15:20.007000Z",
+      "received_at": "2026-11-29T13:15:20.152224Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/362030": {
+      "service_id": "cartservice",
+      "sample_id": 362030,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 665855,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:15:25.013000Z",
+      "received_at": "2026-11-29T13:15:25.205688Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/362666": {
+      "service_id": "cartservice",
+      "sample_id": 362666,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 666485,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:20:40.007000Z",
+      "received_at": "2026-11-29T13:20:40.067757Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 1.686,
+      "voted": 1
+    },
+    "services/cartservice/samples/362672": {
+      "service_id": "cartservice",
+      "sample_id": 362672,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 666495,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:20:45.006000Z",
+      "received_at": "2026-11-29T13:20:45.040774Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 0.635,
+      "voted": 1
+    },
+    "services/cartservice/samples/361051": {
+      "service_id": "cartservice",
+      "sample_id": 361051,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 664875,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:07:15.006000Z",
+      "received_at": "2026-11-29T13:07:15.125404Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/361066": {
+      "service_id": "cartservice",
+      "sample_id": 361066,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 664885,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:07:20.005000Z",
+      "received_at": "2026-11-29T13:07:20.160561Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/361077": {
+      "service_id": "cartservice",
+      "sample_id": 361077,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 664895,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:07:25.015000Z",
+      "received_at": "2026-11-29T13:07:25.233248Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/361723": {
+      "service_id": "cartservice",
+      "sample_id": 361723,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 665545,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:12:50.008000Z",
+      "received_at": "2026-11-29T13:12:50.635272Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 3.799,
+      "voted": 1
+    },
+    "services/cartservice/samples/361739": {
+      "service_id": "cartservice",
+      "sample_id": 361739,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 665555,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:12:55.016000Z",
+      "received_at": "2026-11-29T13:12:55.234865Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 0.776,
+      "voted": 1
+    },
+    "services/cartservice/samples/360255": {
+      "service_id": "cartservice",
+      "sample_id": 360255,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 664075,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:00:35.006000Z",
+      "received_at": "2026-11-29T13:00:35.081822Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/360267": {
+      "service_id": "cartservice",
+      "sample_id": 360267,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 664085,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:00:40.005000Z",
+      "received_at": "2026-11-29T13:00:40.055663Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/360279": {
+      "service_id": "cartservice",
+      "sample_id": 360279,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 664095,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:00:45.005000Z",
+      "received_at": "2026-11-29T13:00:45.281753Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/360647": {
+      "service_id": "cartservice",
+      "sample_id": 360647,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 664465,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:03:50.006000Z",
+      "received_at": "2026-11-29T13:03:50.107128Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 4.952,
+      "voted": 1
+    },
+    "services/cartservice/samples/360657": {
+      "service_id": "cartservice",
+      "sample_id": 360657,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 664475,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T13:03:55.007000Z",
+      "received_at": "2026-11-29T13:03:55.246422Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 1.166,
+      "voted": 1
+    },
+    "services/cartservice/samples/359656": {
+      "service_id": "cartservice",
+      "sample_id": 359656,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 663475,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:55:35.009000Z",
+      "received_at": "2026-11-29T12:55:35.156500Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/359663": {
+      "service_id": "cartservice",
+      "sample_id": 359663,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 663485,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:55:40.003000Z",
+      "received_at": "2026-11-29T12:55:40.049265Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/359674": {
+      "service_id": "cartservice",
+      "sample_id": 359674,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 663495,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:55:45.004000Z",
+      "received_at": "2026-11-29T12:55:45.159950Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/359894": {
+      "service_id": "cartservice",
+      "sample_id": 359894,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 663715,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:57:35.006000Z",
+      "received_at": "2026-11-29T12:57:35.221406Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 6.893,
+      "voted": 1
+    },
+    "services/cartservice/samples/359906": {
+      "service_id": "cartservice",
+      "sample_id": 359906,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 663725,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:57:40.005000Z",
+      "received_at": "2026-11-29T12:57:40.134919Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 6.493,
+      "voted": 1
+    },
+    "services/cartservice/samples/359272": {
+      "service_id": "cartservice",
+      "sample_id": 359272,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 663095,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:52:25.006000Z",
+      "received_at": "2026-11-29T12:52:25.132067Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/359280": {
+      "service_id": "cartservice",
+      "sample_id": 359280,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 663105,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:52:30.007000Z",
+      "received_at": "2026-11-29T12:52:30.124684Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/359292": {
+      "service_id": "cartservice",
+      "sample_id": 359292,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 663115,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:52:35.008000Z",
+      "received_at": "2026-11-29T12:52:35.119367Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/359402": {
+      "service_id": "cartservice",
+      "sample_id": 359402,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 663225,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:53:30.005000Z",
+      "received_at": "2026-11-29T12:53:30.028124Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 2.016,
+      "voted": 1
+    },
+    "services/cartservice/samples/359419": {
+      "service_id": "cartservice",
+      "sample_id": 359419,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 663235,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:53:35.005000Z",
+      "received_at": "2026-11-29T12:53:35.452326Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 69.452,
+      "voted": 1
+    },
+    "services/cartservice/samples/358899": {
+      "service_id": "cartservice",
+      "sample_id": 358899,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 662715,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:49:15.001000Z",
+      "received_at": "2026-11-29T12:49:15.109446Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/358906": {
+      "service_id": "cartservice",
+      "sample_id": 358906,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 662725,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:49:20.005000Z",
+      "received_at": "2026-11-29T12:49:20.140536Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/358918": {
+      "service_id": "cartservice",
+      "sample_id": 358918,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 662735,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:49:25.005000Z",
+      "received_at": "2026-11-29T12:49:25.118077Z",
+      "ready_endpoints": 0,
+      "probe_result": "error",
+      "latency_ms": null,
+      "voted": 1
+    },
+    "services/cartservice/samples/358996": {
+      "service_id": "cartservice",
+      "sample_id": 358996,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 662815,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:50:05.001000Z",
+      "received_at": "2026-11-29T12:50:05.071380Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 0.639,
+      "voted": 1
+    },
+    "services/cartservice/samples/359005": {
+      "service_id": "cartservice",
+      "sample_id": 359005,
+      "agent_id": "e5-worker-a",
+      "boot_id": "bfde81e2-4d48-4617-adcf-5c883338dcc3",
+      "seq": 662825,
+      "source_id": "payment-probe",
+      "observed_at": "2026-11-29T12:50:10.008000Z",
+      "received_at": "2026-11-29T12:50:10.159328Z",
+      "ready_endpoints": 1,
+      "probe_result": "success",
+      "latency_ms": 12.646,
+      "voted": 1
+    }
+  },
+  "completed_at": "2026-11-29T18:45:29.633572+00:00"
+}

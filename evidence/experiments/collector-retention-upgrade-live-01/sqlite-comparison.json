@@ -1,0 +1,84 @@
+{
+  "source": "two online SQLite backups of the existing E5 Collector; after minus new rows; comparison of all columns by primary key",
+  "at": "2026-11-29T18:47:05.483827+00:00",
+  "tables": {
+    "service_events": {
+      "before": 26,
+      "after": 26,
+      "missing": 0,
+      "changed": 0,
+      "fields": [
+        "event_id",
+        "service_id",
+        "severity",
+        "rule_version",
+        "reason",
+        "opened_at",
+        "recovered_at",
+        "first_bad_sample",
+        "opening_sample",
+        "last_bad_sample",
+        "recovery_sample"
+      ]
+    },
+    "events": {
+      "before": 3,
+      "after": 3,
+      "missing": 0,
+      "changed": 0,
+      "fields": [
+        "event_id",
+        "severity",
+        "rule_version",
+        "reason",
+        "opened_at",
+        "recovered_at",
+        "first_bad_sample",
+        "opening_sample",
+        "last_bad_sample",
+        "recovery_sample"
+      ]
+    },
+    "service_samples": {
+      "before": 340278,
+      "after": 340476,
+      "missing": 0,
+      "changed": 0,
+      "fields": [
+        "id",
+        "service_id",
+        "agent_id",
+        "boot_id",
+        "seq",
+        "source_id",
+        "observed_at",
+        "received_at",
+        "ready_endpoints",
+        "probe_result",
+        "latency_ms",
+        "slot",
+        "voted"
+      ]
+    },
+    "samples": {
+      "before": 39298,
+      "after": 39320,
+      "missing": 0,
+      "changed": 0,
+      "fields": [
+        "id",
+        "agent_id",
+        "boot_id",
+        "seq",
+        "source_id",
+        "observed_at",
+        "received_at",
+        "ready_endpoints",
+        "probe_result",
+        "latency_ms",
+        "slot",
+        "voted"
+      ]
+    }
+  }
+}

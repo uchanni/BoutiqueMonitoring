@@ -1,0 +1,43 @@
+{
+  "verified": true,
+  "focus_event": "7235e9d4-d788-46dd-927a-b5f84455c091",
+  "focus_opening": [
+    366822,
+    366835,
+    366841
+  ],
+  "focus_recovery": [
+    367207,
+    367218
+  ],
+  "equal_event_ids": [
+    "03577836-65d3-4593-b3fe-2416477af402",
+    "2b1ec3ff-693b-4748-bd46-4561ccb85f67",
+    "3907c6b2-72b3-495f-9f93-dd48a0dab5bf",
+    "5dc29df4-ab46-4ce7-97f9-0e4943bd0078",
+    "6fdc8efc-94d3-49fa-8f51-e7d200ca15d3",
+    "7235e9d4-d788-46dd-927a-b5f84455c091",
+    "9cb33967-14dd-44c9-b40a-06b9fc33d30e",
+    "a71e4ed8-f0e9-4c38-be3e-b300f9d429f5",
+    "aa31e80a-e35a-4d9b-af96-e018ebcd196a",
+    "b37082f9-52b8-4e6e-8695-780ee8c1a985"
+  ],
+  "identical_events": 10,
+  "identical_samples": 50,
+  "sample_fields": [
+    "agent_id",
+    "boot_id",
+    "latency_ms",
+    "observed_at",
+    "probe_result",
+    "ready_endpoints",
+    "received_at",
+    "sample_id",
+    "seq",
+    "service_id",
+    "source_id",
+    "voted"
+  ],
+  "before_generated_at": "2026-11-29T18:45:29.621374Z",
+  "after_generated_at": "2026-11-29T18:46:49.834170Z"
+}

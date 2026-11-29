@@ -1,0 +1,84 @@
+{
+  "captured_at": "2026-11-29T18:46:30.207054+00:00",
+  "cluster": "e5-boutique",
+  "nodes": {
+    "e5-server": {
+      "uid": "8932146b-d8a3-4b6e-a47b-a9a66e79fd20",
+      "ready": "True"
+    },
+    "e5-worker-a": {
+      "uid": "6f8889cc-c12d-4654-b36f-5eaa03d21ae2",
+      "ready": "True"
+    },
+    "e5-worker-b": {
+      "uid": "4456562c-cdb2-4268-824d-3529fdc3d59c",
+      "ready": "True"
+    }
+  },
+  "deployment": {
+    "uid": "48c3c2e5-84be-409a-ba6d-da887683a44c",
+    "generation": 16,
+    "revision": "16",
+    "ready": 1,
+    "strategy": "Recreate",
+    "image": "boutique-payment-collector:service-retention-v1"
+  },
+  "pod": {
+    "name": "collector-7b65f58b8b-tvhgj",
+    "uid": "b5721351-becf-412b-adc6-47f236bfd193",
+    "node": "e5-server",
+    "image_id": "sha256:fceb327f7048e6c86fe02b66c3def986df056112eee0c6fcf7b09d957039541b",
+    "ready": true,
+    "restarts": 0,
+    "claim": "payment-collector-data"
+  },
+  "pvc": {
+    "name": "payment-collector-data",
+    "uid": "80718ade-06ed-4d49-87a9-d09ae381ed78",
+    "phase": "Bound",
+    "pv": "pvc-80718ade-06ed-4d49-87a9-d09ae381ed78",
+    "pv_uid": "fe81600c-adb4-4f86-ae7f-7f16169b67d8"
+  },
+  "summary": {
+    "generated_at": "2026-11-29T18:46:29.307871Z",
+    "counts": {
+      "UP": 10,
+      "WARN": 0,
+      "DOWN": 0,
+      "UNKNOWN": 0
+    },
+    "service_status": {
+      "frontend": "UP",
+      "productcatalogservice": "UP",
+      "recommendationservice": "UP",
+      "adservice": "UP",
+      "cartservice": "UP",
+      "currencyservice": "UP",
+      "checkoutservice": "UP",
+      "paymentservice": "UP",
+      "shippingservice": "UP",
+      "emailservice": "UP"
+    },
+    "product_check": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 2147,
+      "observed_at": "2026-11-29T18:46:25.017048Z",
+      "finished_at": "2026-11-29T18:46:25.067444Z",
+      "received_at": "2026-11-29T18:46:25.212095Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 50.357,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 60,
+        "failures": 0,
+        "last_failure_at": null
+      }
+    }
+  }
+}

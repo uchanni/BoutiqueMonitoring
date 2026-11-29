@@ -22,7 +22,7 @@ Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 
 
 **현재 장애**에서는 어떤 대상에서 언제부터 문제가 관측됐는지 본다. **최근 7일 복구·종료**에서는 같은 사건 ID의 발생 시각과 종료 시각을 확인한다. CPU 과부하의 경우 사용률이 낮아졌다면 복구 표본을, Pod가 교체됐다면 이전·새 UID를 표시한다. 서비스 중단만 보면 Ready 엔드포인트와 HTTP 또는 TCP 점검으로 가용성을 판정한 사건을 찾을 수 있다. 각 패널의 상세 보기에는 사건 ID, 판정 규칙과 발생·복구 표본 ID가 함께 표시된다. 복구 목록은 최근 7일 중 최신 10건을 제공한다. [실제 서비스 복구 화면](evidence/dashboard/incidents-live-01/availability.png) · [사건 조회 계약](docs/incidents-api.md)
 
-가용성 장애가 7일 넘게 열려 있어도 발생 근거 3건을 조회할 수 있다. 복구 후에는 같은 사건에서 발생 3건과 복구 2건의 Ready 수와 HTTP/TCP 점검 결과를 확인한다. 근거는 복구 시각부터 정확히 7일까지 보존한다. [장기 장애 보존 검증](evidence/experiments/service-retention-synthetic-01/README.md)
+가용성 장애가 7일 넘게 열려 있어도 발생 근거 3건을 조회할 수 있다. 복구 후에는 같은 사건에서 발생 3건과 복구 2건의 Ready 수와 HTTP/TCP 점검 결과를 확인한다. 근거는 복구 시각부터 정확히 7일까지 보존한다. [장기 장애 보존 검증](evidence/experiments/service-retention-synthetic-01/README.md) · [기존 E5 배포 전후 사건·화면 대조](evidence/experiments/collector-retention-upgrade-live-01/README.md)
 
 E1에서는 frontend에 실제 CPU 부하를 주자 기본 화면의 서비스 10개 중 frontend만 WARN으로 바뀌었다. 현재 장애 카드에는 CPU 한도 대비 사용률 80% 이상인 세 표본이, 부하 종료 후 최근 복구 카드에는 70% 미만인 두 표본이 같은 사건 ID로 표시됐다. [정상](evidence/dashboard/cpu-overview-live-02/normal.png) · [과부하](evidence/dashboard/cpu-overview-live-02/warn.png) · [복구](evidence/dashboard/cpu-overview-live-02/recovered.png) · [검산 결과](reports/experiments.md#기본-대시보드에서-frontend-cpu-과부하와-복구-확인)
 

@@ -1,0 +1,14 @@
+{
+  "node": "e5-server",
+  "path": "/tmp/collector-pre-retention-umr7rcnk/payment.sqlite3",
+  "bytes": 528953344,
+  "sha256": "30ae824e069d6be6ff58e77e6948ca1e2314d3f8380ab3621cea7df0e5ce5c86",
+  "quick_check": "ok",
+  "counts": {
+    "service_events": 26,
+    "service_samples": 340278,
+    "events": 3,
+    "samples": 39298
+  },
+  "at": "2026-11-29T18:45:14.705889+00:00"
+}

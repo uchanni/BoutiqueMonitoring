@@ -1,0 +1,23 @@
+{
+  "e5-server": {
+    "id": "sha256:fceb327f7048e6c86fe02b66c3def986df056112eee0c6fcf7b09d957039541b",
+    "repo_tags": [
+      "docker.io/library/boutique-payment-collector:service-retention-v1"
+    ],
+    "digests": []
+  },
+  "e5-worker-a": {
+    "id": "sha256:fceb327f7048e6c86fe02b66c3def986df056112eee0c6fcf7b09d957039541b",
+    "repo_tags": [
+      "docker.io/library/boutique-payment-collector:service-retention-v1"
+    ],
+    "digests": []
+  },
+  "e5-worker-b": {
+    "id": "sha256:fceb327f7048e6c86fe02b66c3def986df056112eee0c6fcf7b09d957039541b",
+    "repo_tags": [
+      "docker.io/library/boutique-payment-collector:service-retention-v1"
+    ],
+    "digests": []
+  }
+}
