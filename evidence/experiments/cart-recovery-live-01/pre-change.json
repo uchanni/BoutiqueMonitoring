@@ -1,0 +1,342 @@
+{
+  "at": "2026-11-29T13:59:40.336137+00:00",
+  "workloads": {
+    "cartservice": {
+      "deployment_uid": "fecf5bbd-9606-4335-82cf-cb51dcbcb656",
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7",
+          "resources": {
+            "limits": {
+              "cpu": "300m",
+              "memory": "128Mi"
+            },
+            "requests": {
+              "cpu": "200m",
+              "memory": "64Mi"
+            }
+          },
+          "livenessProbe": {
+            "failureThreshold": 3,
+            "grpc": {
+              "port": 7070,
+              "service": ""
+            },
+            "initialDelaySeconds": 15,
+            "periodSeconds": 10,
+            "successThreshold": 1,
+            "timeoutSeconds": 1
+          },
+          "readinessProbe": {
+            "failureThreshold": 3,
+            "grpc": {
+              "port": 7070,
+              "service": ""
+            },
+            "initialDelaySeconds": 15,
+            "periodSeconds": 10,
+            "successThreshold": 1,
+            "timeoutSeconds": 1
+          }
+        },
+        {
+          "name": "topology-observer",
+          "image": "boutique-topology-agent:l1-v1",
+          "resources": {
+            "limits": {
+              "cpu": "100m",
+              "memory": "64Mi"
+            },
+            "requests": {
+              "cpu": "5m",
+              "memory": "24Mi"
+            }
+          },
+          "livenessProbe": null,
+          "readinessProbe": null
+        }
+      ],
+      "pods": [
+        {
+          "uid": "41c5d94e-a78f-41e2-ac18-08c1f1662108",
+          "name": "cartservice-58f75d5d95-np549",
+          "node": "e5-server",
+          "containers": [
+            {
+              "allocatedResources": {
+                "cpu": "200m",
+                "memory": "64Mi"
+              },
+              "containerID": "containerd://28f47fc95b4a5c221881f200763dbfdc19d029306d1cd664c8bb892293455756",
+              "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7",
+              "imageID": "sha256:e66d543a5dacfa9a828967f981625caa4d5ef3f83d19f1079c5078ae1095b94b",
+              "lastState": {
+                "terminated": {
+                  "containerID": "containerd://a9c81994373e80c91efc7c03ab0cef06dddff4ea84d989a2400fab9545b75138",
+                  "exitCode": 137,
+                  "finishedAt": "2026-11-29T13:55:15Z",
+                  "reason": "OOMKilled",
+                  "startedAt": "2026-11-29T13:48:01Z"
+                }
+              },
+              "name": "server",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "300m",
+                  "memory": "128Mi"
+                },
+                "requests": {
+                  "cpu": "200m",
+                  "memory": "64Mi"
+                }
+              },
+              "restartCount": 24,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-29T13:58:03Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 1000,
+                  "supplementalGroups": [
+                    1000
+                  ],
+                  "uid": 1000
+                }
+              }
+            },
+            {
+              "allocatedResources": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "containerID": "containerd://fbed2cdc3ca619d238929eca2d58e9e18880821b2eeafde9a0e0afb8a66fe694",
+              "image": "docker.io/library/boutique-topology-agent:l1-v1",
+              "imageID": "sha256:201969e111ed28e95b4a8350a0c7601a64a6839ae149afdb63db43d4fd95eba4",
+              "lastState": {},
+              "name": "topology-observer",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "100m",
+                  "memory": "64Mi"
+                },
+                "requests": {
+                  "cpu": "5m",
+                  "memory": "24Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-26T09:08:53Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 65532,
+                  "supplementalGroups": [
+                    1000,
+                    65532
+                  ],
+                  "uid": 65532
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/topology",
+                  "name": "topology-api",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "endpoints": [
+        [
+          {
+            "addresses": [
+              "10.42.0.20"
+            ],
+            "conditions": {
+              "ready": true,
+              "serving": true,
+              "terminating": false
+            },
+            "nodeName": "e5-server",
+            "targetRef": {
+              "kind": "Pod",
+              "name": "cartservice-58f75d5d95-np549",
+              "namespace": "boutique",
+              "uid": "41c5d94e-a78f-41e2-ac18-08c1f1662108"
+            }
+          }
+        ]
+      ]
+    },
+    "redis-cart": {
+      "deployment_uid": "cd620f3d-e9c5-4c64-8131-aa73305e5b7d",
+      "containers": [
+        {
+          "name": "redis",
+          "image": "redis:alpine",
+          "resources": {
+            "limits": {
+              "cpu": "125m",
+              "memory": "256Mi"
+            },
+            "requests": {
+              "cpu": "70m",
+              "memory": "200Mi"
+            }
+          },
+          "livenessProbe": {
+            "failureThreshold": 3,
+            "periodSeconds": 5,
+            "successThreshold": 1,
+            "tcpSocket": {
+              "port": 6379
+            },
+            "timeoutSeconds": 1
+          },
+          "readinessProbe": {
+            "failureThreshold": 3,
+            "periodSeconds": 5,
+            "successThreshold": 1,
+            "tcpSocket": {
+              "port": 6379
+            },
+            "timeoutSeconds": 1
+          }
+        }
+      ],
+      "pods": [
+        {
+          "uid": "5e34a458-da5f-40e4-b4a4-7233ab935661",
+          "name": "redis-cart-c8ff86559-9dt56",
+          "node": "e5-worker-a",
+          "containers": [
+            {
+              "allocatedResources": {
+                "cpu": "70m",
+                "memory": "200Mi"
+              },
+              "containerID": "containerd://0c2d8036dee41b0eef22396abfbb7bafb39375ca209346054ec1b33d941b81be",
+              "image": "docker.io/library/redis:alpine",
+              "imageID": "sha256:db0c453ec2f712af2dd84861feb7ac1d3a082f21ca08a8dde52d5d1e1bf69e91",
+              "lastState": {},
+              "name": "redis",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "125m",
+                  "memory": "256Mi"
+                },
+                "requests": {
+                  "cpu": "70m",
+                  "memory": "200Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-25T14:41:52Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 1000,
+                  "supplementalGroups": [
+                    1000
+                  ],
+                  "uid": 1000
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/data",
+                  "name": "redis-data"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-2njvt",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "endpoints": [
+        [
+          {
+            "addresses": [
+              "10.42.1.7"
+            ],
+            "conditions": {
+              "ready": true,
+              "serving": true,
+              "terminating": false
+            },
+            "nodeName": "e5-worker-a",
+            "targetRef": {
+              "kind": "Pod",
+              "name": "redis-cart-c8ff86559-9dt56",
+              "namespace": "boutique",
+              "uid": "5e34a458-da5f-40e4-b4a4-7233ab935661"
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "node": {
+    "name": "e5-server",
+    "allocatable": "2992396Ki",
+    "conditions": {
+      "MemoryPressure": "False",
+      "DiskPressure": "False",
+      "PIDPressure": "False",
+      "Ready": "True"
+    }
+  },
+  "events": [
+    {
+      "reason": "Pulled",
+      "count": 25,
+      "firstTimestamp": "2026-11-26T09:08:53Z",
+      "lastTimestamp": "2026-11-29T13:58:02Z",
+      "message": "Container image \"us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7\" already present on machine"
+    },
+    {
+      "reason": "Created",
+      "count": 25,
+      "firstTimestamp": "2026-11-26T09:08:53Z",
+      "lastTimestamp": "2026-11-29T13:58:02Z",
+      "message": "Created container: server"
+    },
+    {
+      "reason": "BackOff",
+      "count": 197,
+      "firstTimestamp": "2026-11-26T10:19:58Z",
+      "lastTimestamp": "2026-11-29T13:55:22Z",
+      "message": "Back-off restarting failed container server in pod cartservice-58f75d5d95-np549_boutique(41c5d94e-a78f-41e2-ac18-08c1f1662108)"
+    },
+    {
+      "reason": "Unhealthy",
+      "count": 1,
+      "firstTimestamp": "2026-11-29T13:34:13Z",
+      "lastTimestamp": "2026-11-29T13:34:13Z",
+      "message": "Liveness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc = error reading from server: read tcp 10.42.0.1:35098->10.42.0.20:7070: read: connection reset by peer"
+    }
+  ]
+}

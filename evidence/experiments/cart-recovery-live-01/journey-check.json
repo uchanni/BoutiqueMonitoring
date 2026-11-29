@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "separate_html_example_order": "6943fc3d-ebfd-11f1-a729-1a4d50e807c6",
+  "first": "2026-11-29T14:00:44.700+00:00",
+  "last": "2026-11-29T14:12:44.898+00:00",
+  "elapsed_seconds": 720.198,
+  "max_start_gap_seconds": 30.067,
+  "journeys": 25,
+  "confirmed_orders": 25,
+  "distinct_sessions": 25,
+  "http_500": 0,
+  "old_node": "e5-server",
+  "node": "e5-worker-a",
+  "pod_uid": "a591b320-a38a-4535-94f8-068ae6367332",
+  "restarts": 0
+}

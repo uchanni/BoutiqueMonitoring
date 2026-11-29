@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-29T14:01:44.891+00:00",
+  "requests": [
+    {
+      "at": "2026-11-29T14:01:44.891+00:00",
+      "path": "/",
+      "status": 200,
+      "final_path": "/",
+      "sha256": "2a9108cdf8fb4e666b3973a7675478de6307a184b93ca3aa2eecdcb4bc629902",
+      "session_sha256": "03ce332446982ebcc97e79a84b8f709a973d18e7d2d23913ab4ea2b2db7c00d9"
+    },
+    {
+      "at": "2026-11-29T14:01:44.948+00:00",
+      "path": "/product/OLJCESPC7Z",
+      "status": 200,
+      "final_path": "/product/OLJCESPC7Z",
+      "sha256": "9b176881051e23a9ae130a1024c5388125ea73a149dc7081c30054e31cadd016",
+      "session_sha256": "03ce332446982ebcc97e79a84b8f709a973d18e7d2d23913ab4ea2b2db7c00d9"
+    },
+    {
+      "at": "2026-11-29T14:01:44.968+00:00",
+      "path": "/cart",
+      "status": 200,
+      "final_path": "/cart",
+      "sha256": "8135019983db7517f174798edbe8322034a3de487e168e406ed393a522ae08c2",
+      "session_sha256": "03ce332446982ebcc97e79a84b8f709a973d18e7d2d23913ab4ea2b2db7c00d9"
+    },
+    {
+      "at": "2026-11-29T14:01:44.990+00:00",
+      "path": "/cart/checkout",
+      "status": 200,
+      "final_path": "/cart/checkout",
+      "sha256": "e6c85ec88298484821eccf425103842df5d4cb118f5a7c6303a278ddcd13d3f9",
+      "session_sha256": "03ce332446982ebcc97e79a84b8f709a973d18e7d2d23913ab4ea2b2db7c00d9"
+    }
+  ],
+  "ok": true,
+  "product": {
+    "name": "Sunglasses",
+    "sku": "OLJCESPC7Z"
+  },
+  "product_html": [
+    "<h2>Sunglasses</h2>",
+    "name=\"product_id\" value=\"OLJCESPC7Z\""
+  ],
+  "cart_item_html": "<div class=\"col-md-4 pl-md-0\">\n                            <a href=\"/product/OLJCESPC7Z\">\n                                <img class=\"img-fluid\" alt=\"\" src=\"/static/img/products/sunglasses.jpg\" />\n                            </a>\n                        </div>\n                        <div class=\"col-md-8 pr-md-0\">\n                            <div class=\"row\">\n                                <div class=\"col\">\n                                    <h4>Sunglasses</h4>\n                                </div>\n                            </div>\n                            <div class=\"row cart-summary-item-row-item-id-row\">\n                                <div class=\"col\">\n                                    SKU #OLJCESPC7Z\n                                </div>\n                            </div>\n                            <div class=\"row\">\n                                <div class=\"col\">\n                                    Quantity: 1\n                                </div>\n                                <div class=\"col pr-md-0 text-right\">\n                                    <strong>\n                                        $19.99\n                                    </strong>\n                                </div>\n                            </div>\n                        </div>\n                    </div>",
+  "cart": {
+    "name": "Sunglasses",
+    "sku": "OLJCESPC7Z",
+    "quantity": 1
+  },
+  "confirmation_html": "Confirmation #\n                </div>\n                <div class=\"col-6 pr-md-0 text-right\">\n                    6943fc3d-ebfd-11f1-a729-1a4d50e807c6\n                </div>",
+  "receipt": {
+    "checkout_started_at": "2026-11-29T14:01:44.990748+00:00",
+    "completed_at": "2026-11-29T14:01:45.004465+00:00",
+    "product_id": "OLJCESPC7Z",
+    "quantity": 1,
+    "http_status": {
+      "/": 200,
+      "/product/OLJCESPC7Z": 200,
+      "/cart": 200,
+      "/cart/checkout": 200
+    },
+    "order_id": "6943fc3d-ebfd-11f1-a729-1a4d50e807c6"
+  },
+  "finished_at": "2026-11-29T14:01:45.004+00:00"
+}

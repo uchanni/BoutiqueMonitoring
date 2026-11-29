@@ -42,6 +42,8 @@ curl -fsS http://127.0.0.1:18092/api/v1/services/summary | python3 -m json.tool
 
 상품 조회 카드를 추가한 뒤 같은 30분 검증을 반복했다. 실제 브라우저에서 외부 HTTP 500과 서비스 10 UP이 겹친 22건 중 19건은 카드에도 최신 실패가 보였다. 3건은 최신 성공과 최근 5분 실패 이력이 함께 보였다. 포트포워딩 단절로 대조할 화면이 없던 외부 요청 16건을 제외한 결과다. [재검증 결과·화면·원자료](evidence/experiments/product-30m-live-01/README.md)
 
+E5에서 반복된 장바구니 HTTP 500은 cartservice가 기존 128Mi 한도에 도달해 OOM으로 종료된 시각과 일치했다. E5 전용 배포 설정에서 메모리 한도를 256Mi로 높이고, 같은 세션의 상품 조회·장바구니·주문 확인번호와 컨테이너 메모리를 함께 검증했다. [장바구니 복구 실측](evidence/experiments/cart-recovery-live-01/README.md) · [배포 설정](deploy/e5/workloads/cartservice-memory.patch.yaml)
+
 ## 구현과 검증 자료
 
 ### 보너스 L1 · 서비스 통신 토폴로지

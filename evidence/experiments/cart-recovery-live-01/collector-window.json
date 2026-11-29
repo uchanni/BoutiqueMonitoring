@@ -1,0 +1,3068 @@
+{
+  "start": "2026-11-29T14:00:44.189820Z",
+  "end": "2026-11-29T14:15:44.250264Z",
+  "product": [
+    {
+      "sample_id": 922,
+      "observed_at": "2026-11-29T14:00:45.005311Z",
+      "finished_at": "2026-11-29T14:00:45.031326Z",
+      "received_at": "2026-11-29T14:00:45.033151Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 26.02
+    },
+    {
+      "sample_id": 923,
+      "observed_at": "2026-11-29T14:00:50.008316Z",
+      "finished_at": "2026-11-29T14:00:50.136951Z",
+      "received_at": "2026-11-29T14:00:50.143644Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 128.627
+    },
+    {
+      "sample_id": 924,
+      "observed_at": "2026-11-29T14:00:55.007021Z",
+      "finished_at": "2026-11-29T14:00:55.077410Z",
+      "received_at": "2026-11-29T14:00:55.080677Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 70.38
+    },
+    {
+      "sample_id": 925,
+      "observed_at": "2026-11-29T14:01:00.006666Z",
+      "finished_at": "2026-11-29T14:01:00.052185Z",
+      "received_at": "2026-11-29T14:01:00.056948Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 45.51
+    },
+    {
+      "sample_id": 926,
+      "observed_at": "2026-11-29T14:01:05.007728Z",
+      "finished_at": "2026-11-29T14:01:05.066149Z",
+      "received_at": "2026-11-29T14:01:05.069328Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 58.424
+    },
+    {
+      "sample_id": 927,
+      "observed_at": "2026-11-29T14:01:10.009119Z",
+      "finished_at": "2026-11-29T14:01:10.069967Z",
+      "received_at": "2026-11-29T14:01:10.080087Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 60.918
+    },
+    {
+      "sample_id": 928,
+      "observed_at": "2026-11-29T14:01:15.005776Z",
+      "finished_at": "2026-11-29T14:01:15.022447Z",
+      "received_at": "2026-11-29T14:01:15.033156Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 16.668
+    },
+    {
+      "sample_id": 929,
+      "observed_at": "2026-11-29T14:01:20.009621Z",
+      "finished_at": "2026-11-29T14:01:20.123922Z",
+      "received_at": "2026-11-29T14:01:20.126569Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 114.298
+    },
+    {
+      "sample_id": 930,
+      "observed_at": "2026-11-29T14:01:25.004083Z",
+      "finished_at": "2026-11-29T14:01:25.037179Z",
+      "received_at": "2026-11-29T14:01:25.174270Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 33.1
+    },
+    {
+      "sample_id": 931,
+      "observed_at": "2026-11-29T14:01:30.003195Z",
+      "finished_at": "2026-11-29T14:01:30.058542Z",
+      "received_at": "2026-11-29T14:01:30.061087Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 55.341
+    },
+    {
+      "sample_id": 932,
+      "observed_at": "2026-11-29T14:01:35.002115Z",
+      "finished_at": "2026-11-29T14:01:35.053846Z",
+      "received_at": "2026-11-29T14:01:35.056020Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 51.719
+    },
+    {
+      "sample_id": 933,
+      "observed_at": "2026-11-29T14:01:40.007561Z",
+      "finished_at": "2026-11-29T14:01:40.070818Z",
+      "received_at": "2026-11-29T14:01:40.073786Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 63.233
+    },
+    {
+      "sample_id": 934,
+      "observed_at": "2026-11-29T14:01:45.003495Z",
+      "finished_at": "2026-11-29T14:01:45.031640Z",
+      "received_at": "2026-11-29T14:01:45.054308Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 28.143
+    },
+    {
+      "sample_id": 935,
+      "observed_at": "2026-11-29T14:01:50.009652Z",
+      "finished_at": "2026-11-29T14:01:50.051913Z",
+      "received_at": "2026-11-29T14:01:50.058057Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 42.255
+    },
+    {
+      "sample_id": 936,
+      "observed_at": "2026-11-29T14:01:55.007536Z",
+      "finished_at": "2026-11-29T14:01:55.050757Z",
+      "received_at": "2026-11-29T14:01:55.056948Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 43.214
+    },
+    {
+      "sample_id": 937,
+      "observed_at": "2026-11-29T14:02:00.007843Z",
+      "finished_at": "2026-11-29T14:02:00.049501Z",
+      "received_at": "2026-11-29T14:02:00.052703Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 41.627
+    },
+    {
+      "sample_id": 938,
+      "observed_at": "2026-11-29T14:02:05.002507Z",
+      "finished_at": "2026-11-29T14:02:05.039465Z",
+      "received_at": "2026-11-29T14:02:05.043027Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 36.96
+    },
+    {
+      "sample_id": 939,
+      "observed_at": "2026-11-29T14:02:10.003080Z",
+      "finished_at": "2026-11-29T14:02:10.058973Z",
+      "received_at": "2026-11-29T14:02:10.061685Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 55.904
+    },
+    {
+      "sample_id": 940,
+      "observed_at": "2026-11-29T14:02:15.001702Z",
+      "finished_at": "2026-11-29T14:02:15.017933Z",
+      "received_at": "2026-11-29T14:02:15.025209Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 16.228
+    },
+    {
+      "sample_id": 941,
+      "observed_at": "2026-11-29T14:02:20.007034Z",
+      "finished_at": "2026-11-29T14:02:20.055960Z",
+      "received_at": "2026-11-29T14:02:20.058632Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 48.928
+    },
+    {
+      "sample_id": 942,
+      "observed_at": "2026-11-29T14:02:25.005420Z",
+      "finished_at": "2026-11-29T14:02:25.063470Z",
+      "received_at": "2026-11-29T14:02:25.067637Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 58.017
+    },
+    {
+      "sample_id": 943,
+      "observed_at": "2026-11-29T14:02:30.007267Z",
+      "finished_at": "2026-11-29T14:02:30.037871Z",
+      "received_at": "2026-11-29T14:02:30.041803Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 30.528
+    },
+    {
+      "sample_id": 944,
+      "observed_at": "2026-11-29T14:02:35.006341Z",
+      "finished_at": "2026-11-29T14:02:35.058329Z",
+      "received_at": "2026-11-29T14:02:35.061079Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 51.978
+    },
+    {
+      "sample_id": 945,
+      "observed_at": "2026-11-29T14:02:40.021132Z",
+      "finished_at": "2026-11-29T14:02:40.100358Z",
+      "received_at": "2026-11-29T14:02:40.118413Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 79.193
+    },
+    {
+      "sample_id": 946,
+      "observed_at": "2026-11-29T14:02:45.002283Z",
+      "finished_at": "2026-11-29T14:02:45.018351Z",
+      "received_at": "2026-11-29T14:02:45.059128Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 16.057
+    },
+    {
+      "sample_id": 947,
+      "observed_at": "2026-11-29T14:02:50.007376Z",
+      "finished_at": "2026-11-29T14:02:50.057061Z",
+      "received_at": "2026-11-29T14:02:50.116062Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 48.851
+    },
+    {
+      "sample_id": 948,
+      "observed_at": "2026-11-29T14:02:55.002217Z",
+      "finished_at": "2026-11-29T14:02:55.048400Z",
+      "received_at": "2026-11-29T14:02:55.056681Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 46.181
+    },
+    {
+      "sample_id": 949,
+      "observed_at": "2026-11-29T14:03:00.002903Z",
+      "finished_at": "2026-11-29T14:03:00.094436Z",
+      "received_at": "2026-11-29T14:03:00.096647Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 91.498
+    },
+    {
+      "sample_id": 950,
+      "observed_at": "2026-11-29T14:03:05.007753Z",
+      "finished_at": "2026-11-29T14:03:05.057109Z",
+      "received_at": "2026-11-29T14:03:05.060074Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 49.347
+    },
+    {
+      "sample_id": 951,
+      "observed_at": "2026-11-29T14:03:10.002965Z",
+      "finished_at": "2026-11-29T14:03:10.107456Z",
+      "received_at": "2026-11-29T14:03:10.222308Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 104.488
+    },
+    {
+      "sample_id": 952,
+      "observed_at": "2026-11-29T14:03:15.006936Z",
+      "finished_at": "2026-11-29T14:03:15.034304Z",
+      "received_at": "2026-11-29T14:03:15.054494Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 27.368
+    },
+    {
+      "sample_id": 953,
+      "observed_at": "2026-11-29T14:03:20.108977Z",
+      "finished_at": "2026-11-29T14:03:20.188427Z",
+      "received_at": "2026-11-29T14:03:20.195737Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 79.444
+    },
+    {
+      "sample_id": 954,
+      "observed_at": "2026-11-29T14:03:25.009960Z",
+      "finished_at": "2026-11-29T14:03:25.060596Z",
+      "received_at": "2026-11-29T14:03:25.073117Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 50.61
+    },
+    {
+      "sample_id": 955,
+      "observed_at": "2026-11-29T14:03:30.005659Z",
+      "finished_at": "2026-11-29T14:03:30.062331Z",
+      "received_at": "2026-11-29T14:03:30.064857Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 56.655
+    },
+    {
+      "sample_id": 956,
+      "observed_at": "2026-11-29T14:03:35.001971Z",
+      "finished_at": "2026-11-29T14:03:35.051850Z",
+      "received_at": "2026-11-29T14:03:35.240610Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 49.881
+    },
+    {
+      "sample_id": 957,
+      "observed_at": "2026-11-29T14:03:40.006965Z",
+      "finished_at": "2026-11-29T14:03:40.057314Z",
+      "received_at": "2026-11-29T14:03:40.061752Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 50.338
+    },
+    {
+      "sample_id": 958,
+      "observed_at": "2026-11-29T14:03:45.005745Z",
+      "finished_at": "2026-11-29T14:03:45.028343Z",
+      "received_at": "2026-11-29T14:03:45.030659Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 22.559
+    },
+    {
+      "sample_id": 959,
+      "observed_at": "2026-11-29T14:03:50.007771Z",
+      "finished_at": "2026-11-29T14:03:50.043931Z",
+      "received_at": "2026-11-29T14:03:50.049497Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 36.153
+    },
+    {
+      "sample_id": 960,
+      "observed_at": "2026-11-29T14:03:55.009433Z",
+      "finished_at": "2026-11-29T14:03:55.055255Z",
+      "received_at": "2026-11-29T14:03:55.062371Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 45.815
+    },
+    {
+      "sample_id": 961,
+      "observed_at": "2026-11-29T14:04:00.009744Z",
+      "finished_at": "2026-11-29T14:04:00.048899Z",
+      "received_at": "2026-11-29T14:04:00.055706Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 39.154
+    },
+    {
+      "sample_id": 962,
+      "observed_at": "2026-11-29T14:04:05.008784Z",
+      "finished_at": "2026-11-29T14:04:05.062404Z",
+      "received_at": "2026-11-29T14:04:05.065812Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 53.612
+    },
+    {
+      "sample_id": 963,
+      "observed_at": "2026-11-29T14:04:10.001231Z",
+      "finished_at": "2026-11-29T14:04:10.053550Z",
+      "received_at": "2026-11-29T14:04:10.057088Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 52.319
+    },
+    {
+      "sample_id": 964,
+      "observed_at": "2026-11-29T14:04:15.006543Z",
+      "finished_at": "2026-11-29T14:04:15.024712Z",
+      "received_at": "2026-11-29T14:04:15.060948Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 18.164
+    },
+    {
+      "sample_id": 965,
+      "observed_at": "2026-11-29T14:04:20.005998Z",
+      "finished_at": "2026-11-29T14:04:20.046966Z",
+      "received_at": "2026-11-29T14:04:20.052984Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 40.972
+    },
+    {
+      "sample_id": 966,
+      "observed_at": "2026-11-29T14:04:25.008209Z",
+      "finished_at": "2026-11-29T14:04:25.057901Z",
+      "received_at": "2026-11-29T14:04:25.061489Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 49.68
+    },
+    {
+      "sample_id": 967,
+      "observed_at": "2026-11-29T14:04:30.002058Z",
+      "finished_at": "2026-11-29T14:04:30.046497Z",
+      "received_at": "2026-11-29T14:04:30.054119Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 44.448
+    },
+    {
+      "sample_id": 968,
+      "observed_at": "2026-11-29T14:04:35.008241Z",
+      "finished_at": "2026-11-29T14:04:35.049995Z",
+      "received_at": "2026-11-29T14:04:35.056560Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 41.749
+    },
+    {
+      "sample_id": 969,
+      "observed_at": "2026-11-29T14:04:40.008174Z",
+      "finished_at": "2026-11-29T14:04:40.050339Z",
+      "received_at": "2026-11-29T14:04:40.053459Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 42.171
+    },
+    {
+      "sample_id": 970,
+      "observed_at": "2026-11-29T14:04:45.007623Z",
+      "finished_at": "2026-11-29T14:04:45.024175Z",
+      "received_at": "2026-11-29T14:04:45.034897Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 16.55
+    },
+    {
+      "sample_id": 971,
+      "observed_at": "2026-11-29T14:04:50.009678Z",
+      "finished_at": "2026-11-29T14:04:50.051771Z",
+      "received_at": "2026-11-29T14:04:50.055942Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 42.047
+    },
+    {
+      "sample_id": 972,
+      "observed_at": "2026-11-29T14:04:55.006556Z",
+      "finished_at": "2026-11-29T14:04:55.046938Z",
+      "received_at": "2026-11-29T14:04:55.052796Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 40.376
+    },
+    {
+      "sample_id": 973,
+      "observed_at": "2026-11-29T14:05:00.005718Z",
+      "finished_at": "2026-11-29T14:05:00.045663Z",
+      "received_at": "2026-11-29T14:05:00.049220Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 39.934
+    },
+    {
+      "sample_id": 974,
+      "observed_at": "2026-11-29T14:05:05.001071Z",
+      "finished_at": "2026-11-29T14:05:05.035241Z",
+      "received_at": "2026-11-29T14:05:05.042198Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 34.173
+    },
+    {
+      "sample_id": 975,
+      "observed_at": "2026-11-29T14:05:10.006255Z",
+      "finished_at": "2026-11-29T14:05:10.046124Z",
+      "received_at": "2026-11-29T14:05:10.055353Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 39.867
+    },
+    {
+      "sample_id": 976,
+      "observed_at": "2026-11-29T14:05:15.007249Z",
+      "finished_at": "2026-11-29T14:05:15.025382Z",
+      "received_at": "2026-11-29T14:05:15.060858Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 18.13
+    },
+    {
+      "sample_id": 977,
+      "observed_at": "2026-11-29T14:05:20.005803Z",
+      "finished_at": "2026-11-29T14:05:20.043578Z",
+      "received_at": "2026-11-29T14:05:20.050639Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 37.788
+    },
+    {
+      "sample_id": 978,
+      "observed_at": "2026-11-29T14:05:25.002493Z",
+      "finished_at": "2026-11-29T14:05:25.043664Z",
+      "received_at": "2026-11-29T14:05:25.056053Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 41.179
+    },
+    {
+      "sample_id": 979,
+      "observed_at": "2026-11-29T14:05:30.010258Z",
+      "finished_at": "2026-11-29T14:05:30.072178Z",
+      "received_at": "2026-11-29T14:05:30.078169Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 61.873
+    },
+    {
+      "sample_id": 980,
+      "observed_at": "2026-11-29T14:05:35.009864Z",
+      "finished_at": "2026-11-29T14:05:35.077340Z",
+      "received_at": "2026-11-29T14:05:35.081288Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 67.366
+    },
+    {
+      "sample_id": 981,
+      "observed_at": "2026-11-29T14:05:40.008040Z",
+      "finished_at": "2026-11-29T14:05:40.044304Z",
+      "received_at": "2026-11-29T14:05:40.051340Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 36.27
+    },
+    {
+      "sample_id": 982,
+      "observed_at": "2026-11-29T14:05:45.005684Z",
+      "finished_at": "2026-11-29T14:05:45.034861Z",
+      "received_at": "2026-11-29T14:05:45.145186Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 29.171
+    },
+    {
+      "sample_id": 983,
+      "observed_at": "2026-11-29T14:05:50.013146Z",
+      "finished_at": "2026-11-29T14:05:50.072749Z",
+      "received_at": "2026-11-29T14:05:50.078248Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 59.568
+    },
+    {
+      "sample_id": 984,
+      "observed_at": "2026-11-29T14:05:55.007914Z",
+      "finished_at": "2026-11-29T14:05:55.051217Z",
+      "received_at": "2026-11-29T14:05:55.054391Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 43.285
+    },
+    {
+      "sample_id": 985,
+      "observed_at": "2026-11-29T14:06:00.009705Z",
+      "finished_at": "2026-11-29T14:06:00.057353Z",
+      "received_at": "2026-11-29T14:06:00.060659Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 47.646
+    },
+    {
+      "sample_id": 986,
+      "observed_at": "2026-11-29T14:06:05.011785Z",
+      "finished_at": "2026-11-29T14:06:05.050460Z",
+      "received_at": "2026-11-29T14:06:05.053951Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 38.663
+    },
+    {
+      "sample_id": 987,
+      "observed_at": "2026-11-29T14:06:10.008074Z",
+      "finished_at": "2026-11-29T14:06:10.069432Z",
+      "received_at": "2026-11-29T14:06:10.072100Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 61.347
+    },
+    {
+      "sample_id": 988,
+      "observed_at": "2026-11-29T14:06:15.013965Z",
+      "finished_at": "2026-11-29T14:06:15.040698Z",
+      "received_at": "2026-11-29T14:06:15.044172Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 26.705
+    },
+    {
+      "sample_id": 989,
+      "observed_at": "2026-11-29T14:06:20.007005Z",
+      "finished_at": "2026-11-29T14:06:20.120250Z",
+      "received_at": "2026-11-29T14:06:20.127545Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 113.263
+    },
+    {
+      "sample_id": 990,
+      "observed_at": "2026-11-29T14:06:25.013226Z",
+      "finished_at": "2026-11-29T14:06:25.056283Z",
+      "received_at": "2026-11-29T14:06:25.060026Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 43.034
+    },
+    {
+      "sample_id": 991,
+      "observed_at": "2026-11-29T14:06:30.022628Z",
+      "finished_at": "2026-11-29T14:06:30.108638Z",
+      "received_at": "2026-11-29T14:06:30.120732Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 85.99
+    },
+    {
+      "sample_id": 992,
+      "observed_at": "2026-11-29T14:06:35.002826Z",
+      "finished_at": "2026-11-29T14:06:35.044341Z",
+      "received_at": "2026-11-29T14:06:35.057184Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 41.508
+    },
+    {
+      "sample_id": 993,
+      "observed_at": "2026-11-29T14:06:40.008673Z",
+      "finished_at": "2026-11-29T14:06:40.053992Z",
+      "received_at": "2026-11-29T14:06:40.158796Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 45.027
+    },
+    {
+      "sample_id": 994,
+      "observed_at": "2026-11-29T14:06:45.004401Z",
+      "finished_at": "2026-11-29T14:06:45.033720Z",
+      "received_at": "2026-11-29T14:06:45.039825Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 29.316
+    },
+    {
+      "sample_id": 995,
+      "observed_at": "2026-11-29T14:06:50.007822Z",
+      "finished_at": "2026-11-29T14:06:50.077474Z",
+      "received_at": "2026-11-29T14:06:50.086513Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 69.655
+    },
+    {
+      "sample_id": 996,
+      "observed_at": "2026-11-29T14:06:55.014011Z",
+      "finished_at": "2026-11-29T14:06:55.174782Z",
+      "received_at": "2026-11-29T14:06:55.179718Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 160.689
+    },
+    {
+      "sample_id": 997,
+      "observed_at": "2026-11-29T14:07:00.006356Z",
+      "finished_at": "2026-11-29T14:07:00.053283Z",
+      "received_at": "2026-11-29T14:07:00.055899Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 46.929
+    },
+    {
+      "sample_id": 998,
+      "observed_at": "2026-11-29T14:07:05.007157Z",
+      "finished_at": "2026-11-29T14:07:05.048347Z",
+      "received_at": "2026-11-29T14:07:05.061060Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 41.18
+    },
+    {
+      "sample_id": 999,
+      "observed_at": "2026-11-29T14:07:10.003709Z",
+      "finished_at": "2026-11-29T14:07:10.058580Z",
+      "received_at": "2026-11-29T14:07:10.061286Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 54.856
+    },
+    {
+      "sample_id": 1000,
+      "observed_at": "2026-11-29T14:07:15.016190Z",
+      "finished_at": "2026-11-29T14:07:15.040650Z",
+      "received_at": "2026-11-29T14:07:15.043563Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 24.465
+    },
+    {
+      "sample_id": 1001,
+      "observed_at": "2026-11-29T14:07:20.007489Z",
+      "finished_at": "2026-11-29T14:07:20.064160Z",
+      "received_at": "2026-11-29T14:07:20.067364Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 56.654
+    },
+    {
+      "sample_id": 1002,
+      "observed_at": "2026-11-29T14:07:25.030257Z",
+      "finished_at": "2026-11-29T14:07:25.165481Z",
+      "received_at": "2026-11-29T14:07:25.168066Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 135.191
+    },
+    {
+      "sample_id": 1003,
+      "observed_at": "2026-11-29T14:07:30.014839Z",
+      "finished_at": "2026-11-29T14:07:30.078911Z",
+      "received_at": "2026-11-29T14:07:30.121894Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 64.055
+    },
+    {
+      "sample_id": 1004,
+      "observed_at": "2026-11-29T14:07:35.007289Z",
+      "finished_at": "2026-11-29T14:07:35.059748Z",
+      "received_at": "2026-11-29T14:07:35.070052Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 52.427
+    },
+    {
+      "sample_id": 1005,
+      "observed_at": "2026-11-29T14:07:40.013178Z",
+      "finished_at": "2026-11-29T14:07:40.066398Z",
+      "received_at": "2026-11-29T14:07:40.069039Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 53.204
+    },
+    {
+      "sample_id": 1006,
+      "observed_at": "2026-11-29T14:07:45.014002Z",
+      "finished_at": "2026-11-29T14:07:45.031865Z",
+      "received_at": "2026-11-29T14:07:45.167758Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 17.866
+    },
+    {
+      "sample_id": 1007,
+      "observed_at": "2026-11-29T14:07:50.011142Z",
+      "finished_at": "2026-11-29T14:07:50.068500Z",
+      "received_at": "2026-11-29T14:07:50.071313Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 57.331
+    },
+    {
+      "sample_id": 1008,
+      "observed_at": "2026-11-29T14:07:55.007746Z",
+      "finished_at": "2026-11-29T14:07:55.056713Z",
+      "received_at": "2026-11-29T14:07:55.061448Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 48.957
+    },
+    {
+      "sample_id": 1009,
+      "observed_at": "2026-11-29T14:08:00.015770Z",
+      "finished_at": "2026-11-29T14:08:00.116442Z",
+      "received_at": "2026-11-29T14:08:00.130822Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 100.633
+    },
+    {
+      "sample_id": 1010,
+      "observed_at": "2026-11-29T14:08:05.010429Z",
+      "finished_at": "2026-11-29T14:08:05.125653Z",
+      "received_at": "2026-11-29T14:08:05.128980Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 115.23
+    },
+    {
+      "sample_id": 1011,
+      "observed_at": "2026-11-29T14:08:10.008684Z",
+      "finished_at": "2026-11-29T14:08:10.064368Z",
+      "received_at": "2026-11-29T14:08:10.067698Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 55.664
+    },
+    {
+      "sample_id": 1012,
+      "observed_at": "2026-11-29T14:08:15.005829Z",
+      "finished_at": "2026-11-29T14:08:15.023689Z",
+      "received_at": "2026-11-29T14:08:15.025292Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 17.865
+    },
+    {
+      "sample_id": 1013,
+      "observed_at": "2026-11-29T14:08:20.003831Z",
+      "finished_at": "2026-11-29T14:08:20.048942Z",
+      "received_at": "2026-11-29T14:08:20.053135Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 45.104
+    },
+    {
+      "sample_id": 1014,
+      "observed_at": "2026-11-29T14:08:25.006675Z",
+      "finished_at": "2026-11-29T14:08:25.064763Z",
+      "received_at": "2026-11-29T14:08:25.069189Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 58.087
+    },
+    {
+      "sample_id": 1015,
+      "observed_at": "2026-11-29T14:08:30.013859Z",
+      "finished_at": "2026-11-29T14:08:30.076469Z",
+      "received_at": "2026-11-29T14:08:30.080483Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 62.595
+    },
+    {
+      "sample_id": 1016,
+      "observed_at": "2026-11-29T14:08:35.003527Z",
+      "finished_at": "2026-11-29T14:08:35.043498Z",
+      "received_at": "2026-11-29T14:08:35.047242Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 39.966
+    },
+    {
+      "sample_id": 1017,
+      "observed_at": "2026-11-29T14:08:40.013742Z",
+      "finished_at": "2026-11-29T14:08:40.086676Z",
+      "received_at": "2026-11-29T14:08:40.090306Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 72.904
+    },
+    {
+      "sample_id": 1018,
+      "observed_at": "2026-11-29T14:08:45.004424Z",
+      "finished_at": "2026-11-29T14:08:45.023832Z",
+      "received_at": "2026-11-29T14:08:45.028457Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 19.382
+    },
+    {
+      "sample_id": 1019,
+      "observed_at": "2026-11-29T14:08:50.003151Z",
+      "finished_at": "2026-11-29T14:08:50.044613Z",
+      "received_at": "2026-11-29T14:08:50.047447Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 41.47
+    },
+    {
+      "sample_id": 1020,
+      "observed_at": "2026-11-29T14:08:55.006349Z",
+      "finished_at": "2026-11-29T14:08:55.047009Z",
+      "received_at": "2026-11-29T14:08:55.052820Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 40.649
+    },
+    {
+      "sample_id": 1021,
+      "observed_at": "2026-11-29T14:09:00.007516Z",
+      "finished_at": "2026-11-29T14:09:00.047421Z",
+      "received_at": "2026-11-29T14:09:00.156936Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 39.909
+    },
+    {
+      "sample_id": 1022,
+      "observed_at": "2026-11-29T14:09:05.005373Z",
+      "finished_at": "2026-11-29T14:09:05.054326Z",
+      "received_at": "2026-11-29T14:09:05.077704Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 48.95
+    },
+    {
+      "sample_id": 1023,
+      "observed_at": "2026-11-29T14:09:10.007308Z",
+      "finished_at": "2026-11-29T14:09:10.067209Z",
+      "received_at": "2026-11-29T14:09:10.087818Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 59.903
+    },
+    {
+      "sample_id": 1024,
+      "observed_at": "2026-11-29T14:09:15.015222Z",
+      "finished_at": "2026-11-29T14:09:15.053967Z",
+      "received_at": "2026-11-29T14:09:15.056452Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 38.701
+    },
+    {
+      "sample_id": 1025,
+      "observed_at": "2026-11-29T14:09:20.008047Z",
+      "finished_at": "2026-11-29T14:09:20.046284Z",
+      "received_at": "2026-11-29T14:09:20.049616Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 38.239
+    },
+    {
+      "sample_id": 1026,
+      "observed_at": "2026-11-29T14:09:25.010524Z",
+      "finished_at": "2026-11-29T14:09:25.061182Z",
+      "received_at": "2026-11-29T14:09:25.063822Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 50.647
+    },
+    {
+      "sample_id": 1027,
+      "observed_at": "2026-11-29T14:09:30.006815Z",
+      "finished_at": "2026-11-29T14:09:30.059718Z",
+      "received_at": "2026-11-29T14:09:30.062623Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 52.874
+    },
+    {
+      "sample_id": 1028,
+      "observed_at": "2026-11-29T14:09:35.012159Z",
+      "finished_at": "2026-11-29T14:09:35.114086Z",
+      "received_at": "2026-11-29T14:09:35.123147Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 101.88
+    },
+    {
+      "sample_id": 1029,
+      "observed_at": "2026-11-29T14:09:40.006679Z",
+      "finished_at": "2026-11-29T14:09:40.112868Z",
+      "received_at": "2026-11-29T14:09:40.119996Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 106.202
+    },
+    {
+      "sample_id": 1030,
+      "observed_at": "2026-11-29T14:09:45.006262Z",
+      "finished_at": "2026-11-29T14:09:45.041312Z",
+      "received_at": "2026-11-29T14:09:45.081113Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 35.052
+    },
+    {
+      "sample_id": 1031,
+      "observed_at": "2026-11-29T14:09:50.020969Z",
+      "finished_at": "2026-11-29T14:09:50.077799Z",
+      "received_at": "2026-11-29T14:09:50.080941Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 56.804
+    },
+    {
+      "sample_id": 1032,
+      "observed_at": "2026-11-29T14:09:55.007986Z",
+      "finished_at": "2026-11-29T14:09:55.050495Z",
+      "received_at": "2026-11-29T14:09:55.053209Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 42.509
+    },
+    {
+      "sample_id": 1033,
+      "observed_at": "2026-11-29T14:10:00.006425Z",
+      "finished_at": "2026-11-29T14:10:00.053220Z",
+      "received_at": "2026-11-29T14:10:00.057229Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 46.789
+    },
+    {
+      "sample_id": 1034,
+      "observed_at": "2026-11-29T14:10:05.007995Z",
+      "finished_at": "2026-11-29T14:10:05.053115Z",
+      "received_at": "2026-11-29T14:10:05.055810Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 45.124
+    },
+    {
+      "sample_id": 1035,
+      "observed_at": "2026-11-29T14:10:10.010354Z",
+      "finished_at": "2026-11-29T14:10:10.055409Z",
+      "received_at": "2026-11-29T14:10:10.061946Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 45.054
+    },
+    {
+      "sample_id": 1036,
+      "observed_at": "2026-11-29T14:10:15.009038Z",
+      "finished_at": "2026-11-29T14:10:15.030737Z",
+      "received_at": "2026-11-29T14:10:15.267136Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 21.691
+    },
+    {
+      "sample_id": 1037,
+      "observed_at": "2026-11-29T14:10:20.006017Z",
+      "finished_at": "2026-11-29T14:10:20.139819Z",
+      "received_at": "2026-11-29T14:10:20.153282Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 133.816
+    },
+    {
+      "sample_id": 1038,
+      "observed_at": "2026-11-29T14:10:25.114450Z",
+      "finished_at": "2026-11-29T14:10:25.166840Z",
+      "received_at": "2026-11-29T14:10:25.170148Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 52.332
+    },
+    {
+      "sample_id": 1039,
+      "observed_at": "2026-11-29T14:10:30.008171Z",
+      "finished_at": "2026-11-29T14:10:30.159379Z",
+      "received_at": "2026-11-29T14:10:30.163665Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 148.015
+    },
+    {
+      "sample_id": 1040,
+      "observed_at": "2026-11-29T14:10:35.013984Z",
+      "finished_at": "2026-11-29T14:10:35.056097Z",
+      "received_at": "2026-11-29T14:10:35.058705Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 42.089
+    },
+    {
+      "sample_id": 1041,
+      "observed_at": "2026-11-29T14:10:40.009308Z",
+      "finished_at": "2026-11-29T14:10:40.054231Z",
+      "received_at": "2026-11-29T14:10:40.059950Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 44.914
+    },
+    {
+      "sample_id": 1042,
+      "observed_at": "2026-11-29T14:10:45.002217Z",
+      "finished_at": "2026-11-29T14:10:45.095577Z",
+      "received_at": "2026-11-29T14:10:45.106477Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 93.337
+    },
+    {
+      "sample_id": 1043,
+      "observed_at": "2026-11-29T14:10:50.008989Z",
+      "finished_at": "2026-11-29T14:10:50.054249Z",
+      "received_at": "2026-11-29T14:10:50.057037Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 45.259
+    },
+    {
+      "sample_id": 1044,
+      "observed_at": "2026-11-29T14:10:55.008726Z",
+      "finished_at": "2026-11-29T14:10:55.056586Z",
+      "received_at": "2026-11-29T14:10:55.059761Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 47.843
+    },
+    {
+      "sample_id": 1045,
+      "observed_at": "2026-11-29T14:11:00.007153Z",
+      "finished_at": "2026-11-29T14:11:00.061605Z",
+      "received_at": "2026-11-29T14:11:00.064930Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 54.446
+    },
+    {
+      "sample_id": 1046,
+      "observed_at": "2026-11-29T14:11:05.007081Z",
+      "finished_at": "2026-11-29T14:11:05.050850Z",
+      "received_at": "2026-11-29T14:11:05.054531Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 43.763
+    },
+    {
+      "sample_id": 1047,
+      "observed_at": "2026-11-29T14:11:10.010080Z",
+      "finished_at": "2026-11-29T14:11:10.076828Z",
+      "received_at": "2026-11-29T14:11:10.079754Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 66.745
+    },
+    {
+      "sample_id": 1048,
+      "observed_at": "2026-11-29T14:11:15.002906Z",
+      "finished_at": "2026-11-29T14:11:15.028593Z",
+      "received_at": "2026-11-29T14:11:15.033055Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 25.693
+    },
+    {
+      "sample_id": 1049,
+      "observed_at": "2026-11-29T14:11:20.002254Z",
+      "finished_at": "2026-11-29T14:11:20.044017Z",
+      "received_at": "2026-11-29T14:11:20.055504Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 41.77
+    },
+    {
+      "sample_id": 1050,
+      "observed_at": "2026-11-29T14:11:25.008535Z",
+      "finished_at": "2026-11-29T14:11:25.058028Z",
+      "received_at": "2026-11-29T14:11:25.061262Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 49.5
+    },
+    {
+      "sample_id": 1051,
+      "observed_at": "2026-11-29T14:11:30.011330Z",
+      "finished_at": "2026-11-29T14:11:30.049254Z",
+      "received_at": "2026-11-29T14:11:30.055114Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 37.915
+    },
+    {
+      "sample_id": 1052,
+      "observed_at": "2026-11-29T14:11:35.002943Z",
+      "finished_at": "2026-11-29T14:11:35.036632Z",
+      "received_at": "2026-11-29T14:11:35.051349Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 33.683
+    },
+    {
+      "sample_id": 1053,
+      "observed_at": "2026-11-29T14:11:40.001260Z",
+      "finished_at": "2026-11-29T14:11:40.050039Z",
+      "received_at": "2026-11-29T14:11:40.052164Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 48.773
+    },
+    {
+      "sample_id": 1054,
+      "observed_at": "2026-11-29T14:11:45.002546Z",
+      "finished_at": "2026-11-29T14:11:45.024717Z",
+      "received_at": "2026-11-29T14:11:45.028101Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 22.173
+    },
+    {
+      "sample_id": 1055,
+      "observed_at": "2026-11-29T14:11:50.006625Z",
+      "finished_at": "2026-11-29T14:11:50.048150Z",
+      "received_at": "2026-11-29T14:11:50.051346Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 41.542
+    },
+    {
+      "sample_id": 1056,
+      "observed_at": "2026-11-29T14:11:55.000834Z",
+      "finished_at": "2026-11-29T14:11:55.047514Z",
+      "received_at": "2026-11-29T14:11:55.083862Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 46.69
+    },
+    {
+      "sample_id": 1057,
+      "observed_at": "2026-11-29T14:12:00.008787Z",
+      "finished_at": "2026-11-29T14:12:00.047987Z",
+      "received_at": "2026-11-29T14:12:00.051270Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 39.184
+    },
+    {
+      "sample_id": 1058,
+      "observed_at": "2026-11-29T14:12:05.010934Z",
+      "finished_at": "2026-11-29T14:12:05.048229Z",
+      "received_at": "2026-11-29T14:12:05.052187Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 37.277
+    },
+    {
+      "sample_id": 1059,
+      "observed_at": "2026-11-29T14:12:10.007140Z",
+      "finished_at": "2026-11-29T14:12:10.039890Z",
+      "received_at": "2026-11-29T14:12:10.046643Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 32.753
+    },
+    {
+      "sample_id": 1060,
+      "observed_at": "2026-11-29T14:12:15.007557Z",
+      "finished_at": "2026-11-29T14:12:15.022707Z",
+      "received_at": "2026-11-29T14:12:15.130795Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 15.133
+    },
+    {
+      "sample_id": 1061,
+      "observed_at": "2026-11-29T14:12:20.008668Z",
+      "finished_at": "2026-11-29T14:12:20.056376Z",
+      "received_at": "2026-11-29T14:12:20.059034Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 47.704
+    },
+    {
+      "sample_id": 1062,
+      "observed_at": "2026-11-29T14:12:25.012679Z",
+      "finished_at": "2026-11-29T14:12:25.055957Z",
+      "received_at": "2026-11-29T14:12:25.058907Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 43.258
+    },
+    {
+      "sample_id": 1063,
+      "observed_at": "2026-11-29T14:12:30.007357Z",
+      "finished_at": "2026-11-29T14:12:30.057435Z",
+      "received_at": "2026-11-29T14:12:30.062762Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 50.086
+    },
+    {
+      "sample_id": 1064,
+      "observed_at": "2026-11-29T14:12:35.006275Z",
+      "finished_at": "2026-11-29T14:12:35.059930Z",
+      "received_at": "2026-11-29T14:12:35.063185Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 53.64
+    },
+    {
+      "sample_id": 1065,
+      "observed_at": "2026-11-29T14:12:40.005513Z",
+      "finished_at": "2026-11-29T14:12:40.059774Z",
+      "received_at": "2026-11-29T14:12:40.062646Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 52.064
+    },
+    {
+      "sample_id": 1066,
+      "observed_at": "2026-11-29T14:12:45.006473Z",
+      "finished_at": "2026-11-29T14:12:45.020773Z",
+      "received_at": "2026-11-29T14:12:45.023493Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 14.305
+    },
+    {
+      "sample_id": 1067,
+      "observed_at": "2026-11-29T14:12:50.007062Z",
+      "finished_at": "2026-11-29T14:12:50.040999Z",
+      "received_at": "2026-11-29T14:12:50.050956Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 33.923
+    },
+    {
+      "sample_id": 1068,
+      "observed_at": "2026-11-29T14:12:55.009590Z",
+      "finished_at": "2026-11-29T14:12:55.045935Z",
+      "received_at": "2026-11-29T14:12:55.051101Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 36.328
+    },
+    {
+      "sample_id": 1069,
+      "observed_at": "2026-11-29T14:13:00.012187Z",
+      "finished_at": "2026-11-29T14:13:00.054324Z",
+      "received_at": "2026-11-29T14:13:00.059515Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 42.119
+    },
+    {
+      "sample_id": 1070,
+      "observed_at": "2026-11-29T14:13:05.006849Z",
+      "finished_at": "2026-11-29T14:13:05.050524Z",
+      "received_at": "2026-11-29T14:13:05.057398Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 43.669
+    },
+    {
+      "sample_id": 1071,
+      "observed_at": "2026-11-29T14:13:10.006009Z",
+      "finished_at": "2026-11-29T14:13:10.051602Z",
+      "received_at": "2026-11-29T14:13:10.058393Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 45.595
+    },
+    {
+      "sample_id": 1072,
+      "observed_at": "2026-11-29T14:13:15.007001Z",
+      "finished_at": "2026-11-29T14:13:15.070109Z",
+      "received_at": "2026-11-29T14:13:15.073715Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 63.084
+    },
+    {
+      "sample_id": 1073,
+      "observed_at": "2026-11-29T14:13:20.011149Z",
+      "finished_at": "2026-11-29T14:13:20.072058Z",
+      "received_at": "2026-11-29T14:13:20.075223Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 60.909
+    },
+    {
+      "sample_id": 1074,
+      "observed_at": "2026-11-29T14:13:25.017972Z",
+      "finished_at": "2026-11-29T14:13:25.062496Z",
+      "received_at": "2026-11-29T14:13:25.065897Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 44.506
+    },
+    {
+      "sample_id": 1075,
+      "observed_at": "2026-11-29T14:13:30.002718Z",
+      "finished_at": "2026-11-29T14:13:30.063187Z",
+      "received_at": "2026-11-29T14:13:30.067234Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 60.502
+    },
+    {
+      "sample_id": 1076,
+      "observed_at": "2026-11-29T14:13:35.018025Z",
+      "finished_at": "2026-11-29T14:13:35.109936Z",
+      "received_at": "2026-11-29T14:13:35.455761Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 91.91
+    },
+    {
+      "sample_id": 1077,
+      "observed_at": "2026-11-29T14:13:40.007781Z",
+      "finished_at": "2026-11-29T14:13:40.051043Z",
+      "received_at": "2026-11-29T14:13:40.053618Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 43.25
+    },
+    {
+      "sample_id": 1078,
+      "observed_at": "2026-11-29T14:13:45.008220Z",
+      "finished_at": "2026-11-29T14:13:45.055535Z",
+      "received_at": "2026-11-29T14:13:45.057900Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 47.319
+    },
+    {
+      "sample_id": 1079,
+      "observed_at": "2026-11-29T14:13:50.008438Z",
+      "finished_at": "2026-11-29T14:13:50.054556Z",
+      "received_at": "2026-11-29T14:13:50.056587Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 46.111
+    },
+    {
+      "sample_id": 1080,
+      "observed_at": "2026-11-29T14:13:55.006267Z",
+      "finished_at": "2026-11-29T14:13:55.055570Z",
+      "received_at": "2026-11-29T14:13:55.061382Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 49.301
+    },
+    {
+      "sample_id": 1081,
+      "observed_at": "2026-11-29T14:14:00.017845Z",
+      "finished_at": "2026-11-29T14:14:00.082294Z",
+      "received_at": "2026-11-29T14:14:00.086490Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 64.41
+    },
+    {
+      "sample_id": 1082,
+      "observed_at": "2026-11-29T14:14:05.002779Z",
+      "finished_at": "2026-11-29T14:14:05.043590Z",
+      "received_at": "2026-11-29T14:14:05.054871Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 40.817
+    },
+    {
+      "sample_id": 1083,
+      "observed_at": "2026-11-29T14:14:10.007439Z",
+      "finished_at": "2026-11-29T14:14:10.053052Z",
+      "received_at": "2026-11-29T14:14:10.058269Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 45.602
+    },
+    {
+      "sample_id": 1084,
+      "observed_at": "2026-11-29T14:14:15.003196Z",
+      "finished_at": "2026-11-29T14:14:15.041685Z",
+      "received_at": "2026-11-29T14:14:15.065480Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 38.487
+    },
+    {
+      "sample_id": 1085,
+      "observed_at": "2026-11-29T14:14:20.006217Z",
+      "finished_at": "2026-11-29T14:14:20.046864Z",
+      "received_at": "2026-11-29T14:14:20.068140Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 40.664
+    },
+    {
+      "sample_id": 1086,
+      "observed_at": "2026-11-29T14:14:25.012600Z",
+      "finished_at": "2026-11-29T14:14:25.055425Z",
+      "received_at": "2026-11-29T14:14:25.058504Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 42.807
+    },
+    {
+      "sample_id": 1087,
+      "observed_at": "2026-11-29T14:14:30.015784Z",
+      "finished_at": "2026-11-29T14:14:30.061712Z",
+      "received_at": "2026-11-29T14:14:30.067720Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 45.895
+    },
+    {
+      "sample_id": 1088,
+      "observed_at": "2026-11-29T14:14:35.010619Z",
+      "finished_at": "2026-11-29T14:14:35.068058Z",
+      "received_at": "2026-11-29T14:14:35.071013Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 57.414
+    },
+    {
+      "sample_id": 1089,
+      "observed_at": "2026-11-29T14:14:40.002299Z",
+      "finished_at": "2026-11-29T14:14:40.098169Z",
+      "received_at": "2026-11-29T14:14:40.142889Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 95.877
+    },
+    {
+      "sample_id": 1090,
+      "observed_at": "2026-11-29T14:14:45.010618Z",
+      "finished_at": "2026-11-29T14:14:45.051081Z",
+      "received_at": "2026-11-29T14:14:45.054062Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 40.434
+    },
+    {
+      "sample_id": 1091,
+      "observed_at": "2026-11-29T14:14:50.013227Z",
+      "finished_at": "2026-11-29T14:14:50.066140Z",
+      "received_at": "2026-11-29T14:14:50.068711Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 52.899
+    },
+    {
+      "sample_id": 1092,
+      "observed_at": "2026-11-29T14:14:55.002442Z",
+      "finished_at": "2026-11-29T14:14:55.057627Z",
+      "received_at": "2026-11-29T14:14:55.060508Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 55.401
+    },
+    {
+      "sample_id": 1093,
+      "observed_at": "2026-11-29T14:15:00.003343Z",
+      "finished_at": "2026-11-29T14:15:00.045212Z",
+      "received_at": "2026-11-29T14:15:00.049426Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 41.867
+    },
+    {
+      "sample_id": 1094,
+      "observed_at": "2026-11-29T14:15:05.012042Z",
+      "finished_at": "2026-11-29T14:15:05.168371Z",
+      "received_at": "2026-11-29T14:15:05.171664Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 156.261
+    },
+    {
+      "sample_id": 1095,
+      "observed_at": "2026-11-29T14:15:10.009582Z",
+      "finished_at": "2026-11-29T14:15:10.052689Z",
+      "received_at": "2026-11-29T14:15:10.187118Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 43.104
+    },
+    {
+      "sample_id": 1096,
+      "observed_at": "2026-11-29T14:15:15.006264Z",
+      "finished_at": "2026-11-29T14:15:15.110585Z",
+      "received_at": "2026-11-29T14:15:15.159263Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 104.331
+    },
+    {
+      "sample_id": 1097,
+      "observed_at": "2026-11-29T14:15:20.009099Z",
+      "finished_at": "2026-11-29T14:15:20.060087Z",
+      "received_at": "2026-11-29T14:15:20.065694Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 50.972
+    },
+    {
+      "sample_id": 1098,
+      "observed_at": "2026-11-29T14:15:25.008198Z",
+      "finished_at": "2026-11-29T14:15:25.061342Z",
+      "received_at": "2026-11-29T14:15:25.065435Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 53.136
+    },
+    {
+      "sample_id": 1099,
+      "observed_at": "2026-11-29T14:15:30.005806Z",
+      "finished_at": "2026-11-29T14:15:30.109985Z",
+      "received_at": "2026-11-29T14:15:30.115281Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 104.204
+    },
+    {
+      "sample_id": 1100,
+      "observed_at": "2026-11-29T14:15:35.009272Z",
+      "finished_at": "2026-11-29T14:15:35.193114Z",
+      "received_at": "2026-11-29T14:15:35.203653Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 183.781
+    },
+    {
+      "sample_id": 1101,
+      "observed_at": "2026-11-29T14:15:40.013901Z",
+      "finished_at": "2026-11-29T14:15:40.058130Z",
+      "received_at": "2026-11-29T14:15:40.130084Z",
+      "http_status": 200,
+      "body_verified": 1,
+      "result": "success",
+      "duration_ms": 44.218
+    }
+  ],
+  "cart": [
+    {
+      "sample_id": 367467,
+      "observed_at": "2026-11-29T14:00:45.005000Z",
+      "received_at": "2026-11-29T14:00:45.027191Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367481,
+      "observed_at": "2026-11-29T14:00:50.006000Z",
+      "received_at": "2026-11-29T14:00:50.139711Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367488,
+      "observed_at": "2026-11-29T14:00:55.006000Z",
+      "received_at": "2026-11-29T14:00:55.115378Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367498,
+      "observed_at": "2026-11-29T14:01:00.002000Z",
+      "received_at": "2026-11-29T14:01:00.052336Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367508,
+      "observed_at": "2026-11-29T14:01:05.007000Z",
+      "received_at": "2026-11-29T14:01:05.122067Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367518,
+      "observed_at": "2026-11-29T14:01:10.005000Z",
+      "received_at": "2026-11-29T14:01:10.109249Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367533,
+      "observed_at": "2026-11-29T14:01:15.001000Z",
+      "received_at": "2026-11-29T14:01:15.071591Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367537,
+      "observed_at": "2026-11-29T14:01:20.011000Z",
+      "received_at": "2026-11-29T14:01:20.119640Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367548,
+      "observed_at": "2026-11-29T14:01:25.001000Z",
+      "received_at": "2026-11-29T14:01:25.051524Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367559,
+      "observed_at": "2026-11-29T14:01:30.002000Z",
+      "received_at": "2026-11-29T14:01:30.065158Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367568,
+      "observed_at": "2026-11-29T14:01:35.001000Z",
+      "received_at": "2026-11-29T14:01:35.052967Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367577,
+      "observed_at": "2026-11-29T14:01:40.006000Z",
+      "received_at": "2026-11-29T14:01:40.052477Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367594,
+      "observed_at": "2026-11-29T14:01:45.002000Z",
+      "received_at": "2026-11-29T14:01:45.069978Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367599,
+      "observed_at": "2026-11-29T14:01:50.010000Z",
+      "received_at": "2026-11-29T14:01:50.069347Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367610,
+      "observed_at": "2026-11-29T14:01:55.006000Z",
+      "received_at": "2026-11-29T14:01:55.069351Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367621,
+      "observed_at": "2026-11-29T14:02:00.002000Z",
+      "received_at": "2026-11-29T14:02:00.061014Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367633,
+      "observed_at": "2026-11-29T14:02:05.005000Z",
+      "received_at": "2026-11-29T14:02:05.071832Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367641,
+      "observed_at": "2026-11-29T14:02:10.006000Z",
+      "received_at": "2026-11-29T14:02:10.160956Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367649,
+      "observed_at": "2026-11-29T14:02:15.001000Z",
+      "received_at": "2026-11-29T14:02:15.031901Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367657,
+      "observed_at": "2026-11-29T14:02:20.006000Z",
+      "received_at": "2026-11-29T14:02:20.116502Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367669,
+      "observed_at": "2026-11-29T14:02:25.006000Z",
+      "received_at": "2026-11-29T14:02:25.130028Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367680,
+      "observed_at": "2026-11-29T14:02:30.001000Z",
+      "received_at": "2026-11-29T14:02:30.044901Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367695,
+      "observed_at": "2026-11-29T14:02:35.006000Z",
+      "received_at": "2026-11-29T14:02:35.220334Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367705,
+      "observed_at": "2026-11-29T14:02:40.004000Z",
+      "received_at": "2026-11-29T14:02:40.272474Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367708,
+      "observed_at": "2026-11-29T14:02:45.005000Z",
+      "received_at": "2026-11-29T14:02:45.032999Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367719,
+      "observed_at": "2026-11-29T14:02:50.003000Z",
+      "received_at": "2026-11-29T14:02:50.069319Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367731,
+      "observed_at": "2026-11-29T14:02:55.001000Z",
+      "received_at": "2026-11-29T14:02:55.066038Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367741,
+      "observed_at": "2026-11-29T14:03:00.006000Z",
+      "received_at": "2026-11-29T14:03:00.148134Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367753,
+      "observed_at": "2026-11-29T14:03:05.011000Z",
+      "received_at": "2026-11-29T14:03:05.146745Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367761,
+      "observed_at": "2026-11-29T14:03:10.006000Z",
+      "received_at": "2026-11-29T14:03:10.151323Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367772,
+      "observed_at": "2026-11-29T14:03:15.001000Z",
+      "received_at": "2026-11-29T14:03:15.049784Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367783,
+      "observed_at": "2026-11-29T14:03:20.031000Z",
+      "received_at": "2026-11-29T14:03:20.192845Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367789,
+      "observed_at": "2026-11-29T14:03:25.006000Z",
+      "received_at": "2026-11-29T14:03:25.124470Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367803,
+      "observed_at": "2026-11-29T14:03:30.005000Z",
+      "received_at": "2026-11-29T14:03:30.196255Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367813,
+      "observed_at": "2026-11-29T14:03:35.006000Z",
+      "received_at": "2026-11-29T14:03:35.092208Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367819,
+      "observed_at": "2026-11-29T14:03:40.008000Z",
+      "received_at": "2026-11-29T14:03:40.113623Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367836,
+      "observed_at": "2026-11-29T14:03:45.005000Z",
+      "received_at": "2026-11-29T14:03:45.363372Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367841,
+      "observed_at": "2026-11-29T14:03:50.002000Z",
+      "received_at": "2026-11-29T14:03:50.077752Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367848,
+      "observed_at": "2026-11-29T14:03:55.007000Z",
+      "received_at": "2026-11-29T14:03:55.065054Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367860,
+      "observed_at": "2026-11-29T14:04:00.006000Z",
+      "received_at": "2026-11-29T14:04:00.131772Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367871,
+      "observed_at": "2026-11-29T14:04:05.003000Z",
+      "received_at": "2026-11-29T14:04:05.116079Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367886,
+      "observed_at": "2026-11-29T14:04:10.005000Z",
+      "received_at": "2026-11-29T14:04:10.216441Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367893,
+      "observed_at": "2026-11-29T14:04:15.005000Z",
+      "received_at": "2026-11-29T14:04:15.045853Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367901,
+      "observed_at": "2026-11-29T14:04:20.001000Z",
+      "received_at": "2026-11-29T14:04:20.058036Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367916,
+      "observed_at": "2026-11-29T14:04:25.009000Z",
+      "received_at": "2026-11-29T14:04:25.219130Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367920,
+      "observed_at": "2026-11-29T14:04:30.004000Z",
+      "received_at": "2026-11-29T14:04:30.093578Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367928,
+      "observed_at": "2026-11-29T14:04:35.007000Z",
+      "received_at": "2026-11-29T14:04:35.052330Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367945,
+      "observed_at": "2026-11-29T14:04:40.006000Z",
+      "received_at": "2026-11-29T14:04:40.218467Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367950,
+      "observed_at": "2026-11-29T14:04:45.002000Z",
+      "received_at": "2026-11-29T14:04:45.054136Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367957,
+      "observed_at": "2026-11-29T14:04:50.006000Z",
+      "received_at": "2026-11-29T14:04:50.052392Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367975,
+      "observed_at": "2026-11-29T14:04:55.005000Z",
+      "received_at": "2026-11-29T14:04:55.124945Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367984,
+      "observed_at": "2026-11-29T14:05:00.006000Z",
+      "received_at": "2026-11-29T14:05:00.192580Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367993,
+      "observed_at": "2026-11-29T14:05:05.005000Z",
+      "received_at": "2026-11-29T14:05:05.142343Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 367997,
+      "observed_at": "2026-11-29T14:05:10.006000Z",
+      "received_at": "2026-11-29T14:05:10.043729Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368013,
+      "observed_at": "2026-11-29T14:05:15.003000Z",
+      "received_at": "2026-11-29T14:05:15.058643Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368023,
+      "observed_at": "2026-11-29T14:05:20.005000Z",
+      "received_at": "2026-11-29T14:05:20.117884Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368029,
+      "observed_at": "2026-11-29T14:05:25.002000Z",
+      "received_at": "2026-11-29T14:05:25.061362Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368045,
+      "observed_at": "2026-11-29T14:05:30.013000Z",
+      "received_at": "2026-11-29T14:05:30.248262Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368051,
+      "observed_at": "2026-11-29T14:05:35.014000Z",
+      "received_at": "2026-11-29T14:05:35.163120Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368062,
+      "observed_at": "2026-11-29T14:05:40.007000Z",
+      "received_at": "2026-11-29T14:05:40.124846Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368076,
+      "observed_at": "2026-11-29T14:05:45.007000Z",
+      "received_at": "2026-11-29T14:05:45.371502Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368082,
+      "observed_at": "2026-11-29T14:05:50.007000Z",
+      "received_at": "2026-11-29T14:05:50.155480Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368089,
+      "observed_at": "2026-11-29T14:05:55.007000Z",
+      "received_at": "2026-11-29T14:05:55.083700Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368103,
+      "observed_at": "2026-11-29T14:06:00.006000Z",
+      "received_at": "2026-11-29T14:06:00.197593Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368113,
+      "observed_at": "2026-11-29T14:06:05.002000Z",
+      "received_at": "2026-11-29T14:06:05.102407Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368123,
+      "observed_at": "2026-11-29T14:06:10.002000Z",
+      "received_at": "2026-11-29T14:06:10.163717Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368128,
+      "observed_at": "2026-11-29T14:06:15.005000Z",
+      "received_at": "2026-11-29T14:06:15.124784Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368140,
+      "observed_at": "2026-11-29T14:06:20.008000Z",
+      "received_at": "2026-11-29T14:06:20.132955Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368150,
+      "observed_at": "2026-11-29T14:06:25.003000Z",
+      "received_at": "2026-11-29T14:06:25.135192Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368160,
+      "observed_at": "2026-11-29T14:06:30.013000Z",
+      "received_at": "2026-11-29T14:06:30.171183Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368169,
+      "observed_at": "2026-11-29T14:06:35.003000Z",
+      "received_at": "2026-11-29T14:06:35.064898Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368182,
+      "observed_at": "2026-11-29T14:06:40.002000Z",
+      "received_at": "2026-11-29T14:06:40.100602Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368194,
+      "observed_at": "2026-11-29T14:06:45.008000Z",
+      "received_at": "2026-11-29T14:06:45.266117Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368201,
+      "observed_at": "2026-11-29T14:06:50.005000Z",
+      "received_at": "2026-11-29T14:06:50.148852Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368213,
+      "observed_at": "2026-11-29T14:06:55.013000Z",
+      "received_at": "2026-11-29T14:06:55.229775Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368220,
+      "observed_at": "2026-11-29T14:07:00.003000Z",
+      "received_at": "2026-11-29T14:07:00.132289Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368234,
+      "observed_at": "2026-11-29T14:07:05.012000Z",
+      "received_at": "2026-11-29T14:07:05.185587Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368243,
+      "observed_at": "2026-11-29T14:07:10.005000Z",
+      "received_at": "2026-11-29T14:07:10.207919Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368253,
+      "observed_at": "2026-11-29T14:07:15.007000Z",
+      "received_at": "2026-11-29T14:07:15.172428Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368260,
+      "observed_at": "2026-11-29T14:07:20.002000Z",
+      "received_at": "2026-11-29T14:07:20.247479Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368274,
+      "observed_at": "2026-11-29T14:07:25.011000Z",
+      "received_at": "2026-11-29T14:07:25.250898Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368284,
+      "observed_at": "2026-11-29T14:07:30.016000Z",
+      "received_at": "2026-11-29T14:07:30.189029Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368292,
+      "observed_at": "2026-11-29T14:07:35.003000Z",
+      "received_at": "2026-11-29T14:07:35.114162Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368299,
+      "observed_at": "2026-11-29T14:07:40.007000Z",
+      "received_at": "2026-11-29T14:07:40.127674Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368310,
+      "observed_at": "2026-11-29T14:07:45.014000Z",
+      "received_at": "2026-11-29T14:07:45.045369Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368317,
+      "observed_at": "2026-11-29T14:07:50.002000Z",
+      "received_at": "2026-11-29T14:07:50.119477Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368329,
+      "observed_at": "2026-11-29T14:07:55.007000Z",
+      "received_at": "2026-11-29T14:07:55.126536Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368339,
+      "observed_at": "2026-11-29T14:08:00.011000Z",
+      "received_at": "2026-11-29T14:08:00.180392Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368354,
+      "observed_at": "2026-11-29T14:08:05.006000Z",
+      "received_at": "2026-11-29T14:08:05.119492Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368363,
+      "observed_at": "2026-11-29T14:08:10.005000Z",
+      "received_at": "2026-11-29T14:08:10.149903Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368369,
+      "observed_at": "2026-11-29T14:08:15.005000Z",
+      "received_at": "2026-11-29T14:08:15.021765Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368378,
+      "observed_at": "2026-11-29T14:08:20.005000Z",
+      "received_at": "2026-11-29T14:08:20.051105Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368389,
+      "observed_at": "2026-11-29T14:08:25.005000Z",
+      "received_at": "2026-11-29T14:08:25.131042Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368399,
+      "observed_at": "2026-11-29T14:08:30.008000Z",
+      "received_at": "2026-11-29T14:08:30.141271Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368414,
+      "observed_at": "2026-11-29T14:08:35.002000Z",
+      "received_at": "2026-11-29T14:08:35.095265Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368423,
+      "observed_at": "2026-11-29T14:08:40.016000Z",
+      "received_at": "2026-11-29T14:08:40.197304Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368428,
+      "observed_at": "2026-11-29T14:08:45.001000Z",
+      "received_at": "2026-11-29T14:08:45.018261Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368443,
+      "observed_at": "2026-11-29T14:08:50.004000Z",
+      "received_at": "2026-11-29T14:08:50.147497Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368455,
+      "observed_at": "2026-11-29T14:08:55.005000Z",
+      "received_at": "2026-11-29T14:08:55.144095Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368460,
+      "observed_at": "2026-11-29T14:09:00.006000Z",
+      "received_at": "2026-11-29T14:09:00.064397Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368469,
+      "observed_at": "2026-11-29T14:09:05.005000Z",
+      "received_at": "2026-11-29T14:09:05.063664Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368482,
+      "observed_at": "2026-11-29T14:09:10.007000Z",
+      "received_at": "2026-11-29T14:09:10.108979Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368490,
+      "observed_at": "2026-11-29T14:09:15.007000Z",
+      "received_at": "2026-11-29T14:09:15.127857Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368503,
+      "observed_at": "2026-11-29T14:09:20.005000Z",
+      "received_at": "2026-11-29T14:09:20.223224Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368510,
+      "observed_at": "2026-11-29T14:09:25.007000Z",
+      "received_at": "2026-11-29T14:09:25.256531Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368518,
+      "observed_at": "2026-11-29T14:09:30.004000Z",
+      "received_at": "2026-11-29T14:09:30.112759Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368532,
+      "observed_at": "2026-11-29T14:09:35.006000Z",
+      "received_at": "2026-11-29T14:09:35.153662Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368538,
+      "observed_at": "2026-11-29T14:09:40.007000Z",
+      "received_at": "2026-11-29T14:09:40.116721Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368547,
+      "observed_at": "2026-11-29T14:09:45.002000Z",
+      "received_at": "2026-11-29T14:09:45.047036Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368565,
+      "observed_at": "2026-11-29T14:09:50.008000Z",
+      "received_at": "2026-11-29T14:09:50.235739Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368572,
+      "observed_at": "2026-11-29T14:09:55.006000Z",
+      "received_at": "2026-11-29T14:09:55.147133Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368584,
+      "observed_at": "2026-11-29T14:10:00.007000Z",
+      "received_at": "2026-11-29T14:10:00.225976Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368588,
+      "observed_at": "2026-11-29T14:10:05.007000Z",
+      "received_at": "2026-11-29T14:10:05.058905Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368603,
+      "observed_at": "2026-11-29T14:10:10.003000Z",
+      "received_at": "2026-11-29T14:10:10.168110Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368608,
+      "observed_at": "2026-11-29T14:10:15.007000Z",
+      "received_at": "2026-11-29T14:10:15.041194Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368623,
+      "observed_at": "2026-11-29T14:10:20.007000Z",
+      "received_at": "2026-11-29T14:10:20.156045Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368634,
+      "observed_at": "2026-11-29T14:10:25.029000Z",
+      "received_at": "2026-11-29T14:10:25.213769Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368640,
+      "observed_at": "2026-11-29T14:10:30.002000Z",
+      "received_at": "2026-11-29T14:10:30.143536Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368648,
+      "observed_at": "2026-11-29T14:10:35.007000Z",
+      "received_at": "2026-11-29T14:10:35.121426Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368662,
+      "observed_at": "2026-11-29T14:10:40.008000Z",
+      "received_at": "2026-11-29T14:10:40.130837Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368668,
+      "observed_at": "2026-11-29T14:10:45.011000Z",
+      "received_at": "2026-11-29T14:10:45.230085Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368677,
+      "observed_at": "2026-11-29T14:10:50.010000Z",
+      "received_at": "2026-11-29T14:10:50.210672Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368691,
+      "observed_at": "2026-11-29T14:10:55.007000Z",
+      "received_at": "2026-11-29T14:10:55.131013Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368697,
+      "observed_at": "2026-11-29T14:11:00.006000Z",
+      "received_at": "2026-11-29T14:11:00.115574Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368708,
+      "observed_at": "2026-11-29T14:11:05.005000Z",
+      "received_at": "2026-11-29T14:11:05.117309Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368721,
+      "observed_at": "2026-11-29T14:11:10.005000Z",
+      "received_at": "2026-11-29T14:11:10.146954Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368729,
+      "observed_at": "2026-11-29T14:11:15.004000Z",
+      "received_at": "2026-11-29T14:11:15.042747Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368743,
+      "observed_at": "2026-11-29T14:11:20.002000Z",
+      "received_at": "2026-11-29T14:11:20.077588Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368750,
+      "observed_at": "2026-11-29T14:11:25.006000Z",
+      "received_at": "2026-11-29T14:11:25.120973Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368757,
+      "observed_at": "2026-11-29T14:11:30.003000Z",
+      "received_at": "2026-11-29T14:11:30.047433Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368769,
+      "observed_at": "2026-11-29T14:11:35.005000Z",
+      "received_at": "2026-11-29T14:11:35.043557Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368781,
+      "observed_at": "2026-11-29T14:11:40.005000Z",
+      "received_at": "2026-11-29T14:11:40.145852Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368787,
+      "observed_at": "2026-11-29T14:11:45.002000Z",
+      "received_at": "2026-11-29T14:11:45.025966Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368799,
+      "observed_at": "2026-11-29T14:11:50.006000Z",
+      "received_at": "2026-11-29T14:11:50.110645Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368812,
+      "observed_at": "2026-11-29T14:11:55.001000Z",
+      "received_at": "2026-11-29T14:11:55.064553Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368822,
+      "observed_at": "2026-11-29T14:12:00.007000Z",
+      "received_at": "2026-11-29T14:12:00.175531Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368828,
+      "observed_at": "2026-11-29T14:12:05.007000Z",
+      "received_at": "2026-11-29T14:12:05.049953Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368840,
+      "observed_at": "2026-11-29T14:12:10.006000Z",
+      "received_at": "2026-11-29T14:12:10.072638Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368855,
+      "observed_at": "2026-11-29T14:12:15.004000Z",
+      "received_at": "2026-11-29T14:12:15.077754Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368866,
+      "observed_at": "2026-11-29T14:12:20.007000Z",
+      "received_at": "2026-11-29T14:12:20.250173Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368876,
+      "observed_at": "2026-11-29T14:12:25.014000Z",
+      "received_at": "2026-11-29T14:12:25.247114Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368885,
+      "observed_at": "2026-11-29T14:12:30.002000Z",
+      "received_at": "2026-11-29T14:12:30.110945Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368891,
+      "observed_at": "2026-11-29T14:12:35.002000Z",
+      "received_at": "2026-11-29T14:12:35.147092Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368897,
+      "observed_at": "2026-11-29T14:12:40.001000Z",
+      "received_at": "2026-11-29T14:12:40.065585Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368913,
+      "observed_at": "2026-11-29T14:12:45.002000Z",
+      "received_at": "2026-11-29T14:12:45.072059Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368921,
+      "observed_at": "2026-11-29T14:12:50.005000Z",
+      "received_at": "2026-11-29T14:12:50.112021Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368932,
+      "observed_at": "2026-11-29T14:12:55.011000Z",
+      "received_at": "2026-11-29T14:12:55.080421Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368944,
+      "observed_at": "2026-11-29T14:13:00.007000Z",
+      "received_at": "2026-11-29T14:13:00.145524Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368956,
+      "observed_at": "2026-11-29T14:13:05.005000Z",
+      "received_at": "2026-11-29T14:13:05.130592Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368961,
+      "observed_at": "2026-11-29T14:13:10.005000Z",
+      "received_at": "2026-11-29T14:13:10.087165Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368968,
+      "observed_at": "2026-11-29T14:13:15.005000Z",
+      "received_at": "2026-11-29T14:13:15.129224Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368984,
+      "observed_at": "2026-11-29T14:13:20.008000Z",
+      "received_at": "2026-11-29T14:13:20.221243Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 368991,
+      "observed_at": "2026-11-29T14:13:25.004000Z",
+      "received_at": "2026-11-29T14:13:25.175027Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369000,
+      "observed_at": "2026-11-29T14:13:30.005000Z",
+      "received_at": "2026-11-29T14:13:30.133162Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369014,
+      "observed_at": "2026-11-29T14:13:35.016000Z",
+      "received_at": "2026-11-29T14:13:35.254195Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369025,
+      "observed_at": "2026-11-29T14:13:40.007000Z",
+      "received_at": "2026-11-29T14:13:40.218309Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369035,
+      "observed_at": "2026-11-29T14:13:45.006000Z",
+      "received_at": "2026-11-29T14:13:45.198746Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369040,
+      "observed_at": "2026-11-29T14:13:50.006000Z",
+      "received_at": "2026-11-29T14:13:50.118774Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369050,
+      "observed_at": "2026-11-29T14:13:55.002000Z",
+      "received_at": "2026-11-29T14:13:55.063789Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369064,
+      "observed_at": "2026-11-29T14:14:00.007000Z",
+      "received_at": "2026-11-29T14:14:00.234476Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369067,
+      "observed_at": "2026-11-29T14:14:05.002000Z",
+      "received_at": "2026-11-29T14:14:05.045119Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369086,
+      "observed_at": "2026-11-29T14:14:10.006000Z",
+      "received_at": "2026-11-29T14:14:10.356019Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369089,
+      "observed_at": "2026-11-29T14:14:15.002000Z",
+      "received_at": "2026-11-29T14:14:15.049601Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369103,
+      "observed_at": "2026-11-29T14:14:20.008000Z",
+      "received_at": "2026-11-29T14:14:20.103004Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369113,
+      "observed_at": "2026-11-29T14:14:25.002000Z",
+      "received_at": "2026-11-29T14:14:25.133291Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369126,
+      "observed_at": "2026-11-29T14:14:30.002000Z",
+      "received_at": "2026-11-29T14:14:30.238108Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369133,
+      "observed_at": "2026-11-29T14:14:35.020000Z",
+      "received_at": "2026-11-29T14:14:35.223052Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369143,
+      "observed_at": "2026-11-29T14:14:40.002000Z",
+      "received_at": "2026-11-29T14:14:40.232745Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369155,
+      "observed_at": "2026-11-29T14:14:45.006000Z",
+      "received_at": "2026-11-29T14:14:45.219255Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369163,
+      "observed_at": "2026-11-29T14:14:50.008000Z",
+      "received_at": "2026-11-29T14:14:50.168882Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369168,
+      "observed_at": "2026-11-29T14:14:55.005000Z",
+      "received_at": "2026-11-29T14:14:55.114064Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369182,
+      "observed_at": "2026-11-29T14:15:00.002000Z",
+      "received_at": "2026-11-29T14:15:00.126553Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369193,
+      "observed_at": "2026-11-29T14:15:05.017000Z",
+      "received_at": "2026-11-29T14:15:05.212591Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369202,
+      "observed_at": "2026-11-29T14:15:10.002000Z",
+      "received_at": "2026-11-29T14:15:10.090711Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369210,
+      "observed_at": "2026-11-29T14:15:15.005000Z",
+      "received_at": "2026-11-29T14:15:15.126985Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369226,
+      "observed_at": "2026-11-29T14:15:20.011000Z",
+      "received_at": "2026-11-29T14:15:20.244362Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369228,
+      "observed_at": "2026-11-29T14:15:25.006000Z",
+      "received_at": "2026-11-29T14:15:25.074935Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369237,
+      "observed_at": "2026-11-29T14:15:30.002000Z",
+      "received_at": "2026-11-29T14:15:30.120599Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369252,
+      "observed_at": "2026-11-29T14:15:35.003000Z",
+      "received_at": "2026-11-29T14:15:35.261817Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    },
+    {
+      "sample_id": 369259,
+      "observed_at": "2026-11-29T14:15:40.006000Z",
+      "received_at": "2026-11-29T14:15:40.126770Z",
+      "ready_endpoints": 1,
+      "probe_result": "success"
+    }
+  ]
+}

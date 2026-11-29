@@ -57,3 +57,13 @@ deploy/e5/workloads/apply.sh
 ```
 
 도구·이미지 버전은 Lima v1.2.1, Debian 12 genericcloud ARM64 빌드 20261117-2665, k3s v1.34.1+k3s1이다. 다운로드 파일은 고정된 체크섬과 대조한다. 게스트의 k3s는 systemd로 관리하며, K3s 자체 애드온 이미지도 다운로드 묶음에서 반입한다. DHCP 주소가 달라진 새 환경에서는 스크립트가 실제 주소를 조회해 구성한다. [Lima VZ NAT](https://lima-vm.io/docs/config/network/vznat/) · [k3s 설치 요구사항](https://docs.k3s.io/installation/requirements)
+
+### 장바구니 컨테이너 메모리
+
+E5 배포는 `cartservice/server`의 메모리 요청량을 128Mi, 한도를 256Mi로 설정한다. 종전 128Mi 한도에서 컨테이너가 OOM으로 종료되면서 frontend의 장바구니 조회가 HTTP 500을 반환한 실측에 따른 설정이다. 이미 운영 중인 E5 클러스터에 이 변경만 적용할 때는 다음 명령을 사용한다. checkout과 Redis를 포함한 다른 Deployment는 별도로 롤아웃할 필요가 없다. [E5 패치](workloads/cartservice-memory.patch.yaml)
+
+```sh
+kubectl --context e5-boutique --kubeconfig "$KUBECONFIG" -n boutique patch deployment/cartservice \
+  --type strategic --patch-file deploy/e5/workloads/cartservice-memory.patch.yaml
+kubectl --context e5-boutique --kubeconfig "$KUBECONFIG" -n boutique rollout status deployment/cartservice
+```
