@@ -1,6 +1,7 @@
 """Regression tests for product-flow probes and overview snapshots."""
 import sqlite3
 import unittest
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -74,7 +75,7 @@ class ProductTests(unittest.TestCase):
         with self.server() as restarted:
             self.assertEqual(restarted.get("/api/v1/product-state").json()["reason"], "no_sample")
             self.assertEqual(restarted.post("/api/v1/product-samples",json=old).json()["result"], "expired")
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db:
             self.assertEqual(db.execute("SELECT count(*) FROM product_samples").fetchone()[0], 0)
 
     def test_partial_response_invalid_form_and_impossible_results(self):

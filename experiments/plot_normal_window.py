@@ -24,8 +24,11 @@ def main(folder):
     duration = (end-start)/60
     period = config['request_period_seconds']
     count = int((end-start)/period)
-    fig, (page, states, heartbeat) = plt.subplots(3, 1, figsize=(12, 8.4), sharex=True,
-                                gridspec_kw={'height_ratios':[2.0, 3.1, 1.7]}, layout='constrained')
+    has_product = 'product_samples' in db
+    heights = [2.0, 1.5, 3.1, 1.7] if has_product else [2.0, 3.1, 1.7]
+    fig, axes = plt.subplots(len(heights), 1, figsize=(12, 10 if has_product else 8.4),
+                             sharex=True, gridspec_kw={'height_ratios': heights}, layout='constrained')
+    page, states, heartbeat = axes[0], axes[-2], axes[-1]
     fig.suptitle('Product requests and monitoring signals', ha='left', x=.015, weight='bold', fontsize=19)
     palette = {'200 + product verified':'#07735a', 'HTTP error / invalid page':'#c3402c',
                'No HTTP response':'#7451ad'}
@@ -43,6 +46,30 @@ def main(folder):
     page.set_ylabel('Response time (ms)')
     page.set_title('Product detail page  ·  one GET every 10 s', loc='left', weight='bold', fontsize=12)
     page.legend(loc='lower right', bbox_to_anchor=(1,1.01), ncol=2, frameon=False, fontsize=8)
+    if has_product:
+        compare = axes[1]
+        rows = [[], [], []]
+        for record in probes:
+            request, summary = record.get('product'), record.get('summary') or {}
+            check = summary.get('product_check')
+            if request:
+                rows[0].append((request['finished_at'], 'SUCCESS' if request['ok'] else 'FAILURE'))
+            if check:
+                rows[2].append((summary['generated_at'], check['status']))
+        for sample in db['product_samples']:
+            at = sample['finished_at']
+            if start <= epoch(at) < end:
+                rows[1].append((at, 'SUCCESS' if sample['result'] == 'success' else 'FAILURE'))
+        colors = {'SUCCESS': '#07735a', 'FAILURE': '#c3402c', 'UNKNOWN': '#7451ad'}
+        for y, observations in enumerate(rows):
+            for label, color in colors.items():
+                times = [(epoch(at)-start)/60 for at, status in observations if status == label]
+                compare.scatter(times, [y]*len(times), marker='|', color=color, s=74)
+        compare.set_title('Product page outcomes by source', loc='left', weight='bold', fontsize=12)
+        compare.set_yticks([0,1,2], ['External GET', 'In-cluster GET', 'Dashboard API'], fontsize=9)
+        compare.set_ylim(2.5,-.5)
+        compare.legend(handles=[Patch(facecolor=c,label=s) for s,c in colors.items()],
+                       loc='lower right', bbox_to_anchor=(1,1.01), ncol=3, fontsize=8, frameon=False)
     statuses = ['No observation','UP','WARN','DOWN','UNKNOWN']
     colors = ['#eaecef','#b3ddc8','#e1a137','#b43d35','#71829b']
     ids = ['cartservice','frontend','productcatalogservice'] + sorted(set(config['services'])-{'cartservice','frontend','productcatalogservice'})
@@ -76,7 +103,7 @@ def main(folder):
     heartbeat.legend(loc='center right',fontsize=8,ncol=2)
     heartbeat.set_xlabel(f'Minutes since {config["start"][:19].replace("T"," ")} UTC')
     heartbeat.set_xlim(0,duration)
-    for ax in (page,states,heartbeat):
+    for ax in axes:
         ax.spines[['top','right']].set_visible(False)
     for ax in (page,heartbeat):
         ax.grid(axis='y',alpha=.18)

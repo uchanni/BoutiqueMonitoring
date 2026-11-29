@@ -33,6 +33,7 @@ Collector는 독립 출발지 `payment-probe`에서 5초마다 측정한 Ready �
 |---|---|
 | `generated_at`, `window_start`, `window_end` | 조회 UTC 시각과 통신 통계의 시작·끝. 끝은 조회 시각과 같다. |
 | `counts` | `UP`, `WARN`, `DOWN`, `UNKNOWN`별 정수 건수. 합계는 항상 10이다. |
+| `product_check` | 대표 상품 페이지의 최신 조회 결과와 최근 5분 실패·시도 수. |
 | `services[]` | 카탈로그의 10행. 관측 전에도 각 대상의 상태는 `UNKNOWN`이다. |
 
 각 행의 `service_id`, `method` (`http` 또는 `tcp`), `port`, `source_id`는 점검 대상을 식별한다. `status`와 `reason`은 현재 판정과 사람이 읽을 근거다. `last_observed_at`은 `sample.observed_at`과 같다. `sample`은 가장 최근 판정에 사용한 지정 출발지의 원표본이다. 판정 표본이 하나도 없으면 가장 최근 지정 출발지 원표본을 반환하며, 원표본도 없으면 두 필드는 `null`이다. `event_id`와 `rule_version`에는 열린 가용성 사건이 있을 때만 값이 들어간다.
@@ -71,3 +72,16 @@ CPU 경고에는 최신 노드 스냅샷의 해당 Pod UID·컨테이너 기동�
 ## 가용성 원표본 재조회
 
 `GET /api/v1/services/{service_id}/samples/{sample_id}`는 요약의 `sample`과 같은 객체를 반환한다. 필드는 `sample_id`, `service_id`, `agent_id`, `boot_id`, `seq`, `source_id`, `observed_at`, `received_at`, `ready_endpoints`, `probe_result`, `latency_ms`, `voted`다. `voted`는 해당 표본이 상태 판정에 참여했으면 1, 저장만 했으면 0이다. 서비스와 ID의 조합이 없거나 보존 기간이 지나 삭제된 표본은 HTTP 404다.
+
+## 상품 상세 페이지 관측
+
+같은 요약 응답의 `product_check`에서 상품 조회 결과를 읽는다. `monitoring/product-probe`가 5초 간격으로 frontend의 `GET /product/OLJCESPC7Z`를 요청한다. HTTP 200과 해당 상품 ID의 숨은 입력 필드를 모두 확인하면 `SUCCESS`다. HTTP 오류, 본문 불일치, 시간 초과, 연결 오류는 `FAILURE`로 표시한다. 독립적인 서비스 가용성 집계의 분모는 10개다. 상품 조회 실패만으로 특정 서비스나 연결을 장애로 판정하지 않는다.
+
+| 필드 | 화면에서 읽는 법 |
+|---|---|
+| `status`, `reason` | 최근 관측은 `SUCCESS` 또는 `FAILURE`. 완료 후 15초 이상이면 `UNKNOWN/stale`, 한 건도 없으면 `UNKNOWN/no_sample`. |
+| `http_status`, `result`, `body_verified`, `error` | 받은 HTTP 코드, 요청 결과, 상품 ID 확인 여부, 실패 근거. 응답 헤더를 받기 전에 실패하면 HTTP 코드는 `null`. |
+| `sample_id`, `observed_at`, `finished_at`, `received_at`, `duration_ms` | 수집기 표본 번호, 요청 시작·완료·수신 UTC 시각, 요청 경과 시간(ms). |
+| `window` | 최근 300초 동안 완료되어 조회 시각까지 수신한 시도 수, 실패 수, 마지막 실패 완료 시각. 최신 조회가 성공해도 직전 실패는 창 안에 남는다. |
+
+`GET /api/v1/product-state?end=<UTC>`는 해당 시각까지 완료·수신된 표본으로 동일한 객체를 반환한다. 늦은 전송이 최신 판정을 덮어쓰지 않도록 요청 시작 순서로 가장 최근 표본을 선택한다. Agent는 `POST /api/v1/product-samples`에 원표본을 보내고 Collector는 `(agent_id, boot_id, seq)`로 재전송을 제거한다. 상품 페이지 관측에도 7일 보존 정책을 적용한다.

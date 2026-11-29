@@ -10,21 +10,63 @@ const options = Object.fromEntries(['url','start','end','out','verify'].map(key 
 const {values} = parseArgs({options});
 const iso = () => new Date().toISOString();
 
-// Compare a user request with the last verified screen response received by the browser host.
+// Read visible labels independently of the JSON response. Path and ID are the expandable evidence.
+async function readProduct(page) {
+  return page.evaluate(() => {
+    const node = id => document.getElementById('product-'+id);
+    const text = id => node(id).textContent.trim();
+    const visibleIds = ['title','status','window','http','body','finished'];
+    const readable = visibleIds.every(id => {
+      const el = node(id), box = el.getBoundingClientRect();
+      if (!el.checkVisibility() || box.height<=0 || box.width<=0 || box.top<0 ||
+          box.left<0 || box.bottom>innerHeight || box.right>innerWidth) return false;
+      return el.contains(document.elementFromPoint(box.left+box.width/2,box.top+box.height/2));
+    });
+    return {status:node('status').dataset.status, reason:node('status').dataset.reason,
+      label:text('status'), http:text('http'), body:text('body'), finished:text('finished'),
+      finished_at:node('finished').dateTime || null, window:text('window'),
+      path:text('path'), sample_id:text('sample'), last_failure_at:node('last-failure').dateTime || null, readable};
+  });
+}
+
+function checkProduct(api, view) {
+  assert.ok(api, 'summary.product_check missing');
+  assert.ok(view.readable,'Product status outside viewport or obscured');
+  assert.equal(view.status,api.status);
+  assert.equal(view.reason,api.reason);
+  const failures={http_error:'HTTP 오류',invalid_body:'본문 불일치',timeout:'시간 초과',transport_error:'연결 오류'};
+  const label={SUCCESS:'성공', FAILURE:'실패 · '+failures[api.result],
+    UNKNOWN:api.reason==='stale'?'관측 지연 · 마지막 표본':'표본 없음'};
+  assert.equal(view.label,label[api.status]);
+  assert.equal(view.http,'HTTP '+(api.http_status ?? '—'));
+  assert.equal(view.body,api.body_verified===true?'상품 ID 확인':'상품 ID 미확인');
+  assert.equal(view.finished_at,api.finished_at);
+  assert.equal(view.finished,api.finished_at ? new Date(api.finished_at).toISOString().slice(11,23)+' UTC' : '—');
+  assert.equal(view.path,api.path);
+  assert.equal(view.sample_id,String(api.sample_id ?? '—'));
+  assert.equal(api.window.seconds,300);
+  assert.equal(view.window,'최근 5분 실패 '+api.window.failures+' / '+api.window.attempts+'회');
+  assert.equal(view.last_failure_at,api.window.last_failure_at);
+}
+
+// Compare a user request with the last verified display read (older runs timestamped response receipt).
 // Both times below use the observer's host clock. Record screen age to bound sampling uncertainty.
 function compareRequests(probes, frames) {
   const byFrontend = {};
   const byOverview = {};
   const byCart = {};
+  const byProduct = {}, byProductAllUp = {};
+  const failedAllUpEvidence = {};
+  const visibleTime = frame => Date.parse(frame.display_read_at ?? frame.browser_received_at);
   let skipped = 0, unpaired = 0, paired = 0, maxAge = 0;
   for (const probe of probes) {
     if (!probe.product) { skipped++; continue; }
     const at = Date.parse(probe.product.finished_at);
-    const frame = frames.findLast(f => Date.parse(f.browser_received_at) <= at);
-    if (!frame || at-Date.parse(frame.browser_received_at) > 5500) { unpaired++; continue; }
+    const frame = frames.findLast(f => visibleTime(f) <= at);
+    if (!frame || at-visibleTime(frame) > 5500) { unpaired++; continue; }
     const prefix = probe.product.ok ? 'product_verified' : 'product_failed';
     const status = new Map(frame.display.map(([id,state]) => [id,state]));
-    const age = at-Date.parse(frame.browser_received_at);
+    const age = at-visibleTime(frame);
     maxAge = Math.max(maxAge,age);
     paired++;
     for (const [counts,state] of [[byFrontend,status.get('frontend')], [byCart,status.get('cartservice')],
@@ -32,9 +74,21 @@ function compareRequests(probes, frames) {
       const key=prefix+'_'+state;
       counts[key]=(counts[key] ?? 0)+1;
     }
+    if (frame.display_product) {
+      const key=prefix+'_'+frame.display_product.status;
+      byProduct[key]=(byProduct[key] ?? 0)+1;
+      if (frame.counts.UP===10) byProductAllUp[key]=(byProductAllUp[key] ?? 0)+1;
+      if (!probe.product.ok && frame.counts.UP===10) {
+        const evidence=frame.display_product.status==='FAILURE' ? 'latest_failed'
+          : frame.product_check.window.failures>0 ? 'prior_failure_in_5m' : 'no_visible_failure';
+        failedAllUpEvidence[evidence]=(failedAllUpEvidence[evidence] ?? 0)+1;
+      }
+    }
   }
   return {paired,skipped,unpaired,max_screen_age_ms:paired ? maxAge : null,by_frontend:byFrontend,
-    by_cartservice:byCart,by_overview:byOverview};
+    by_cartservice:byCart,by_overview:byOverview,
+    ...(frames.some(f=>f.display_product) ? {by_product_panel:byProduct,by_product_panel_when_all_up:byProductAllUp,
+      failed_request_when_all_up_by_evidence:failedAllUpEvidence} : {})};
 }
 
 async function verify(out) {
@@ -49,11 +103,23 @@ async function verify(out) {
     assert.equal(new Set(row.samples.map(([id])=>id)).size,10);
     assert.deepEqual(row.samples.map(([id,status,stamp])=>[id,status,stamp]),row.display);
     assert.deepEqual(row.counts,row.display_counts);
+    if (meta.format_version>=2) checkProduct(row.product_check,row.display_product);
     assert.ok(Date.parse(row.generated_at)>=Date.parse(meta.start) && Date.parse(row.generated_at)<Date.parse(meta.end));
   }
   for(const screen of meta.screenshots) {
     assert.equal(digest(await fs.readFile(path.join(out,screen.file))),screen.sha256);
-    assert.ok(frames.some(f=>f.generated_at===screen.generated_at),'No matching screenshot frame');
+    const frame=frames.find(f=>f.generated_at===screen.generated_at);
+    assert.ok(frame,'No matching screenshot frame');
+    if (['product-failed.png','product-failed-all-up.png'].includes(screen.file)) {
+      assert.equal(frame.display_product.status,'FAILURE');
+    } else if (screen.file==='product-recovered.png') {
+      assert.equal(frame.display_product.status,'SUCCESS');
+      assert.ok(matched.some(f=>f.display_product.status==='FAILURE' && f.generated_at<frame.generated_at));
+    } else if (screen.file==='recent-failure-all-up.png') {
+      assert.equal(frame.display_product.status,'SUCCESS');
+      assert.ok(frame.product_check.window.failures>0);
+    }
+    if (screen.file.endsWith('all-up.png')) assert.equal(frame.display_counts.UP,10);
   }
   const gaps=matched.slice(1).map((row,i)=>Date.parse(row.generated_at)-Date.parse(matched[i].generated_at));
   const gapsOverTenSeconds=gaps.filter(ms=>ms>10000);
@@ -82,9 +148,11 @@ async function main() {
   try {
     const page = await browser.newPage({viewport,timezoneId:'UTC',deviceScaleFactor:1});
     await fs.mkdir(out); // Preserve previous runs.
-    const meta = {url:origin+'/', browser:browser.version(), viewport, start:values.start, end:values.end,
+    const meta = {format_version:2,url:origin+'/', browser:browser.version(), viewport, start:values.start, end:values.end,
       browser_started_at:iso(), matched:0, mismatches:0, failures:0, screenshots:[],page_errors:[]};
     let lastKey, firstStamp, lastStamp, lastPng;
+    const savedScenes=new Set();
+    let sawProductFailure=false;
     let probedBytes=0, pendingLines='', productFailure, productFailureCaptured=false, changes=0;
     const probesPath=path.join(path.dirname(out),'probes.jsonl');
     // Pair the first independently verified failed product request with the first following all-UP frame.
@@ -145,6 +213,7 @@ async function main() {
         if(!inWindow(api.generated_at)) return;
         const expectedText='요약 기준 '+new Date(api.generated_at).toISOString().replace('T',' ').replace('Z','')+' UTC';
         const item={generated_at:api.generated_at, browser_received_at:received, counts:api.counts,
+          product_check:api.product_check,
           samples:api.services.map(s=>[s.service_id,s.status,s.last_observed_at,s.sample?.sample_id ?? null])};
         try {
           await page.waitForFunction(text=>document.getElementById('updated').textContent===text,expectedText,{timeout:2000});
@@ -152,6 +221,10 @@ async function main() {
           item.display=dom.services.map(s=>[s.service_id,s.status,s.observed_at]);
           item.display_counts=Object.fromEntries(dom.counts.map(c=>[c.status,c.count]));
           checkView(api,dom,true);
+          item.display_product=await readProduct(page);
+          checkProduct(api.product_check,item.display_product);
+          assert.equal(await page.locator('#updated').textContent(),expectedText);
+          item.display_read_at=iso();
           meta.matched++;
         } catch (err) {
           item.mismatch=err.message; meta.mismatches++;
@@ -162,7 +235,18 @@ async function main() {
         const matchedProduct=productFailure && !productFailureCaptured && !item.mismatch && api.counts.UP===10 &&
           Date.parse(received)>=Date.parse(productFailure.finished_at);
         const change=lastKey!==undefined && key!==lastKey && changes<12;
-        if(firstStamp===undefined || change || matchedProduct || Date.parse(api.generated_at)>end-11000) {
+        const productScenes=[];
+        if (!item.mismatch && item.display_product.status==='FAILURE') {
+          sawProductFailure=true;
+          productScenes.push('product-failed');
+          if(api.counts.UP===10) productScenes.push('product-failed-all-up');
+        }
+        if (!item.mismatch && item.display_product.status==='SUCCESS') {
+          if (sawProductFailure) productScenes.push('product-recovered');
+          if (api.product_check.window.failures>0 && api.counts.UP===10) productScenes.push('recent-failure-all-up');
+        }
+        const newScenes=productScenes.filter(name=>!savedScenes.has(name));
+        if(firstStamp===undefined || change || matchedProduct || newScenes.length || Date.parse(api.generated_at)>end-11000) {
           const png=await page.screenshot();
           if(await page.locator('#updated').textContent()===expectedText) {
             if(firstStamp===undefined) await saveImage('first.png',png,api.generated_at);
@@ -175,6 +259,10 @@ async function main() {
               meta.product_failure_screen={...productFailure,browser_received_at:received,
                 browser_response_lag_ms:Date.parse(received)-Date.parse(productFailure.finished_at)};
               productFailureCaptured=true;
+            }
+            for (const scene of newScenes) {
+              await saveImage(scene+'.png',png,api.generated_at);
+              savedScenes.add(scene);
             }
             lastPng={png,stamp:api.generated_at};
           }
@@ -199,4 +287,5 @@ async function main() {
       first:firstStamp,last:lastStamp,screenshots:meta.screenshots.length}));
   } finally { await browser.close(); }
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports={readProduct,checkProduct};
+if (require.main===module) main().catch(e=>{console.error(e);process.exitCode=1;});

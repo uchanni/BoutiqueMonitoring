@@ -43,6 +43,15 @@ kubectl --kubeconfig "$KUBECONFIG" --context e5-boutique -n monitoring exec -i d
 python3 -B experiments/analyze_normal_window.py "$run" > "$run/analysis.json"
 ```
 
+상품 카드가 포함된 새 배포본에서는 같은 폴더에서 다음 두 명령을 추가로 실행한다. 검산기는 DB의 원표본으로 각 화면 시각의 최신 상태와 5분 실패 집계를 재구성한다. 독립 상품 요청을 완료했을 때 이미 보이던 화면과 동시 요청한 요약 API를 각각 비교한다.
+
+```sh
+python3 -B experiments/verify_product_window.py "$run"
+python3 -B experiments/verify_product_window.py "$run" --verify
+```
+
+`--fetch-missing`은 같은 Collector가 연결되어 있을 때 누락된 동시 요약 시각의 상품 판정을 재조회한다. 이 옵션을 첫 번째 상품 검산 명령에 붙이면 외부 요청 완료 시각을 기준으로 `retrospective.json`을 저장한다. 사후 판정은 실제 화면 분모에서 제외한다. [상품 카드 재검증 결과](../evidence/experiments/product-30m-live-01/README.md)
+
 35초는 종료 경계 바로 다음 표본과 뒤늦은 전송을 읽기 위한 대기다. 그래프는 Matplotlib를 설치한 Python으로 `python3 experiments/plot_normal_window.py "$run"`을 실행해 다시 그릴 수 있다.
 
 ## E3 실험 재현

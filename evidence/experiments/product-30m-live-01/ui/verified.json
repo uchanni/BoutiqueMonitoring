@@ -1,0 +1,68 @@
+{
+  "matched": 332,
+  "mismatches": 0,
+  "failures": 28,
+  "page_errors": 0,
+  "first_generated_at": "2026-11-29T12:45:00.794300Z",
+  "last_generated_at": "2026-11-29T13:14:55.797472Z",
+  "max_matched_frame_interval_ms": 145011,
+  "matched_frame_intervals_over_10s": 1,
+  "screenshots": [
+    "first.png",
+    "recent-failure-all-up.png",
+    "change-001.png",
+    "product-failed.png",
+    "change-002.png",
+    "change-003.png",
+    "after-product-failure.png",
+    "product-failed-all-up.png",
+    "product-recovered.png",
+    "change-004.png",
+    "change-005.png",
+    "change-006.png",
+    "change-007.png",
+    "change-008.png",
+    "change-009.png",
+    "change-010.png",
+    "change-011.png",
+    "change-012.png",
+    "last.png"
+  ],
+  "browser_product_comparison": {
+    "paired": 164,
+    "skipped": 0,
+    "unpaired": 16,
+    "max_screen_age_ms": 4500,
+    "by_frontend": {
+      "product_verified_UP": 62,
+      "product_failed_UP": 102
+    },
+    "by_cartservice": {
+      "product_verified_UP": 62,
+      "product_failed_UP": 22,
+      "product_failed_UNKNOWN": 5,
+      "product_failed_DOWN": 75
+    },
+    "by_overview": {
+      "product_verified_all_up": 62,
+      "product_failed_all_up": 22,
+      "product_failed_other": 80
+    },
+    "by_product_panel": {
+      "product_verified_SUCCESS": 56,
+      "product_failed_SUCCESS": 3,
+      "product_failed_FAILURE": 99,
+      "product_verified_FAILURE": 6
+    },
+    "by_product_panel_when_all_up": {
+      "product_verified_SUCCESS": 56,
+      "product_failed_SUCCESS": 3,
+      "product_verified_FAILURE": 6,
+      "product_failed_FAILURE": 19
+    },
+    "failed_request_when_all_up_by_evidence": {
+      "prior_failure_in_5m": 3,
+      "latest_failed": 19
+    }
+  }
+}

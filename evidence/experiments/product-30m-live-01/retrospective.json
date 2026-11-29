@@ -1,0 +1,366 @@
+[
+  {
+    "tick": 124,
+    "at_external_completion": "2026-11-29T13:05:40.094937Z",
+    "external_http": 200,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 262,
+      "observed_at": "2026-11-29T13:05:40.008815Z",
+      "finished_at": "2026-11-29T13:05:40.063309Z",
+      "received_at": "2026-11-29T13:05:40.051012Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 54.496,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 60,
+        "failures": 56,
+        "last_failure_at": "2026-11-29T13:05:20.045341Z"
+      }
+    }
+  },
+  {
+    "tick": 125,
+    "at_external_completion": "2026-11-29T13:05:50.033039Z",
+    "external_http": 200,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 263,
+      "observed_at": "2026-11-29T13:05:45.008774Z",
+      "finished_at": "2026-11-29T13:05:45.062274Z",
+      "received_at": "2026-11-29T13:05:45.047258Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 53.479,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 59,
+        "failures": 54,
+        "last_failure_at": "2026-11-29T13:05:20.045341Z"
+      }
+    }
+  },
+  {
+    "tick": 126,
+    "at_external_completion": "2026-11-29T13:06:00.030802Z",
+    "external_http": 200,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 265,
+      "observed_at": "2026-11-29T13:05:55.010714Z",
+      "finished_at": "2026-11-29T13:05:55.113695Z",
+      "received_at": "2026-11-29T13:05:55.099841Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 102.977,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 60,
+        "failures": 53,
+        "last_failure_at": "2026-11-29T13:05:20.045341Z"
+      }
+    }
+  },
+  {
+    "tick": 127,
+    "at_external_completion": "2026-11-29T13:06:10.026320Z",
+    "external_http": 200,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 267,
+      "observed_at": "2026-11-29T13:06:05.006413Z",
+      "finished_at": "2026-11-29T13:06:05.056154Z",
+      "received_at": "2026-11-29T13:06:05.041624Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 49.725,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 60,
+        "failures": 51,
+        "last_failure_at": "2026-11-29T13:05:20.045341Z"
+      }
+    }
+  },
+  {
+    "tick": 128,
+    "at_external_completion": "2026-11-29T13:06:20.029814Z",
+    "external_http": 200,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 269,
+      "observed_at": "2026-11-29T13:06:15.011727Z",
+      "finished_at": "2026-11-29T13:06:15.049734Z",
+      "received_at": "2026-11-29T13:06:15.033912Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 37.995,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 59,
+        "failures": 48,
+        "last_failure_at": "2026-11-29T13:05:20.045341Z"
+      }
+    }
+  },
+  {
+    "tick": 129,
+    "at_external_completion": "2026-11-29T13:06:30.029726Z",
+    "external_http": 200,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 271,
+      "observed_at": "2026-11-29T13:06:25.007137Z",
+      "finished_at": "2026-11-29T13:06:25.083140Z",
+      "received_at": "2026-11-29T13:06:25.068766Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 76.011,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 60,
+        "failures": 47,
+        "last_failure_at": "2026-11-29T13:05:20.045341Z"
+      }
+    }
+  },
+  {
+    "tick": 130,
+    "at_external_completion": "2026-11-29T13:06:40.097214Z",
+    "external_http": 200,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 274,
+      "observed_at": "2026-11-29T13:06:40.009075Z",
+      "finished_at": "2026-11-29T13:06:40.088060Z",
+      "received_at": "2026-11-29T13:06:40.073982Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 78.725,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 60,
+        "failures": 44,
+        "last_failure_at": "2026-11-29T13:05:20.045341Z"
+      }
+    }
+  },
+  {
+    "tick": 131,
+    "at_external_completion": "2026-11-29T13:06:50.037239Z",
+    "external_http": 200,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 275,
+      "observed_at": "2026-11-29T13:06:45.008562Z",
+      "finished_at": "2026-11-29T13:06:45.064396Z",
+      "received_at": "2026-11-29T13:06:45.049672Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 55.793,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 59,
+        "failures": 42,
+        "last_failure_at": "2026-11-29T13:05:20.045341Z"
+      }
+    }
+  },
+  {
+    "tick": 132,
+    "at_external_completion": "2026-11-29T13:07:00.029935Z",
+    "external_http": 200,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 277,
+      "observed_at": "2026-11-29T13:06:55.009038Z",
+      "finished_at": "2026-11-29T13:06:55.070863Z",
+      "received_at": "2026-11-29T13:06:55.057080Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 61.807,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 59,
+        "failures": 40,
+        "last_failure_at": "2026-11-29T13:05:20.045341Z"
+      }
+    }
+  },
+  {
+    "tick": 133,
+    "at_external_completion": "2026-11-29T13:07:10.040749Z",
+    "external_http": 500,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "SUCCESS",
+      "reason": "observed",
+      "sample_id": 279,
+      "observed_at": "2026-11-29T13:07:05.014629Z",
+      "finished_at": "2026-11-29T13:07:05.212576Z",
+      "received_at": "2026-11-29T13:07:05.204845Z",
+      "http_status": 200,
+      "body_verified": true,
+      "duration_ms": 197.865,
+      "result": "success",
+      "error": null,
+      "window": {
+        "seconds": 300,
+        "attempts": 59,
+        "failures": 38,
+        "last_failure_at": "2026-11-29T13:05:20.045341Z"
+      }
+    }
+  },
+  {
+    "tick": 134,
+    "at_external_completion": "2026-11-29T13:07:20.022504Z",
+    "external_http": 500,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "FAILURE",
+      "reason": "observed",
+      "sample_id": 281,
+      "observed_at": "2026-11-29T13:07:15.019283Z",
+      "finished_at": "2026-11-29T13:07:15.039426Z",
+      "received_at": "2026-11-29T13:07:15.110856Z",
+      "http_status": 500,
+      "body_verified": false,
+      "duration_ms": 20.091,
+      "result": "http_error",
+      "error": "could not retrieve cart",
+      "window": {
+        "seconds": 300,
+        "attempts": 60,
+        "failures": 39,
+        "last_failure_at": "2026-11-29T13:07:15.039426Z"
+      }
+    }
+  },
+  {
+    "tick": 135,
+    "at_external_completion": "2026-11-29T13:07:30.025376Z",
+    "external_http": 500,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "FAILURE",
+      "reason": "observed",
+      "sample_id": 283,
+      "observed_at": "2026-11-29T13:07:25.017977Z",
+      "finished_at": "2026-11-29T13:07:25.045822Z",
+      "received_at": "2026-11-29T13:07:25.034408Z",
+      "http_status": 500,
+      "body_verified": false,
+      "duration_ms": 27.834,
+      "result": "http_error",
+      "error": "could not retrieve cart",
+      "window": {
+        "seconds": 300,
+        "attempts": 59,
+        "failures": 38,
+        "last_failure_at": "2026-11-29T13:07:25.045822Z"
+      }
+    }
+  },
+  {
+    "tick": 136,
+    "at_external_completion": "2026-11-29T13:07:40.019428Z",
+    "external_http": 500,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "FAILURE",
+      "reason": "observed",
+      "sample_id": 285,
+      "observed_at": "2026-11-29T13:07:35.017136Z",
+      "finished_at": "2026-11-29T13:07:35.043642Z",
+      "received_at": "2026-11-29T13:07:35.039627Z",
+      "http_status": 500,
+      "body_verified": false,
+      "duration_ms": 26.362,
+      "result": "http_error",
+      "error": "could not retrieve cart",
+      "window": {
+        "seconds": 300,
+        "attempts": 60,
+        "failures": 39,
+        "last_failure_at": "2026-11-29T13:07:35.043642Z"
+      }
+    }
+  },
+  {
+    "tick": 137,
+    "at_external_completion": "2026-11-29T13:07:50.033876Z",
+    "external_http": 500,
+    "retrospective": {
+      "product_id": "OLJCESPC7Z",
+      "path": "/product/OLJCESPC7Z",
+      "status": "FAILURE",
+      "reason": "observed",
+      "sample_id": 287,
+      "observed_at": "2026-11-29T13:07:45.022032Z",
+      "finished_at": "2026-11-29T13:07:45.143281Z",
+      "received_at": "2026-11-29T13:07:45.134519Z",
+      "http_status": 500,
+      "body_verified": false,
+      "duration_ms": 121.246,
+      "result": "http_error",
+      "error": "could not retrieve cart",
+      "window": {
+        "seconds": 300,
+        "attempts": 60,
+        "failures": 39,
+        "last_failure_at": "2026-11-29T13:07:45.143281Z"
+      }
+    }
+  }
+]

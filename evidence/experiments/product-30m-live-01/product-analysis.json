@@ -1,0 +1,2494 @@
+{
+  "window": {
+    "start": "2026-11-29T12:45:00.000000Z",
+    "end": "2026-11-29T13:15:00.000000Z",
+    "product": "OLJCESPC7Z"
+  },
+  "cluster_probe": {
+    "nominal_slots": 360,
+    "unique_slots": 360,
+    "missing_slot_indices": [],
+    "multiple_observations_in_same_slot": 0,
+    "results_by_request_start": {
+      "success": 148,
+      "http_error": 212
+    },
+    "http_status_by_request_start": {
+      "200": 148,
+      "500": 212
+    }
+  },
+  "replay_rule": "At the server generated_at, require both finished_at and received_at <= generated_at. Use the latest request start (sample ID breaks ties), UNKNOWN at age >=15s. Rolling failures use completed requests in (generated_at - 300s, generated_at].",
+  "replay": {
+    "checked": {
+      "summary": 166,
+      "browser_api": 332,
+      "browser_dom": 332
+    },
+    "unavailable": {
+      "summary_unavailable": 14,
+      "frame_no_response": 28
+    },
+    "mismatches": []
+  },
+  "historical_states_checked_during_summary_gaps": 14,
+  "comparison_rule": "External requests and in-cluster product checks are independent. Pair the same scheduled summary when start skew and interval offset are each <10s. The visible comparison uses the last verified DOM reading at or before external completion, <=5.5s old.",
+  "comparisons": {
+    "concurrent_summary": {
+      "paired": 166,
+      "excluded": {
+        "no_verified_summary": 14
+      },
+      "matrix": {
+        "all_pairs": {
+          "HTTP 200 verified": {
+            "SUCCESS": {
+              "pairs": 62,
+              "with_recent_failures": 62
+            },
+            "FAILURE": {
+              "pairs": 2,
+              "with_recent_failures": 2
+            }
+          },
+          "HTTP 500": {
+            "FAILURE": {
+              "pairs": 100,
+              "with_recent_failures": 100
+            },
+            "SUCCESS": {
+              "pairs": 2,
+              "with_recent_failures": 2
+            }
+          }
+        },
+        "ten_services_UP": {
+          "HTTP 200 verified": {
+            "SUCCESS": {
+              "pairs": 62,
+              "with_recent_failures": 62
+            },
+            "FAILURE": {
+              "pairs": 2,
+              "with_recent_failures": 2
+            }
+          },
+          "HTTP 500": {
+            "FAILURE": {
+              "pairs": 21,
+              "with_recent_failures": 21
+            },
+            "SUCCESS": {
+              "pairs": 1,
+              "with_recent_failures": 1
+            }
+          }
+        }
+      }
+    },
+    "visible_at_external_completion": {
+      "paired": 164,
+      "excluded": {
+        "no_verified_frame_within_5_5s": 16
+      },
+      "matrix": {
+        "all_pairs": {
+          "HTTP 200 verified": {
+            "SUCCESS": {
+              "pairs": 56,
+              "with_recent_failures": 56
+            },
+            "FAILURE": {
+              "pairs": 6,
+              "with_recent_failures": 6
+            }
+          },
+          "HTTP 500": {
+            "SUCCESS": {
+              "pairs": 3,
+              "with_recent_failures": 3
+            },
+            "FAILURE": {
+              "pairs": 99,
+              "with_recent_failures": 99
+            }
+          }
+        },
+        "ten_services_UP": {
+          "HTTP 200 verified": {
+            "SUCCESS": {
+              "pairs": 56,
+              "with_recent_failures": 56
+            },
+            "FAILURE": {
+              "pairs": 6,
+              "with_recent_failures": 6
+            }
+          },
+          "HTTP 500": {
+            "SUCCESS": {
+              "pairs": 3,
+              "with_recent_failures": 3
+            },
+            "FAILURE": {
+              "pairs": 19,
+              "with_recent_failures": 19
+            }
+          }
+        }
+      }
+    }
+  },
+  "failed_probe_visibility": {
+    "failed_samples_by_request_start": 212,
+    "seen_as_latest_failure": 203,
+    "included_in_visible_5m_count": 212,
+    "shown_as_last_failure_time": 203,
+    "samples": [
+      {
+        "sample_id": 32,
+        "finished_at": "2026-11-29T12:46:30.112609Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:46:30.880Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:46:30.880Z",
+        "first_named_last_failure_screen": "2026-11-29T12:46:30.880Z"
+      },
+      {
+        "sample_id": 33,
+        "finished_at": "2026-11-29T12:46:35.035907Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:46:35.867Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:46:35.867Z",
+        "first_named_last_failure_screen": "2026-11-29T12:46:35.867Z"
+      },
+      {
+        "sample_id": 34,
+        "finished_at": "2026-11-29T12:46:40.118130Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:46:40.870Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:46:40.870Z",
+        "first_named_last_failure_screen": "2026-11-29T12:46:40.870Z"
+      },
+      {
+        "sample_id": 35,
+        "finished_at": "2026-11-29T12:46:45.024395Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:46:45.896Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:46:45.896Z",
+        "first_named_last_failure_screen": "2026-11-29T12:46:45.896Z"
+      },
+      {
+        "sample_id": 36,
+        "finished_at": "2026-11-29T12:46:50.034058Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:46:50.847Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:46:50.847Z",
+        "first_named_last_failure_screen": "2026-11-29T12:46:50.847Z"
+      },
+      {
+        "sample_id": 37,
+        "finished_at": "2026-11-29T12:46:55.040432Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:46:55.880Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:46:55.880Z",
+        "first_named_last_failure_screen": "2026-11-29T12:46:55.880Z"
+      },
+      {
+        "sample_id": 38,
+        "finished_at": "2026-11-29T12:47:00.034170Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:47:00.852Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:47:00.852Z",
+        "first_named_last_failure_screen": "2026-11-29T12:47:00.852Z"
+      },
+      {
+        "sample_id": 39,
+        "finished_at": "2026-11-29T12:47:05.020794Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:47:05.878Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:47:05.878Z",
+        "first_named_last_failure_screen": "2026-11-29T12:47:05.878Z"
+      },
+      {
+        "sample_id": 40,
+        "finished_at": "2026-11-29T12:47:10.056724Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:47:10.853Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:47:10.853Z",
+        "first_named_last_failure_screen": "2026-11-29T12:47:10.853Z"
+      },
+      {
+        "sample_id": 64,
+        "finished_at": "2026-11-29T12:49:10.029988Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:49:10.840Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:49:10.840Z",
+        "first_named_last_failure_screen": "2026-11-29T12:49:10.840Z"
+      },
+      {
+        "sample_id": 65,
+        "finished_at": "2026-11-29T12:49:15.027316Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:49:15.854Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:49:15.854Z",
+        "first_named_last_failure_screen": "2026-11-29T12:49:15.854Z"
+      },
+      {
+        "sample_id": 66,
+        "finished_at": "2026-11-29T12:49:20.029784Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:49:20.830Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:49:20.830Z",
+        "first_named_last_failure_screen": "2026-11-29T12:49:20.830Z"
+      },
+      {
+        "sample_id": 67,
+        "finished_at": "2026-11-29T12:49:25.030402Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:49:25.834Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:49:25.834Z",
+        "first_named_last_failure_screen": "2026-11-29T12:49:25.834Z"
+      },
+      {
+        "sample_id": 68,
+        "finished_at": "2026-11-29T12:49:30.015995Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:49:30.778Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:49:30.778Z",
+        "first_named_last_failure_screen": "2026-11-29T12:49:30.778Z"
+      },
+      {
+        "sample_id": 69,
+        "finished_at": "2026-11-29T12:49:35.041707Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:49:35.832Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:49:35.832Z",
+        "first_named_last_failure_screen": "2026-11-29T12:49:35.832Z"
+      },
+      {
+        "sample_id": 70,
+        "finished_at": "2026-11-29T12:49:40.043463Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:49:40.827Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:49:40.827Z",
+        "first_named_last_failure_screen": "2026-11-29T12:49:40.827Z"
+      },
+      {
+        "sample_id": 71,
+        "finished_at": "2026-11-29T12:49:45.033452Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:49:45.901Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:49:45.901Z",
+        "first_named_last_failure_screen": "2026-11-29T12:49:45.901Z"
+      },
+      {
+        "sample_id": 72,
+        "finished_at": "2026-11-29T12:49:50.067497Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:49:50.829Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:49:50.829Z",
+        "first_named_last_failure_screen": "2026-11-29T12:49:50.829Z"
+      },
+      {
+        "sample_id": 73,
+        "finished_at": "2026-11-29T12:49:55.045065Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:49:55.852Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:49:55.852Z",
+        "first_named_last_failure_screen": "2026-11-29T12:49:55.852Z"
+      },
+      {
+        "sample_id": 74,
+        "finished_at": "2026-11-29T12:50:00.049880Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:50:00.849Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:50:00.849Z",
+        "first_named_last_failure_screen": "2026-11-29T12:50:00.849Z"
+      },
+      {
+        "sample_id": 75,
+        "finished_at": "2026-11-29T12:50:05.043009Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:50:05.831Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:50:05.831Z",
+        "first_named_last_failure_screen": "2026-11-29T12:50:05.831Z"
+      },
+      {
+        "sample_id": 76,
+        "finished_at": "2026-11-29T12:50:10.035397Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:50:10.867Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:50:10.867Z",
+        "first_named_last_failure_screen": "2026-11-29T12:50:10.867Z"
+      },
+      {
+        "sample_id": 77,
+        "finished_at": "2026-11-29T12:50:15.038286Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:50:15.957Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:50:15.957Z",
+        "first_named_last_failure_screen": "2026-11-29T12:50:15.957Z"
+      },
+      {
+        "sample_id": 78,
+        "finished_at": "2026-11-29T12:50:20.044563Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:50:20.827Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:50:20.827Z",
+        "first_named_last_failure_screen": "2026-11-29T12:50:20.827Z"
+      },
+      {
+        "sample_id": 103,
+        "finished_at": "2026-11-29T12:52:25.040685Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:52:25.857Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:52:25.857Z",
+        "first_named_last_failure_screen": "2026-11-29T12:52:25.857Z"
+      },
+      {
+        "sample_id": 104,
+        "finished_at": "2026-11-29T12:52:30.111364Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:52:30.836Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:52:30.836Z",
+        "first_named_last_failure_screen": "2026-11-29T12:52:30.836Z"
+      },
+      {
+        "sample_id": 105,
+        "finished_at": "2026-11-29T12:52:35.027925Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:52:35.922Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:52:35.922Z",
+        "first_named_last_failure_screen": "2026-11-29T12:52:35.922Z"
+      },
+      {
+        "sample_id": 106,
+        "finished_at": "2026-11-29T12:52:40.129211Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:52:40.826Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:52:40.826Z",
+        "first_named_last_failure_screen": "2026-11-29T12:52:40.826Z"
+      },
+      {
+        "sample_id": 107,
+        "finished_at": "2026-11-29T12:52:45.030557Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:52:45.920Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:52:45.920Z",
+        "first_named_last_failure_screen": "2026-11-29T12:52:45.920Z"
+      },
+      {
+        "sample_id": 108,
+        "finished_at": "2026-11-29T12:52:50.111271Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:52:50.854Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:52:50.854Z",
+        "first_named_last_failure_screen": "2026-11-29T12:52:50.854Z"
+      },
+      {
+        "sample_id": 109,
+        "finished_at": "2026-11-29T12:52:55.033433Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:52:55.849Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:52:55.849Z",
+        "first_named_last_failure_screen": "2026-11-29T12:52:55.849Z"
+      },
+      {
+        "sample_id": 110,
+        "finished_at": "2026-11-29T12:53:00.037205Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:53:00.824Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:53:00.824Z",
+        "first_named_last_failure_screen": "2026-11-29T12:53:00.824Z"
+      },
+      {
+        "sample_id": 111,
+        "finished_at": "2026-11-29T12:53:05.033747Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:53:05.833Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:53:05.833Z",
+        "first_named_last_failure_screen": "2026-11-29T12:53:05.833Z"
+      },
+      {
+        "sample_id": 112,
+        "finished_at": "2026-11-29T12:53:10.018210Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:53:10.785Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:53:10.785Z",
+        "first_named_last_failure_screen": "2026-11-29T12:53:10.785Z"
+      },
+      {
+        "sample_id": 113,
+        "finished_at": "2026-11-29T12:53:15.025857Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:53:15.838Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:53:15.838Z",
+        "first_named_last_failure_screen": "2026-11-29T12:53:15.838Z"
+      },
+      {
+        "sample_id": 114,
+        "finished_at": "2026-11-29T12:53:20.040687Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:53:20.835Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:53:20.835Z",
+        "first_named_last_failure_screen": "2026-11-29T12:53:20.835Z"
+      },
+      {
+        "sample_id": 115,
+        "finished_at": "2026-11-29T12:53:25.027921Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:53:25.920Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:53:25.920Z",
+        "first_named_last_failure_screen": "2026-11-29T12:53:25.920Z"
+      },
+      {
+        "sample_id": 116,
+        "finished_at": "2026-11-29T12:53:30.027813Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:53:30.817Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:53:30.817Z",
+        "first_named_last_failure_screen": "2026-11-29T12:53:30.817Z"
+      },
+      {
+        "sample_id": 117,
+        "finished_at": "2026-11-29T12:53:35.110253Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:53:35.887Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:53:35.887Z",
+        "first_named_last_failure_screen": "2026-11-29T12:53:35.887Z"
+      },
+      {
+        "sample_id": 141,
+        "finished_at": "2026-11-29T12:55:35.036027Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:55:35.892Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:55:35.892Z",
+        "first_named_last_failure_screen": "2026-11-29T12:55:35.892Z"
+      },
+      {
+        "sample_id": 142,
+        "finished_at": "2026-11-29T12:55:40.025048Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:55:40.867Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:55:40.867Z",
+        "first_named_last_failure_screen": "2026-11-29T12:55:40.867Z"
+      },
+      {
+        "sample_id": 143,
+        "finished_at": "2026-11-29T12:55:45.031694Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:55:45.842Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:55:45.842Z",
+        "first_named_last_failure_screen": "2026-11-29T12:55:45.842Z"
+      },
+      {
+        "sample_id": 144,
+        "finished_at": "2026-11-29T12:55:50.034255Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:55:50.829Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:55:50.829Z",
+        "first_named_last_failure_screen": "2026-11-29T12:55:50.829Z"
+      },
+      {
+        "sample_id": 145,
+        "finished_at": "2026-11-29T12:55:55.036102Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:55:55.868Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:55:55.868Z",
+        "first_named_last_failure_screen": "2026-11-29T12:55:55.868Z"
+      },
+      {
+        "sample_id": 146,
+        "finished_at": "2026-11-29T12:56:00.031023Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:00.867Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:00.867Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:00.867Z"
+      },
+      {
+        "sample_id": 147,
+        "finished_at": "2026-11-29T12:56:05.018352Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:05.837Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:05.837Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:05.837Z"
+      },
+      {
+        "sample_id": 148,
+        "finished_at": "2026-11-29T12:56:10.021582Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:10.821Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:10.821Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:10.821Z"
+      },
+      {
+        "sample_id": 149,
+        "finished_at": "2026-11-29T12:56:15.037333Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:15.953Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:15.953Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:15.953Z"
+      },
+      {
+        "sample_id": 150,
+        "finished_at": "2026-11-29T12:56:20.037536Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:20.853Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:20.853Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:20.853Z"
+      },
+      {
+        "sample_id": 151,
+        "finished_at": "2026-11-29T12:56:25.024143Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:25.849Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:25.849Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:25.849Z"
+      },
+      {
+        "sample_id": 152,
+        "finished_at": "2026-11-29T12:56:30.039631Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:30.880Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:30.880Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:30.880Z"
+      },
+      {
+        "sample_id": 153,
+        "finished_at": "2026-11-29T12:56:35.021534Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:35.842Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:35.842Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:35.842Z"
+      },
+      {
+        "sample_id": 154,
+        "finished_at": "2026-11-29T12:56:40.038776Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:40.820Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:40.820Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:40.820Z"
+      },
+      {
+        "sample_id": 155,
+        "finished_at": "2026-11-29T12:56:45.022504Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:45.831Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:45.831Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:45.831Z"
+      },
+      {
+        "sample_id": 156,
+        "finished_at": "2026-11-29T12:56:50.038751Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:50.832Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:50.832Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:50.832Z"
+      },
+      {
+        "sample_id": 157,
+        "finished_at": "2026-11-29T12:56:55.024746Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:56:55.823Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:56:55.823Z",
+        "first_named_last_failure_screen": "2026-11-29T12:56:55.823Z"
+      },
+      {
+        "sample_id": 158,
+        "finished_at": "2026-11-29T12:57:00.024827Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:00.838Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:00.838Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:00.838Z"
+      },
+      {
+        "sample_id": 159,
+        "finished_at": "2026-11-29T12:57:05.020441Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:05.832Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:05.832Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:05.832Z"
+      },
+      {
+        "sample_id": 160,
+        "finished_at": "2026-11-29T12:57:10.035015Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:10.842Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:10.842Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:10.842Z"
+      },
+      {
+        "sample_id": 161,
+        "finished_at": "2026-11-29T12:57:15.029676Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:15.848Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:15.848Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:15.848Z"
+      },
+      {
+        "sample_id": 162,
+        "finished_at": "2026-11-29T12:57:20.024303Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:20.871Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:20.871Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:20.871Z"
+      },
+      {
+        "sample_id": 163,
+        "finished_at": "2026-11-29T12:57:25.133437Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:25.858Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:25.858Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:25.858Z"
+      },
+      {
+        "sample_id": 164,
+        "finished_at": "2026-11-29T12:57:30.025499Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:30.912Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:30.912Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:30.912Z"
+      },
+      {
+        "sample_id": 165,
+        "finished_at": "2026-11-29T12:57:35.142260Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:35.846Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:35.846Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:35.846Z"
+      },
+      {
+        "sample_id": 166,
+        "finished_at": "2026-11-29T12:57:40.028338Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:40.830Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:40.830Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:40.830Z"
+      },
+      {
+        "sample_id": 167,
+        "finished_at": "2026-11-29T12:57:45.033753Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:45.869Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:45.869Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:45.869Z"
+      },
+      {
+        "sample_id": 168,
+        "finished_at": "2026-11-29T12:57:50.138025Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:50.838Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:50.838Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:50.838Z"
+      },
+      {
+        "sample_id": 169,
+        "finished_at": "2026-11-29T12:57:55.013350Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:57:55.823Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:57:55.823Z",
+        "first_named_last_failure_screen": "2026-11-29T12:57:55.823Z"
+      },
+      {
+        "sample_id": 170,
+        "finished_at": "2026-11-29T12:58:00.111623Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:58:00.824Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:58:00.824Z",
+        "first_named_last_failure_screen": "2026-11-29T12:58:00.824Z"
+      },
+      {
+        "sample_id": 171,
+        "finished_at": "2026-11-29T12:58:05.017123Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:58:05.861Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:58:05.861Z",
+        "first_named_last_failure_screen": "2026-11-29T12:58:05.861Z"
+      },
+      {
+        "sample_id": 172,
+        "finished_at": "2026-11-29T12:58:10.061935Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:58:10.828Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:58:10.828Z",
+        "first_named_last_failure_screen": "2026-11-29T12:58:10.828Z"
+      },
+      {
+        "sample_id": 173,
+        "finished_at": "2026-11-29T12:58:15.030300Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:58:15.856Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:58:15.856Z",
+        "first_named_last_failure_screen": "2026-11-29T12:58:15.856Z"
+      },
+      {
+        "sample_id": 174,
+        "finished_at": "2026-11-29T12:58:20.213341Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:58:20.836Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:58:20.836Z",
+        "first_named_last_failure_screen": "2026-11-29T12:58:20.836Z"
+      },
+      {
+        "sample_id": 175,
+        "finished_at": "2026-11-29T12:58:25.032574Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:58:25.876Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:58:25.876Z",
+        "first_named_last_failure_screen": "2026-11-29T12:58:25.876Z"
+      },
+      {
+        "sample_id": 176,
+        "finished_at": "2026-11-29T12:58:30.034037Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:58:30.854Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:58:30.854Z",
+        "first_named_last_failure_screen": "2026-11-29T12:58:30.854Z"
+      },
+      {
+        "sample_id": 177,
+        "finished_at": "2026-11-29T12:58:35.040841Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T12:58:35.967Z",
+        "first_in_rolling_count_screen": "2026-11-29T12:58:35.967Z",
+        "first_named_last_failure_screen": "2026-11-29T12:58:35.967Z"
+      },
+      {
+        "sample_id": 200,
+        "finished_at": "2026-11-29T13:00:30.145534Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:00:30.873Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:00:30.873Z",
+        "first_named_last_failure_screen": "2026-11-29T13:00:30.873Z"
+      },
+      {
+        "sample_id": 201,
+        "finished_at": "2026-11-29T13:00:35.029776Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:00:35.823Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:00:35.823Z",
+        "first_named_last_failure_screen": "2026-11-29T13:00:35.823Z"
+      },
+      {
+        "sample_id": 202,
+        "finished_at": "2026-11-29T13:00:40.026332Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:00:40.812Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:00:40.812Z",
+        "first_named_last_failure_screen": "2026-11-29T13:00:40.812Z"
+      },
+      {
+        "sample_id": 203,
+        "finished_at": "2026-11-29T13:00:45.029689Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:00:45.838Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:00:45.838Z",
+        "first_named_last_failure_screen": "2026-11-29T13:00:45.838Z"
+      },
+      {
+        "sample_id": 204,
+        "finished_at": "2026-11-29T13:00:50.025569Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:00:50.822Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:00:50.822Z",
+        "first_named_last_failure_screen": "2026-11-29T13:00:50.822Z"
+      },
+      {
+        "sample_id": 205,
+        "finished_at": "2026-11-29T13:00:55.027262Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:00:55.815Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:00:55.815Z",
+        "first_named_last_failure_screen": "2026-11-29T13:00:55.815Z"
+      },
+      {
+        "sample_id": 206,
+        "finished_at": "2026-11-29T13:01:00.031007Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:00.833Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:00.833Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:00.833Z"
+      },
+      {
+        "sample_id": 207,
+        "finished_at": "2026-11-29T13:01:05.026108Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:05.819Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:05.819Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:05.819Z"
+      },
+      {
+        "sample_id": 208,
+        "finished_at": "2026-11-29T13:01:10.034324Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:10.815Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:10.815Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:10.815Z"
+      },
+      {
+        "sample_id": 209,
+        "finished_at": "2026-11-29T13:01:15.022087Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:15.807Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:15.807Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:15.807Z"
+      },
+      {
+        "sample_id": 210,
+        "finished_at": "2026-11-29T13:01:20.024474Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:20.821Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:20.821Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:20.821Z"
+      },
+      {
+        "sample_id": 211,
+        "finished_at": "2026-11-29T13:01:25.028972Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:25.817Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:25.817Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:25.817Z"
+      },
+      {
+        "sample_id": 212,
+        "finished_at": "2026-11-29T13:01:30.034348Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:30.811Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:30.811Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:30.811Z"
+      },
+      {
+        "sample_id": 213,
+        "finished_at": "2026-11-29T13:01:35.027303Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:35.818Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:35.818Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:35.818Z"
+      },
+      {
+        "sample_id": 214,
+        "finished_at": "2026-11-29T13:01:40.026408Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:40.819Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:40.819Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:40.819Z"
+      },
+      {
+        "sample_id": 215,
+        "finished_at": "2026-11-29T13:01:45.025743Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:45.819Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:45.819Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:45.819Z"
+      },
+      {
+        "sample_id": 216,
+        "finished_at": "2026-11-29T13:01:50.024595Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:50.832Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:50.832Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:50.832Z"
+      },
+      {
+        "sample_id": 217,
+        "finished_at": "2026-11-29T13:01:55.021654Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:01:55.812Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:01:55.812Z",
+        "first_named_last_failure_screen": "2026-11-29T13:01:55.812Z"
+      },
+      {
+        "sample_id": 218,
+        "finished_at": "2026-11-29T13:02:00.015595Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:00.811Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:00.811Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:00.811Z"
+      },
+      {
+        "sample_id": 219,
+        "finished_at": "2026-11-29T13:02:05.024389Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:05.809Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:05.809Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:05.809Z"
+      },
+      {
+        "sample_id": 220,
+        "finished_at": "2026-11-29T13:02:10.033505Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:10.811Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:10.811Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:10.811Z"
+      },
+      {
+        "sample_id": 221,
+        "finished_at": "2026-11-29T13:02:15.022870Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:15.781Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:15.781Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:15.781Z"
+      },
+      {
+        "sample_id": 222,
+        "finished_at": "2026-11-29T13:02:20.025795Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:20.799Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:20.799Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:20.799Z"
+      },
+      {
+        "sample_id": 223,
+        "finished_at": "2026-11-29T13:02:25.019766Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:25.812Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:25.812Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:25.812Z"
+      },
+      {
+        "sample_id": 224,
+        "finished_at": "2026-11-29T13:02:30.023209Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:30.797Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:30.797Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:30.797Z"
+      },
+      {
+        "sample_id": 225,
+        "finished_at": "2026-11-29T13:02:35.026632Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:35.802Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:35.802Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:35.802Z"
+      },
+      {
+        "sample_id": 226,
+        "finished_at": "2026-11-29T13:02:40.045168Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:40.806Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:40.806Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:40.806Z"
+      },
+      {
+        "sample_id": 227,
+        "finished_at": "2026-11-29T13:02:45.025955Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:45.808Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:45.808Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:45.808Z"
+      },
+      {
+        "sample_id": 228,
+        "finished_at": "2026-11-29T13:02:50.039137Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:50.802Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:50.802Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:50.802Z"
+      },
+      {
+        "sample_id": 229,
+        "finished_at": "2026-11-29T13:02:55.026952Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:02:55.808Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:02:55.808Z",
+        "first_named_last_failure_screen": "2026-11-29T13:02:55.808Z"
+      },
+      {
+        "sample_id": 230,
+        "finished_at": "2026-11-29T13:03:00.022260Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:00.807Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:00.807Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:00.807Z"
+      },
+      {
+        "sample_id": 231,
+        "finished_at": "2026-11-29T13:03:05.025267Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:05.799Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:05.799Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:05.799Z"
+      },
+      {
+        "sample_id": 232,
+        "finished_at": "2026-11-29T13:03:10.026948Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:10.815Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:10.815Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:10.815Z"
+      },
+      {
+        "sample_id": 233,
+        "finished_at": "2026-11-29T13:03:15.029103Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:15.829Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:15.829Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:15.829Z"
+      },
+      {
+        "sample_id": 234,
+        "finished_at": "2026-11-29T13:03:20.012588Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:20.819Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:20.819Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:20.819Z"
+      },
+      {
+        "sample_id": 235,
+        "finished_at": "2026-11-29T13:03:25.031628Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:25.816Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:25.816Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:25.816Z"
+      },
+      {
+        "sample_id": 236,
+        "finished_at": "2026-11-29T13:03:30.031101Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:30.817Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:30.817Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:30.817Z"
+      },
+      {
+        "sample_id": 237,
+        "finished_at": "2026-11-29T13:03:35.018004Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:35.834Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:35.834Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:35.834Z"
+      },
+      {
+        "sample_id": 238,
+        "finished_at": "2026-11-29T13:03:40.157749Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:40.886Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:40.886Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:40.886Z"
+      },
+      {
+        "sample_id": 239,
+        "finished_at": "2026-11-29T13:03:45.028306Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:45.860Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:45.860Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:45.860Z"
+      },
+      {
+        "sample_id": 240,
+        "finished_at": "2026-11-29T13:03:50.029259Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:50.841Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:50.841Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:50.841Z"
+      },
+      {
+        "sample_id": 241,
+        "finished_at": "2026-11-29T13:03:55.110022Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:03:55.916Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:03:55.916Z",
+        "first_named_last_failure_screen": "2026-11-29T13:03:55.916Z"
+      },
+      {
+        "sample_id": 242,
+        "finished_at": "2026-11-29T13:04:00.040061Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:00.896Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:00.896Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:00.896Z"
+      },
+      {
+        "sample_id": 243,
+        "finished_at": "2026-11-29T13:04:05.029884Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:05.849Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:05.849Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:05.849Z"
+      },
+      {
+        "sample_id": 244,
+        "finished_at": "2026-11-29T13:04:10.053365Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:10.825Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:10.825Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:10.825Z"
+      },
+      {
+        "sample_id": 245,
+        "finished_at": "2026-11-29T13:04:15.035428Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:15.914Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:15.914Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:15.914Z"
+      },
+      {
+        "sample_id": 246,
+        "finished_at": "2026-11-29T13:04:20.155789Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:20.889Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:20.889Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:20.889Z"
+      },
+      {
+        "sample_id": 247,
+        "finished_at": "2026-11-29T13:04:25.037600Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:25.900Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:25.900Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:25.900Z"
+      },
+      {
+        "sample_id": 248,
+        "finished_at": "2026-11-29T13:04:30.049289Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:30.836Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:30.836Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:30.836Z"
+      },
+      {
+        "sample_id": 249,
+        "finished_at": "2026-11-29T13:04:35.024083Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:35.820Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:35.820Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:35.820Z"
+      },
+      {
+        "sample_id": 250,
+        "finished_at": "2026-11-29T13:04:40.060942Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:41.872Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:41.872Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:41.872Z"
+      },
+      {
+        "sample_id": 251,
+        "finished_at": "2026-11-29T13:04:45.018862Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:45.828Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:45.828Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:45.828Z"
+      },
+      {
+        "sample_id": 252,
+        "finished_at": "2026-11-29T13:04:50.044665Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:50.832Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:50.832Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:50.832Z"
+      },
+      {
+        "sample_id": 253,
+        "finished_at": "2026-11-29T13:04:55.025972Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:04:55.875Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:04:55.875Z",
+        "first_named_last_failure_screen": "2026-11-29T13:04:55.875Z"
+      },
+      {
+        "sample_id": 254,
+        "finished_at": "2026-11-29T13:05:00.020328Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:05:00.811Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:05:00.811Z",
+        "first_named_last_failure_screen": "2026-11-29T13:05:00.811Z"
+      },
+      {
+        "sample_id": 255,
+        "finished_at": "2026-11-29T13:05:05.044144Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:05:05.883Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:05:05.883Z",
+        "first_named_last_failure_screen": "2026-11-29T13:05:05.883Z"
+      },
+      {
+        "sample_id": 256,
+        "finished_at": "2026-11-29T13:05:10.018529Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:05:10.826Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:05:10.826Z",
+        "first_named_last_failure_screen": "2026-11-29T13:05:10.826Z"
+      },
+      {
+        "sample_id": 257,
+        "finished_at": "2026-11-29T13:05:15.023444Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:05:15.824Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:05:15.824Z",
+        "first_named_last_failure_screen": "2026-11-29T13:05:15.824Z"
+      },
+      {
+        "sample_id": 258,
+        "finished_at": "2026-11-29T13:05:20.045341Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:05:20.838Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:05:20.838Z",
+        "first_named_last_failure_screen": "2026-11-29T13:05:20.838Z"
+      },
+      {
+        "sample_id": 280,
+        "finished_at": "2026-11-29T13:07:10.086103Z",
+        "http_status": 500,
+        "first_latest_failure_screen": null,
+        "first_in_rolling_count_screen": "2026-11-29T13:07:55.988Z",
+        "first_named_last_failure_screen": null
+      },
+      {
+        "sample_id": 281,
+        "finished_at": "2026-11-29T13:07:15.039426Z",
+        "http_status": 500,
+        "first_latest_failure_screen": null,
+        "first_in_rolling_count_screen": "2026-11-29T13:07:55.988Z",
+        "first_named_last_failure_screen": null
+      },
+      {
+        "sample_id": 282,
+        "finished_at": "2026-11-29T13:07:20.025544Z",
+        "http_status": 500,
+        "first_latest_failure_screen": null,
+        "first_in_rolling_count_screen": "2026-11-29T13:07:55.988Z",
+        "first_named_last_failure_screen": null
+      },
+      {
+        "sample_id": 283,
+        "finished_at": "2026-11-29T13:07:25.045822Z",
+        "http_status": 500,
+        "first_latest_failure_screen": null,
+        "first_in_rolling_count_screen": "2026-11-29T13:07:55.988Z",
+        "first_named_last_failure_screen": null
+      },
+      {
+        "sample_id": 284,
+        "finished_at": "2026-11-29T13:07:30.051652Z",
+        "http_status": 500,
+        "first_latest_failure_screen": null,
+        "first_in_rolling_count_screen": "2026-11-29T13:07:55.988Z",
+        "first_named_last_failure_screen": null
+      },
+      {
+        "sample_id": 285,
+        "finished_at": "2026-11-29T13:07:35.043642Z",
+        "http_status": 500,
+        "first_latest_failure_screen": null,
+        "first_in_rolling_count_screen": "2026-11-29T13:07:55.988Z",
+        "first_named_last_failure_screen": null
+      },
+      {
+        "sample_id": 286,
+        "finished_at": "2026-11-29T13:07:40.033462Z",
+        "http_status": 500,
+        "first_latest_failure_screen": null,
+        "first_in_rolling_count_screen": "2026-11-29T13:07:55.988Z",
+        "first_named_last_failure_screen": null
+      },
+      {
+        "sample_id": 287,
+        "finished_at": "2026-11-29T13:07:45.143281Z",
+        "http_status": 500,
+        "first_latest_failure_screen": null,
+        "first_in_rolling_count_screen": "2026-11-29T13:07:55.988Z",
+        "first_named_last_failure_screen": null
+      },
+      {
+        "sample_id": 288,
+        "finished_at": "2026-11-29T13:07:50.113439Z",
+        "http_status": 500,
+        "first_latest_failure_screen": null,
+        "first_in_rolling_count_screen": "2026-11-29T13:07:55.988Z",
+        "first_named_last_failure_screen": null
+      },
+      {
+        "sample_id": 289,
+        "finished_at": "2026-11-29T13:07:55.059677Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:07:55.988Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:07:55.988Z",
+        "first_named_last_failure_screen": "2026-11-29T13:07:55.988Z"
+      },
+      {
+        "sample_id": 290,
+        "finished_at": "2026-11-29T13:08:00.031904Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:00.841Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:00.841Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:00.841Z"
+      },
+      {
+        "sample_id": 291,
+        "finished_at": "2026-11-29T13:08:05.045547Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:05.861Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:05.861Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:05.861Z"
+      },
+      {
+        "sample_id": 292,
+        "finished_at": "2026-11-29T13:08:10.052454Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:10.863Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:10.863Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:10.863Z"
+      },
+      {
+        "sample_id": 293,
+        "finished_at": "2026-11-29T13:08:15.135614Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:15.944Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:15.944Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:15.944Z"
+      },
+      {
+        "sample_id": 294,
+        "finished_at": "2026-11-29T13:08:20.032396Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:20.862Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:20.862Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:20.862Z"
+      },
+      {
+        "sample_id": 295,
+        "finished_at": "2026-11-29T13:08:25.050797Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:25.889Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:25.889Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:25.889Z"
+      },
+      {
+        "sample_id": 296,
+        "finished_at": "2026-11-29T13:08:30.031656Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:30.904Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:30.904Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:30.904Z"
+      },
+      {
+        "sample_id": 297,
+        "finished_at": "2026-11-29T13:08:35.029598Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:35.848Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:35.848Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:35.848Z"
+      },
+      {
+        "sample_id": 298,
+        "finished_at": "2026-11-29T13:08:40.030729Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:40.859Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:40.859Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:40.859Z"
+      },
+      {
+        "sample_id": 299,
+        "finished_at": "2026-11-29T13:08:45.041903Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:45.841Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:45.841Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:45.841Z"
+      },
+      {
+        "sample_id": 300,
+        "finished_at": "2026-11-29T13:08:50.023283Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:50.840Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:50.840Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:50.840Z"
+      },
+      {
+        "sample_id": 301,
+        "finished_at": "2026-11-29T13:08:55.039164Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:08:55.915Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:08:55.915Z",
+        "first_named_last_failure_screen": "2026-11-29T13:08:55.915Z"
+      },
+      {
+        "sample_id": 302,
+        "finished_at": "2026-11-29T13:09:00.044963Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:00.848Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:00.848Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:00.848Z"
+      },
+      {
+        "sample_id": 303,
+        "finished_at": "2026-11-29T13:09:05.138621Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:05.841Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:05.841Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:05.841Z"
+      },
+      {
+        "sample_id": 304,
+        "finished_at": "2026-11-29T13:09:10.023930Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:10.812Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:10.812Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:10.812Z"
+      },
+      {
+        "sample_id": 305,
+        "finished_at": "2026-11-29T13:09:15.112633Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:15.845Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:15.845Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:15.845Z"
+      },
+      {
+        "sample_id": 306,
+        "finished_at": "2026-11-29T13:09:20.030514Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:20.815Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:20.815Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:20.815Z"
+      },
+      {
+        "sample_id": 307,
+        "finished_at": "2026-11-29T13:09:25.027798Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:25.828Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:25.828Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:25.828Z"
+      },
+      {
+        "sample_id": 308,
+        "finished_at": "2026-11-29T13:09:30.022950Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:30.826Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:30.826Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:30.826Z"
+      },
+      {
+        "sample_id": 309,
+        "finished_at": "2026-11-29T13:09:35.028273Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:35.836Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:35.836Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:35.836Z"
+      },
+      {
+        "sample_id": 310,
+        "finished_at": "2026-11-29T13:09:40.127425Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:40.828Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:40.828Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:40.828Z"
+      },
+      {
+        "sample_id": 311,
+        "finished_at": "2026-11-29T13:09:45.027072Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:45.843Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:45.843Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:45.843Z"
+      },
+      {
+        "sample_id": 312,
+        "finished_at": "2026-11-29T13:09:50.054991Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:50.852Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:50.852Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:50.852Z"
+      },
+      {
+        "sample_id": 313,
+        "finished_at": "2026-11-29T13:09:55.041281Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:09:55.844Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:09:55.844Z",
+        "first_named_last_failure_screen": "2026-11-29T13:09:55.844Z"
+      },
+      {
+        "sample_id": 314,
+        "finished_at": "2026-11-29T13:10:00.119068Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:00.861Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:00.861Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:00.861Z"
+      },
+      {
+        "sample_id": 315,
+        "finished_at": "2026-11-29T13:10:05.034985Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:05.889Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:05.889Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:05.889Z"
+      },
+      {
+        "sample_id": 316,
+        "finished_at": "2026-11-29T13:10:10.047401Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:10.825Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:10.825Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:10.825Z"
+      },
+      {
+        "sample_id": 317,
+        "finished_at": "2026-11-29T13:10:15.031195Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:15.912Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:15.912Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:15.912Z"
+      },
+      {
+        "sample_id": 318,
+        "finished_at": "2026-11-29T13:10:20.045031Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:20.937Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:20.937Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:20.937Z"
+      },
+      {
+        "sample_id": 319,
+        "finished_at": "2026-11-29T13:10:25.061611Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:25.894Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:25.894Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:25.894Z"
+      },
+      {
+        "sample_id": 320,
+        "finished_at": "2026-11-29T13:10:30.038815Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:30.851Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:30.851Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:30.851Z"
+      },
+      {
+        "sample_id": 321,
+        "finished_at": "2026-11-29T13:10:35.029791Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:35.903Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:35.903Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:35.903Z"
+      },
+      {
+        "sample_id": 322,
+        "finished_at": "2026-11-29T13:10:40.041591Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:40.844Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:40.844Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:40.844Z"
+      },
+      {
+        "sample_id": 323,
+        "finished_at": "2026-11-29T13:10:45.042412Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:45.926Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:45.926Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:45.926Z"
+      },
+      {
+        "sample_id": 324,
+        "finished_at": "2026-11-29T13:10:50.040314Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:50.823Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:50.823Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:50.823Z"
+      },
+      {
+        "sample_id": 325,
+        "finished_at": "2026-11-29T13:10:55.034067Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:10:55.889Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:10:55.889Z",
+        "first_named_last_failure_screen": "2026-11-29T13:10:55.889Z"
+      },
+      {
+        "sample_id": 326,
+        "finished_at": "2026-11-29T13:11:00.044767Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:00.827Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:00.827Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:00.827Z"
+      },
+      {
+        "sample_id": 327,
+        "finished_at": "2026-11-29T13:11:05.146936Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:05.899Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:05.899Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:05.899Z"
+      },
+      {
+        "sample_id": 328,
+        "finished_at": "2026-11-29T13:11:10.038676Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:10.841Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:10.841Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:10.841Z"
+      },
+      {
+        "sample_id": 329,
+        "finished_at": "2026-11-29T13:11:15.038025Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:15.900Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:15.900Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:15.900Z"
+      },
+      {
+        "sample_id": 330,
+        "finished_at": "2026-11-29T13:11:20.054320Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:20.834Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:20.834Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:20.834Z"
+      },
+      {
+        "sample_id": 331,
+        "finished_at": "2026-11-29T13:11:25.122462Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:25.928Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:25.928Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:25.928Z"
+      },
+      {
+        "sample_id": 332,
+        "finished_at": "2026-11-29T13:11:30.051120Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:30.824Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:30.824Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:30.824Z"
+      },
+      {
+        "sample_id": 333,
+        "finished_at": "2026-11-29T13:11:35.033731Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:35.856Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:35.856Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:35.856Z"
+      },
+      {
+        "sample_id": 334,
+        "finished_at": "2026-11-29T13:11:40.027599Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:40.844Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:40.844Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:40.844Z"
+      },
+      {
+        "sample_id": 335,
+        "finished_at": "2026-11-29T13:11:45.025435Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:45.850Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:45.850Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:45.850Z"
+      },
+      {
+        "sample_id": 336,
+        "finished_at": "2026-11-29T13:11:50.036738Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:50.820Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:50.820Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:50.820Z"
+      },
+      {
+        "sample_id": 337,
+        "finished_at": "2026-11-29T13:11:55.041215Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:11:55.852Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:11:55.852Z",
+        "first_named_last_failure_screen": "2026-11-29T13:11:55.852Z"
+      },
+      {
+        "sample_id": 338,
+        "finished_at": "2026-11-29T13:12:00.033498Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:00.819Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:00.819Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:00.819Z"
+      },
+      {
+        "sample_id": 339,
+        "finished_at": "2026-11-29T13:12:05.024383Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:05.839Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:05.839Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:05.839Z"
+      },
+      {
+        "sample_id": 340,
+        "finished_at": "2026-11-29T13:12:10.110875Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:10.834Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:10.834Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:10.834Z"
+      },
+      {
+        "sample_id": 341,
+        "finished_at": "2026-11-29T13:12:15.026875Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:15.806Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:15.806Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:15.806Z"
+      },
+      {
+        "sample_id": 342,
+        "finished_at": "2026-11-29T13:12:20.025598Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:20.863Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:20.863Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:20.863Z"
+      },
+      {
+        "sample_id": 343,
+        "finished_at": "2026-11-29T13:12:25.029134Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:25.845Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:25.845Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:25.845Z"
+      },
+      {
+        "sample_id": 344,
+        "finished_at": "2026-11-29T13:12:30.110195Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:30.810Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:30.810Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:30.810Z"
+      },
+      {
+        "sample_id": 345,
+        "finished_at": "2026-11-29T13:12:35.030055Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:35.824Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:35.824Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:35.824Z"
+      },
+      {
+        "sample_id": 346,
+        "finished_at": "2026-11-29T13:12:40.215644Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:40.800Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:40.800Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:40.800Z"
+      },
+      {
+        "sample_id": 347,
+        "finished_at": "2026-11-29T13:12:45.024586Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:45.822Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:45.822Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:45.822Z"
+      },
+      {
+        "sample_id": 348,
+        "finished_at": "2026-11-29T13:12:50.051057Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:50.812Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:50.812Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:50.812Z"
+      },
+      {
+        "sample_id": 349,
+        "finished_at": "2026-11-29T13:12:55.054528Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:12:55.868Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:12:55.868Z",
+        "first_named_last_failure_screen": "2026-11-29T13:12:55.868Z"
+      },
+      {
+        "sample_id": 350,
+        "finished_at": "2026-11-29T13:13:00.078337Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:13:00.882Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:13:00.882Z",
+        "first_named_last_failure_screen": "2026-11-29T13:13:00.882Z"
+      },
+      {
+        "sample_id": 351,
+        "finished_at": "2026-11-29T13:13:05.017390Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:13:05.865Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:13:05.865Z",
+        "first_named_last_failure_screen": "2026-11-29T13:13:05.865Z"
+      },
+      {
+        "sample_id": 352,
+        "finished_at": "2026-11-29T13:13:10.057456Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:13:10.953Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:13:10.953Z",
+        "first_named_last_failure_screen": "2026-11-29T13:13:10.953Z"
+      },
+      {
+        "sample_id": 353,
+        "finished_at": "2026-11-29T13:13:15.027833Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:13:15.960Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:13:15.960Z",
+        "first_named_last_failure_screen": "2026-11-29T13:13:15.960Z"
+      },
+      {
+        "sample_id": 354,
+        "finished_at": "2026-11-29T13:13:20.226049Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:13:20.859Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:13:20.859Z",
+        "first_named_last_failure_screen": "2026-11-29T13:13:20.859Z"
+      },
+      {
+        "sample_id": 355,
+        "finished_at": "2026-11-29T13:13:25.060329Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:13:25.923Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:13:25.923Z",
+        "first_named_last_failure_screen": "2026-11-29T13:13:25.923Z"
+      },
+      {
+        "sample_id": 356,
+        "finished_at": "2026-11-29T13:13:30.036067Z",
+        "http_status": 500,
+        "first_latest_failure_screen": "2026-11-29T13:13:30.845Z",
+        "first_in_rolling_count_screen": "2026-11-29T13:13:30.845Z",
+        "first_named_last_failure_screen": "2026-11-29T13:13:30.845Z"
+      }
+    ]
+  },
+  "verified_screen_counts": {
+    "latest_status": {
+      "SUCCESS": 123,
+      "FAILURE": 209
+    },
+    "latest_success_with_recent_failure": 123,
+    "latest_success_with_recent_failure_and_10_UP": 123
+  },
+  "episode_rule": "Group adjacent failed external request ticks. Look for independent failed probe completions from first external request start to next external success start, skipped slot, or window end (exclusive). A subsequent verified screen must be read at/after first external failure completion and before this boundary; either its latest failure ID or rolling last-failure timestamp must reference an in-bracket failure. An already-visible frame may be <=5.5s old. Latency starts at first external completion; a negative probe offset means it finished earlier. These are sampled brackets, not continuous outages or proof of shared cause.",
+  "failure_episode_outcomes": {
+    "visible_on_followup": 6
+  },
+  "failure_episodes": [
+    {
+      "external_ticks": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "first_request_at": "2026-11-29T12:46:30.005352Z",
+      "first_failure_finished_at": "2026-11-29T12:46:30.036386Z",
+      "bound_exclusive": "2026-11-29T12:47:20.002184+00:00",
+      "bound_reason": "next_external_success_start",
+      "external_http_statuses": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "cluster_failed_sample_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "first_cluster_failure": {
+        "sample_id": 32,
+        "finished_at": "2026-11-29T12:46:30.112609Z",
+        "received_at": "2026-11-29T12:46:30.119675Z",
+        "completion_offset_from_first_external_failure_s": 0.076
+      },
+      "visible_at_first_external_failure": null,
+      "first_subsequent_screen": {
+        "generated_at": "2026-11-29T12:46:30.795485Z",
+        "visible_at": "2026-11-29T12:46:30.880Z",
+        "sample_id": 32,
+        "last_failure_at": "2026-11-29T12:46:30.112609Z",
+        "seconds_after_first_external_failure": 0.844,
+        "signal": "latest_failure"
+      },
+      "first_subsequent_latest_failure_screen": {
+        "generated_at": "2026-11-29T12:46:30.795485Z",
+        "visible_at": "2026-11-29T12:46:30.880Z",
+        "sample_id": 32,
+        "last_failure_at": "2026-11-29T12:46:30.112609Z",
+        "seconds_after_first_external_failure": 0.844
+      },
+      "outcome": "visible_on_followup"
+    },
+    {
+      "external_ticks": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "first_request_at": "2026-11-29T12:49:10.003700Z",
+      "first_failure_finished_at": "2026-11-29T12:49:10.016234Z",
+      "bound_exclusive": "2026-11-29T12:50:30.003507+00:00",
+      "bound_reason": "next_external_success_start",
+      "external_http_statuses": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "cluster_failed_sample_ids": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "first_cluster_failure": {
+        "sample_id": 64,
+        "finished_at": "2026-11-29T12:49:10.029988Z",
+        "received_at": "2026-11-29T12:49:10.156168Z",
+        "completion_offset_from_first_external_failure_s": 0.014
+      },
+      "visible_at_first_external_failure": null,
+      "first_subsequent_screen": {
+        "generated_at": "2026-11-29T12:49:10.789540Z",
+        "visible_at": "2026-11-29T12:49:10.840Z",
+        "sample_id": 64,
+        "last_failure_at": "2026-11-29T12:49:10.029988Z",
+        "seconds_after_first_external_failure": 0.824,
+        "signal": "latest_failure"
+      },
+      "first_subsequent_latest_failure_screen": {
+        "generated_at": "2026-11-29T12:49:10.789540Z",
+        "visible_at": "2026-11-29T12:49:10.840Z",
+        "sample_id": 64,
+        "last_failure_at": "2026-11-29T12:49:10.029988Z",
+        "seconds_after_first_external_failure": 0.824
+      },
+      "outcome": "visible_on_followup"
+    },
+    {
+      "external_ticks": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "first_request_at": "2026-11-29T12:52:30.005642Z",
+      "first_failure_finished_at": "2026-11-29T12:52:30.034642Z",
+      "bound_exclusive": "2026-11-29T12:53:40.005548+00:00",
+      "bound_reason": "next_external_success_start",
+      "external_http_statuses": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "cluster_failed_sample_ids": [
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "first_cluster_failure": {
+        "sample_id": 104,
+        "finished_at": "2026-11-29T12:52:30.111364Z",
+        "received_at": "2026-11-29T12:52:30.442490Z",
+        "completion_offset_from_first_external_failure_s": 0.077
+      },
+      "visible_at_first_external_failure": null,
+      "first_subsequent_screen": {
+        "generated_at": "2026-11-29T12:52:30.790160Z",
+        "visible_at": "2026-11-29T12:52:30.836Z",
+        "sample_id": 104,
+        "last_failure_at": "2026-11-29T12:52:30.111364Z",
+        "seconds_after_first_external_failure": 0.801,
+        "signal": "latest_failure"
+      },
+      "first_subsequent_latest_failure_screen": {
+        "generated_at": "2026-11-29T12:52:30.790160Z",
+        "visible_at": "2026-11-29T12:52:30.836Z",
+        "sample_id": 104,
+        "last_failure_at": "2026-11-29T12:52:30.111364Z",
+        "seconds_after_first_external_failure": 0.801
+      },
+      "outcome": "visible_on_followup"
+    },
+    {
+      "external_ticks": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "first_request_at": "2026-11-29T12:55:40.006404Z",
+      "first_failure_finished_at": "2026-11-29T12:55:40.043236Z",
+      "bound_exclusive": "2026-11-29T12:58:40.003059+00:00",
+      "bound_reason": "next_external_success_start",
+      "external_http_statuses": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "cluster_failed_sample_ids": [
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177
+      ],
+      "first_cluster_failure": {
+        "sample_id": 142,
+        "finished_at": "2026-11-29T12:55:40.025048Z",
+        "received_at": "2026-11-29T12:55:40.023698Z",
+        "completion_offset_from_first_external_failure_s": -0.018
+      },
+      "visible_at_first_external_failure": null,
+      "first_subsequent_screen": {
+        "generated_at": "2026-11-29T12:55:40.784356Z",
+        "visible_at": "2026-11-29T12:55:40.867Z",
+        "sample_id": 142,
+        "last_failure_at": "2026-11-29T12:55:40.025048Z",
+        "seconds_after_first_external_failure": 0.824,
+        "signal": "latest_failure"
+      },
+      "first_subsequent_latest_failure_screen": {
+        "generated_at": "2026-11-29T12:55:40.784356Z",
+        "visible_at": "2026-11-29T12:55:40.867Z",
+        "sample_id": 142,
+        "last_failure_at": "2026-11-29T12:55:40.025048Z",
+        "seconds_after_first_external_failure": 0.824
+      },
+      "outcome": "visible_on_followup"
+    },
+    {
+      "external_ticks": [
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122
+      ],
+      "first_request_at": "2026-11-29T13:00:30.000040Z",
+      "first_failure_finished_at": "2026-11-29T13:00:30.013058Z",
+      "bound_exclusive": "2026-11-29T13:05:30.006442+00:00",
+      "bound_reason": "next_external_success_start",
+      "external_http_statuses": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "cluster_failed_sample_ids": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258
+      ],
+      "first_cluster_failure": {
+        "sample_id": 200,
+        "finished_at": "2026-11-29T13:00:30.145534Z",
+        "received_at": "2026-11-29T13:00:30.139686Z",
+        "completion_offset_from_first_external_failure_s": 0.132
+      },
+      "visible_at_first_external_failure": null,
+      "first_subsequent_screen": {
+        "generated_at": "2026-11-29T13:00:30.788366Z",
+        "visible_at": "2026-11-29T13:00:30.873Z",
+        "sample_id": 200,
+        "last_failure_at": "2026-11-29T13:00:30.145534Z",
+        "seconds_after_first_external_failure": 0.86,
+        "signal": "latest_failure"
+      },
+      "first_subsequent_latest_failure_screen": {
+        "generated_at": "2026-11-29T13:00:30.788366Z",
+        "visible_at": "2026-11-29T13:00:30.873Z",
+        "sample_id": 200,
+        "last_failure_at": "2026-11-29T13:00:30.145534Z",
+        "seconds_after_first_external_failure": 0.86
+      },
+      "outcome": "visible_on_followup"
+    },
+    {
+      "external_ticks": [
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171
+      ],
+      "first_request_at": "2026-11-29T13:07:10.005606Z",
+      "first_failure_finished_at": "2026-11-29T13:07:10.040749Z",
+      "bound_exclusive": "2026-11-29T13:13:40.006417+00:00",
+      "bound_reason": "next_external_success_start",
+      "external_http_statuses": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "cluster_failed_sample_ids": [
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356
+      ],
+      "first_cluster_failure": {
+        "sample_id": 280,
+        "finished_at": "2026-11-29T13:07:10.086103Z",
+        "received_at": "2026-11-29T13:07:10.072313Z",
+        "completion_offset_from_first_external_failure_s": 0.045
+      },
+      "visible_at_first_external_failure": null,
+      "first_subsequent_screen": {
+        "generated_at": "2026-11-29T13:07:55.803883Z",
+        "visible_at": "2026-11-29T13:07:55.988Z",
+        "sample_id": 289,
+        "last_failure_at": "2026-11-29T13:07:55.059677Z",
+        "seconds_after_first_external_failure": 45.947,
+        "signal": "latest_failure"
+      },
+      "first_subsequent_latest_failure_screen": {
+        "generated_at": "2026-11-29T13:07:55.803883Z",
+        "visible_at": "2026-11-29T13:07:55.988Z",
+        "sample_id": 289,
+        "last_failure_at": "2026-11-29T13:07:55.059677Z",
+        "seconds_after_first_external_failure": 45.947
+      },
+      "outcome": "visible_on_followup"
+    }
+  ]
+}

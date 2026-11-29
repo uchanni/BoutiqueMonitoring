@@ -1,0 +1,125 @@
+{
+  "format_version": 2,
+  "url": "http://127.0.0.1:13894/",
+  "browser": "158.0.8127.37",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "start": "2026-11-29T12:45:00.000000Z",
+  "end": "2026-11-29T13:15:00.000000Z",
+  "browser_started_at": "2026-11-29T12:44:55.579Z",
+  "matched": 332,
+  "mismatches": 0,
+  "failures": 28,
+  "screenshots": [
+    {
+      "file": "first.png",
+      "generated_at": "2026-11-29T12:45:00.794300Z",
+      "sha256": "d720a1793b0cf6388195d323305d1fc8822836d528501f3903233b2f54bbdcf6"
+    },
+    {
+      "file": "recent-failure-all-up.png",
+      "generated_at": "2026-11-29T12:45:00.794300Z",
+      "sha256": "d720a1793b0cf6388195d323305d1fc8822836d528501f3903233b2f54bbdcf6"
+    },
+    {
+      "file": "change-001.png",
+      "generated_at": "2026-11-29T12:46:30.795485Z",
+      "sha256": "0b23bf8c7fa1eac5cf0178c99047663cbca161c6d19878cc0325ac4951977827"
+    },
+    {
+      "file": "product-failed.png",
+      "generated_at": "2026-11-29T12:46:30.795485Z",
+      "sha256": "0b23bf8c7fa1eac5cf0178c99047663cbca161c6d19878cc0325ac4951977827"
+    },
+    {
+      "file": "change-002.png",
+      "generated_at": "2026-11-29T12:46:40.799829Z",
+      "sha256": "3b40aea119ac6bc40db2ee3eef80cccdcbf6c5d91c1b4a29c540441685b1b27e"
+    },
+    {
+      "file": "change-003.png",
+      "generated_at": "2026-11-29T12:47:15.787371Z",
+      "sha256": "01825739a14a3cee13775863138a31e52c74da7d7998c59f2b328ee0f7c5c990"
+    },
+    {
+      "file": "after-product-failure.png",
+      "generated_at": "2026-11-29T12:47:15.787371Z",
+      "sha256": "01825739a14a3cee13775863138a31e52c74da7d7998c59f2b328ee0f7c5c990"
+    },
+    {
+      "file": "product-failed-all-up.png",
+      "generated_at": "2026-11-29T12:47:15.787371Z",
+      "sha256": "01825739a14a3cee13775863138a31e52c74da7d7998c59f2b328ee0f7c5c990"
+    },
+    {
+      "file": "product-recovered.png",
+      "generated_at": "2026-11-29T12:47:20.790071Z",
+      "sha256": "0d6751880037b59466b47a5a6a37907441d5897ff4af066736922691fba17077"
+    },
+    {
+      "file": "change-004.png",
+      "generated_at": "2026-11-29T12:49:10.789540Z",
+      "sha256": "77b39e4043bbcdc7558c459e1a8407e8c95b8daae933368b347bea9f3bca8877"
+    },
+    {
+      "file": "change-005.png",
+      "generated_at": "2026-11-29T12:49:25.789937Z",
+      "sha256": "6a6cd5d844917c8cfd12049148c68ffd29fb034adf4e66d5023ad570885a7483"
+    },
+    {
+      "file": "change-006.png",
+      "generated_at": "2026-11-29T12:50:10.789284Z",
+      "sha256": "39d97924645524cc36b26df1c0728941432dda1a5d2b014881189bddc84346fa"
+    },
+    {
+      "file": "change-007.png",
+      "generated_at": "2026-11-29T12:52:25.788130Z",
+      "sha256": "feb6345b61cf49551278727f71c087ad093383f8011a72cd843161ca7e6212ab"
+    },
+    {
+      "file": "change-008.png",
+      "generated_at": "2026-11-29T12:52:35.798260Z",
+      "sha256": "93f0bb6d55b0adf80129e303b38bb26857f261afaccc8cee184ba9b2f0f573f8"
+    },
+    {
+      "file": "change-009.png",
+      "generated_at": "2026-11-29T12:53:35.788159Z",
+      "sha256": "ecc22de99b84ae7f2bd1a7afbb69eed2e5038c2e5b6bd4c26937a1b9f6db73d3"
+    },
+    {
+      "file": "change-010.png",
+      "generated_at": "2026-11-29T12:55:35.787088Z",
+      "sha256": "c6385c49aa9315c1a309134fed31cedaccadcfc7fc57c78ce1a70fd6bbc0a5b7"
+    },
+    {
+      "file": "change-011.png",
+      "generated_at": "2026-11-29T12:55:45.788684Z",
+      "sha256": "3dd07b68601c313f8fe20a57643389c1678c453c131aba1f27789899941ba66b"
+    },
+    {
+      "file": "change-012.png",
+      "generated_at": "2026-11-29T12:57:40.785161Z",
+      "sha256": "904146cb059e2949cd1e9622bc9c93cb69536eaf3c6cbea1718a121b493aebf7"
+    },
+    {
+      "file": "last.png",
+      "generated_at": "2026-11-29T13:14:55.797472Z",
+      "sha256": "8bb9bf6a1925a423686960ea584ab3edfd81e65c8a1798030c42df94e4275d92"
+    }
+  ],
+  "page_errors": [],
+  "html_sha256": "e9fd4d83b9e3c41fdadda3ef4bd66492b4107d3f608b4fa34717724c0b1cddd6",
+  "product_failure_screen": {
+    "tick": 9,
+    "finished_at": "2026-11-29T12:46:30.036386Z",
+    "http_status": 500,
+    "summary_generated_at": "2026-11-29T12:46:30.151871Z",
+    "browser_received_at": "2026-11-29T12:47:15.851Z",
+    "browser_response_lag_ms": 45815
+  },
+  "first_generated_at": "2026-11-29T12:45:00.794300Z",
+  "last_generated_at": "2026-11-29T13:14:55.797472Z",
+  "browser_finished_at": "2026-11-29T13:15:02.002Z"
+}

@@ -125,7 +125,7 @@ def export(path, source, start, end):
         }
         if db.execute("SELECT 1 FROM sqlite_schema WHERE name='product_samples'").fetchone():
             lower = utc(start - timedelta(minutes=5))
-            rows = db.execute("""SELECT * FROM product_samples WHERE finished_at>=? AND finished_at<=?
+            rows = db.execute("""SELECT * FROM product_samples WHERE finished_at>=? AND observed_at<=?
                                  ORDER BY observed_at,sample_id""", (lower, hi))
             result["product_samples"] = [dict(row) for row in rows]
             anchor = db.execute("""SELECT * FROM product_samples WHERE finished_at<? AND received_at<=?
