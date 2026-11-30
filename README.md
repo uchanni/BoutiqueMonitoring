@@ -2,11 +2,11 @@
 
 쇼핑몰 서비스 10개의 상태를 한 화면에서 확인한다. 세 대의 가상 머신(VM)에서 사용량과 응답을 측정하고, 문제가 생기면 어느 서비스나 연결에서 언제 이상이 시작됐는지 보여준다.
 
+[제출용 채점표 · 항목별 결과와 증빙](reports/final-rubric.md) · [README 새 설치 결과](evidence/experiments/readme-final-02/README.md)
+
 ![세 VM의 수집기가 사용량과 생존 신호를 보낸다. 서버의 Collector와 탐지 엔진은 SQLite에 측정값과 장애 이력을 남기고, 대시보드는 상태와 근거를 보여준다.](docs/e5-architecture.png)
 
 [그림 크게 보기](docs/e5-architecture.svg) · [아키텍처와 판정 방법](docs/architecture.md) · [제품 요구사항](PRD.md)
-
-제출 전 검토 자료에서 기본 125점의 항목별 근거와 E1–E5·보너스 L1–L3의 실측 자료를 확인할 수 있다. [채점 기준별 점검표](reports/final-rubric.md) · [새 kind 설치에서 확인한 주문·네트워크 속도·두 경로](evidence/experiments/readme-final-02/README.md)
 
 ## 실행과 확인
 
