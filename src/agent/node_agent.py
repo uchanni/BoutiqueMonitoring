@@ -2,6 +2,7 @@
 
 import asyncio
 from contextlib import closing
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import http.client
@@ -147,7 +148,64 @@ def server_cpu(pod, stats):
     return row, raw
 
 
-def snapshot_records(node, summary, pods, previous):
+NANOSECOND = 1_000_000_000
+MAX_END_AGE_NS = 20 * NANOSECOND
+MAX_INTERVAL_NS = 30 * NANOSECOND
+NETWORK_TIME = re.compile(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,9}))?(?:Z|\+00:00)")
+
+
+@dataclass(frozen=True)
+class NetworkReading:
+    ns: int
+    stamp: str
+    rx: int | None
+    tx: int | None
+    start: str | None = None
+    rx_rate: float | None = None
+    tx_rate: float | None = None
+
+
+def network_reading(stamp, rx, tx):
+    match = NETWORK_TIME.fullmatch(stamp) if isinstance(stamp, str) else None
+    if not match:
+        return None
+    second, fraction = match.groups()
+    try:
+        value = datetime.fromisoformat(second).replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    if value.year == 1:
+        return None
+    # Convert whole seconds only; datetime and floats would truncate fractional nanoseconds.
+    ns = int(value.timestamp()) * NANOSECOND + int((fraction or "").ljust(9, "0"))
+    return NetworkReading(ns, second + ("." + fraction if fraction else "") + "Z", rx, tx)
+
+
+def network_interval(current, prior, now_ns):
+    if current is None or not 0 <= now_ns - current.ns <= MAX_END_AGE_NS:
+        return None, "unavailable"
+    if prior is None:
+        return current, "unavailable"
+    elapsed = current.ns - prior.ns
+    if elapsed < 0:
+        return replace(prior, start=None, rx_rate=None, tx_rate=None), "unavailable"
+    if elapsed == 0:
+        if (current.rx, current.tx) != (prior.rx, prior.tx):
+            # Conflicting readings at one instant cannot define a baseline for that direction.
+            clean = replace(current, rx=current.rx if current.rx == prior.rx else None,
+                            tx=current.tx if current.tx == prior.tx else None)
+            return clean, "unavailable"
+        return prior, "reused" if prior.start else "unavailable"
+    if elapsed <= MAX_INTERVAL_NS:
+        seconds = elapsed / NANOSECOND
+        rx = delta_rate(current.rx, prior.rx, seconds)
+        tx = delta_rate(current.tx, prior.tx, seconds)
+        if rx is not None or tx is not None:
+            return replace(current, start=prior.stamp, rx_rate=rx, tx_rate=tx), "measured"
+    return current, "unavailable"
+
+
+def snapshot_records(node, summary, pods, previous, *, now_ns=None):
     """Build the wire records and the next rate baselines from source timestamps."""
     if summary["node"]["nodeName"] != node or not isinstance(summary["pods"], list):
         raise ValueError("invalid Summary Node or Pod list")
@@ -168,6 +226,8 @@ def snapshot_records(node, summary, pods, previous):
                 container_rows.append(row)
                 container_sources[uid] = source
 
+    if now_ns is None:
+        now_ns = time.time_ns()
     values, raw_values, next_previous = [], [], {}
     for uid, name, app, stats in targets:
         cpu = natural((stats.get("cpu") or {}).get("usageNanoCores"))
@@ -177,24 +237,21 @@ def snapshot_records(node, summary, pods, previous):
         # The embedded InterfaceStats describes the kubelet's default interface.
         key = (uid or node, stats.get("startTime"), network.get("name"))
         source_time = network.get("time")
-        timestamp = datetime.fromisoformat(source_time) if source_time else None
-        rx_rate = tx_rate = None
-        prior = previous.get(key)
-        if timestamp is not None and timestamp.tzinfo is not None:
-            if prior is not None:
-                seconds = (timestamp - prior[0]).total_seconds()
-                rx_rate = delta_rate(rx, prior[1], seconds)
-                tx_rate = delta_rate(tx, prior[2], seconds)
-            if prior is None or timestamp > prior[0]:
-                next_previous[key] = (timestamp, rx, tx)
-            else:
-                next_previous[key] = prior
+        current = network_reading(source_time, rx, tx) if all(key) else None
+        reading, status = network_interval(current, previous.get(key), now_ns)
+        if reading is not None:
+            next_previous[key] = reading
+        valid = status != "unavailable"
         values.append({"scope": "pod" if uid else "node", "namespace": "boutique" if uid else None,
                        "service_id": app, "pod_uid": uid, "pod_name": name,
                        "cpu_cores": cpu / 1_000_000_000 if cpu is not None else None,
                        "memory_bytes": memory, "rx_bytes": rx, "tx_bytes": tx,
-                       "rx_bytes_per_second": rx_rate, "tx_bytes_per_second": tx_rate})
-        raw_values.append({"pod_uid": uid, "usageNanoCores": cpu, "workingSetBytes": memory,
+                       "rx_bytes_per_second": reading.rx_rate if valid else None,
+                       "tx_bytes_per_second": reading.tx_rate if valid else None,
+                       "network_interval_start": reading.start if valid else None,
+                       "network_interval_end": reading.stamp if valid else None,
+                       "network_rate_status": status})
+        raw_values.append({"pod_uid": uid, "startTime": stats.get("startTime"), "usageNanoCores": cpu, "workingSetBytes": memory,
                            "interface": network.get("name"), "network_time": source_time,
                            "rxBytes": rx, "txBytes": tx})
         if uid in container_sources:
@@ -251,9 +308,9 @@ async def run(node, ip, evidence_cycles):
     sequence = count(1)
     boot = str(uuid4())
     previous = {}
-    def message():
+    def message(observed_at=None):
         return {"agent_id": node, "boot_id": boot, "seq": next(sequence),
-                "node_id": node, "observed_at": utc_now()}
+                "node_id": node, "observed_at": observed_at or utc_now()}
 
     async def heartbeat():
         await publish("heartbeats", message(), None)
@@ -262,8 +319,12 @@ async def run(node, ip, evidence_cycles):
         nonlocal previous, evidence_cycles
         summary, (pods, pod_inventory) = await asyncio.gather(asyncio.to_thread(read_summary, node, ip),
                                              asyncio.to_thread(read_pods))
-        body, raw, previous = snapshot_records(node, summary, pods, previous)
-        sample = message()
+        # Collector's envelope has microsecond precision. Compare both endpoints
+        # to that exact instant, even at the inclusive 20-second cache boundary.
+        observed = datetime.now(timezone.utc)
+        now_ns = int(observed.replace(microsecond=0).timestamp()) * NANOSECOND + observed.microsecond * 1000
+        body, raw, previous = snapshot_records(node, summary, pods, previous, now_ns=now_ns)
+        sample = message(observed.isoformat(timespec="microseconds"))
         sample.update(body, pod_inventory=pod_inventory)
         await publish("resource-snapshots", sample, raw if evidence_cycles > 0 else None)
         evidence_cycles = max(0, evidence_cycles - 1)

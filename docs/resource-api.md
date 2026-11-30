@@ -11,6 +11,17 @@
 - CPU는 코어, 메모리는 working set 바이트, 네트워크는 누적 바이트와 초당 변화량이다. 사용할 수 없는 값은 null로 보낸다. 변화량은 동일한 대상에서 시간차가 있는 원시 카운터를 두 번 읽은 후 계산한다. 첫 관측, 카운터 리셋, 새 UID의 첫 관측은 해당 속도를 결측 처리한다.
 - 같은 키·내용은 멱등 처리하고 같은 키에 내용이 다르면 충돌로 반환한다. 늦게 도착한 표본은 이력에만 남긴다. Heartbeat 신선도는 유효한 새 표본으로 갱신한다.
 
+노드와 Pod의 `rx_bytes_per_second`, `tx_bytes_per_second`는 kubelet 기본 인터페이스의 실제 두 관측 사이의 평균 B/s다. `network_interval_start`와 `network_interval_end`가 가리키는 구간을 사용한다. 한 방향만 유효하면 다른 방향은 null이다.
+
+| `network_rate_status` | 조회할 때의 의미 |
+|---|---|
+| `measured` | 원시 시각이 전진해 새 구간의 평균을 계산했다. 시각이 전진하고 카운터가 같으면 0 B/s도 유효한 실측이다. |
+| `reused` | 원시 시각과 누적 값이 반복되어 직전 구간 평균을 다시 표시했다. 원래 구간의 시작·끝은 그대로이며 종료 이후 최대 20초까지다. |
+| `unavailable` | 쓸 수 있는 구간이 없어 양쪽 속도와 구간 시각이 null이다. |
+| null | 구버전 Agent가 구간 메타데이터를 보내지 않은 행이다. |
+
+Agent는 같은 대상의 UID(노드는 노드 ID), kubelet `startTime`, 기본 인터페이스 이름이 모두 일치할 때 두 카운터를 연결한다. 두 원시 시각의 간격은 최대 30초, 구간 끝에서 스냅샷 관측까지의 시간은 0~20초로 제한한다. 두 값은 이 프로젝트의 설계값이다. 독립적인 네트워크 측정 횟수를 셀 때는 `measured`만 센다. 이력 조회에서도 20초 기준은 해당 스냅샷의 관측 시각에 적용된다.
+
 ## 읽기
 
 `GET /api/v1/resources/latest`의 응답은 `{"nodes": [...], "resources": [...]}`이다. nodes 항목은 node_id, last_heartbeat_at(UTC 또는 null), status(`HEALTHY`, `SUSPECTED`, `UNKNOWN`)를 담는다. resources 항목은 쓰기 레코드에 node_id와 observed_at을 더한 값이다. 노드별 최신 스냅샷을 선택해 현재 Pod 목록을 구성한다. 관측 공백은 화면에 시각과 함께 표시한다. 마지막 유효 수신 후 20초가 지나면 중앙 타이머가 노드 상태를 SUSPECTED로 바꾸고 WARNING 사건을 연다. 유효한 새 Heartbeat 두 건이 들어오면 같은 사건을 닫는다. 이 규칙으로 관측 단절과 회복을 판정한다.

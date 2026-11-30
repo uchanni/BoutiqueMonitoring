@@ -151,24 +151,39 @@ class Agent(unittest.TestCase):
     def test_rates_use_source_time_uid_reset_and_missing(self):
         previous = {}
 
-        def measure(t, rx, tx, uid="first"):
+        def measure(t, rx, tx, uid="first", age_ns=0, expected_status="measured"):
             nonlocal previous
             stats = dict(podRef=dict(uid=uid, namespace="boutique"), cpu={"usageNanoCores": 250000000},
-                         network=dict(name="eth0", time=stamp(t), rxBytes=rx, txBytes=tx))
+                         startTime=stamp(-100), network=dict(name="eth0", time=stamp(t), rxBytes=rx, txBytes=tx))
             pods = [dict(metadata=dict(uid=uid, name="same-name", namespace="boutique",
                                        labels={"app": "frontend"}), spec={"nodeName": "n"})]
-            values, _, previous = node_agent.records("n", {"node": {"nodeName": "n"}, "pods": [stats]},
-                                                     pods, previous)
-            pod = next(r for r in values if r["scope"] == "pod")
+            clock_ns = (int(BASE.timestamp()) + t) * 10**9 + age_ns
+            body, _, previous = node_agent.snapshot_records(
+                "n", {"node": {"nodeName": "n"}, "pods": [stats]}, pods, previous, now_ns=clock_ns)
+            pod = next(r for r in body["resources"] if r["scope"] == "pod")
+            self.assertEqual(pod["network_rate_status"], expected_status)
+            if expected_status == "unavailable":
+                self.assertIsNone(pod["network_interval_end"])
+                self.assertIsNone(pod["network_interval_start"])
+            if expected_status == "reused":
+                self.assertEqual(pod["network_interval_start"], stamp(0).replace("+00:00", "Z"))
+                self.assertEqual(pod["network_interval_end"], stamp(2).replace("+00:00", "Z"))
             self.assertEqual((pod["cpu_cores"], pod["memory_bytes"]), (0.25, None))
             return pod["rx_bytes_per_second"], pod["tx_bytes_per_second"]
 
-        self.assertEqual(measure(0, 100, 300), (None, None))
+        self.assertEqual(measure(0, 100, 300, expected_status="unavailable"), (None, None))
         self.assertEqual(measure(2, 180, 340), (40, 20))
-        self.assertEqual(measure(2, 180, 340), (None, None))
+        self.assertEqual(measure(2, 180, 340, age_ns=10**9, expected_status="reused"), (40, 20))
         self.assertEqual(measure(7, 10, 390), (None, 10))
         self.assertEqual(measure(12, 110, None), (20, None))
-        self.assertEqual(measure(17, 150, 800, uid="second"), (None, None))
+        self.assertEqual(measure(17, 150, 800, uid="second", expected_status="unavailable"), (None, None))
+
+        previous = {}
+        measure(0, 100, 300, expected_status="unavailable")
+        measure(2, 180, 340)
+        self.assertEqual(measure(2, 180, 340, age_ns=20 * 10**9, expected_status="reused"), (40, 20))
+        self.assertEqual(measure(2, 180, 340, age_ns=20 * 10**9 + 1,
+                                 expected_status="unavailable"), (None, None))
 
     def test_failed_summary_still_sends_heartbeat(self):
         async def check():

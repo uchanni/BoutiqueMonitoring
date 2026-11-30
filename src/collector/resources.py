@@ -15,10 +15,12 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from src.collector import cpu, cpu_inventory, nodes, paths, product, services
 from src.collector import topology
-from src.collector.common import RETENTION, Count, Identifier, UtcTimestamp, utc_text
+from src.collector.common import RETENTION, Count, Identifier, NativeTimestamp, UtcTimestamp, utc_text
 from src.detection.heartbeat import TIMEOUT, expire_nodes, observe_heartbeat
 
 RESOURCE_DASHBOARD = Path(__file__).resolve().parents[1] / "dashboard" / "resources.html"
+NETWORK_FIELDS = ("network_interval_start", "network_interval_end", "network_rate_status")
+NETWORK_REUSE = timedelta(seconds=20)
 Nonnegative = Annotated[float, Field(strict=True, ge=0, allow_inf_nan=False)]
 
 
@@ -45,6 +47,26 @@ class Resource(BaseModel):
     rx_bytes_per_second: Nonnegative | None
     tx_bytes_per_second: Nonnegative | None
 
+    network_interval_start: NativeTimestamp | None = None
+    network_interval_end: NativeTimestamp | None = None
+    network_rate_status: Literal["measured", "reused", "unavailable"] | None = None
+
+    @model_validator(mode="after")
+    def check_network(self):
+        start, end = self.network_interval_start, self.network_interval_end
+        if self.network_rate_status in ("measured", "reused"):
+            if not start or not end or start[:-1] >= end[:-1]:
+                raise ValueError("measured and reused rates require an increasing measurement interval")
+            if self.rx_bytes_per_second is None and self.tx_bytes_per_second is None:
+                raise ValueError("a measured or reused interval needs at least one rate")
+        elif start is not None or end is not None:
+            raise ValueError("measurement interval requires measured or reused status")
+        elif self.network_rate_status == "unavailable" and (
+            self.rx_bytes_per_second is not None or self.tx_bytes_per_second is not None
+        ):
+            raise ValueError("unavailable rates must be null")
+        return self
+
     @model_validator(mode="after")
     def check_identity(self):
         if self.scope == "node" and any((self.namespace, self.service_id, self.pod_uid, self.pod_name)):
@@ -62,6 +84,11 @@ class Snapshot(Heartbeat):
 
     @model_validator(mode="after")
     def unique_targets(self):
+        cutoff = utc_text(self.observed_at - NETWORK_REUSE)[:-1]
+        observed = utc_text(self.observed_at)[:-1]
+        for row in self.resources:
+            if row.network_rate_status == "reused" and not cutoff <= row.network_interval_end[:-1] <= observed:
+                raise ValueError("reused network interval must end within 20 seconds before observation")
         keys = {(r.namespace, r.pod_uid) for r in self.resources}
         if len(keys) != len(self.resources):
             raise ValueError("duplicate target in snapshot")
@@ -133,6 +160,13 @@ def maintain(connect, clock):
 async def resource_lifespan(connect, clock):
     with closing(connect()) as db:
         db.executescript(SCHEMA + cpu.SCHEMA + cpu_inventory.SCHEMA + paths.SCHEMA + nodes.SCHEMA + topology.SCHEMA + product.SCHEMA)
+        # Install the extension atomically for both new and pre-extension databases.
+        db.execute("BEGIN IMMEDIATE")
+        columns = {row[1] for row in db.execute("PRAGMA table_info(resource_rows)")}
+        for field in NETWORK_FIELDS:
+            if field not in columns:
+                db.execute(f"ALTER TABLE resource_rows ADD COLUMN {field} TEXT")
+        db.commit()
     maintain(connect, clock)
     stop = asyncio.Event()
 
@@ -195,10 +229,15 @@ def resource_router(connect, clock):
 
     def ingest(message, kind):
         key = (message.agent_id, message.boot_id, message.seq)
-        # Empty extension (implicit or explicit) has the exact pre-E1 snapshot digest.
-        exclude = {"container_cpu"} if kind == "snapshot" and not message.container_cpu else None
-        if kind == "snapshot" and message.pod_inventory is None:
-            exclude = (exclude or set()) | {"pod_inventory"}
+        # Legacy rows have no network metadata in their original digest.
+        exclude = {}
+        if kind == "snapshot":
+            if not message.container_cpu:
+                exclude["container_cpu"] = True
+            if message.pod_inventory is None:
+                exclude["pod_inventory"] = True
+            exclude["resources"] = {i: set(NETWORK_FIELDS) for i, row in enumerate(message.resources)
+                                    if row.network_rate_status is None}
         digest = hashlib.sha256(message.model_dump_json(exclude=exclude).encode()).digest()
         with closing(connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")

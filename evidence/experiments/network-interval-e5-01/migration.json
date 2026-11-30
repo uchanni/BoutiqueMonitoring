@@ -1,0 +1,13 @@
+{
+  "before": 780,
+  "after": 780,
+  "preserved_all_fields": true,
+  "legacy_interval_metadata_null": true,
+  "sqlite_backup": {
+    "node": "e5-server",
+    "utc": "2026-11-30T06:53:36.760014+00:00",
+    "quick_check": "ok",
+    "resource_rows": 522308,
+    "bytes": 545284096
+  }
+}

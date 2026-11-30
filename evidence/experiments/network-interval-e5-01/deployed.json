@@ -1,0 +1,47 @@
+{
+  "verified_at": "2026-11-30T07:05:10.641783+00:00",
+  "pods": {
+    "node-agent-mxzh6": {
+      "node": "e5-server",
+      "image": "docker.io/library/boutique-node-agent:network-interval-v1",
+      "image_id": "sha256:823fc188a5ac779e7ccc886477a3c3bcd49dcc7452bde043e918c8e04db910ce",
+      "sources": {
+        "src/agent/node_agent.py": "02ddab8d3dd9c896b07f95b8f547a2264f5881cf9d3ca539ad1798aa09821c37"
+      },
+      "ready": true,
+      "evidence_cycles": "6"
+    },
+    "node-agent-nddnv": {
+      "node": "e5-worker-b",
+      "image": "docker.io/library/boutique-node-agent:network-interval-v1",
+      "image_id": "sha256:823fc188a5ac779e7ccc886477a3c3bcd49dcc7452bde043e918c8e04db910ce",
+      "sources": {
+        "src/agent/node_agent.py": "02ddab8d3dd9c896b07f95b8f547a2264f5881cf9d3ca539ad1798aa09821c37"
+      },
+      "ready": true,
+      "evidence_cycles": "6"
+    },
+    "node-agent-z8dvs": {
+      "node": "e5-worker-a",
+      "image": "docker.io/library/boutique-node-agent:network-interval-v1",
+      "image_id": "sha256:823fc188a5ac779e7ccc886477a3c3bcd49dcc7452bde043e918c8e04db910ce",
+      "sources": {
+        "src/agent/node_agent.py": "02ddab8d3dd9c896b07f95b8f547a2264f5881cf9d3ca539ad1798aa09821c37"
+      },
+      "ready": true,
+      "evidence_cycles": "6"
+    },
+    "collector-d87b7f59d-pntnt": {
+      "node": "e5-server",
+      "image": "docker.io/library/boutique-payment-collector:network-interval-v1",
+      "image_id": "sha256:f87be7d9401c464b2a053629a6379aa1ab657f04e72ac2e166d42cb77c28936a",
+      "sources": {
+        "src/collector/resources.py": "c8464f2f1e08723981b39bc23fd0dbdc94aba6c39fcc680f25524ea9ee46a461",
+        "src/dashboard/resources.html": "672e374ff2656c7897779678eac23b4be968363305b248f04d9f2800a16313d6"
+      },
+      "ready": true
+    }
+  },
+  "healthy_nodes": 3,
+  "live_pod_services": 10
+}

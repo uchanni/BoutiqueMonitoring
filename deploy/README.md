@@ -30,8 +30,8 @@ kubectl --context "$ctx" -n boutique get deploy -o wide
 python3 -B -m unittest discover -s src/agent -v
 docker build -t boutique-payment-agent:summary-v1 src/agent
 docker build -t boutique-product-probe:product-v1 -f src/agent/Dockerfile.product src/agent
-docker build -t boutique-payment-collector:service-retention-v1 -f deploy/collector/Dockerfile .
-kind load docker-image boutique-payment-agent:summary-v1 boutique-product-probe:product-v1 boutique-payment-collector:service-retention-v1 --name "$cluster"
+docker build -t boutique-payment-collector:network-interval-v1 -f deploy/collector/Dockerfile .
+kind load docker-image boutique-payment-agent:summary-v1 boutique-product-probe:product-v1 boutique-payment-collector:network-interval-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/payment-agent.yaml
 kubectl --context "$ctx" apply -f deploy/collector/collector.yaml
 kubectl --context "$ctx" apply -f deploy/product-probe.yaml
@@ -59,8 +59,8 @@ Collector가 준비되면 [경로 probe 배포 안내](paths/README.md)를 따�
 ```sh
 python3 -B -m unittest discover -s src/agent -v
 python3 -B deploy/node-agent/kind-serving-ca.py --cluster "$cluster" --kubeconfig "$KUBECONFIG"
-docker build -t boutique-node-agent:cpu-lifecycle-v1 -f src/agent/Dockerfile.node src/agent
-kind load docker-image boutique-node-agent:cpu-lifecycle-v1 --name "$cluster"
+docker build -t boutique-node-agent:network-interval-v1 -f src/agent/Dockerfile.node src/agent
+kind load docker-image boutique-node-agent:network-interval-v1 --name "$cluster"
 kubectl --context "$ctx" apply -f deploy/node-agent/agent.yaml
 kubectl --context "$ctx" -n monitoring rollout status ds/node-agent
 kubectl --context "$ctx" -n monitoring get pods -l app=node-agent -o wide
@@ -71,7 +71,7 @@ kind에서는 노드마다 자체 kubelet serving CA가 있다. 준비 스크립
 
 Agent는 Downward API로 받은 hostIP의 10250 포트에 연결하고 노드 DNS 이름으로 TLS 인증서를 검증한다. 매 요청에 현재 ServiceAccount 토큰을 읽는다. kubelet 권한은 `get nodes/stats`, 서비스 매핑 권한은 `boutique`의 `list pods`다. kubelet과 Pod 목록 API가 모두 응답해야 스냅샷을 만든다. [공식 kubelet 접근 제어](https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/#kubelet-authorization) · [실환경 RBAC 조회 결과](node-agent/live/effective-rbac.json)
 
-Pod 교체 확인에 쓰는 목록은 `boutique` 네임스페이스 전체이며, CPU·자원 행은 이 목록에서 현재 노드와 공식 앱 10개를 골라 만든다. [Pod 교체 증거 계약](../docs/cpu-inventory.md) Summary의 Pod와 API 메타데이터는 namespace·Pod UID로 연결한다. 노드 행의 Pod 식별 필드는 null이다. CPU는 `usageNanoCores / 10⁹` 코어, 메모리는 `workingSetBytes` 바이트다. 네트워크는 Summary가 보고하는 기본 인터페이스의 누적 RX/TX 바이트다. 각 방향의 초당 바이트는 같은 UID·시작 시각·인터페이스의 두 카운터 차이를 **kubelet network.time의 차이**로 나눈다. 첫 읽기, 역행·중복 시각, 새 UID, 감소한 방향의 카운터와 누락 필드는 해당 값을 null로 기록한다. kubelet이 같은 시각의 통계를 여러 번 반환할 수 있다. [Kubernetes v1.34 통계 필드](https://github.com/kubernetes/kubelet/blob/v0.34.0/pkg/apis/stats/v1alpha1/types.go)
+Pod 교체 확인에 쓰는 목록은 `boutique` 네임스페이스 전체이며, CPU·자원 행은 이 목록에서 현재 노드와 공식 앱 10개를 골라 만든다. [Pod 교체 증거 계약](../docs/cpu-inventory.md) Summary의 Pod와 API 메타데이터는 namespace·Pod UID로 연결한다. 노드 행의 Pod 식별 필드는 null이다. CPU는 `usageNanoCores / 10⁹` 코어, 메모리는 `workingSetBytes` 바이트다. 네트워크는 Summary가 보고하는 기본 인터페이스의 누적 RX/TX 바이트다. 각 방향의 초당 바이트는 같은 UID·시작 시각·인터페이스의 두 카운터 차이를 **kubelet network.time의 차이**로 나눈다. 첫 읽기, 역행, 새 UID, 감소한 방향의 카운터와 누락 필드는 해당 속도를 null로 기록한다. 같은 원시 측정 시각과 카운터를 다시 읽으면 마지막 실제 구간 평균을 종료 시각부터 최대 20초까지 표시하며 원래 구간과 재표시 상태를 함께 기록한다. [Kubernetes v1.34 통계 필드](https://github.com/kubernetes/kubelet/blob/v0.34.0/pkg/apis/stats/v1alpha1/types.go)
 
 로그에는 요청 경로, 메시지 키, 관측 UTC 및 HTTP 상태가 남는다. 증거용으로 기동 후 처음 여섯 스냅샷에는 같은 조회에서 읽은 kubelet 필드와 실제 전송 본문도 남긴다. Collector 포트포워드가 열린 동안 `/api/v1/resources/latest`로 노드와 Pod를 확인하고, `/api/v1/resources/history?pod_uid=<UID>`로 같은 UID의 연속 표본을 조회한다. [전송·조회 계약](../docs/resource-api.md) · [실제 적용된 DaemonSet](node-agent/live/deployed-daemonset.yaml)
 

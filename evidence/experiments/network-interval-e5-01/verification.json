@@ -1,0 +1,604 @@
+{
+  "before": {
+    "window": {
+      "start": "2026-11-30T06:51:55.000000Z",
+      "end": "2026-11-30T06:56:55.000000Z",
+      "duration_seconds": 300,
+      "services": 10,
+      "probe_interval_seconds": 10
+    },
+    "warmup_receipts": 21,
+    "history_rows": 780,
+    "legacy_on_same_after": null,
+    "product_http": {
+      "expected_slots": 30,
+      "occupied_slots": 30,
+      "repeated": 0,
+      "outcomes": {
+        "verified": 30
+      }
+    },
+    "source_transitions": {
+      "node": {
+        "same_time_identical": 92,
+        "forward": 88
+      },
+      "pod": {
+        "forward": 202,
+        "same_time_identical": 398
+      }
+    },
+    "distinct_measured_intervals": {
+      "pod.rx": 202,
+      "pod.tx": 202,
+      "node.rx": 88,
+      "node.tx": 88
+    },
+    "identities": {
+      "e5-server": [
+        [
+          "e5-server",
+          null,
+          "eth0"
+        ]
+      ],
+      "emailservice": [
+        [
+          "e5-server",
+          "498dcb10-a19f-4ed6-85f6-02d8fe53d593",
+          "eth0"
+        ]
+      ],
+      "productcatalogservice": [
+        [
+          "e5-server",
+          "3e706f91-ed6a-4405-a639-1af7326a46f7",
+          "eth0"
+        ]
+      ],
+      "shippingservice": [
+        [
+          "e5-server",
+          "e160a040-51df-4796-8e25-7ab80faf5fea",
+          "eth0"
+        ]
+      ],
+      "e5-worker-a": [
+        [
+          "e5-worker-a",
+          null,
+          "eth0"
+        ]
+      ],
+      "adservice": [
+        [
+          "e5-worker-a",
+          "4d4d931c-fe6b-438a-857b-5d62515e353b",
+          "eth0"
+        ]
+      ],
+      "cartservice": [
+        [
+          "e5-worker-a",
+          "a591b320-a38a-4535-94f8-068ae6367332",
+          "eth0"
+        ]
+      ],
+      "checkoutservice": [
+        [
+          "e5-worker-a",
+          "2bc03aad-8ac4-49a8-9b81-a5814c15498c",
+          "eth0"
+        ]
+      ],
+      "currencyservice": [
+        [
+          "e5-worker-a",
+          "d0ef910a-aeb5-43de-b37b-ca31c44a7f88",
+          "eth0"
+        ]
+      ],
+      "frontend": [
+        [
+          "e5-worker-a",
+          "21bf83e9-eddc-4c52-bb83-a8abaec36553",
+          "eth0"
+        ]
+      ],
+      "recommendationservice": [
+        [
+          "e5-worker-a",
+          "48db271d-dd79-48d0-bf3d-733f5669e764",
+          "eth0"
+        ]
+      ],
+      "e5-worker-b": [
+        [
+          "e5-worker-b",
+          null,
+          "eth0"
+        ]
+      ],
+      "paymentservice": [
+        [
+          "e5-worker-b",
+          "0ec6c144-7764-4342-9c2b-bb18b94d7746",
+          "eth0"
+        ]
+      ]
+    },
+    "boots_with_warmup": 3,
+    "boots": 3,
+    "rejected_receipts": {},
+    "classes": {
+      "repeat": 490,
+      "advanced": 290
+    },
+    "by_scope": {
+      "node.rx": {
+        "null": 92,
+        "measured": 88
+      },
+      "node.tx": {
+        "null": 92,
+        "measured": 88
+      },
+      "pod.rx": {
+        "measured": 202,
+        "null": 398
+      },
+      "pod.tx": {
+        "measured": 202,
+        "null": 398
+      }
+    },
+    "by_target": {
+      "e5-server.rx": {
+        "null": 31,
+        "measured": 29
+      },
+      "e5-server.tx": {
+        "null": 31,
+        "measured": 29
+      },
+      "emailservice.rx": {
+        "measured": 21,
+        "null": 39
+      },
+      "emailservice.tx": {
+        "measured": 21,
+        "null": 39
+      },
+      "productcatalogservice.rx": {
+        "null": 40,
+        "measured": 20
+      },
+      "productcatalogservice.tx": {
+        "null": 40,
+        "measured": 20
+      },
+      "shippingservice.rx": {
+        "measured": 20,
+        "null": 40
+      },
+      "shippingservice.tx": {
+        "measured": 20,
+        "null": 40
+      },
+      "e5-worker-a.rx": {
+        "null": 31,
+        "measured": 29
+      },
+      "e5-worker-a.tx": {
+        "null": 31,
+        "measured": 29
+      },
+      "adservice.rx": {
+        "null": 42,
+        "measured": 18
+      },
+      "adservice.tx": {
+        "null": 42,
+        "measured": 18
+      },
+      "cartservice.rx": {
+        "null": 42,
+        "measured": 18
+      },
+      "cartservice.tx": {
+        "null": 42,
+        "measured": 18
+      },
+      "checkoutservice.rx": {
+        "measured": 22,
+        "null": 38
+      },
+      "checkoutservice.tx": {
+        "measured": 22,
+        "null": 38
+      },
+      "currencyservice.rx": {
+        "measured": 20,
+        "null": 40
+      },
+      "currencyservice.tx": {
+        "measured": 20,
+        "null": 40
+      },
+      "frontend.rx": {
+        "measured": 21,
+        "null": 39
+      },
+      "frontend.tx": {
+        "measured": 21,
+        "null": 39
+      },
+      "recommendationservice.rx": {
+        "null": 38,
+        "measured": 22
+      },
+      "recommendationservice.tx": {
+        "null": 38,
+        "measured": 22
+      },
+      "e5-worker-b.rx": {
+        "measured": 30,
+        "null": 30
+      },
+      "e5-worker-b.tx": {
+        "measured": 30,
+        "null": 30
+      },
+      "paymentservice.rx": {
+        "measured": 20,
+        "null": 40
+      },
+      "paymentservice.tx": {
+        "measured": 20,
+        "null": 40
+      }
+    },
+    "occupied_slots": {
+      "e5-server": 60,
+      "emailservice": 60,
+      "productcatalogservice": 60,
+      "shippingservice": 60,
+      "e5-worker-a": 60,
+      "adservice": 60,
+      "cartservice": 60,
+      "checkoutservice": 60,
+      "currencyservice": 60,
+      "frontend": 60,
+      "recommendationservice": 60,
+      "e5-worker-b": 60,
+      "paymentservice": 60
+    },
+    "expected_slots_per_target": 60,
+    "max_reused_end_age_seconds": null,
+    "error_count": 0,
+    "errors": []
+  },
+  "after": {
+    "window": {
+      "start": "2026-11-30T06:59:30.000000Z",
+      "end": "2026-11-30T07:04:30.000000Z",
+      "duration_seconds": 300,
+      "services": 10,
+      "probe_interval_seconds": 10
+    },
+    "warmup_receipts": 39,
+    "history_rows": 780,
+    "legacy_on_same_after": {
+      "node.rx": {
+        "measured": 90,
+        "null": 90
+      },
+      "node.tx": {
+        "measured": 90,
+        "null": 90
+      },
+      "pod.rx": {
+        "null": 403,
+        "measured": 197
+      },
+      "pod.tx": {
+        "null": 403,
+        "measured": 197
+      }
+    },
+    "product_http": {
+      "expected_slots": 30,
+      "occupied_slots": 30,
+      "repeated": 0,
+      "outcomes": {
+        "verified": 30
+      }
+    },
+    "source_transitions": {
+      "node": {
+        "forward": 90,
+        "same_time_identical": 90
+      },
+      "pod": {
+        "same_time_identical": 403,
+        "forward": 197
+      }
+    },
+    "distinct_measured_intervals": {
+      "node.rx": 90,
+      "node.tx": 90,
+      "pod.rx": 196,
+      "pod.tx": 196
+    },
+    "identities": {
+      "e5-server": [
+        [
+          "e5-server",
+          null,
+          "eth0"
+        ]
+      ],
+      "emailservice": [
+        [
+          "e5-server",
+          "498dcb10-a19f-4ed6-85f6-02d8fe53d593",
+          "eth0"
+        ]
+      ],
+      "productcatalogservice": [
+        [
+          "e5-server",
+          "3e706f91-ed6a-4405-a639-1af7326a46f7",
+          "eth0"
+        ]
+      ],
+      "shippingservice": [
+        [
+          "e5-server",
+          "e160a040-51df-4796-8e25-7ab80faf5fea",
+          "eth0"
+        ]
+      ],
+      "e5-worker-a": [
+        [
+          "e5-worker-a",
+          null,
+          "eth0"
+        ]
+      ],
+      "adservice": [
+        [
+          "e5-worker-a",
+          "4d4d931c-fe6b-438a-857b-5d62515e353b",
+          "eth0"
+        ]
+      ],
+      "cartservice": [
+        [
+          "e5-worker-a",
+          "a591b320-a38a-4535-94f8-068ae6367332",
+          "eth0"
+        ]
+      ],
+      "checkoutservice": [
+        [
+          "e5-worker-a",
+          "2bc03aad-8ac4-49a8-9b81-a5814c15498c",
+          "eth0"
+        ]
+      ],
+      "currencyservice": [
+        [
+          "e5-worker-a",
+          "d0ef910a-aeb5-43de-b37b-ca31c44a7f88",
+          "eth0"
+        ]
+      ],
+      "frontend": [
+        [
+          "e5-worker-a",
+          "21bf83e9-eddc-4c52-bb83-a8abaec36553",
+          "eth0"
+        ]
+      ],
+      "recommendationservice": [
+        [
+          "e5-worker-a",
+          "48db271d-dd79-48d0-bf3d-733f5669e764",
+          "eth0"
+        ]
+      ],
+      "e5-worker-b": [
+        [
+          "e5-worker-b",
+          null,
+          "eth0"
+        ]
+      ],
+      "paymentservice": [
+        [
+          "e5-worker-b",
+          "0ec6c144-7764-4342-9c2b-bb18b94d7746",
+          "eth0"
+        ]
+      ]
+    },
+    "boots_with_warmup": 3,
+    "boots": 3,
+    "rejected_receipts": {},
+    "classes": {
+      "advanced": 286,
+      "repeat": 492,
+      "outside_ttl": 1,
+      "first": 1
+    },
+    "by_scope": {
+      "node.rx": {
+        "measured": 90,
+        "reused": 90
+      },
+      "node.tx": {
+        "measured": 90,
+        "reused": 90
+      },
+      "pod.rx": {
+        "reused": 400,
+        "measured": 196,
+        "null": 4
+      },
+      "pod.tx": {
+        "reused": 400,
+        "measured": 196,
+        "null": 4
+      }
+    },
+    "by_target": {
+      "e5-server.rx": {
+        "measured": 30,
+        "reused": 30
+      },
+      "e5-server.tx": {
+        "measured": 30,
+        "reused": 30
+      },
+      "emailservice.rx": {
+        "reused": 40,
+        "measured": 20
+      },
+      "emailservice.tx": {
+        "reused": 40,
+        "measured": 20
+      },
+      "productcatalogservice.rx": {
+        "reused": 40,
+        "measured": 20
+      },
+      "productcatalogservice.tx": {
+        "reused": 40,
+        "measured": 20
+      },
+      "shippingservice.rx": {
+        "measured": 20,
+        "reused": 40
+      },
+      "shippingservice.tx": {
+        "measured": 20,
+        "reused": 40
+      },
+      "e5-worker-a.rx": {
+        "reused": 30,
+        "measured": 30
+      },
+      "e5-worker-a.tx": {
+        "reused": 30,
+        "measured": 30
+      },
+      "adservice.rx": {
+        "measured": 19,
+        "reused": 41
+      },
+      "adservice.tx": {
+        "measured": 19,
+        "reused": 41
+      },
+      "cartservice.rx": {
+        "reused": 40,
+        "measured": 20
+      },
+      "cartservice.tx": {
+        "reused": 40,
+        "measured": 20
+      },
+      "checkoutservice.rx": {
+        "reused": 41,
+        "measured": 19
+      },
+      "checkoutservice.tx": {
+        "reused": 41,
+        "measured": 19
+      },
+      "currencyservice.rx": {
+        "reused": 37,
+        "measured": 19,
+        "null": 4
+      },
+      "currencyservice.tx": {
+        "reused": 37,
+        "measured": 19,
+        "null": 4
+      },
+      "frontend.rx": {
+        "measured": 20,
+        "reused": 40
+      },
+      "frontend.tx": {
+        "measured": 20,
+        "reused": 40
+      },
+      "recommendationservice.rx": {
+        "measured": 20,
+        "reused": 40
+      },
+      "recommendationservice.tx": {
+        "measured": 20,
+        "reused": 40
+      },
+      "e5-worker-b.rx": {
+        "reused": 30,
+        "measured": 30
+      },
+      "e5-worker-b.tx": {
+        "reused": 30,
+        "measured": 30
+      },
+      "paymentservice.rx": {
+        "measured": 19,
+        "reused": 41
+      },
+      "paymentservice.tx": {
+        "measured": 19,
+        "reused": 41
+      }
+    },
+    "occupied_slots": {
+      "e5-server": 60,
+      "emailservice": 60,
+      "productcatalogservice": 60,
+      "shippingservice": 60,
+      "e5-worker-a": 60,
+      "adservice": 60,
+      "cartservice": 60,
+      "checkoutservice": 60,
+      "currencyservice": 60,
+      "frontend": 60,
+      "recommendationservice": 60,
+      "e5-worker-b": 60,
+      "paymentservice": 60
+    },
+    "expected_slots_per_target": 60,
+    "max_reused_end_age_seconds": 19.83627,
+    "error_count": 0,
+    "errors": []
+  },
+  "direct": {
+    "matched_by_target": {
+      "e5-server": 8,
+      "shippingservice": 8,
+      "emailservice": 8,
+      "productcatalogservice": 8,
+      "e5-worker-a": 8,
+      "recommendationservice": 8,
+      "cartservice": 8,
+      "frontend": 8,
+      "checkoutservice": 8,
+      "currencyservice": 8,
+      "adservice": 8,
+      "e5-worker-b": 8,
+      "paymentservice": 8
+    },
+    "no_matching_timestamp": {},
+    "distinct_measurements": 51,
+    "error_count": 0,
+    "errors": []
+  }
+}

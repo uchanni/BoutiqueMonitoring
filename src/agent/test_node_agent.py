@@ -1,4 +1,5 @@
 import asyncio
+from datetime import datetime, timezone
 from copy import deepcopy
 import json
 import unittest
@@ -22,7 +23,9 @@ def pod(uid="uid-a", app="paymentservice", node="worker", namespace="boutique"):
 def make(second, rx, tx, previous=None, uid="uid-a"):
     record = stats(second, rx, tx, uid)
     summary = {"node": dict(record, nodeName="worker"), "pods": [record]}
-    return agent.records("worker", summary, [pod(uid)], previous or {})
+    now = agent.network_reading(record["network"]["time"], None, None).ns
+    with patch.object(agent.time, "time_ns", return_value=now):
+        return agent.records("worker", summary, [pod(uid)], previous or {})
 
 
 class ResourceTest(unittest.TestCase):
@@ -57,7 +60,53 @@ class ResourceTest(unittest.TestCase):
             values, _, history = make(second, 490, 190, history)
             self.assertIsNone(values[0]["rx_bytes_per_second"])
         values, _, _ = make(25, 550, 220, history)
-        self.assertEqual(values[0]["rx_bytes_per_second"], 10)
+        self.assertIsNone(values[0]["rx_bytes_per_second"])  # conflicting baseline
+
+    def test_cached_interval_with_fractional_source_seconds(self):
+        def frame(stamp, rx, tx, previous, age=0, iface="eth0", started="boot"):
+            record = stats(0, rx, tx)
+            record["network"].update(time=stamp, name=iface)
+            record["startTime"] = started
+            reading = agent.network_reading(stamp, rx, tx)
+            with patch.object(agent.time, "time_ns", return_value=reading.ns + age):
+                rows, _, history = agent.records("worker", {"node": dict(record, nodeName="worker"),
+                                                 "pods": [record]}, [pod()], previous)
+            return rows[1], history
+        start = "2026-11-24T11:00:00.123456788Z"
+        end = "2026-11-24T11:00:00.123456789Z"
+        _, first = frame(start, 10, 20, {})
+        row, history = frame(end, 11, 20, first)
+        self.assertEqual(row["network_rate_status"], "measured")
+        self.assertAlmostEqual(row["rx_bytes_per_second"], 1e9, delta=.001)
+        self.assertEqual(row["tx_bytes_per_second"], 0)
+        repeated, _ = frame(end, 11, 20, history, agent.MAX_END_AGE_NS)
+        self.assertEqual(repeated, dict(row, network_rate_status="reused"))
+        for options in [dict(age=agent.MAX_END_AGE_NS+1), dict(age=-1), dict(iface="eth1"), dict(started="new")]:
+            missing, _ = frame(end, 11, 20, history, **options)
+            self.assertEqual(missing["network_rate_status"], "unavailable")
+            self.assertIsNone(missing["network_interval_end"])
+        late, _ = frame("2026-11-24T11:00:31Z", 20, 30, history)
+        self.assertEqual(late["network_rate_status"], "unavailable")
+        partial, cache = frame("2026-11-24T11:00:03Z", None, 20, history)
+        self.assertIsNone(partial["rx_bytes_per_second"])
+        self.assertEqual(partial["tx_bytes_per_second"], 0)
+        replay, _ = frame("2026-11-24T11:00:03Z", None, 20, cache)
+        self.assertEqual(replay, dict(partial, network_rate_status="reused"))
+
+    def test_regression_and_conflict_cannot_resurrect_previous_interval(self):
+        def reading(second, rx, tx):
+            return agent.network_reading(f"2026-11-24T11:00:{second:02}Z", rx, tx)
+        first, last = reading(0, 1, 3), reading(30, 10, 12)
+        measured, status = agent.network_interval(last, first, last.ns)
+        self.assertEqual(status, "measured")  # inclusive 30-second interval
+        for bad in (reading(28, 9, 11), reading(30, 9, 12)):
+            prior, status = agent.network_interval(bad, measured, last.ns)
+            self.assertEqual(status, "unavailable")
+            _, repeated = agent.network_interval(last, prior, last.ns)
+            self.assertEqual(repeated, "unavailable")
+        for invalid in ("2026-11-24T11:65:10Z", None, "", "2026-11-24T11:00:00"):
+            self.assertIsNone(agent.network_reading(invalid, 12, 13))
+        self.assertEqual(agent.network_interval(None, measured, last.ns), (None, "unavailable"))
 
     def test_label_namespace_node_uid_and_missing_fields(self):
         good = stats(1, 3, 4)
@@ -76,6 +125,37 @@ class ResourceTest(unittest.TestCase):
 
 
 class DeliveryTest(unittest.IsolatedAsyncioTestCase):
+    async def test_envelope_and_reuse_share_one_clock_at_ttl_boundary(self):
+        stamps = [datetime(2026, 11, 24, 11, 0, s, us, timezone.utc)
+                  for s, us in [(1, 0), (6, 0), (26, 0), (26, 1)]]
+        summaries = []
+        for second in (1, 6, 6, 6):
+            record = stats(second, second * 3, 0)
+            summaries.append({"node": dict(record, nodeName="worker"), "pods": [record]})
+        emitted = []
+
+        async def repeat(action):
+            for _ in stamps:
+                await action()
+
+        async def capture(path, sample, raw):
+            emitted.append((path, sample, raw))
+
+        with patch.object(agent, "read_summary", side_effect=summaries), \
+             patch.object(agent, "read_pods", return_value=([pod()], {})), \
+             patch.object(agent, "periodic", repeat), patch.object(agent, "publish", capture), \
+             patch.object(agent, "utc_now", return_value="2026-11-24T11:00:00Z"), \
+             patch.object(agent, "datetime", wraps=datetime) as clock:
+            clock.now.side_effect = stamps
+            await agent.run("worker", "127.0.0.1", 4)
+        self.assertEqual([s["seq"] for _, s, _ in emitted], list(range(1, 9)))
+        frames = [(s, raw) for path, s, raw in emitted if path == "resource-snapshots"]
+        self.assertEqual([s["resources"][1]["network_rate_status"] for s, _ in frames],
+                         ["unavailable", "measured", "reused", "unavailable"])
+        for (sample, raw), stamp in zip(frames, stamps):
+            self.assertEqual(datetime.fromisoformat(sample["observed_at"]), stamp)
+            self.assertEqual([r["startTime"] for r in raw], ["2026-11-24T10:00:00Z"] * 2)
+
     async def test_query_failure_and_slow_read_leave_heartbeat_running(self):
         seen = []
         import threading

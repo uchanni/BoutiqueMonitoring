@@ -50,7 +50,9 @@ curl -fsS http://127.0.0.1:18092/api/v1/services/summary | python3 -m json.tool
 
 E5에서 반복된 장바구니 HTTP 500은 cartservice가 기존 128Mi 한도에 도달해 OOM으로 종료된 시각과 일치했다. E5 전용 배포 설정에서 메모리 한도를 256Mi로 높이고, 같은 세션의 상품 조회·장바구니·주문 확인번호와 컨테이너 메모리를 함께 검증했다. [장바구니 복구 실측](evidence/experiments/cart-recovery-live-01/README.md) · [배포 설정](deploy/e5/workloads/cartservice-memory.patch.yaml)
 
-현재 E5 배포본(Collector `service-retention-v1`, cartservice 256Mi)에서는 30분간 외부 상품 조회 180회가 모두 성공했다. 서비스 10개의 가용성 슬롯과 세 노드 Heartbeat는 모두 수신됐고, 완료 시점의 화면으로 대조한 179회가 전부 일치했다. 서비스별 Pod 네트워크 속도 결측도 기록했다. [현재 배포본 30분 검증](evidence/experiments/retention-product-30m-live-02/README.md)
+E5 보존 정책 배포본(Collector `service-retention-v1`, cartservice 256Mi)에서는 30분간 외부 상품 조회 180회가 모두 성공했다. 서비스 10개의 가용성 슬롯과 세 노드 Heartbeat는 모두 수신됐고, 완료 시점의 화면으로 대조한 179회가 전부 일치했다. 서비스별 Pod 네트워크 속도 결측도 기록했다. [보존 정책 배포본 30분 검증](evidence/experiments/retention-product-30m-live-02/README.md)
+
+후속 E5 배포에서 Pod 네트워크 속도의 원래 측정 구간을 보존했다. 서비스 10개의 5분 실측에서 RX·TX 결측이 각각 398/600행에서 4/600행으로 줄었다. 리소스 화면에서 새로 계산한 속도와 직전 구간을 다시 표시한 값을 구별할 수 있다. [kubelet 원표본 대조와 전후 실측](evidence/experiments/network-interval-e5-01/README.md)
 
 ## 구현과 검증 자료
 

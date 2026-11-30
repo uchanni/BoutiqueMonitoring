@@ -109,7 +109,8 @@
       <div class="picker"><label for="instance">관측 대상</label><select id="instance"></select></div>
       <p id="identity" class="muted"></p>
       <p id="observed" class="muted"></p>
-      <div id="stats" class="stats"></div>
+      <div id="stats" class="stats" aria-describedby="networkInterval"></div>
+      <p id="networkInterval" class="muted"></p>
       <div class="line"><h3>최근 15분 추이</h3><small id="window"></small></div>
       <p id="historyError" class="error" role="status"></p>
       <div class="charts">
@@ -118,7 +119,7 @@
       </div>
       <details><summary id="historyLabel">시간별 관측값</summary>
         <div class="scroll" tabindex="0" role="region" aria-label="선택 대상의 시간별 관측값"><table>
-          <thead><tr><th scope="col">관측 시각 (UTC)</th><th scope="col">CPU (cores)</th><th scope="col">메모리 (MiB)</th><th scope="col">RX (B/s)</th><th scope="col">TX (B/s)</th><th scope="col">누적 RX (B)</th><th scope="col">누적 TX (B)</th></tr></thead>
+          <thead><tr><th scope="col">관측 시각 (UTC)</th><th scope="col">CPU (cores)</th><th scope="col">메모리 (MiB)</th><th scope="col">RX (B/s)</th><th scope="col">TX (B/s)</th><th scope="col">누적 RX (B)</th><th scope="col">누적 TX (B)</th><th scope="col">RX/TX 속도 산정 구간 (UTC)</th></tr></thead>
           <tbody id="historyRows"></tbody>
         </table></div>
       </details>
@@ -161,7 +162,17 @@ function number(value, factor=1, exact=false) {
   return (exact ? bytes : format).format(value / factor);
 }
 function metricValue(record, metric) {
+  if (record?.network_rate_status==='unavailable' &&
+      (metric[0]==='rx_bytes_per_second' || metric[0]==='tx_bytes_per_second')) return '—';
   return number(record?.[metric[0]], metric[3], ['rx_bytes','tx_bytes'].includes(metric[0]));
+}
+function networkInterval(row) {
+  if (!row) return '표본 없음';
+  const labels={measured:'신규 측정 구간',reused:'최근 측정 구간 재표시',unavailable:'속도 계산 불가'};
+  const status=labels[row.network_rate_status] ?? '구간 상태 미기록';
+  const start=row.network_interval_start, end=row.network_interval_end;
+  if (!start && !end) return status+' · 구간 시각 미기록';
+  return status+' · '+(start || '시작 미기록')+' → '+(end || '끝 미기록');
 }
 function isOld(row) {
   return Date.now() - Date.parse(row.observed_at) > 20000;
@@ -238,12 +249,16 @@ function renderDetails() {
     const div=line('div',''); div.className='metric';
     div.append(line('small',m[1]+' · '+m[2]),line('strong',metricValue(latest,m))); return div;
   }));
+  const intervalEnd=Date.parse(latest?.network_interval_end);
+  const delayed=latest && (isOld(latest) || Date.now()-intervalEnd>20000);
+  el('networkInterval').textContent='RX/TX 속도 산정 구간 (UTC) · '+networkInterval(latest)+
+    (delayed?' · 마지막 관측값 (20초 초과)':'');
   renderCpu(); renderNodeIncident();
   const selected = history.filter(r=>key(r)===instance);
   el('historyLabel').textContent='시간별 관측값 · '+selected.length+'개 표본';
   el('historyRows').replaceChildren(...selected.slice().reverse().map(r=>{
     const tr=document.createElement('tr');
-    [utc(r.observed_at), ...metrics.map(m=>metricValue(r,m))].forEach(text=>tr.insertCell().textContent=text);
+    [utc(r.observed_at), ...metrics.map(m=>metricValue(r,m)), networkInterval(r)].forEach(text=>tr.insertCell().textContent=text);
     return tr;
   }));
   el('window').textContent = windowEnd ? utc(windowEnd-historySpan).slice(11,19)+' – '+utc(windowEnd).slice(11,19)+' UTC' : '';

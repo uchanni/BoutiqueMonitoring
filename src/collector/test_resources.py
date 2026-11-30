@@ -173,3 +173,44 @@ class ResourceTests(unittest.TestCase):
             self.assertEqual(self.client.get("/resources").status_code,404)
             page.write_text("<title>Resources</title>")
             self.assertEqual(self.client.get("/resources").text,page.read_text())
+
+    def test_network_intervals_round_trip_per_row_and_digest(self):
+        start = "2026-11-24T09:59:55.000000001Z"
+        end = "2026-11-24T09:59:59.999999999Z"
+        node = self.resource(network_interval_start=start, network_interval_end=end,
+                             network_rate_status="measured", rx_bytes_per_second=0)
+        pod = self.resource("missing", network_rate_status="unavailable")
+        legacy = self.resource("legacy", tx_bytes_per_second=4)
+        first = dict(self.message(11), resources=[node,pod,legacy])
+        self.post(first)
+        self.restart()
+        self.assertEqual(self.post(first)["result"], "duplicate")
+        changed = node | {"network_interval_start":"2026-11-24T09:59:55.000000002Z"}
+        self.post(first | {"resources":[changed,pod,legacy]},409)
+        self.now += timedelta(seconds=5)
+        self.post(dict(self.message(12), resources=[node | {"network_rate_status":"reused"}]))
+        row, = self.latest()["resources"]
+        self.assertEqual((row["network_interval_start"],row["network_interval_end"],row["network_rate_status"],
+                          row["rx_bytes_per_second"],row["tx_bytes_per_second"]), (start,end,"reused",0,None))
+        history = self.history()
+        self.assertEqual([r["network_rate_status"] for r in history],["measured","unavailable",None,"reused"])
+        self.assertIsNone(history[2]["network_interval_end"])
+        self.assertEqual(history[2]["tx_bytes_per_second"],4)
+
+    def test_reuse_age_and_native_interval_validation(self):
+        end = "2026-11-24T09:59:40.000000Z"
+        row = self.resource(network_interval_start="2026-11-24T09:59:35Z", network_interval_end=end,
+                            network_rate_status="reused", tx_bytes_per_second=7)
+        body = self.message(12)
+        for changes in (
+            {"network_interval_end":"2026-11-24T09:59:39.999999999Z"},
+            {"network_interval_end":"2026-11-24T10:00:00.000000001Z"},
+            {"network_interval_start":end}, {"network_interval_start":None},
+            {"network_interval_end":"2026-11-24T10:59:40+01:00"},
+            {"tx_bytes_per_second":None}, {"network_rate_status":"unavailable"},
+            {"network_rate_status":None}, {"network_rate_status":"bad"},
+        ):
+            with self.subTest(changes=changes):
+                self.post(dict(body,resources=[row | changes]),422)
+        self.post(dict(body,resources=[row]))
+        self.assertEqual(self.latest()["resources"][0]["network_rate_status"],"reused")
