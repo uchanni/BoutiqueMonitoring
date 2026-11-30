@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "url": "http://127.0.0.1:13896/",
+  "browser": "158.0.8127.37",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "start": "2026-11-30T04:12:50.000000Z",
+  "end": "2026-11-30T04:42:50.000000Z",
+  "browser_started_at": "2026-11-30T04:12:28.291Z",
+  "matched": 360,
+  "mismatches": 0,
+  "failures": 0,
+  "screenshots": [
+    {
+      "file": "first.png",
+      "generated_at": "2026-11-30T04:12:53.335750Z",
+      "sha256": "898f7365ed586200b479f074d157dc7a70a487af1694a6dcf618f1c937ec8ae4"
+    },
+    {
+      "file": "last.png",
+      "generated_at": "2026-11-30T04:42:48.322068Z",
+      "sha256": "4fb51562ab68e2d635534131b43618d1a9419d338f430d65a020b3eebedf9d9d"
+    }
+  ],
+  "page_errors": [],
+  "html_sha256": "a40b87df15d038d6e5116c58de18e6bbb7d9e990c4db776af0dd91cd14fcf8d3",
+  "first_generated_at": "2026-11-30T04:12:53.335750Z",
+  "last_generated_at": "2026-11-30T04:42:48.322068Z",
+  "browser_finished_at": "2026-11-30T04:42:52.002Z"
+}

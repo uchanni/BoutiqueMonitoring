@@ -1,0 +1,32 @@
+{
+  "before": {
+    "deployment_uid": "fecf5bbd-9606-4335-82cf-cb51dcbcb656",
+    "generation": 3,
+    "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7",
+    "resources": {
+      "limits": {
+        "cpu": "300m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "200m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "after": {
+    "deployment_uid": "fecf5bbd-9606-4335-82cf-cb51dcbcb656",
+    "generation": 3,
+    "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7",
+    "resources": {
+      "limits": {
+        "cpu": "300m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "200m",
+        "memory": "128Mi"
+      }
+    }
+  }
+}

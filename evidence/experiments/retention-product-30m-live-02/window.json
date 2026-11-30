@@ -1,0 +1,27 @@
+{
+  "start": "2026-11-30T04:12:50.000000Z",
+  "end": "2026-11-30T04:42:50.000000Z",
+  "nodes": [
+    "e5-server",
+    "e5-worker-a",
+    "e5-worker-b"
+  ],
+  "services": [
+    "frontend",
+    "productcatalogservice",
+    "recommendationservice",
+    "adservice",
+    "cartservice",
+    "currencyservice",
+    "checkoutservice",
+    "paymentservice",
+    "shippingservice",
+    "emailservice"
+  ],
+  "period_seconds": 5,
+  "request_period_seconds": 10,
+  "product": "OLJCESPC7Z",
+  "product_path": "/product/OLJCESPC7Z",
+  "frontend": "http://127.0.0.1:13917",
+  "collector": "http://127.0.0.1:13896"
+}

@@ -1,0 +1,534 @@
+{
+  "at": "2026-11-30T04:42:52.475710+00:00",
+  "context": "e5-boutique",
+  "git": "1a390a53a070f1d6ea8bb9df3146bffd5f0d6041",
+  "source_hashes": {
+    "src/dashboard/overview.html": {
+      "live": "a40b87df15d038d6e5116c58de18e6bbb7d9e990c4db776af0dd91cd14fcf8d3",
+      "repository": "a40b87df15d038d6e5116c58de18e6bbb7d9e990c4db776af0dd91cd14fcf8d3"
+    },
+    "src/collector/main.py": {
+      "live": "416bf795bfd4151c711dc87b7713f9cdf63ba0d07b36c8066955c35f23cab405",
+      "repository": "416bf795bfd4151c711dc87b7713f9cdf63ba0d07b36c8066955c35f23cab405"
+    },
+    "src/collector/services.py": {
+      "live": "4f6af293021f97183d53c8bcdca6e0179a5a1ca8b2042fb4376e425766839278",
+      "repository": "4f6af293021f97183d53c8bcdca6e0179a5a1ca8b2042fb4376e425766839278"
+    },
+    "src/collector/topology.py": {
+      "live": "225a14d9d18c84fdb278c69813c80d725d45985039fa9b7d7da22c6bade398b2",
+      "repository": "225a14d9d18c84fdb278c69813c80d725d45985039fa9b7d7da22c6bade398b2"
+    },
+    "src/collector/product.py": {
+      "live": "600d2ea69246f70ce58d9a6256abf6c2839b3fe68575f9ad91a976e9029139ab",
+      "repository": "600d2ea69246f70ce58d9a6256abf6c2839b3fe68575f9ad91a976e9029139ab"
+    },
+    "src/collector/resources.py": {
+      "live": "477fa3196f71de57b86bb230e72ca8500a4af98bf8137693a0e088a4a53f4075",
+      "repository": "477fa3196f71de57b86bb230e72ca8500a4af98bf8137693a0e088a4a53f4075"
+    },
+    "src/agent/product_agent.py": {
+      "live": "83ddbd549590c145a4a50a280363c3a1fcff61ab8b5012e6b40cdcb330d92e01",
+      "repository": "83ddbd549590c145a4a50a280363c3a1fcff61ab8b5012e6b40cdcb330d92e01"
+    },
+    "src/agent/payment_agent.py": {
+      "live": "ec9161745e28f9b0a1577fce5d21a90822c10f9f9f2accfa39ef3c66a198f014",
+      "repository": "ec9161745e28f9b0a1577fce5d21a90822c10f9f9f2accfa39ef3c66a198f014"
+    }
+  },
+  "nodes": [
+    {
+      "name": "e5-server",
+      "version": "v1.34.1+k3s1",
+      "ready": "True"
+    },
+    {
+      "name": "e5-worker-a",
+      "version": "v1.34.1+k3s1",
+      "ready": "True"
+    },
+    {
+      "name": "e5-worker-b",
+      "version": "v1.34.1+k3s1",
+      "ready": "True"
+    }
+  ],
+  "pods": [
+    {
+      "ns": "boutique",
+      "app": "adservice",
+      "pod": "adservice-5f559d8cd-9bfrn",
+      "uid": "4d4d931c-fe6b-438a-857b-5d62515e353b",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7",
+          "image_id": "sha256:fbb9ee23e8c9113e9a8c5d7cec7b0bf89bc1857db308234689514c5bba142299",
+          "last_exit": {}
+        },
+        {
+          "name": "topology-observer",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-topology-agent:l1-v1",
+          "image_id": "sha256:201969e111ed28e95b4a8350a0c7601a64a6839ae149afdb63db43d4fd95eba4",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "boutique",
+      "app": "cartservice",
+      "pod": "cartservice-74f96565f8-lnjbp",
+      "uid": "a591b320-a38a-4535-94f8-068ae6367332",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7",
+          "image_id": "sha256:e66d543a5dacfa9a828967f981625caa4d5ef3f83d19f1079c5078ae1095b94b",
+          "last_exit": {}
+        },
+        {
+          "name": "topology-observer",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-topology-agent:l1-v1",
+          "image_id": "sha256:201969e111ed28e95b4a8350a0c7601a64a6839ae149afdb63db43d4fd95eba4",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "boutique",
+      "app": "checkoutservice",
+      "pod": "checkoutservice-674cc6b887-stdpq",
+      "uid": "2bc03aad-8ac4-49a8-9b81-a5814c15498c",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "path-probe",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-path-agent:l2-multi-v1",
+          "image_id": "sha256:104c90a4f5624dbe6477c039dcad782e224d0f688c67f68ea2f64909ae670645",
+          "last_exit": {}
+        },
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7",
+          "image_id": "sha256:f16a168b97dd23d3f4942fbafa8ac7af12ff5c78510b488c3e5b278e6d1449db",
+          "last_exit": {}
+        },
+        {
+          "name": "topology-observer",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-topology-agent:l1-v1",
+          "image_id": "sha256:201969e111ed28e95b4a8350a0c7601a64a6839ae149afdb63db43d4fd95eba4",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "boutique",
+      "app": "currencyservice",
+      "pod": "currencyservice-64dd5f5c4-8ctmh",
+      "uid": "d0ef910a-aeb5-43de-b37b-ca31c44a7f88",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7",
+          "image_id": "sha256:c22acb0b5dfcc76088e568a33a02c0284d3f18cbd6e30e1e89c2fd968beeba9a",
+          "last_exit": {}
+        },
+        {
+          "name": "topology-observer",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-topology-agent:l1-v1",
+          "image_id": "sha256:201969e111ed28e95b4a8350a0c7601a64a6839ae149afdb63db43d4fd95eba4",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "boutique",
+      "app": "emailservice",
+      "pod": "emailservice-778f9d894-hd2kl",
+      "uid": "498dcb10-a19f-4ed6-85f6-02d8fe53d593",
+      "node": "e5-server",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7",
+          "image_id": "sha256:2d8b0d1d15bab8efce2d55bc3843b5fd28fd20b4da0f3c22116f838ddffa9226",
+          "last_exit": {}
+        },
+        {
+          "name": "topology-observer",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-topology-agent:l1-v1",
+          "image_id": "sha256:201969e111ed28e95b4a8350a0c7601a64a6839ae149afdb63db43d4fd95eba4",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "boutique",
+      "app": "frontend",
+      "pod": "frontend-5786977f87-9rjxw",
+      "uid": "21bf83e9-eddc-4c52-bb83-a8abaec36553",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+          "image_id": "sha256:ac6b81776bdf663185a32683921421c054f7d55ebfeb26fb2ef45a9f28f3761a",
+          "last_exit": {}
+        },
+        {
+          "name": "topology-observer",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "image_id": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "boutique",
+      "app": "paymentservice",
+      "pod": "paymentservice-7bfd7fcc97-vssnb",
+      "uid": "0ec6c144-7764-4342-9c2b-bb18b94d7746",
+      "node": "e5-worker-b",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7",
+          "image_id": "sha256:baf81059b3845e8238c447b15d07f3bfef4b3ef8ba400b0c6507aa0afa81993d",
+          "last_exit": {}
+        },
+        {
+          "name": "topology-observer",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-topology-agent:l1-v1",
+          "image_id": "sha256:201969e111ed28e95b4a8350a0c7601a64a6839ae149afdb63db43d4fd95eba4",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "boutique",
+      "app": "productcatalogservice",
+      "pod": "productcatalogservice-d85fccbfb-l2tmr",
+      "uid": "3e706f91-ed6a-4405-a639-1af7326a46f7",
+      "node": "e5-server",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7",
+          "image_id": "sha256:bef01b21858dc5489b0789ac1aa67bb30785ee9b2a1470a7110e663fb4ae01da",
+          "last_exit": {}
+        },
+        {
+          "name": "topology-observer",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-topology-agent:l1-v1",
+          "image_id": "sha256:201969e111ed28e95b4a8350a0c7601a64a6839ae149afdb63db43d4fd95eba4",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "boutique",
+      "app": "recommendationservice",
+      "pod": "recommendationservice-5f9ccf6588-x27w5",
+      "uid": "48db271d-dd79-48d0-bf3d-733f5669e764",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7",
+          "image_id": "sha256:df6d6ddde2e22c86fec9543e88f6abbeeabf202fd0bc8e7e31e527cde6fc0de9",
+          "last_exit": {}
+        },
+        {
+          "name": "topology-observer",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-topology-agent:l1-v1",
+          "image_id": "sha256:201969e111ed28e95b4a8350a0c7601a64a6839ae149afdb63db43d4fd95eba4",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "boutique",
+      "app": "redis-cart",
+      "pod": "redis-cart-c8ff86559-9dt56",
+      "uid": "5e34a458-da5f-40e4-b4a4-7233ab935661",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "redis",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/redis:alpine",
+          "image_id": "sha256:db0c453ec2f712af2dd84861feb7ac1d3a082f21ca08a8dde52d5d1e1bf69e91",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "boutique",
+      "app": "shippingservice",
+      "pod": "shippingservice-5fb89668-h9rcx",
+      "uid": "e160a040-51df-4796-8e25-7ab80faf5fea",
+      "node": "e5-server",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7",
+          "image_id": "sha256:4a99b91fd17998e092f4303ba16908577e06209ae865de29092b542180f0624d",
+          "last_exit": {}
+        },
+        {
+          "name": "topology-observer",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-topology-agent:l1-v1",
+          "image_id": "sha256:201969e111ed28e95b4a8350a0c7601a64a6839ae149afdb63db43d4fd95eba4",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "monitoring",
+      "app": "collector",
+      "pod": "collector-7b65f58b8b-tvhgj",
+      "uid": "b5721351-becf-412b-adc6-47f236bfd193",
+      "node": "e5-server",
+      "containers": [
+        {
+          "name": "collector",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-payment-collector:service-retention-v1",
+          "image_id": "sha256:fceb327f7048e6c86fe02b66c3def986df056112eee0c6fcf7b09d957039541b",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "monitoring",
+      "app": "node-agent",
+      "pod": "node-agent-2h95q",
+      "uid": "2a06729a-e23b-4f24-aab5-61d0b1c20a70",
+      "node": "e5-worker-b",
+      "containers": [
+        {
+          "name": "agent",
+          "ready": true,
+          "restarts": 2,
+          "image": "docker.io/library/boutique-node-agent:e1-v1",
+          "image_id": "sha256:9c7c2fb4512b0499e1e77ba8145791c5c0a1461ce7cad3b446d0a8954725f0f2",
+          "last_exit": {
+            "exitCode": 255,
+            "reason": "Unknown",
+            "startedAt": "2026-11-25T14:45:30Z",
+            "finishedAt": "2026-11-26T06:09:03Z"
+          }
+        }
+      ]
+    },
+    {
+      "ns": "monitoring",
+      "app": "node-agent",
+      "pod": "node-agent-l67ls",
+      "uid": "82c08112-cbc2-44c1-82e8-71b229fcb85f",
+      "node": "e5-server",
+      "containers": [
+        {
+          "name": "agent",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-node-agent:e1-v1",
+          "image_id": "sha256:9c7c2fb4512b0499e1e77ba8145791c5c0a1461ce7cad3b446d0a8954725f0f2",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "monitoring",
+      "app": "node-agent",
+      "pod": "node-agent-rkbwj",
+      "uid": "9ced447e-11d2-4ead-be37-9c5059fa5b73",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "agent",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-node-agent:e1-v1",
+          "image_id": "sha256:9c7c2fb4512b0499e1e77ba8145791c5c0a1461ce7cad3b446d0a8954725f0f2",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "monitoring",
+      "app": "payment-probe",
+      "pod": "payment-probe-54b9ccf877-brrz4",
+      "uid": "21d4d65c-6496-4f7a-a8a6-21880b5091af",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "agent",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-payment-agent:summary-v1",
+          "image_id": "sha256:f6eeec117085182a7a4f5c058b2ae5bb147f185b28eda199ba3a7a413f342b6d",
+          "last_exit": {}
+        },
+        {
+          "name": "path-probe",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-path-agent:e3-v1",
+          "image_id": "sha256:a1e8ba3b096fead4edab52dbd343b38f5afc56c29df670cf8a48f470a6800124",
+          "last_exit": {}
+        }
+      ]
+    },
+    {
+      "ns": "monitoring",
+      "app": "product-probe",
+      "pod": "product-probe-74bd5d8f79-4cz7l",
+      "uid": "905ab049-69ba-4ed5-b1ce-54ffd8f4c99d",
+      "node": "e5-worker-a",
+      "containers": [
+        {
+          "name": "probe",
+          "ready": true,
+          "restarts": 0,
+          "image": "docker.io/library/boutique-product-probe:product-v1",
+          "image_id": "sha256:0aa580cd91e60bf480128311d11fcdef23c75fab53d920cf6fe1317ab3b0c7f7",
+          "last_exit": {}
+        }
+      ]
+    }
+  ],
+  "service_addresses": [
+    {
+      "name": "adservice",
+      "ip": "10.43.95.125",
+      "ports": [
+        9555
+      ]
+    },
+    {
+      "name": "cartservice",
+      "ip": "10.43.217.231",
+      "ports": [
+        7070
+      ]
+    },
+    {
+      "name": "checkoutservice",
+      "ip": "10.43.82.162",
+      "ports": [
+        5050
+      ]
+    },
+    {
+      "name": "currencyservice",
+      "ip": "10.43.165.193",
+      "ports": [
+        7000
+      ]
+    },
+    {
+      "name": "emailservice",
+      "ip": "10.43.5.78",
+      "ports": [
+        5000
+      ]
+    },
+    {
+      "name": "frontend",
+      "ip": "10.43.138.223",
+      "ports": [
+        80
+      ]
+    },
+    {
+      "name": "frontend-external",
+      "ip": "10.43.28.97",
+      "ports": [
+        80
+      ]
+    },
+    {
+      "name": "paymentservice",
+      "ip": "10.43.175.31",
+      "ports": [
+        50051
+      ]
+    },
+    {
+      "name": "productcatalogservice",
+      "ip": "10.43.153.44",
+      "ports": [
+        3550
+      ]
+    },
+    {
+      "name": "recommendationservice",
+      "ip": "10.43.40.169",
+      "ports": [
+        8080
+      ]
+    },
+    {
+      "name": "redis-cart",
+      "ip": "10.43.210.246",
+      "ports": [
+        6379
+      ]
+    },
+    {
+      "name": "shippingservice",
+      "ip": "10.43.43.219",
+      "ports": [
+        50051
+      ]
+    }
+  ]
+}

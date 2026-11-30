@@ -1,0 +1,96 @@
+{
+  "window": {
+    "start": "2026-11-30T04:12:50.000000Z",
+    "end": "2026-11-30T04:42:50.000000Z",
+    "product": "OLJCESPC7Z"
+  },
+  "cluster_probe": {
+    "nominal_slots": 360,
+    "unique_slots": 360,
+    "missing_slot_indices": [],
+    "multiple_observations_in_same_slot": 0,
+    "results_by_request_start": {
+      "success": 360
+    },
+    "http_status_by_request_start": {
+      "200": 360
+    }
+  },
+  "replay_rule": "At the server generated_at, require both finished_at and received_at <= generated_at. Use the latest request start (sample ID breaks ties), UNKNOWN at age >=15s. Rolling failures use completed requests in (generated_at - 300s, generated_at].",
+  "replay": {
+    "checked": {
+      "summary": 180,
+      "browser_api": 360,
+      "browser_dom": 360
+    },
+    "unavailable": {},
+    "mismatches": []
+  },
+  "historical_states_checked_during_summary_gaps": null,
+  "comparison_rule": "External requests and in-cluster product checks are independent. Pair the same scheduled summary when start skew and interval offset are each <10s. The visible comparison uses the last verified DOM reading at or before external completion, <=5.5s old.",
+  "comparisons": {
+    "concurrent_summary": {
+      "paired": 180,
+      "excluded": {},
+      "matrix": {
+        "all_pairs": {
+          "HTTP 200 verified": {
+            "SUCCESS": {
+              "pairs": 180,
+              "with_recent_failures": 0
+            }
+          }
+        },
+        "ten_services_UP": {
+          "HTTP 200 verified": {
+            "SUCCESS": {
+              "pairs": 180,
+              "with_recent_failures": 0
+            }
+          }
+        }
+      }
+    },
+    "visible_at_external_completion": {
+      "paired": 179,
+      "excluded": {
+        "no_verified_frame_within_5_5s": 1
+      },
+      "matrix": {
+        "all_pairs": {
+          "HTTP 200 verified": {
+            "SUCCESS": {
+              "pairs": 179,
+              "with_recent_failures": 0
+            }
+          }
+        },
+        "ten_services_UP": {
+          "HTTP 200 verified": {
+            "SUCCESS": {
+              "pairs": 179,
+              "with_recent_failures": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "failed_probe_visibility": {
+    "failed_samples_by_request_start": 0,
+    "seen_as_latest_failure": 0,
+    "included_in_visible_5m_count": 0,
+    "shown_as_last_failure_time": 0,
+    "samples": []
+  },
+  "verified_screen_counts": {
+    "latest_status": {
+      "SUCCESS": 360
+    },
+    "latest_success_with_recent_failure": 0,
+    "latest_success_with_recent_failure_and_10_UP": 0
+  },
+  "episode_rule": "Group adjacent failed external request ticks. Look for independent failed probe completions from first external request start to next external success start, skipped slot, or window end (exclusive). A subsequent verified screen must be read at/after first external failure completion and before this boundary; either its latest failure ID or rolling last-failure timestamp must reference an in-bracket failure. An already-visible frame may be <=5.5s old. Latency starts at first external completion; a negative probe offset means it finished earlier. These are sampled brackets, not continuous outages or proof of shared cause.",
+  "failure_episode_outcomes": {},
+  "failure_episodes": []
+}
