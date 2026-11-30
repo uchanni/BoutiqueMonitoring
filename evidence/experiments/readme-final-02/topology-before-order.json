@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-11-30T11:55:23.936096Z",
+  "window_seconds": 300,
+  "observation_source": "pod_tcp_sockets",
+  "nodes": [
+    {
+      "service_id": "frontend"
+    },
+    {
+      "service_id": "productcatalogservice"
+    },
+    {
+      "service_id": "recommendationservice"
+    },
+    {
+      "service_id": "adservice"
+    },
+    {
+      "service_id": "cartservice"
+    },
+    {
+      "service_id": "currencyservice"
+    },
+    {
+      "service_id": "checkoutservice"
+    },
+    {
+      "service_id": "paymentservice"
+    },
+    {
+      "service_id": "shippingservice"
+    },
+    {
+      "service_id": "emailservice"
+    }
+  ],
+  "edges": [
+    {
+      "source": "frontend",
+      "destination": "adservice",
+      "observations": 4,
+      "last_observed_at": "2026-11-30T11:55:20.573212Z",
+      "quality": null,
+      "visibility_reason": "observed"
+    },
+    {
+      "source": "frontend",
+      "destination": "cartservice",
+      "observations": 4,
+      "last_observed_at": "2026-11-30T11:55:20.528305Z",
+      "quality": null,
+      "visibility_reason": "observed"
+    },
+    {
+      "source": "frontend",
+      "destination": "currencyservice",
+      "observations": 4,
+      "last_observed_at": "2026-11-30T11:55:20.763424Z",
+      "quality": null,
+      "visibility_reason": "observed"
+    },
+    {
+      "source": "frontend",
+      "destination": "productcatalogservice",
+      "observations": 6,
+      "last_observed_at": "2026-11-30T11:55:20.109303Z",
+      "quality": null,
+      "visibility_reason": "observed"
+    },
+    {
+      "source": "frontend",
+      "destination": "recommendationservice",
+      "observations": 4,
+      "last_observed_at": "2026-11-30T11:55:21.014440Z",
+      "quality": null,
+      "visibility_reason": "observed"
+    },
+    {
+      "source": "recommendationservice",
+      "destination": "productcatalogservice",
+      "observations": 4,
+      "last_observed_at": "2026-11-30T11:55:20.109303Z",
+      "quality": null,
+      "visibility_reason": "observed"
+    }
+  ],
+  "payment_availability": {
+    "service_id": "paymentservice",
+    "source_id": "payment-probe",
+    "status": "UP",
+    "sample_id": 179,
+    "ready_endpoints": 1,
+    "probe_result": "success",
+    "observed_at": "2026-11-30T11:55:20.003000Z",
+    "event_id": null
+  }
+}

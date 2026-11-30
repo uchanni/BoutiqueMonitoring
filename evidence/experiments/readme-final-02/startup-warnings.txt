@@ -1,0 +1,20 @@
+REASON      OBJECT                                   MESSAGE
+Unhealthy   adservice-7547b47487-wql8d               Readiness probe failed: timeout: failed to connect service "10.244.0.5:9555" within 1s: context deadline exceeded
+Unhealthy   adservice-7547b47487-wql8d               Liveness probe failed: timeout: health rpc did not complete within 1s
+Unhealthy   cartservice-698479576d-c9z2n             Liveness probe failed: timeout: health rpc did not complete within 1s
+Unhealthy   cartservice-698479576d-c9z2n             Readiness probe failed: timeout: health rpc did not complete within 1s
+Unhealthy   checkoutservice-56fd586df7-9wcv6         Readiness probe failed: timeout: failed to connect service "10.244.0.20:5050" within 1s: context deadline exceeded
+Unhealthy   currencyservice-5d9895f889-q4gkx         Readiness probe failed: timeout: failed to connect service "10.244.0.8:7000" within 1s: context deadline exceeded
+Unhealthy   currencyservice-6bbc6579b8-ws9k6         Readiness probe failed: timeout: failed to connect service "10.244.0.26:7000" within 1s: context deadline exceeded
+Unhealthy   emailservice-9ccd97667-q5v46             Readiness probe failed: timeout: failed to connect service "10.244.0.9:8080" within 1s: context deadline exceeded
+Unhealthy   emailservice-9ccd97667-q5v46             Liveness probe failed: timeout: failed to connect service "10.244.0.9:8080" within 1s: context deadline exceeded
+Unhealthy   emailservice-9dd8ccbdd-tsblr             Readiness probe failed: timeout: failed to connect service "10.244.0.27:8080" within 1s: context deadline exceeded
+Unhealthy   emailservice-9dd8ccbdd-tsblr             Liveness probe failed: timeout: failed to connect service "10.244.0.27:8080" within 1s: context deadline exceeded
+Unhealthy   paymentservice-6b994dbb9b-46fsp          Readiness probe failed: timeout: failed to connect service "10.244.0.29:50051" within 1s: context deadline exceeded
+Unhealthy   paymentservice-7f4c7d8747-tzg6p          Readiness probe failed: timeout: failed to connect service "10.244.0.11:50051" within 1s: context deadline exceeded
+Unhealthy   paymentservice-7f4c7d8747-tzg6p          Liveness probe failed: timeout: failed to connect service "10.244.0.11:50051" within 1s: context deadline exceeded
+Unhealthy   productcatalogservice-6bdf7cd67-fb552    Readiness probe failed: timeout: failed to connect service "10.244.0.12:3550" within 1s: context deadline exceeded
+Unhealthy   recommendationservice-57d7654c9-rq4zz    Readiness probe failed: timeout: failed to connect service "10.244.0.13:8080" within 1s: context deadline exceeded
+Unhealthy   recommendationservice-57d7654c9-rq4zz    Liveness probe failed: timeout: failed to connect service "10.244.0.13:8080" within 1s: context deadline exceeded
+Unhealthy   recommendationservice-674f86d55d-mcv5j   Readiness probe failed: timeout: failed to connect service "10.244.0.31:8080" within 1s: context deadline exceeded
+Unhealthy   recommendationservice-674f86d55d-mcv5j   Liveness probe failed: timeout: failed to connect service "10.244.0.31:8080" within 1s: context deadline exceeded

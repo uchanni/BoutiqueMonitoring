@@ -1,0 +1,84 @@
+{
+  "source": "live fresh kind Chrome",
+  "url": "http://127.0.0.1:18092/resources?service=frontend",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "started_at": "2026-11-30T11:55:27.149Z",
+  "captured_at": "2026-11-30T11:55:27.218Z",
+  "browser": "158.0.8127.37",
+  "html_sha256": "672e374ff2656c7897779678eac23b4be968363305b248f04d9f2800a16313d6",
+  "png_sha256": "78f7dac9d77f14bce086b13d5d6dd7aefa9967c44fd21a2a00153491ddca9cbc",
+  "latest_url": "http://127.0.0.1:18092/api/v1/resources/latest",
+  "history_url": "http://127.0.0.1:18092/api/v1/resources/history?service_id=frontend&start=2026-11-30T11%3A40%3A26.965Z&end=2026-11-30T11%3A55%3A26.965Z",
+  "latest": {
+    "api": {
+      "node_id": "boutique-e2-5aysc4-control-plane",
+      "pod_uid": "d49fadae-6d66-4a04-8201-c9e4a4fda4d8",
+      "pod_name": "frontend-5786977f87-w8t2k",
+      "service_id": "frontend",
+      "observed_at": "2026-11-30T11:55:24.645839Z",
+      "network_rate_status": "measured",
+      "network_interval_start": "2026-11-30T11:55:12.000000Z",
+      "network_interval_end": "2026-11-30T11:55:23.000000Z",
+      "rx_bytes_per_second": 1262,
+      "tx_bytes_per_second": 2543.818181818182
+    },
+    "screen": {
+      "rx_Bps": "1,262",
+      "tx_Bps": "2,543.82",
+      "interval": "RX/TX 속도 산정 구간 (UTC) · 신규 측정 구간 · 2026-11-30T11:55:12.000000Z → 2026-11-30T11:55:23.000000Z"
+    }
+  },
+  "history": [
+    {
+      "api": {
+        "node_id": "boutique-e2-5aysc4-control-plane",
+        "pod_uid": "d49fadae-6d66-4a04-8201-c9e4a4fda4d8",
+        "pod_name": "frontend-5786977f87-w8t2k",
+        "service_id": "frontend",
+        "observed_at": "2026-11-30T11:55:19.664370Z",
+        "network_rate_status": "reused",
+        "network_interval_start": "2026-11-30T11:54:59.000000Z",
+        "network_interval_end": "2026-11-30T11:55:12.000000Z",
+        "rx_bytes_per_second": 1270.8461538461538,
+        "tx_bytes_per_second": 3085
+      },
+      "screen": [
+        "2026-11-30 11:55:19.664",
+        "0.00647735",
+        "62.082",
+        "1,270.85",
+        "3,085",
+        "46,649",
+        "90,618",
+        "최근 측정 구간 재표시 · 2026-11-30T11:54:59.000000Z → 2026-11-30T11:55:12.000000Z"
+      ]
+    },
+    {
+      "api": {
+        "node_id": "boutique-e2-5aysc4-control-plane",
+        "pod_uid": "d49fadae-6d66-4a04-8201-c9e4a4fda4d8",
+        "pod_name": "frontend-5786977f87-w8t2k",
+        "service_id": "frontend",
+        "observed_at": "2026-11-30T11:55:14.654591Z",
+        "network_rate_status": "measured",
+        "network_interval_start": "2026-11-30T11:54:59.000000Z",
+        "network_interval_end": "2026-11-30T11:55:12.000000Z",
+        "rx_bytes_per_second": 1270.8461538461538,
+        "tx_bytes_per_second": 3085
+      },
+      "screen": [
+        "2026-11-30 11:55:14.654",
+        "0.00647735",
+        "62.082",
+        "1,270.85",
+        "3,085",
+        "46,649",
+        "90,618",
+        "신규 측정 구간 · 2026-11-30T11:54:59.000000Z → 2026-11-30T11:55:12.000000Z"
+      ]
+    }
+  ]
+}

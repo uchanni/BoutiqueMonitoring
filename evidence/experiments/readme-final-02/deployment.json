@@ -1,0 +1,346 @@
+{
+  "context": "kind-boutique-e2-5aysc4",
+  "observed_at": "2026-11-30T11:55:26.068631+00:00",
+  "node": "boutique-e2-5aysc4-control-plane",
+  "node_uid": "239ca396-ca72-4b95-8c30-a4bc96072f71",
+  "node_info": {
+    "architecture": "arm64",
+    "bootID": "8ad36ae8-c76e-4f14-b62e-57a548b399e0",
+    "containerRuntimeVersion": "containerd://2.1.3",
+    "kernelVersion": "6.12.76-linuxkit",
+    "kubeProxyVersion": "",
+    "kubeletVersion": "v1.34.0",
+    "machineID": "f20c40dd2f5141b4b5cdb6ae0c1e3125",
+    "operatingSystem": "linux",
+    "osImage": "Debian GNU/Linux 12 (bookworm)",
+    "swap": {
+      "capacity": 1073737728
+    },
+    "systemUUID": "f20c40dd2f5141b4b5cdb6ae0c1e3125"
+  },
+  "pvc": {
+    "uid": "c7f0d72f-a4a1-48d8-a05f-f67d657f0ee4",
+    "created_at": "2026-11-30T11:53:42Z",
+    "status": "Bound"
+  },
+  "pods": [
+    {
+      "namespace": "boutique",
+      "name": "adservice-6c4b6895bd-58z68",
+      "uid": "b2a8e387-53d4-4ef1-a416-26711da7faee",
+      "service": "adservice",
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7",
+          "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice@sha256:7b26b5ea1a6472ca62b3c20c6f6ac12dd1fbcf18ba596a2c174982bcccdfc0c8",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "topology-observer",
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "imageID": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "cartservice-864cd5f4cc-44zqs",
+      "uid": "5d9ee842-8a1c-4d28-9695-412b2572296a",
+      "service": "cartservice",
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7",
+          "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice@sha256:e5310c2aa45732e351c55c88051700d958dc7ed2693e66405fc6c70cf080109e",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "topology-observer",
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "imageID": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "checkoutservice-dd455bc97-px976",
+      "uid": "3e8cce5e-d04c-42bf-b634-743637103c73",
+      "service": "checkoutservice",
+      "containers": [
+        {
+          "name": "path-probe",
+          "image": "docker.io/library/boutique-path-agent:l2-multi-v1",
+          "imageID": "sha256:104c90a4f5624dbe6477c039dcad782e224d0f688c67f68ea2f64909ae670645",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7",
+          "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice@sha256:f0e72ff7b438dd2e8776fb142d5132cfa5ba02c523466f1491270c576412d33f",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "topology-observer",
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "imageID": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "currencyservice-6bbc6579b8-ws9k6",
+      "uid": "37863ad8-8d67-48d9-9511-91eb618fa443",
+      "service": "currencyservice",
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7",
+          "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice@sha256:c581681bbf9abec8563e520aac3f3dbe3e7498853b6eb263193bc80c87e42f74",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "topology-observer",
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "imageID": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "emailservice-9dd8ccbdd-tsblr",
+      "uid": "0b4eb6e4-45ea-4577-8abd-2303bc417023",
+      "service": "emailservice",
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7",
+          "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice@sha256:1142813191b50f7e74bd1d8957d3b272496e9648b745d2c9914752b94356eade",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "topology-observer",
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "imageID": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "frontend-5786977f87-w8t2k",
+      "uid": "d49fadae-6d66-4a04-8201-c9e4a4fda4d8",
+      "service": "frontend",
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+          "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend@sha256:e1cbd4561d3c9d27497dc0e8b1c12da194c4bf2ea82648f58bf38f073698f483",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "topology-observer",
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "imageID": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "paymentservice-6b994dbb9b-46fsp",
+      "uid": "6cdb802c-bc88-48e5-873e-55c38c2e7c54",
+      "service": "paymentservice",
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7",
+          "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice@sha256:e1ff27c553f7e0c31f4a10f1950ec0ee34cd41d77dd819b1fcfa139273891602",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "topology-observer",
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "imageID": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "productcatalogservice-549c5dbcc4-fszcq",
+      "uid": "445adc3e-0d71-4508-b5d3-6be08a043636",
+      "service": "productcatalogservice",
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7",
+          "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice@sha256:ba573405e9b03ea29970185eeaf0a9de9db7400b9104695e39d4dfc0fb651cb5",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "topology-observer",
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "imageID": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "recommendationservice-674f86d55d-mcv5j",
+      "uid": "4ceca737-734d-4962-918f-f9ea0b18b396",
+      "service": "recommendationservice",
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7",
+          "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice@sha256:69291992f5511e9199d08c24a3ceb6470b39461933304fbdad1c7ddfc7358fd9",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "topology-observer",
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "imageID": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "redis-cart-c8ff86559-rdk74",
+      "uid": "0f006493-b15c-4f73-b3a0-d09aaa72d5d7",
+      "service": "redis-cart",
+      "containers": [
+        {
+          "name": "redis",
+          "image": "docker.io/library/redis:alpine",
+          "imageID": "docker.io/library/redis@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "boutique",
+      "name": "shippingservice-55f4f67b54-bxv6v",
+      "uid": "0efa7fa3-71d2-4827-bae3-9b77be911152",
+      "service": "shippingservice",
+      "containers": [
+        {
+          "name": "server",
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7",
+          "imageID": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice@sha256:3984397422ef1b45bd8a7c6736f935f4b6a41a1724ea39f9563b26733ed633e4",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "topology-observer",
+          "image": "docker.io/library/boutique-topology-agent:l3-v1",
+          "imageID": "sha256:19499e5498ddf527d86bbdd33b8fea426b4e71ecfae085574ed23164cfd55894",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "monitoring",
+      "name": "collector-6f4c7d7bb8-jpksd",
+      "uid": "e84f918f-1fdf-430d-bd85-7f5413ba83b7",
+      "service": "collector",
+      "containers": [
+        {
+          "name": "collector",
+          "image": "docker.io/library/boutique-payment-collector:network-interval-v1",
+          "imageID": "sha256:f87be7d9401c464b2a053629a6379aa1ab657f04e72ac2e166d42cb77c28936a",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "monitoring",
+      "name": "node-agent-jrrzv",
+      "uid": "292b6ae6-60f2-4c78-8877-9f33ad2cc5c4",
+      "service": "node-agent",
+      "containers": [
+        {
+          "name": "agent",
+          "image": "docker.io/library/boutique-node-agent:network-interval-v1",
+          "imageID": "sha256:823fc188a5ac779e7ccc886477a3c3bcd49dcc7452bde043e918c8e04db910ce",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "monitoring",
+      "name": "payment-probe-d85ff78cf-jt9rx",
+      "uid": "faa74877-1652-4d64-9684-f07b222af988",
+      "service": "payment-probe",
+      "containers": [
+        {
+          "name": "agent",
+          "image": "docker.io/library/boutique-payment-agent:summary-v1",
+          "imageID": "sha256:f6eeec117085182a7a4f5c058b2ae5bb147f185b28eda199ba3a7a413f342b6d",
+          "ready": true,
+          "restartCount": 0
+        },
+        {
+          "name": "path-probe",
+          "image": "docker.io/library/boutique-path-agent:l2-multi-v1",
+          "imageID": "sha256:104c90a4f5624dbe6477c039dcad782e224d0f688c67f68ea2f64909ae670645",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "namespace": "monitoring",
+      "name": "product-probe-74bd5d8f79-8fzgk",
+      "uid": "d66b839f-89a4-4d7f-9909-e6a4fd15e1e0",
+      "service": "product-probe",
+      "containers": [
+        {
+          "name": "probe",
+          "image": "docker.io/library/boutique-product-probe:product-v1",
+          "imageID": "sha256:0aa580cd91e60bf480128311d11fcdef23c75fab53d920cf6fe1317ab3b0c7f7",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    }
+  ],
+  "live_source_hashes": {
+    "src/agent/node_agent.py": "02ddab8d3dd9c896b07f95b8f547a2264f5881cf9d3ca539ad1798aa09821c37",
+    "src/collector/resources.py": "c8464f2f1e08723981b39bc23fd0dbdc94aba6c39fcc680f25524ea9ee46a461",
+    "src/agent/path_agent.py": "9acc8f58e5ebd941c0f0bb07a0b166bad3f37f9b91f1755c6334a5facff639d3",
+    "src/agent/topology_agent.py": "1bf50b7c237123f68b4038ae0145d510c362bdf6bd7e3d6f6ec037251bf5b3ac",
+    "src/dashboard/overview.html": "a40b87df15d038d6e5116c58de18e6bbb7d9e990c4db776af0dd91cd14fcf8d3",
+    "src/dashboard/resources.html": "672e374ff2656c7897779678eac23b4be968363305b248f04d9f2800a16313d6",
+    "src/dashboard/topology.html": "47f02fae131fc5e1511d58b72aaad3ac7c1d1512fbceb0ec34e273e5aeccd5b3"
+  }
+}

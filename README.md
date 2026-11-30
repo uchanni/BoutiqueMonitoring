@@ -6,7 +6,7 @@
 
 [그림 크게 보기](docs/e5-architecture.svg) · [아키텍처와 판정 방법](docs/architecture.md) · [제품 요구사항](PRD.md)
 
-제출 전 검토 자료에서 기본 125점의 항목별 근거와 E1–E5·보너스 L1–L3의 실측 자료를 확인할 수 있다. [채점 기준별 점검표](reports/final-rubric.md) · [커밋 776b447의 새 환경 배포 결과](evidence/experiments/readme-final-01/README.md)
+제출 전 검토 자료에서 기본 125점의 항목별 근거와 E1–E5·보너스 L1–L3의 실측 자료를 확인할 수 있다. [채점 기준별 점검표](reports/final-rubric.md) · [새 kind 설치에서 확인한 주문·네트워크 속도·두 경로](evidence/experiments/readme-final-02/README.md)
 
 ## 실행과 확인
 

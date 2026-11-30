@@ -40,7 +40,9 @@ T1은 주입 확인, T2는 최초 사건 개방, T3는 해제 확인, T4는 동�
 
 ## §11 제출물 점검
 
-[전체 소스](../src/)와 [실험·검산 도구](../experiments/), [Kubernetes 배포 파일](../deploy/), [설치·종료 README](../README.md), [아키텍처·수집·탐지 알고리즘](../docs/architecture.md), [기본 화면](../evidence/dashboard/), [장애 결과 분석](experiments.md), [보너스 증빙](../evidence/bonus/)이 있다. 필수 제출물 종류의 누락은 발견하지 않았다. 깨끗한 소스에서 설치 당시 성공한 [기존 README 재현](../evidence/experiments/readme-clean-01/README.md)은 880a76b 기준이다. 이번에는 776b447의 새 kind에서 정상 주문, 서비스 10개와 토폴로지 14개 방향선 및 두 경로의 품질 표시를 실측했다. [최종 설치·화면·정리 결과](../evidence/experiments/readme-final-01/README.md)
+[전체 소스](../src/)와 [실험·검산 도구](../experiments/), [Kubernetes 배포 파일](../deploy/), [설치·종료 README](../README.md), [아키텍처·수집·탐지 알고리즘](../docs/architecture.md), [기본 화면](../evidence/dashboard/), [장애 결과 분석](experiments.md), [보너스 증빙](../evidence/bonus/)이 있다. 필수 제출물 종류의 누락은 발견하지 않았다. 깨끗한 소스에서 설치 당시 성공한 [기존 README 재현](../evidence/experiments/readme-clean-01/README.md)은 880a76b 기준이다. 776b447의 새 kind에서는 정상 주문, 서비스 10개와 토폴로지 14개 방향선 및 두 경로의 품질 표시를 실측했다. [당시 설치 결과](../evidence/experiments/readme-final-01/README.md)
+
+네트워크 속도 보완 후 커밋 `17dcc8c`를 빈 kind에 다시 설치했다. 기본 화면의 서비스 10개 UP, 주문 확인번호, frontend의 RX·TX 측정 구간, 주문 후 체크아웃→결제·배송 두 방향선을 실제 화면과 API로 대조했다. [새 설치 결과와 화면 세 장](../evidence/experiments/readme-final-02/README.md)
 
 ## 오프라인 검산 실행 기록
 

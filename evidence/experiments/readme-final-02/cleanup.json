@@ -1,0 +1,13 @@
+{
+  "deleted_cluster": "boutique-e2-5aysc4",
+  "kind_clusters_before": [
+    "boutique-e2-rdvsny"
+  ],
+  "kind_clusters_after": [
+    "boutique-e2-rdvsny"
+  ],
+  "released_loopback_ports": [
+    18091,
+    18092
+  ]
+}

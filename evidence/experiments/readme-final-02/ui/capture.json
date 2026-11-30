@@ -1,0 +1,1516 @@
+{
+  "source": "live browser",
+  "endpoint_info": {
+    "commit": "17dcc8c29b9b85697c6315b808fe61ba0f96730c",
+    "cluster": "boutique-e2-5aysc4",
+    "context": "kind-boutique-e2-5aysc4",
+    "frontend_port": 18091,
+    "collector_port": 18092,
+    "connected_at": "2026-11-30T11:55:23.896690+00:00"
+  },
+  "endpoint_info_sha256": "7a31469f70e573a6ea650e9afec412c087cd049f30b1c5e23a400e755fc310ed",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "158.0.8127.37",
+  "results": {
+    "overview": {
+      "url": "http://127.0.0.1:18092/",
+      "started_at": "2026-11-30T11:55:27.084Z",
+      "captured_at": "2026-11-30T11:55:27.166Z",
+      "html_sha256": "a40b87df15d038d6e5116c58de18e6bbb7d9e990c4db776af0dd91cd14fcf8d3",
+      "png_sha256": "10dcf43a89c35ca6432dc8d9ac17cce62b1622332d5e20c40e1941071028a4af",
+      "api": {
+        "/api/v1/services/summary": {
+          "generated_at": "2026-11-30T11:55:26.938375Z",
+          "window_start": "2026-11-30T11:40:26.938375Z",
+          "window_end": "2026-11-30T11:55:26.938375Z",
+          "counts": {
+            "UP": 10,
+            "WARN": 0,
+            "DOWN": 0,
+            "UNKNOWN": 0
+          },
+          "services": [
+            {
+              "service_id": "frontend",
+              "status": "UP",
+              "reason": "Ready 1개, HTTP 점검 성공",
+              "method": "http",
+              "port": 80,
+              "source_id": "payment-probe",
+              "last_observed_at": "2026-11-30T11:55:25.004000Z",
+              "event_id": null,
+              "rule_version": null,
+              "warnings": [],
+              "sample": {
+                "service_id": "frontend",
+                "sample_id": 183,
+                "agent_id": "boutique-e2-5aysc4-control-plane",
+                "boot_id": "5eff0595-2428-4617-b987-22197214e27b",
+                "seq": 121,
+                "source_id": "payment-probe",
+                "observed_at": "2026-11-30T11:55:25.004000Z",
+                "received_at": "2026-11-30T11:55:25.033965Z",
+                "ready_endpoints": 1,
+                "probe_result": "success",
+                "latency_ms": 1.015,
+                "voted": 1
+              },
+              "p95_ms": 14.825,
+              "attempt_count": 19,
+              "success_count": 19,
+              "error_count": 0,
+              "timeout_count": 0,
+              "error_rate": 0
+            },
+            {
+              "service_id": "productcatalogservice",
+              "status": "UP",
+              "reason": "Ready 1개, TCP 점검 성공",
+              "method": "tcp",
+              "port": 3550,
+              "source_id": "payment-probe",
+              "last_observed_at": "2026-11-30T11:55:25.004000Z",
+              "event_id": null,
+              "rule_version": null,
+              "warnings": [],
+              "sample": {
+                "service_id": "productcatalogservice",
+                "sample_id": 184,
+                "agent_id": "boutique-e2-5aysc4-control-plane",
+                "boot_id": "5eff0595-2428-4617-b987-22197214e27b",
+                "seq": 122,
+                "source_id": "payment-probe",
+                "observed_at": "2026-11-30T11:55:25.004000Z",
+                "received_at": "2026-11-30T11:55:25.037896Z",
+                "ready_endpoints": 1,
+                "probe_result": "success",
+                "latency_ms": 0.195,
+                "voted": 1
+              },
+              "p95_ms": 12.753,
+              "attempt_count": 19,
+              "success_count": 19,
+              "error_count": 0,
+              "timeout_count": 0,
+              "error_rate": 0
+            },
+            {
+              "service_id": "recommendationservice",
+              "status": "UP",
+              "reason": "Ready 1개, TCP 점검 성공",
+              "method": "tcp",
+              "port": 8080,
+              "source_id": "payment-probe",
+              "last_observed_at": "2026-11-30T11:55:25.004000Z",
+              "event_id": null,
+              "rule_version": null,
+              "warnings": [],
+              "sample": {
+                "service_id": "recommendationservice",
+                "sample_id": 182,
+                "agent_id": "boutique-e2-5aysc4-control-plane",
+                "boot_id": "5eff0595-2428-4617-b987-22197214e27b",
+                "seq": 123,
+                "source_id": "payment-probe",
+                "observed_at": "2026-11-30T11:55:25.004000Z",
+                "received_at": "2026-11-30T11:55:25.032069Z",
+                "ready_endpoints": 1,
+                "probe_result": "success",
+                "latency_ms": 0.371,
+                "voted": 1
+              },
+              "p95_ms": 12.716,
+              "attempt_count": 19,
+              "success_count": 19,
+              "error_count": 0,
+              "timeout_count": 0,
+              "error_rate": 0
+            },
+            {
+              "service_id": "adservice",
+              "status": "UP",
+              "reason": "Ready 1개, TCP 점검 성공",
+              "method": "tcp",
+              "port": 9555,
+              "source_id": "payment-probe",
+              "last_observed_at": "2026-11-30T11:55:25.004000Z",
+              "event_id": null,
+              "rule_version": null,
+              "warnings": [],
+              "sample": {
+                "service_id": "adservice",
+                "sample_id": 186,
+                "agent_id": "boutique-e2-5aysc4-control-plane",
+                "boot_id": "5eff0595-2428-4617-b987-22197214e27b",
+                "seq": 124,
+                "source_id": "payment-probe",
+                "observed_at": "2026-11-30T11:55:25.004000Z",
+                "received_at": "2026-11-30T11:55:25.049856Z",
+                "ready_endpoints": 1,
+                "probe_result": "success",
+                "latency_ms": 0.308,
+                "voted": 1
+              },
+              "p95_ms": 6.282,
+              "attempt_count": 19,
+              "success_count": 19,
+              "error_count": 0,
+              "timeout_count": 0,
+              "error_rate": 0
+            },
+            {
+              "service_id": "cartservice",
+              "status": "UP",
+              "reason": "Ready 1개, TCP 점검 성공",
+              "method": "tcp",
+              "port": 7070,
+              "source_id": "payment-probe",
+              "last_observed_at": "2026-11-30T11:55:25.004000Z",
+              "event_id": null,
+              "rule_version": null,
+              "warnings": [],
+              "sample": {
+                "service_id": "cartservice",
+                "sample_id": 188,
+                "agent_id": "boutique-e2-5aysc4-control-plane",
+                "boot_id": "5eff0595-2428-4617-b987-22197214e27b",
+                "seq": 125,
+                "source_id": "payment-probe",
+                "observed_at": "2026-11-30T11:55:25.004000Z",
+                "received_at": "2026-11-30T11:55:25.085950Z",
+                "ready_endpoints": 1,
+                "probe_result": "success",
+                "latency_ms": 0.284,
+                "voted": 1
+              },
+              "p95_ms": 7.2,
+              "attempt_count": 19,
+              "success_count": 19,
+              "error_count": 0,
+              "timeout_count": 0,
+              "error_rate": 0
+            },
+            {
+              "service_id": "currencyservice",
+              "status": "UP",
+              "reason": "Ready 1개, TCP 점검 성공",
+              "method": "tcp",
+              "port": 7000,
+              "source_id": "payment-probe",
+              "last_observed_at": "2026-11-30T11:55:25.004000Z",
+              "event_id": null,
+              "rule_version": null,
+              "warnings": [],
+              "sample": {
+                "service_id": "currencyservice",
+                "sample_id": 190,
+                "agent_id": "boutique-e2-5aysc4-control-plane",
+                "boot_id": "5eff0595-2428-4617-b987-22197214e27b",
+                "seq": 126,
+                "source_id": "payment-probe",
+                "observed_at": "2026-11-30T11:55:25.004000Z",
+                "received_at": "2026-11-30T11:55:25.138028Z",
+                "ready_endpoints": 1,
+                "probe_result": "success",
+                "latency_ms": 0.109,
+                "voted": 1
+              },
+              "p95_ms": 6.366,
+              "attempt_count": 19,
+              "success_count": 19,
+              "error_count": 0,
+              "timeout_count": 0,
+              "error_rate": 0
+            },
+            {
+              "service_id": "checkoutservice",
+              "status": "UP",
+              "reason": "Ready 1개, TCP 점검 성공",
+              "method": "tcp",
+              "port": 5050,
+              "source_id": "payment-probe",
+              "last_observed_at": "2026-11-30T11:55:25.004000Z",
+              "event_id": null,
+              "rule_version": null,
+              "warnings": [],
+              "sample": {
+                "service_id": "checkoutservice",
+                "sample_id": 185,
+                "agent_id": "boutique-e2-5aysc4-control-plane",
+                "boot_id": "5eff0595-2428-4617-b987-22197214e27b",
+                "seq": 127,
+                "source_id": "payment-probe",
+                "observed_at": "2026-11-30T11:55:25.004000Z",
+                "received_at": "2026-11-30T11:55:25.048215Z",
+                "ready_endpoints": 1,
+                "probe_result": "success",
+                "latency_ms": 0.197,
+                "voted": 1
+              },
+              "p95_ms": 6.664,
+              "attempt_count": 19,
+              "success_count": 19,
+              "error_count": 0,
+              "timeout_count": 0,
+              "error_rate": 0
+            },
+            {
+              "service_id": "paymentservice",
+              "status": "UP",
+              "reason": "Ready 1개, TCP 점검 성공",
+              "method": "tcp",
+              "port": 50051,
+              "source_id": "payment-probe",
+              "last_observed_at": "2026-11-30T11:55:25.004000Z",
+              "event_id": null,
+              "rule_version": null,
+              "warnings": [],
+              "sample": {
+                "service_id": "paymentservice",
+                "sample_id": 189,
+                "agent_id": "boutique-e2-5aysc4-control-plane",
+                "boot_id": "5eff0595-2428-4617-b987-22197214e27b",
+                "seq": 128,
+                "source_id": "payment-probe",
+                "observed_at": "2026-11-30T11:55:25.004000Z",
+                "received_at": "2026-11-30T11:55:25.112161Z",
+                "ready_endpoints": 1,
+                "probe_result": "success",
+                "latency_ms": 0.157,
+                "voted": 1
+              },
+              "p95_ms": 12.747,
+              "attempt_count": 19,
+              "success_count": 19,
+              "error_count": 0,
+              "timeout_count": 0,
+              "error_rate": 0
+            },
+            {
+              "service_id": "shippingservice",
+              "status": "UP",
+              "reason": "Ready 1개, TCP 점검 성공",
+              "method": "tcp",
+              "port": 50051,
+              "source_id": "payment-probe",
+              "last_observed_at": "2026-11-30T11:55:25.004000Z",
+              "event_id": null,
+              "rule_version": null,
+              "warnings": [],
+              "sample": {
+                "service_id": "shippingservice",
+                "sample_id": 187,
+                "agent_id": "boutique-e2-5aysc4-control-plane",
+                "boot_id": "5eff0595-2428-4617-b987-22197214e27b",
+                "seq": 129,
+                "source_id": "payment-probe",
+                "observed_at": "2026-11-30T11:55:25.004000Z",
+                "received_at": "2026-11-30T11:55:25.064045Z",
+                "ready_endpoints": 1,
+                "probe_result": "success",
+                "latency_ms": 0.243,
+                "voted": 1
+              },
+              "p95_ms": 8.853,
+              "attempt_count": 19,
+              "success_count": 19,
+              "error_count": 0,
+              "timeout_count": 0,
+              "error_rate": 0
+            },
+            {
+              "service_id": "emailservice",
+              "status": "UP",
+              "reason": "Ready 1개, TCP 점검 성공",
+              "method": "tcp",
+              "port": 5000,
+              "source_id": "payment-probe",
+              "last_observed_at": "2026-11-30T11:55:25.004000Z",
+              "event_id": null,
+              "rule_version": null,
+              "warnings": [],
+              "sample": {
+                "service_id": "emailservice",
+                "sample_id": 181,
+                "agent_id": "boutique-e2-5aysc4-control-plane",
+                "boot_id": "5eff0595-2428-4617-b987-22197214e27b",
+                "seq": 130,
+                "source_id": "payment-probe",
+                "observed_at": "2026-11-30T11:55:25.004000Z",
+                "received_at": "2026-11-30T11:55:25.028334Z",
+                "ready_endpoints": 1,
+                "probe_result": "success",
+                "latency_ms": 0.068,
+                "voted": 1
+              },
+              "p95_ms": 8.677,
+              "attempt_count": 19,
+              "success_count": 19,
+              "error_count": 0,
+              "timeout_count": 0,
+              "error_rate": 0
+            }
+          ],
+          "product_check": {
+            "product_id": "OLJCESPC7Z",
+            "path": "/product/OLJCESPC7Z",
+            "status": "SUCCESS",
+            "reason": "observed",
+            "sample_id": 20,
+            "observed_at": "2026-11-30T11:55:25.002284Z",
+            "finished_at": "2026-11-30T11:55:25.027480Z",
+            "received_at": "2026-11-30T11:55:25.030629Z",
+            "http_status": 200,
+            "body_verified": true,
+            "duration_ms": 25.196,
+            "result": "success",
+            "error": null,
+            "window": {
+              "seconds": 300,
+              "attempts": 20,
+              "failures": 0,
+              "last_failure_at": null
+            }
+          }
+        },
+        "/api/v1/incidents": {
+          "generated_at": "2026-11-30T11:55:26.938191Z",
+          "open_count": 0,
+          "recovered_count": 0,
+          "open": [],
+          "recent_recovered": []
+        },
+        "/api/v1/services/paymentservice/trends": {
+          "service_id": "paymentservice",
+          "window_start": "2026-11-30T11:40:26.938641Z",
+          "window_end": "2026-11-30T11:55:26.938641Z",
+          "bucket_seconds": 60,
+          "buckets": [
+            {
+              "start": "2026-11-30T11:40:26.938641Z",
+              "end": "2026-11-30T11:41:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:41:26.938641Z",
+              "end": "2026-11-30T11:42:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:42:26.938641Z",
+              "end": "2026-11-30T11:43:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:43:26.938641Z",
+              "end": "2026-11-30T11:44:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:44:26.938641Z",
+              "end": "2026-11-30T11:45:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:45:26.938641Z",
+              "end": "2026-11-30T11:46:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:46:26.938641Z",
+              "end": "2026-11-30T11:47:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:47:26.938641Z",
+              "end": "2026-11-30T11:48:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:48:26.938641Z",
+              "end": "2026-11-30T11:49:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:49:26.938641Z",
+              "end": "2026-11-30T11:50:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:50:26.938641Z",
+              "end": "2026-11-30T11:51:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:51:26.938641Z",
+              "end": "2026-11-30T11:52:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:52:26.938641Z",
+              "end": "2026-11-30T11:53:26.938641Z",
+              "cpu_cores": null,
+              "memory_mib": null,
+              "p95_ms": null,
+              "timeout_count": null,
+              "attempt_count": 0
+            },
+            {
+              "start": "2026-11-30T11:53:26.938641Z",
+              "end": "2026-11-30T11:54:26.938641Z",
+              "cpu_cores": 0.003579551,
+              "memory_mib": 61.1015625,
+              "p95_ms": 12.747,
+              "timeout_count": 0,
+              "attempt_count": 7
+            },
+            {
+              "start": "2026-11-30T11:54:26.938641Z",
+              "end": "2026-11-30T11:55:26.938641Z",
+              "cpu_cores": 0.03165877475,
+              "memory_mib": 77.6005859375,
+              "p95_ms": 8.482,
+              "timeout_count": 0,
+              "attempt_count": 12
+            }
+          ]
+        }
+      },
+      "overview": {
+        "width": 1440,
+        "height": 900,
+        "scrollY": 0,
+        "scrollWidth": 1440,
+        "updated": "요약 기준 2026-11-30 11:55:26.938 UTC",
+        "counts": [
+          {
+            "label": "UP · 정상",
+            "status": "UP",
+            "count": 10,
+            "bounds": {
+              "left": 30.59375,
+              "top": 113.25,
+              "right": 215.21875,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "WARN · 경고",
+            "status": "WARN",
+            "count": 0,
+            "bounds": {
+              "left": 243.21875,
+              "top": 113.25,
+              "right": 427.84375,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "DOWN · 중단",
+            "status": "DOWN",
+            "count": 0,
+            "bounds": {
+              "left": 455.84375,
+              "top": 113.25,
+              "right": 640.46875,
+              "bottom": 146.84375,
+              "width": 184.625,
+              "height": 33.59375
+            }
+          },
+          {
+            "label": "UNKNOWN · 관측 불가",
+            "status": "UNKNOWN",
+            "count": 0,
+            "bounds": {
+              "left": 668.46875,
+              "top": 113.25,
+              "right": 853.109375,
+              "bottom": 146.84375,
+              "width": 184.640625,
+              "height": 33.59375
+            }
+          }
+        ],
+        "services": [
+          {
+            "service_id": "frontend",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 384.375,
+              "right": 293.953125,
+              "bottom": 411.21875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "productcatalogservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 429.0625,
+              "right": 293.953125,
+              "bottom": 455.90625,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "recommendationservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 473.75,
+              "right": 293.953125,
+              "bottom": 500.59375,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "adservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 518.4375,
+              "right": 293.953125,
+              "bottom": 545.28125,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "cartservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 563.125,
+              "right": 293.953125,
+              "bottom": 589.96875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "currencyservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 607.8125,
+              "right": 293.953125,
+              "bottom": 634.65625,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "checkoutservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 652.5,
+              "right": 293.953125,
+              "bottom": 679.34375,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "paymentservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 697.1875,
+              "right": 293.953125,
+              "bottom": 724.03125,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "shippingservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 741.875,
+              "right": 293.953125,
+              "bottom": 768.71875,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          },
+          {
+            "service_id": "emailservice",
+            "status": "UP",
+            "label": "UP · 정상",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "bounds": {
+              "left": 34.59375,
+              "top": 786.5625,
+              "right": 293.953125,
+              "bottom": 813.40625,
+              "width": 259.359375,
+              "height": 26.84375
+            }
+          }
+        ]
+      },
+      "panels": {
+        "open": {
+          "count": 0,
+          "bounds": {
+            "x": 1005.640625,
+            "y": 342.28125,
+            "width": 412.75,
+            "height": 75.6875
+          },
+          "fields": null
+        },
+        "recovered": {
+          "count": 0,
+          "bounds": {
+            "x": 1005.640625,
+            "y": 425.96875,
+            "width": 412.75,
+            "height": 75.6875
+          },
+          "fields": null
+        }
+      },
+      "charts": {
+        "service": "paymentservice",
+        "phase": "ready",
+        "pressed": [
+          "paymentservice"
+        ],
+        "window": "11:40:26 – 11:55:26 UTC · 1분 구간 · 공백은 결측",
+        "charts": [
+          {
+            "metric": "cpu_cores",
+            "caption": "Pod CPU (cores)",
+            "current": "최근 1분　0.03166",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 21.59375,
+              "right": 364.78125
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:40:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:41:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:42:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:43:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:44:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:45:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:46:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:47:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:48:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:49:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:50:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:51:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:52:26 UTC · 값 없음"
+              },
+              {
+                "value": 0.003579551,
+                "height": 4.96875,
+                "title": "11:53:26 UTC · 0.003579551 cores"
+              },
+              {
+                "value": 0.03165877475,
+                "height": 44,
+                "title": "11:54:26 UTC · 0.03165877475 cores"
+              }
+            ]
+          },
+          {
+            "metric": "memory_mib",
+            "caption": "메모리 working set (MiB)",
+            "current": "최근 1분　77.6",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 372.78125,
+              "right": 715.984375
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:40:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:41:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:42:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:43:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:44:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:45:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:46:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:47:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:48:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:49:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:50:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:51:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:52:26 UTC · 값 없음"
+              },
+              {
+                "value": 61.1015625,
+                "height": 34.640625,
+                "title": "11:53:26 UTC · 61.1015625 MiB"
+              },
+              {
+                "value": 77.6005859375,
+                "height": 44,
+                "title": "11:54:26 UTC · 77.6005859375 MiB"
+              }
+            ]
+          },
+          {
+            "metric": "p95_ms",
+            "caption": "성공 지연 p95 (ms)",
+            "current": "최근 1분　8.482",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 723.984375,
+              "right": 1067.1875
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:40:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:41:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:42:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:43:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:44:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:45:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:46:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:47:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:48:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:49:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:50:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:51:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:52:26 UTC · 값 없음"
+              },
+              {
+                "value": 12.747,
+                "height": 44,
+                "title": "11:53:26 UTC · 12.747 ms"
+              },
+              {
+                "value": 8.482,
+                "height": 29.265625,
+                "title": "11:54:26 UTC · 8.482 ms"
+              }
+            ]
+          },
+          {
+            "metric": "timeout_count",
+            "caption": "Timeout (건)",
+            "current": "최근 1분　0",
+            "bounds": {
+              "top": 196.84375,
+              "bottom": 302.53125,
+              "left": 1075.1875,
+              "right": 1418.390625
+            },
+            "plot_height": 44,
+            "bins": [
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:40:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:41:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:42:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:43:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:44:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:45:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:46:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:47:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:48:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:49:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:50:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:51:26 UTC · 값 없음"
+              },
+              {
+                "value": null,
+                "height": 0,
+                "title": "11:52:26 UTC · 값 없음"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "11:53:26 UTC · 0 건"
+              },
+              {
+                "value": 0,
+                "height": 2,
+                "title": "11:54:26 UTC · 0 건"
+              }
+            ]
+          }
+        ],
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440
+      }
+    },
+    "topology": {
+      "url": "http://127.0.0.1:18092/topology",
+      "started_at": "2026-11-30T11:55:27.254Z",
+      "captured_at": "2026-11-30T11:55:27.302Z",
+      "html_sha256": "47f02fae131fc5e1511d58b72aaad3ac7c1d1512fbceb0ec34e273e5aeccd5b3",
+      "png_sha256": "4b909b46c00dac5ba0d780cd3050e371bfd0174abea8b9cccaa1c96f2f200be3",
+      "api": {
+        "/api/v1/topology": {
+          "generated_at": "2026-11-30T11:55:27.181388Z",
+          "window_seconds": 300,
+          "observation_source": "pod_tcp_sockets",
+          "nodes": [
+            {
+              "service_id": "frontend"
+            },
+            {
+              "service_id": "productcatalogservice"
+            },
+            {
+              "service_id": "recommendationservice"
+            },
+            {
+              "service_id": "adservice"
+            },
+            {
+              "service_id": "cartservice"
+            },
+            {
+              "service_id": "currencyservice"
+            },
+            {
+              "service_id": "checkoutservice"
+            },
+            {
+              "service_id": "paymentservice"
+            },
+            {
+              "service_id": "shippingservice"
+            },
+            {
+              "service_id": "emailservice"
+            }
+          ],
+          "edges": [
+            {
+              "source": "checkoutservice",
+              "destination": "cartservice",
+              "observations": 1,
+              "last_observed_at": "2026-11-30T11:55:25.534379Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "checkoutservice",
+              "destination": "currencyservice",
+              "observations": 1,
+              "last_observed_at": "2026-11-30T11:55:25.766156Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "checkoutservice",
+              "destination": "emailservice",
+              "observations": 1,
+              "last_observed_at": "2026-11-30T11:55:25.804283Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "checkoutservice",
+              "destination": "paymentservice",
+              "observations": 1,
+              "last_observed_at": "2026-11-30T11:55:25.981583Z",
+              "quality": {
+                "source": "active_tcp_probe",
+                "source_id": "checkoutservice",
+                "destination_id": "paymentservice",
+                "port": 50051,
+                "method": "tcp_connect",
+                "status": "NORMAL",
+                "last_observed_at": "2026-11-30T11:55:25.001000Z",
+                "latest_sample_id": 62,
+                "open_event_ids": {},
+                "recent_recovery": null,
+                "sample_ids": [
+                  1,
+                  3,
+                  6,
+                  8,
+                  9,
+                  11,
+                  14,
+                  17,
+                  23,
+                  20,
+                  28,
+                  27,
+                  30,
+                  33,
+                  37,
+                  36,
+                  42,
+                  41,
+                  46,
+                  47,
+                  50,
+                  54,
+                  57,
+                  60,
+                  62
+                ],
+                "p95_ms": 2.267624979140237,
+                "attempt_count": 25,
+                "success_count": 25,
+                "error_count": 0,
+                "timeout_count": 0,
+                "error_rate": 0
+              },
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "checkoutservice",
+              "destination": "productcatalogservice",
+              "observations": 1,
+              "last_observed_at": "2026-11-30T11:55:25.115957Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "checkoutservice",
+              "destination": "shippingservice",
+              "observations": 2,
+              "last_observed_at": "2026-11-30T11:55:26.116832Z",
+              "quality": {
+                "source": "active_tcp_probe",
+                "source_id": "checkoutservice",
+                "destination_id": "shippingservice",
+                "port": 50051,
+                "method": "tcp_connect",
+                "status": "NORMAL",
+                "last_observed_at": "2026-11-30T11:55:25.001000Z",
+                "latest_sample_id": 61,
+                "open_event_ids": {},
+                "recent_recovery": null,
+                "sample_ids": [
+                  2,
+                  4,
+                  5,
+                  7,
+                  10,
+                  12,
+                  13,
+                  16,
+                  22,
+                  19,
+                  24,
+                  26,
+                  31,
+                  29,
+                  34,
+                  35,
+                  39,
+                  40,
+                  45,
+                  48,
+                  49,
+                  53,
+                  56,
+                  58,
+                  61
+                ],
+                "p95_ms": 2.146333019481972,
+                "attempt_count": 25,
+                "success_count": 25,
+                "error_count": 0,
+                "timeout_count": 0,
+                "error_rate": 0
+              },
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "frontend",
+              "destination": "adservice",
+              "observations": 6,
+              "last_observed_at": "2026-11-30T11:55:25.578724Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "frontend",
+              "destination": "cartservice",
+              "observations": 6,
+              "last_observed_at": "2026-11-30T11:55:25.534379Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "frontend",
+              "destination": "checkoutservice",
+              "observations": 2,
+              "last_observed_at": "2026-11-30T11:55:25.884886Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "frontend",
+              "destination": "currencyservice",
+              "observations": 6,
+              "last_observed_at": "2026-11-30T11:55:25.766156Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "frontend",
+              "destination": "productcatalogservice",
+              "observations": 9,
+              "last_observed_at": "2026-11-30T11:55:26.116801Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "frontend",
+              "destination": "recommendationservice",
+              "observations": 6,
+              "last_observed_at": "2026-11-30T11:55:26.016775Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "frontend",
+              "destination": "shippingservice",
+              "observations": 1,
+              "last_observed_at": "2026-11-30T11:55:25.116146Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            },
+            {
+              "source": "recommendationservice",
+              "destination": "productcatalogservice",
+              "observations": 6,
+              "last_observed_at": "2026-11-30T11:55:26.116801Z",
+              "quality": null,
+              "visibility_reason": "observed"
+            }
+          ],
+          "payment_availability": {
+            "service_id": "paymentservice",
+            "source_id": "payment-probe",
+            "status": "UP",
+            "sample_id": 189,
+            "ready_endpoints": 1,
+            "probe_result": "success",
+            "observed_at": "2026-11-30T11:55:25.004000Z",
+            "event_id": null
+          }
+        }
+      },
+      "nodes": [
+        "adservice",
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "emailservice",
+        "frontend",
+        "paymentservice",
+        "productcatalogservice",
+        "recommendationservice",
+        "shippingservice"
+      ],
+      "arrows": [
+        {
+          "source": "checkoutservice",
+          "destination": "cartservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "currencyservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "emailservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "paymentservice",
+          "status": "NORMAL",
+          "marker": "url(#quality-arrow)"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "productcatalogservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "shippingservice",
+          "status": "NORMAL",
+          "marker": "url(#quality-arrow)"
+        },
+        {
+          "source": "frontend",
+          "destination": "adservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "frontend",
+          "destination": "cartservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "frontend",
+          "destination": "checkoutservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "frontend",
+          "destination": "currencyservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "frontend",
+          "destination": "productcatalogservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "frontend",
+          "destination": "recommendationservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "frontend",
+          "destination": "shippingservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        },
+        {
+          "source": "recommendationservice",
+          "destination": "productcatalogservice",
+          "status": "UNMEASURED",
+          "marker": "url(#arrow)"
+        }
+      ],
+      "cards": {
+        "paymentservice": {
+          "bounds": {
+            "x": 900.84375,
+            "y": 269.046875,
+            "width": 509.34375,
+            "height": 132.0625
+          },
+          "label_bounds": {
+            "x": 162.4665985107422,
+            "y": 659.9285278320312,
+            "width": 295.85768127441406,
+            "height": 72.7288818359375
+          },
+          "label": "결제 · 정상 · p95 2.27 ms",
+          "text": "checkoutservice → paymentservice:50051\n정상\n연결 지연 p95 · 최근 5분\n2.27 ms\nTimeout / 전체 시도 · 최근 5분\n0 / 25\n\n마지막 점검 11:55:25 UTC · 표본 #62"
+        },
+        "shippingservice": {
+          "bounds": {
+            "x": 900.84375,
+            "y": 401.109375,
+            "width": 509.34375,
+            "height": 132.0625
+          },
+          "label_bounds": {
+            "x": 409.4754333496094,
+            "y": 487.8577880859375,
+            "width": 343.7868957519531,
+            "height": 244.79962158203125
+          },
+          "label": "배송 · 정상 · p95 2.15 ms",
+          "text": "checkoutservice → shippingservice:50051\n정상\n연결 지연 p95 · 최근 5분\n2.15 ms\nTimeout / 전체 시도 · 최근 5분\n0 / 25\n\n마지막 점검 11:55:25 UTC · 표본 #61"
+        }
+      }
+    }
+  }
+}

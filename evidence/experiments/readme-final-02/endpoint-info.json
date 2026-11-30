@@ -1,0 +1,8 @@
+{
+  "commit": "17dcc8c29b9b85697c6315b808fe61ba0f96730c",
+  "cluster": "boutique-e2-5aysc4",
+  "context": "kind-boutique-e2-5aysc4",
+  "frontend_port": 18091,
+  "collector_port": 18092,
+  "connected_at": "2026-11-30T11:55:23.896690+00:00"
+}
