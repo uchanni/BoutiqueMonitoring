@@ -247,6 +247,8 @@ FAILED 화면에서 대상의 최근 15분 오류율은 3/148(2.03%), 성공 표
 
 ## E5 · 실제 워커 VM 중지와 주문 복구
 
+결제를 실행하는 워커 B를 멈추고, 별도 서버에서 두 가지를 지켜봤다. 워커의 생존 신호는 언제 끊기는가? 고객은 언제 다시 주문을 마칠 수 있는가? [세 VM의 배치와 관측 흐름](../docs/e5-architecture.png)
+
 **e5-live-01 합격.** 노드는 VM 복귀 후 15.495초에 같은 사건으로 복구됐다. 첫 240초 창에서는 복구 주문 성공이 없었고, 연장 관측에서 VM 복귀 15분 9.054초 후 첫 성공 주문을 확인했다. 2026-11-25, 독립적인 Lima VM 세 대에서 `e5-worker-b` 한 대를 중지했다가 다시 기동했다. 중지 대상의 유일한 앱 Pod는 paymentservice였다. Collector와 로컬 DB 볼륨은 e5-server에서 계속 동작했다. 아래 시각은 UTC이며 VM 전원은 호스트, 사건은 Collector에서 기록했다. [사전 기준](../evidence/experiments/e5-live-01/criteria.md) · [세 VM의 식별자](../evidence/experiments/e5-live-01/vm-initial.json) · [중지 전 배치와 PV](../evidence/experiments/e5-live-01/normal-cluster.json)
 
 | 실제 중지 | T1 정지 확인 | T2 SUSPECTED · WARNING | T3 같은 VM Running 확인 | T4 같은 사건 복구 | T2−T1 / T4−T3 |

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="568" viewBox="0 0 1000 568" role="img" aria-labelledby="title description">
+  <title id="title">세 대의 VM에서 한 화면까지</title>
+  <desc id="description">서버와 두 워커에서 쇼핑몰 서비스 10개가 실행된다. 각 VM의 수집기가 자원 사용량과 생존 신호를 보내고, 별도 점검이 상품 조회와 연결 상태를 확인한다. 서버 VM의 중앙 수집기 안에서 탐지 엔진이 SQLite의 측정 기록을 읽고 장애와 복구를 기록한다. 운영자는 대시보드에서 서비스 상태와 장애 근거를 본다.</desc>
+  <style>
+    text { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; fill: #162f36; }
+    .title { font-size: 32px; font-weight: 700; }
+    .section { font-size: 24px; font-weight: 700; }
+    .name { font-size: 20px; font-weight: 700; }
+    .body { font-size: 17px; }
+    .note { font-size: 16px; fill: #405c62; }
+    .blue { fill: #16597a; }
+    .green { fill: #116357; }
+    .wire { fill: none; stroke: #47636b; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #bfd3d1; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1 8 5 2 9" class="wire" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="568" rx="12" fill="#fbfaf7"/>
+  <text x="28" y="49" class="title">세 대의 VM에서 한 화면까지</text>
+  <text x="29" y="78" class="note">E5 실험 환경 · 가상 머신(VM) 3대 · 쇼핑몰 서비스 10개</text>
+
+  <!-- Each VM runs a node Agent. The service and path checks are separate producers. -->
+  <g aria-label="세 VM에서 수집">
+    <rect x="28" y="106" width="318" height="354" rx="14" fill="#eaf3ee" stroke="#c5d9cf"/>
+    <text x="50" y="148" class="section green">쇼핑몰이 실행되는 곳</text>
+    <text x="50" y="191" class="name">서버</text><text x="136" y="191" class="body">상품 목록·배송·이메일</text>
+    <text x="50" y="224" class="name">워커 A</text><text x="136" y="224" class="body">상점·장바구니·주문 등 6개</text>
+    <text x="50" y="257" class="name">워커 B</text><text x="136" y="257" class="body">결제</text>
+    <line x1="50" x2="324" y1="278" y2="278" class="rule"/>
+    <text x="50" y="310" class="name">각 VM의 수집기 (Agent)</text>
+    <text x="50" y="337" class="body">VM과 서비스의 CPU·메모리·통신량</text>
+    <text x="50" y="361" class="body">5초마다 보내는 생존 신호</text>
+    <text x="50" y="404" class="name">별도 점검</text>
+    <text x="50" y="431" class="body">상품 조회·서비스 응답·연결 지연</text>
+  </g>
+
+  <path d="M348 278 H397" class="wire" marker-end="url(#arrow)"/>
+  <g aria-label="서버 VM에서 중앙 수집, 저장, 판정">
+    <rect x="404" y="106" width="276" height="354" rx="14" fill="#e9f1f6" stroke="#c3d3dd"/>
+    <text x="426" y="148" class="section blue">중앙 수집기</text>
+    <text x="426" y="176" class="note">Collector · 서버 VM에서 실행</text>
+    <rect x="426" y="203" width="232" height="86" rx="8" fill="#fff" stroke="#b6cbd7"/>
+    <text x="443" y="237" class="name">SQLite 저장소</text>
+    <text x="443" y="265" class="body">측정값과 장애 이력을 보관</text>
+    <path d="M455 298 V343" class="wire" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="474" y="326" class="note">기록 조회 · 결과 저장</text>
+    <rect x="426" y="352" width="232" height="86" rx="8" fill="#fff" stroke="#b6cbd7"/>
+    <text x="443" y="386" class="name">탐지 엔진</text>
+    <text x="443" y="414" class="body">기준에 따라 장애·복구 판정</text>
+  </g>
+
+  <path d="M682 278 H731" class="wire" marker-end="url(#arrow)"/>
+  <text x="706" y="262" class="note" text-anchor="middle">API</text>
+  <g aria-label="운영자의 대시보드">
+    <rect x="738" y="106" width="234" height="354" rx="14" fill="#fff" stroke="#c9d4d2"/>
+    <text x="760" y="148" class="section">대시보드</text>
+    <text x="760" y="176" class="note">운영자가 보는 한 화면</text>
+    <text x="760" y="237" class="name">지금 상태</text>
+    <text x="760" y="264" class="body">서비스 10개와 상품 조회</text>
+    <line x1="760" x2="948" y1="288" y2="288" class="rule"/>
+    <text x="760" y="326" class="name">최근 15분 추이</text>
+    <text x="760" y="352" class="body">자원 사용량과 응답 지연</text>
+    <text x="760" y="401" class="name">장애와 복구</text>
+    <text x="760" y="427" class="body">발생 시각과 판정 근거</text>
+  </g>
+
+  <rect x="28" y="482" width="944" height="66" rx="9" fill="#faf0dc"/>
+  <text x="50" y="522" class="name" fill="#694824">워커 B를 멈춘 실험</text>
+  <line x1="237" x2="237" y1="499" y2="531" stroke="#cdb88d"/>
+  <text x="260" y="522" class="body">생존 신호가 20초 끊기자 워커 B는 ‘단절 의심’, 그때 결제 상태는 ‘확인 불가’로 표시됐다.</text>
+</svg>

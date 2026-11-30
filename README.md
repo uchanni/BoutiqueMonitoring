@@ -1,6 +1,10 @@
 # Online Boutique 분산 모니터링
 
-Online Boutique의 앱 서비스 10개를 Kubernetes에 배포하고, 노드와 각 서비스 Pod의 CPU·메모리·네트워크 사용량을 수집한다. 노드별 Heartbeat로 관측 단절을 감시하고, 앱 컨테이너의 CPU가 설정된 한도를 얼마나 사용하는지 추적한다. frontend에 일반 HTTP 요청을 집중한 E1 실험에서 CPU 과부하 경고와 복구를 검증했다. 서비스 가용성은 10개 앱의 Ready 엔드포인트 수와 독립 probe 결과로 판정한다. 결제 서비스의 실제 중단과 복구는 E2에서 검증했다. 체크아웃→결제 경로의 지연(E3)과 연결 실패(E4)는 같은 결제 포트로 가는 독립 경로와 비교해 판정한다. 전체 과제의 범위와 배점은 [제품 요구사항](PRD.md)에 있다.
+쇼핑몰 서비스 10개의 상태를 한 화면에서 확인한다. 세 대의 가상 머신(VM)에서 사용량과 응답을 측정하고, 문제가 생기면 어느 서비스나 연결에서 언제 이상이 시작됐는지 보여준다.
+
+![세 VM의 수집기가 사용량과 생존 신호를 보낸다. 서버의 Collector와 탐지 엔진은 SQLite에 측정값과 장애 이력을 남기고, 대시보드는 상태와 근거를 보여준다.](docs/e5-architecture.png)
+
+[그림 크게 보기](docs/e5-architecture.svg) · [아키텍처와 판정 방법](docs/architecture.md) · [제품 요구사항](PRD.md)
 
 제출 전 검토 자료에서 기본 125점의 항목별 근거와 E1–E5·보너스 L1–L3의 실측 자료를 확인할 수 있다. [채점 기준별 점검표](reports/final-rubric.md) · [커밋 776b447의 새 환경 배포 결과](evidence/experiments/readme-final-01/README.md)
 
